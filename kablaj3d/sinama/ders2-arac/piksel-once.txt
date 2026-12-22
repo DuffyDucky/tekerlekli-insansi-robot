@@ -1,0 +1,51 @@
+  kadran-ses 2 prob:kirmizi KARŞI İĞNE %0 (0 px, 1035,329)
+  olc-besleme 1 prob:siyah İĞNE %0 (0 px, 1035,329)
+  olc-besleme 4 prob:kirmizi TUT %0
+  olc-besleme 4 prob:kirmizi İĞNE %0 (0 px, 845,248)
+  olc-yalitim 9 prob:kirmizi TUT %0
+  olc-yalitim 9 prob:kirmizi İĞNE %0 (0 px, 845,248)
+  olc-komsu 8 prob:siyah İĞNE %0 (0 px, 1035,329)
+  olc-12v 5 prob:siyah İĞNE %23 (29 px, 624,270)
+  olc-12v 9 prob:siyah İĞNE %0 (0 px, 1035,329)
+sayfa hatası []
+edge: 0 | bos: 5545 MB
+SONA VARDI sag-surucu 1280x720
+sayfa hatası []
+edge: 0 | bos: 5550 MB
+SONA VARDI arka-sag 1280x720
+  kadran-ses 2 prob:kirmizi İĞNE %0 (0 px, 1138,334)
+  kadran-ses 2 prob:kirmizi KARŞI İĞNE %0 (0 px, 993,252)
+  olc-besleme 1 prob:siyah İĞNE %0 (0 px, 993,252)
+  olc-besleme 4 prob:kirmizi İĞNE %0 (0 px, 1138,334)
+  olc-yalitim 3 prob:kirmizi İĞNE %0 (0 px, 201,250)
+  olc-yalitim 9 prob:kirmizi İĞNE %0 (0 px, 1138,334)
+  olc-sinyal 9 prob:siyah TUT %0
+  olc-sinyal 9 prob:siyah İĞNE %0 (0 px, 182,281)
+  olc-komsu 8 prob:siyah İĞNE %0 (0 px, 1243,334)
+  olc-12v 5 prob:siyah İĞNE %19 (24 px, 752,273)
+  olc-12v 9 prob:siyah İĞNE %0 (0 px, 1243,334)
+sayfa hatası []
+edge: 0 | bos: 5663 MB
+SONA VARDI sag-surucu 1536x730
+  olc-kisa 1 prob:kirmizi İĞNE %0 (0 px, 1243,334)
+sayfa hatası []
+edge: 0 | bos: 5644 MB
+SONA VARDI arka-sag 1536x730
+  kadran-ses 2 prob:kirmizi İĞNE %0 (0 px, 1385,394)
+  kadran-ses 2 prob:kirmizi KARŞI İĞNE %0 (0 px, 1209,394)
+  olc-besleme 1 prob:siyah İĞNE %0 (0 px, 1514,394)
+  olc-besleme 4 prob:kirmizi İĞNE %0 (0 px, 1385,394)
+  olc-yalitim 3 prob:kirmizi İĞNE %0 (0 px, 267,295)
+  olc-yalitim 7 prob:kirmizi TUT %0
+  olc-yalitim 7 prob:kirmizi İĞNE %0 (0 px, 1185,456)
+  olc-yalitim 9 prob:kirmizi İĞNE %0 (0 px, 1385,394)
+  olc-komsu 8 prob:siyah İĞNE %0 (0 px, 1362,394)
+  olc-12v 5 prob:siyah İĞNE %12 (17 px, 916,322)
+  olc-12v 9 prob:siyah İĞNE %0 (0 px, 1362,394)
+sayfa hatası []
+edge: 0 | bos: 5632 MB
+SONA VARDI sag-surucu 1870x861
+sayfa hatası []
+edge: 0 | bos: 5599 MB
+SONA VARDI arka-sag 1870x861
+BİTTİ

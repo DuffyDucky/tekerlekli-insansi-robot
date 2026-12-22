@@ -1,0 +1,4 @@
+// arg: baştan|bitiş ; o aralığı sanal imleçle geçer
+module.exports=async({ev,cek,bekle,boyut,sayfa,arg})=>{const [d,a,b]=arg.split('|');const [W,H]=(process.env.BOY||'1280x720').split('x').map(Number);await boyut(W,H);await sayfa(d,'localStorage.clear()');await ev(`__sinama.hiz(4);__sinama.git(${+a})`);await bekle(600);const t0=Date.now();let r;for(let k=0;k<30;k++){r=await ev(`(async()=>JSON.stringify(await __sinama.hepsi(Math.min(${+b},__sinama.motor.no+3))))()`);if(!/"k":\[\]/.test(r)||/"SON"/.test(r)||await ev('__sinama.motor.no')>=+b)break}
+console.log(arg,r,'no',await ev('__sinama.motor.no'),Math.round((Date.now()-t0)/1000)+' sn');await bekle(1500);if(/"SON"/.test(r)){await cek(d+'-son');console.log('son kartı',await ev(`document.querySelector('.son.acik')?.innerText.slice(0,400)`))}
+console.log(await ev(`(async()=>{const a=__sinama.sahne.cizilen;await new Promise(r=>setTimeout(r,2000));return 'boşta 2 sn çizim '+(__sinama.sahne.cizilen-a)})()`))};

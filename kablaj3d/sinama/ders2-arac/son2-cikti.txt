@@ -1,0 +1,317 @@
+928dedef03f8d166ea48d5f63981b763 *<robot>/kablaj3d/index.html
+### gor4
+sag-surucu 1280x720: tek tek bakılan iş 126, KALDI 0, durduğu adım no 57
+sayfa hatası []
+edge: 0 | bos: 5530 MB
+SONA VARDI sag-surucu 1280x720
+arka-sag 1280x720: tek tek bakılan iş 84, KALDI 0, durduğu adım no 48
+sayfa hatası []
+edge: 0 | bos: 5556 MB
+SONA VARDI arka-sag 1280x720
+sag-surucu 1870x861: tek tek bakılan iş 126, KALDI 0, durduğu adım no 57
+sayfa hatası []
+edge: 0 | bos: 5563 MB
+SONA VARDI sag-surucu 1870x861
+arka-sag 1870x861: tek tek bakılan iş 84, KALDI 0, durduğu adım no 48
+sayfa hatası []
+edge: 0 | bos: 5573 MB
+SONA VARDI arka-sag 1870x861
+### fare
+aku-uzak:0 3s, kapak-siyah:0 9s, isit-kapak:0 14s, kapak-uc:0 16s, kapak-uc:1 18s, kapak-uc:2 21s, katla:0 24s, katla:1 26s, katla:2 28s, esle-on:0 31s, esle-on:1 34s, onfis-tak:0 38s, gecir-on:0 41s, gecir-on2:0 45s, gevset-mp:0 50s, cikar-kirmizi:0 54s, bur-kirmizi:0 59s, tak-cift-kirmizi:0 63s, 
+sag-surucu|0|57|62 1280x720 yapılan 18 {"cek":3,"kapak":4,"isit":1,"katla":1,"onbag":1,"esle":2,"tak":1,"gecir":2,"gevset":1,"don":1,"bagla":1} şimdi no 13 sik-mp 0
+sayfa hatası []
+edge: 0 | bos: 5566 MB
+sik-mp:0 4s, dene-mp:0 7s, dene-mp:1 9s, tak-cift-beyaz:0 13s, sik-mm:0 18s, dene-mm:0 20s, dene-mm:1 23s, soy-besleme:0 27s, tak-arti:0 31s, sik-arti:0 36s, tak-eksi:0 39s, sik-eksi2:0 44s, dene-besleme:0 47s, dene-besleme:1 49s, gecir-besleme:0 54s, pabuc-tak:0 58s, pabuc-bas:0 60s, pabuc-bas:1 63s, 
+sag-surucu|13|57|62 1280x720 yapılan 18 {"sik":4,"cek":7,"bagla":3,"soy":1,"gecir":1,"pabuc":1,"yuva":1} şimdi no 27 pabuc-dene 0
+sayfa hatası []
+edge: 0 | bos: 5543 MB
+pabuc-dene:0 2s, arti-bara:0 6s, arti-somun:0 8s, arti-somun:1 10s, arti-somun:2 12s, arti-somun:3 16s, eksi-bara:0 20s, dene-bara:0 23s, dene-bara:1 25s, olc-is:0 28s, olc-is:1 31s, olc-is:2 33s, olc-is:3 36s, olc-is:4 39s, olc-is:5 43s, etiketle:0 47s, surucu-gnd:0 50s, OLMADI 35 0 surucu-vcc bagla ["surucu-vcc",0,null,"L_IS sürücünün akım ölçüm çıkışı. 5 V buraya girerse sürücü bozulur.",[]]
+surucu-in1:0 63s, 
+sag-surucu|27|57|62 1280x720 yapılan 18 {"cek":3,"bagla":4,"pul":3,"sik":1,"cevir":1,"olc":5,"etiket":1} şimdi no 37 surucu-in2 0
+sayfa hatası []
+edge: 0 | bos: 5527 MB
+surucu-in2:0 3s, surucu-en:0 6s, gecir-sinyal:0 11s, ust-in1:0 15s, ust-in2:0 18s, ust-gnd:0 23s, ust-vcc:0 26s, ust-en:0 30s, fisler:0 33s, fisler:1 37s, kadran-ses:0 40s, kadran-ses:1 44s, olc-besleme:0 47s, olc-besleme:1 50s, olc-besleme:2 52s, olc-besleme:3 55s, olc-besleme:4 60s, olc-motor:0 63s, 
+sag-surucu|37|57|62 1280x720 yapılan 18 {"bagla":7,"gecir":1,"cek":2,"cevir":1,"olc":7} şimdi no 48 olc-motor 1
+sayfa hatası []
+edge: 0 | bos: 5527 MB
+olc-motor:0 2s, olc-motor:1 6s, olc-motor:2 9s, olc-motor:3 11s, olc-motor:4 15s, olc-motor:5 21s, olc-yalitim:0 23s, olc-yalitim:1 25s, olc-yalitim:2 31s, olc-yalitim:6 36s, olc-yalitim:8 39s, olc-yalitim:9 45s, olc-sinyal:0 48s, olc-sinyal:1 52s, olc-sinyal:2 54s, olc-sinyal:3 57s, olc-sinyal:4 61s, olc-sinyal:5 64s, 
+sag-surucu|48|57|62 1280x720 yapılan 18 {"olc":18} şimdi no 50 olc-sinyal 6
+sayfa hatası []
+edge: 0 | bos: 5516 MB
+olc-sinyal:0 2s, olc-sinyal:1 5s, olc-sinyal:2 7s, olc-sinyal:3 11s, olc-sinyal:4 14s, olc-sinyal:5 18s, olc-sinyal:6 20s, olc-sinyal:7 24s, olc-sinyal:8 26s, olc-sinyal:9 32s, olc-komsu:0 35s, olc-komsu:1 38s, olc-komsu:3 42s, olc-komsu:5 45s, olc-komsu:7 50s, olc-12v:0 61s, olc-12v:8 65s, 
+sag-surucu|50|57|62 1280x720 yapılan 17 {"olc":17} şimdi no 53 olc-5v 0
+sayfa hatası []
+edge: 0 | bos: 5532 MB
+olc-5v:0 3s, olc-5v:1 7s, dene-son:0 9s, dene-son:1 12s, fisler-geri:0 15s, fisler-geri:1 20s, son2:0 37s, 
+sag-surucu|53|57|62 1280x720 yapılan 7 {"olc":2,"cek":2,"tak":2,"gez":1} şimdi no 57 null 0
+sayfa hatası []
+edge: 0 | bos: 5488 MB
+SONA VARDI sag-surucu 1280x720
+aku-uzak:0 4s, kapak-siyah:0 9s, isit-kapak:0 14s, kapak-uc:0 17s, kapak-uc:1 18s, kapak-uc:2 21s, katla:0 24s, katla:1 26s, katla:2 28s, esle-on:0 31s, esle-on:1 33s, onfis-tak:0 38s, gecir-on:0 41s, gecir-on2:0 45s, gevset-mp:0 50s, cikar-kirmizi:0 54s, bur-kirmizi:0 59s, tak-cift-kirmizi:0 62s, 
+sag-surucu|0|57|62 1870x861 yapılan 18 {"cek":3,"kapak":4,"isit":1,"katla":1,"onbag":1,"esle":2,"tak":1,"gecir":2,"gevset":1,"don":1,"bagla":1} şimdi no 13 sik-mp 0
+sayfa hatası []
+edge: 0 | bos: 5471 MB
+sik-mp:0 4s, dene-mp:0 7s, dene-mp:1 9s, tak-cift-beyaz:0 13s, sik-mm:0 17s, dene-mm:0 20s, dene-mm:1 22s, soy-besleme:0 27s, tak-arti:0 31s, sik-arti:0 36s, tak-eksi:0 39s, sik-eksi2:0 44s, dene-besleme:0 47s, dene-besleme:1 49s, gecir-besleme:0 54s, pabuc-tak:0 58s, pabuc-bas:0 60s, pabuc-bas:1 63s, 
+sag-surucu|13|57|62 1870x861 yapılan 18 {"sik":4,"cek":7,"bagla":3,"soy":1,"gecir":1,"pabuc":1,"yuva":1} şimdi no 27 pabuc-dene 0
+sayfa hatası []
+edge: 0 | bos: 5475 MB
+pabuc-dene:0 2s, arti-bara:0 6s, arti-somun:0 8s, arti-somun:1 10s, arti-somun:2 12s, arti-somun:3 16s, eksi-bara:0 20s, dene-bara:0 23s, dene-bara:1 25s, olc-is:0 28s, olc-is:1 31s, olc-is:2 33s, olc-is:3 36s, olc-is:4 38s, olc-is:5 43s, etiketle:0 47s, surucu-gnd:0 50s, surucu-vcc:0 54s, surucu-in1:0 57s, surucu-in2:0 61s, surucu-en:0 64s, 
+sag-surucu|27|57|62 1870x861 yapılan 21 {"cek":3,"bagla":7,"pul":3,"sik":1,"cevir":1,"olc":5,"etiket":1} şimdi no 39 gecir-sinyal 0
+sayfa hatası []
+edge: 0 | bos: 5443 MB
+gecir-sinyal:0 3s, ust-in1:0 7s, ust-in2:0 11s, ust-gnd:0 15s, ust-vcc:0 18s, ust-en:0 22s, fisler:0 26s, fisler:1 29s, kadran-ses:0 33s, kadran-ses:1 37s, olc-besleme:0 39s, olc-besleme:1 43s, olc-besleme:2 45s, olc-besleme:3 48s, olc-besleme:4 53s, olc-motor:0 56s, olc-motor:1 60s, olc-motor:2 63s, 
+sag-surucu|39|57|62 1870x861 yapılan 18 {"gecir":1,"bagla":5,"cek":2,"cevir":1,"olc":9} şimdi no 48 olc-motor 3
+sayfa hatası []
+edge: 0 | bos: 5446 MB
+olc-motor:0 2s, olc-motor:1 6s, olc-motor:2 9s, olc-motor:3 12s, olc-motor:4 15s, olc-motor:5 21s, olc-yalitim:0 23s, olc-yalitim:1 26s, olc-yalitim:2 32s, olc-yalitim:6 36s, olc-yalitim:8 40s, olc-yalitim:9 45s, olc-sinyal:0 49s, olc-sinyal:1 52s, olc-sinyal:2 54s, olc-sinyal:3 57s, olc-sinyal:4 61s, olc-sinyal:5 65s, 
+sag-surucu|48|57|62 1870x861 yapılan 18 {"olc":18} şimdi no 50 olc-sinyal 6
+sayfa hatası []
+edge: 0 | bos: 5410 MB
+olc-sinyal:0 2s, olc-sinyal:1 5s, olc-sinyal:2 7s, olc-sinyal:3 10s, olc-sinyal:4 14s, olc-sinyal:5 18s, olc-sinyal:6 20s, olc-sinyal:7 23s, olc-sinyal:8 26s, olc-sinyal:9 32s, olc-komsu:0 35s, olc-komsu:1 38s, olc-komsu:3 42s, olc-komsu:5 45s, olc-komsu:7 50s, olc-12v:0 61s, olc-12v:8 66s, 
+sag-surucu|50|57|62 1870x861 yapılan 17 {"olc":17} şimdi no 53 olc-5v 0
+sayfa hatası []
+edge: 0 | bos: 5403 MB
+olc-5v:0 3s, olc-5v:1 7s, dene-son:0 10s, dene-son:1 12s, fisler-geri:0 15s, fisler-geri:1 20s, son2:0 37s, 
+sag-surucu|53|57|62 1870x861 yapılan 7 {"olc":2,"cek":2,"tak":2,"gez":1} şimdi no 57 null 0
+sayfa hatası []
+edge: 0 | bos: 5407 MB
+SONA VARDI sag-surucu 1870x861
+anahtar:0 1s, sarj:0 4s, usb:0 7s, guc:0 12s, tanis-bts:0 16s, tanis-esp:0 19s, tanis-motor:0 22s, (fiş çevrildi) fis:0 32s, ayir:0 34s, ayir:1 36s, ayir:2 38s, ayir:3 40s, ayir:4 42s, ayir:5 45s, makaron:0 48s, soy-ek:0 51s, esle-siyah:0 54s, lehim-siyah:0 57s, lehim-siyah:1 61s, dene-ek:0 64s, 
+arka-sag|0|48|62 1280x720 yapılan 20 {"don":1,"cek":4,"bul":3,"tak":1,"ayir":6,"gecirMakaron":1,"soy":1,"esle":1,"isitbakir":1,"lehim":1} şimdi no 14 kaydir-siyah 0
+sayfa hatası []
+edge: 0 | bos: 5406 MB
+kaydir-siyah:0 2s, isit-siyah:0 5s, esle:0 7s, esle:1 9s, esle:2 11s, esle:3 13s, esle:4 15s, gecir-alt:0 19s, bag:0 22s, bag:1 24s, bag:2 26s, bag:3 28s, teker:0 31s, gecir-ust:0 35s, soy-kirmizi:0 38s, gevset-kirmizi:0 42s, tak-kirmizi:0 45s, sik-kirmizi:0 49s, tak-beyaz:0 52s, sik-beyaz:0 56s, dene-iki:0 58s, dene-iki:1 60s, kat:0 64s, 
+arka-sag|14|48|62 1280x720 yapılan 23 {"kaydir":1,"isit":1,"esle":5,"gecir":3,"bag":2,"cek":4,"don":1,"soy":1,"gevset":1,"bagla":2,"sik":2} şimdi no 29 pin-siyah 0
+sayfa hatası []
+edge: 0 | bos: 5401 MB
+pin-siyah:0 2s, pin-mavi:0 5s, pin-sari:0 8s, pin-yesil:0 10s, on-fis:0 13s, isaretle:0 16s, isaretle:1 18s, isaretle:2 20s, isaretle:3 22s, isaretle:4 24s, esp-cikar:0 27s, kadran:0 29s, kadran:1 33s, olc-uctan-uca:0 35s, olc-uctan-uca:1 38s, olc-uctan-uca:2 41s, olc-uctan-uca:3 43s, olc-uctan-uca:4 46s, olc-uctan-uca:5 50s, olc-kisa:0 54s, olc-kisa:1 57s, olc-12v:0 60s, olc-12v:1 69s, 
+arka-sag|29|48|62 1280x720 yapılan 23 {"bagla":4,"cek":2,"isaret":5,"cevir":1,"olc":11} şimdi no 40 olc-komsu 0
+sayfa hatası []
+edge: 0 | bos: 5369 MB
+olc-komsu:0 4s, olc-kirmizi:0 6s, olc-kirmizi:1 10s, olc-sargi:0 14s, olc-rx2:0 17s, olc-rx2:1 20s, olc-sari:0 24s, esp-tak:0 27s, on-tak:0 31s, son:0 39s, 
+arka-sag|40|48|62 1280x720 yapılan 10 {"olc":5,"cevir":2,"tak":2,"gez":1} şimdi no 48 null 0
+sayfa hatası []
+edge: 0 | bos: 5363 MB
+SONA VARDI arka-sag 1280x720
+### sanal
+sag-surucu|0|29 {"id":"arti-somun","k":[]} no 29 43 sn
+boşta 2 sn çizim 4
+sayfa hatası []
+edge: 0 | bos: 5444 MB
+sag-surucu|29|47 {"id":"olc-besleme","k":[]} no 47 31 sn
+boşta 2 sn çizim 4
+sayfa hatası []
+edge: 0 | bos: 5393 MB
+sag-surucu|47|57 {"id":"SON","k":[]} no 57 46 sn
+son kartı Sağ motor sürücüsü bağlandı
+Elektrik vermeden önce
+
+Robot HÂLÂ elektriğe hazır değil. Önce bunlar yapılacak:
+
+Aşağıdaki bakılacakların hepsine baktın.
+Güç vidalarını bir saat sonra yeniden sıktın, tel boylarını robotta ölçtün.
+B+ ile M+ karışmasını ölçüm yakalamaz: kartın altındaki yazıyı ikinci bir kişi de okusun.
+Şase ölçümünü robotta ön raydaki bir vidayla da yinele.
+Fişler takılıyken M+ ile M−
+boşta 2 sn çizim 4
+sayfa hatası []
+edge: 0 | bos: 5462 MB
+arka-sag|0|26 {"id":"sik-beyaz","k":[]} no 26 46 sn
+boşta 2 sn çizim 3
+sayfa hatası []
+edge: 0 | bos: 5440 MB
+arka-sag|26|48 {"id":"SON","k":[]} no 48 47 sn
+son kartı Arka sağ motor hattı bitti
+Elektrik vermeden önce
+
+Bu alıştırma tek motorun hattıydı. Gerçek robotta sırayla:
+
+Aşağıdaki bakılacakların hepsine baktın.
+Robotun kalan kabloları da bitti ve hepsi ölçüldü.
+Ölçü aleti robottan ayrıldı.
+Ön sağ motorun fişi geri takıldı.
+ESP32 yuvasında, USB girişi USB yazdığın kenarda (önden bakınca sağ).
+Üst kat vidalandı.
+Şarj aleti takılı değil.
+Robot takozda, teker
+boşta 2 sn çizim 3
+sayfa hatası []
+edge: 0 | bos: 5457 MB
+### t2
+aku-uzak (1 iş): temiz
+kapak-siyah (1 iş): temiz
+isit-kapak (1 iş): temiz
+kapak-uc (3 iş): temiz
+katla (3 iş): temiz
+esle-on (2 iş): temiz
+onfis-tak (1 iş): temiz
+gecir-on (1 iş): temiz
+gecir-on2 (1 iş): temiz
+gevset-mp (1 iş): temiz
+cikar-kirmizi (1 iş): temiz
+bur-kirmizi (1 iş): temiz
+tak-cift-kirmizi (1 iş): temiz
+sik-mp (1 iş): temiz
+dene-mp (2 iş): temiz
+tak-cift-beyaz (1 iş): temiz
+sik-mm (1 iş): temiz
+dene-mm (2 iş): temiz
+soy-besleme (1 iş): temiz
+tak-arti (1 iş): temiz
+sayfa hatası []
+edge: 0 | bos: 5514 MB
+sik-arti (1 iş): temiz
+tak-eksi (1 iş): temiz
+sik-eksi2 (1 iş): temiz
+dene-besleme (2 iş): temiz
+gecir-besleme (3 iş): temiz
+pabuc-tak (1 iş): temiz
+pabuc-bas (2 iş): temiz
+pabuc-dene (1 iş): temiz
+arti-bara (1 iş): temiz
+arti-somun (4 iş): temiz
+eksi-bara (1 iş): temiz
+dene-bara (2 iş): temiz
+olc-is (6 iş): temiz
+etiketle (1 iş): temiz
+surucu-gnd (1 iş): temiz
+surucu-vcc (1 iş): temiz
+surucu-in1 (1 iş): temiz
+surucu-in2 (1 iş): temiz
+surucu-en (1 iş): temiz
+gecir-sinyal (2 iş): temiz
+sayfa hatası []
+edge: 0 | bos: 5503 MB
+ust-in1 (1 iş): temiz
+ust-in2 (1 iş): temiz
+ust-gnd (1 iş): temiz
+ust-vcc (1 iş): temiz
+ust-en (1 iş): temiz
+fisler (2 iş): temiz
+kadran-ses (2 iş): temiz
+olc-besleme (5 iş): temiz
+olc-motor (6 iş): temiz
+olc-yalitim (10 iş): temiz
+olc-sinyal (11 iş): temiz
+olc-komsu (8 iş): temiz
+olc-12v (9 iş): temiz
+olc-5v (2 iş): temiz
+dene-son (2 iş): temiz
+fisler-geri (2 iş): temiz
+son2 (1 iş): temiz
+sayfa hatası []
+edge: 0 | bos: 5501 MB
+anahtar (1 iş): temiz
+sarj (1 iş): temiz
+usb (1 iş): temiz
+guc (1 iş): temiz
+tanis-bts (1 iş): temiz
+tanis-esp (1 iş): temiz
+tanis-motor (1 iş): temiz
+fis (1 iş): temiz
+ayir (6 iş): temiz
+makaron (1 iş): temiz
+soy-ek (1 iş): temiz
+esle-siyah (1 iş): temiz
+lehim-siyah (2 iş): temiz
+dene-ek (1 iş): temiz
+kaydir-siyah (1 iş): temiz
+isit-siyah (1 iş): temiz
+esle (5 iş): temiz
+gecir-alt (2 iş): temiz
+bag (4 iş): temiz
+teker (1 iş): temiz
+gecir-ust (2 iş): temiz
+soy-kirmizi (1 iş): temiz
+gevset-kirmizi (1 iş): temiz
+tak-kirmizi (1 iş): temiz
+sik-kirmizi (1 iş): temiz
+tak-beyaz (1 iş): temiz
+sik-beyaz (1 iş): temiz
+dene-iki (2 iş): temiz
+kat (2 iş): temiz
+pin-siyah (1 iş): temiz
+pin-mavi (1 iş): temiz
+pin-sari (1 iş): temiz
+pin-yesil (1 iş): temiz
+on-fis (1 iş): temiz
+isaretle (5 iş): temiz
+esp-cikar (1 iş): temiz
+kadran (2 iş): temiz
+olc-uctan-uca (6 iş): temiz
+olc-kisa (2 iş): temiz
+olc-12v (7 iş): temiz
+olc-komsu (1 iş): temiz
+olc-kirmizi (2 iş): temiz
+olc-sargi (1 iş): temiz
+olc-rx2 (2 iş): temiz
+olc-sari (1 iş): temiz
+esp-tak (1 iş): temiz
+on-tak (1 iş): temiz
+son (1 iş): temiz
+sayfa hatası []
+edge: 0 | bos: 5421 MB
+### y
+kapak-siyah → on:kirmizi :: reddedildi · Önce siyah tel. Makaronu mavi halkadaki uca geçir.
+tak-cift-kirmizi → bts:M- :: reddedildi · Bu teller motorların artısı. M− ağzına girerse sağ tekerlekler ters yöne döner.
+tak-cift-kirmizi → bts:B+ :: reddedildi · B+ 12 V girişi. Motor telleri buraya girerse sürücü devre dışı kalır, motorlar durdurulamaz.
+tak-arti → bts:B- :: reddedildi · B− eksi girişi. B+ ile B− ters girerse sürücü ilk anda yanar.
+tak-arti → bts:M+ :: reddedildi · M+ motorun çıkışı. 12 V buraya girerse motor denetimsiz döner, sürücü yanar.
+pabuc-bas → agiz:mavi :: reddedildi · Burası mavi yuva, daha ince tel için. Sarı pabucu ezer, teli keser.
+arti-bara → bara:Y2 :: reddedildi · Y saplamaları toprak barası. 12 V teli buraya girerse akü kısa devre olur.
+arti-bara → bara:A1 :: reddedildi · A1 de aynı baraya bağlı, ama orası sol sürücünün yeri. Sağ sürücü A2’ye bağlanır.
+surucu-vcc → bts:GND :: ADAY DEĞİL bts:RPWM bts:LPWM bts:R_EN bts:L_EN bts:R_IS bts:L_IS bts:VCC | iş bagla
+surucu-in1 → bts:LPWM :: reddedildi · RPWM ile LPWM yer değişirse sağ tekerlekler ters döner, robot düz gidemez.
+ust-in1 → esp:D14 :: reddedildi · RPWM ile LPWM yer değişirse sağ tekerlekler ters döner, robot düz gidemez.
+ust-gnd → ara:5V :: reddedildi · Burada 5 V var. Toprak teli buraya girerse 5 V hattı kısa devre olur.
+ust-en → ara:IS :: reddedildi · IS-SAĞ akım ölçümünün girişi. EN teli buraya girerse sürücü açılmaz.
+ust-en → ara:EN.sol :: reddedildi · Burası SOL sürücünün başlığı. Bu tel sağ sürücünün, yanındaki öbür dörtlü başlığa takılır.
+olc-besleme → olc:bara:Y2 :: reddedildi · Burası Y2 saplaması. Etiketi yanan yere değdir.
+olc-besleme:3 → olc:bts:VCC :: reddedildi · Burası sürücüde VCC pini, ötmez. Etiketi yanan yere değdir.
+olc-is:3 → olc:bts:VCC :: reddedildi · Burada 5.00 (5,00 kΩ) okunur. Etiketi yanan pine değdir.
+olc-komsu:1 → olc:bts:B+ :: reddedildi · Burası B+ vidası, ötmez. Etiketi yanan vidaya değdir.
+olc-yalitim:1 → olc:on:siyah :: ADAY DEĞİL olc:sase olc:sase2 | iş olc
+olc-12v:0 → olc:bts:GND :: reddedildi · Burası sürücüde GND pini, ötmez. Etiketi yanan yere değdir.
+sayfa hatası []
+edge: 0 | bos: 5479 MB
+### sec
+1 | Arka sağ motor | Motorun altı telini uzatır, sürücüye ve ESP32’ye takar, ölçersin. | 48 adım | Başla || 2 | Sağ motor sürücüsü | Ön motoru da bağlar, sürücüye 12 V ve komut tellerini getirir, ölçersin. | 57 adım | Önce 1. ders: bu ders onun bıraktığı yerden başlar. | Başla
+2. ders düğmesi → sag-surucu aku-uzak #sag-surucu
+dönüş: 1 | Arka sağ motor | Motorun altı telini uzatır, sürücüye ve ESP32’ye takar, ölçersin. | 48 adım | Başla || 2 | Sağ motor sürücüsü | Ön motoru da bağlar, sürücüye 12 V ve komut tellerini getirir, ölçersin. | Kaldığın yer: Ön motor kablosu · 3. adım, toplam 57 | Önce 1. ders: bu ders onun bıraktığı yerden başlar. | Kaldığın yerden | Baştan başla
+eski ders 1 kaydı: 1 | Arka sağ motor | Motorun altı telini uzatır, sürücüye ve ESP32’ye takar, ölçersin. | Kaldığın yer: Uzat · 17. adım, toplam 48 | Kaldığın yerden | Baştan başla
+eski ders 2 kaydı (sürüm 1): 2 | Sağ motor sürücüsü | Ön motoru da bağlar, sürücüye 12 V ve komut tellerini getirir, ölçersin. | 57 adım | Önce 1. ders: bu ders onun bıraktığı yerden başlar. | Başla
+açılınca: aku-uzak hata []
+eski ders 2 kaydı (sürüm 2): 2 | Sağ motor sürücüsü | Ön motoru da bağlar, sürücüye 12 V ve komut tellerini getirir, ölçersin. | 57 adım | Önce 1. ders: bu ders onun bıraktığı yerden başlar. | Başla
+açılınca: aku-uzak hata []
+sayfa hatası []
+edge: 0 | bos: 5460 MB
+### bos
+18 adım, en çok 24 · aşan: [["gecir-on",24],["gecir-on2",24]]
+sayfa hatası []
+edge: 0 | bos: 5427 MB
+18 adım, en çok 24 · aşan: [["gecir-besleme",24]]
+sayfa hatası []
+edge: 0 | bos: 5461 MB
+BETİK HATASI Error: SÜRE doldu
+    at <ev>\AppData\Local\Temp\claude\s\496867673011\scratchpad\ders2\kos.cjs:17:187
+    at async <ev>\AppData\Local\Temp\claude\s\496867673011\scratchpad\ders2\kos.cjs:17:47
+edge: 0 | bos: 5460 MB
+### don
+olc-motor 3 kirmizi | atıldı: ekran dışı (1887,649) | İşe dön sonrası: görünür | yenileme sonrası: olc-motor 3 görünür
+olc-sinyal 5 siyah | atıldı: ekran dışı (-5682,428) | İşe dön sonrası: görünür | yenileme sonrası: olc-sinyal 5 görünür
+HATA TypeError: Cannot read properties of undefined (reading 'hp')
+    at <anonymous>:1:82
+    at <anonymous>:1:166 | atıldı: null | İşe dön sonrası: görünür | yenileme sonrası: son2 1 üstünde secim acik (688,337)
+olc-kisa 2 siyah | atıldı: ekran dışı (-11413,1308) | İşe dön sonrası: görünür | yenileme sonrası: olc-kisa 2 görünür
+sayfa hatası []
+edge: 0 | bos: 5433 MB
+olc-motor 3 kirmizi | atıldı: ekran dışı (2516,776) | İşe dön sonrası: görünür | yenileme sonrası: olc-motor 3 görünür
+olc-sinyal 5 siyah | atıldı: ekran dışı (-6676,512) | İşe dön sonrası: görünür | yenileme sonrası: olc-sinyal 5 görünür
+HATA TypeError: Cannot read properties of undefined (reading 'hp')
+    at <anonymous>:1:82
+    at <anonymous>:1:166 | atıldı: null | İşe dön sonrası: görünür | yenileme sonrası: son2 1 üstünde secim acik (993,403)
+olc-kisa 2 siyah | atıldı: ekran dışı (-13036,1773) | İşe dön sonrası: görünür | yenileme sonrası: olc-kisa 2 görünür
+sayfa hatası []
+edge: 0 | bos: 5445 MB
+928dedef03f8d166ea48d5f63981b763 *<robot>/kablaj3d/index.html
+HEPSİ BİTTİ

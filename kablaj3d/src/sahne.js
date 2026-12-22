@@ -47,7 +47,9 @@ export class Sahne {
     const m = kutu(560, 2, 320, [mal('#4d6a70'), mal('#4d6a70'), mat, mat, mal('#4d6a70'), mal('#4d6a70')], 0, y + 1, 520); m.castShadow = false; this.s.add(m);
     this.takoz = new THREE.Group(); for (const z of [-234, 234]) for (const x of [0]) { const k = kutu(150, 91.5 - y, 30, mal('#d8b27a', { roughness: 0.75 }), x, (91.5 + y) / 2, z, 3); this.takoz.add(k); } this.s.add(this.takoz);
   }
-  async cadKur(c) {
+  /** haric: bu derste kendi modeliyle gösterilen CAD parçaları (ad deseni) */
+  async cadKur(c, haric) {
+    if (haric) c.parcalar = c.parcalar.filter((q) => q.k === 'mini' || !haric.test(q.ad));
     const [P, Nn, I] = await Promise.all([coz(c.pos, Int16Array), coz(c.nor, Int8Array), coz(c.idx, Uint16Array)]);
     const top = {}; for (const q of c.parcalar) if (q.k !== 'katOn' || !KART_AD.test(q.ad)) ((top[q.k] ||= {})[q.r] ||= []).push(q);
     for (const [k, renkler] of Object.entries(top)) {

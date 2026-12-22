@@ -3,10 +3,10 @@
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath, pathToFileURL } from 'node:url';
 import { veriKur, kaynaklariOku } from '../uret.mjs';
 const SRC = process.env.LALE_SRC || path.join(path.dirname(fileURLToPath(import.meta.url)), '../src'), al = (f) => import(pathToFileURL(path.join(SRC, f)));
-const { AdimMotoru } = await al('motor.js'), { sebep, dogruMu, adimDenetle } = await al('kurallar.js'), { ADIMLAR, ILK, TELLER, TERIM, ELEKTRIK } = await al('adimlar.js'), { olc, yanlisSoz, devreKur, esdeger, OHM } = await al('devre.js'), { isaretYerleri } = await al('isaret.js');
+const { AdimMotoru } = await al('motor.js'), { sebep, dogruMu, adimDenetle } = await al('kurallar.js'), { ADIMLAR, ILK, TELLER, TERIM, ELEKTRIK, DERS } = await al('dersler/arka-sag.js'), { olc, yanlisSoz, devreKur, esdeger, OHM } = await al('devre.js'), { isaretYerleri } = await al('isaret.js');
 
-let hata = 0, sayi = 0; const say = (k, m) => { sayi++; if (!k) { hata++; console.log('HATA  ' + m); } }, baslik = (m) => console.log('• ' + m);
-const veri = veriKur(kaynaklariOku()), yeni = () => new AdimMotoru(ADIMLAR, veri, ILK), kayitYolu = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../planlama/adim3/kablolar.json');
+let model = {}, hata = 0, sayi = 0; const say = (k, m) => { sayi++; if (!k) { hata++; console.log('HATA  ' + m); } }, baslik = (m) => console.log('• ' + m);
+const veri = veriKur(kaynaklariOku()), yeni = () => new AdimMotoru(DERS, veri), kayitYolu = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../planlama/adim3/kablolar.json');
 const cumle = (s) => s.split(/[.!?](?:\s|$)/).filter((x) => x.trim()).length;
 
 // 1. kayıtla eşitlik: kablolar.json burada AYRICA okunur, veriKur'a güvenilmez
@@ -134,7 +134,7 @@ say(ADIMLAR.filter((a) => a.teyit).length >= 3 && ADIMLAR.every((a) => !a.teyit 
 {
   const NPM = process.env.LALE_NPM || '<ev>/Documents/Araclar/lale-kablaj3d-npm', esbuild = createRequire(path.join(NPM, 'package.json'))('esbuild'), s = (p) => JSON.stringify(path.join(SRC, p)), cikti = path.join(os.tmpdir(), `lale-mantik-${process.pid}.mjs`), ctx = () => new Proxy({}, { get: (h, k) => (k in h ? h[k] : /Gradient$/.test(String(k)) ? () => ({ addColorStop() {} }) : () => {}), set: (h, k, v) => ((h[k] = v), true) });
   globalThis.document = { createElement: () => { const c = ctx(); return { width: 1, height: 1, getContext: () => c }; } }; await esbuild.build({ stdin: { contents: `export { MODELLER } from ${s('modeller/dizin.js')}; export * as THREE from 'three'; export { yardim } from ${s('yardim.js')};`, resolveDir: SRC }, bundle: true, format: 'esm', outfile: cikti, nodePaths: [path.join(NPM, 'node_modules')], logLevel: 'error' });
-  const { MODELLER, THREE, yardim } = await import(pathToFileURL(cikti)); fs.unlinkSync(cikti); { const f = MODELLER['motor-fisi'].yap(THREE, yardim, {}).uclar, RS = ['kirmizi', 'siyah', 'sari', 'yesil', 'mavi', 'beyaz']; /* satıcı fotoğrafı: kırmızı üstte, beyaz altta */ say(RS.every((r, i) => !i || f['tel:' + r].konum.y < f['tel:' + RS[i - 1]].konum.y - 1.5), 'motor fişindeki tel sırası değişmiş'); }
+  const { MODELLER, THREE, yardim } = await import(pathToFileURL(cikti)); fs.unlinkSync(cikti); model = { MODELLER, THREE, yardim }; { const f = MODELLER['motor-fisi'].yap(THREE, yardim, {}).uclar, RS = ['kirmizi', 'siyah', 'sari', 'yesil', 'mavi', 'beyaz']; /* satıcı fotoğrafı: kırmızı üstte, beyaz altta */ say(RS.every((r, i) => !i || f['tel:' + r].konum.y < f['tel:' + RS[i - 1]].konum.y - 1.5), 'motor fişindeki tel sırası değişmiş'); }
   const b = MODELLER.bts7960.yap(THREE, yardim, {}).uclar, e = MODELLER['esp32-tasiyici'].yap(THREE, yardim, {}).uclar, artan = (l) => l.every((x, i) => !i || x > l[i - 1] + 0.5);
   say(artan(['M-', 'M+', 'B+', 'B-'].map((k) => b[k].konum.x)), 'klemens ağızları önden soldan sağa M−, M+, B+, B− değil'); say(artan(['M-', 'M+', 'B+', 'B-'].map((k) => b['vida:' + k].konum.x)), 'klemens vidaları önden soldan sağa M−, M+, B+, B− değil'); for (const k of ['M-', 'M+', 'B+', 'B-']) say(Math.abs(b[k].konum.x - b['vida:' + k].konum.x) < 1, k + ' ağzı kendi vidasının altında değil');
   const SAG = ['3V3', 'GND.sag', 'D15', 'D2', 'D4', 'RX2', 'TX2', 'D5', 'D18', 'D19', 'D21', 'RX0', 'TX0', 'D22', 'D23'], SOL = ['VIN', 'GND.sol', 'D13', 'D12', 'D14', 'D27', 'D26', 'D25', 'D33', 'D32', 'D35', 'D34', 'VN', 'VP', 'EN']; // USB'den (+X) başlayarak: 30 pinli DevKit V1 baskısı
@@ -145,4 +145,6 @@ say(ADIMLAR.filter((a) => a.teyit).length >= 3 && ADIMLAR.every((a) => !a.teyit 
   const kayitSira = (kenar) => veri.uclar.filter((u) => u.parca === 'esp' && u.kenar === kenar).sort((x, y) => x.sira - y.sira).map((u) => u.anahtar); for (const kn of ['sag', 'sol']) { const l = kayitSira(kn), t = kn === 'sag' ? SAG : SOL; if (l.length === 15) say(l.join() === t.join() || l.slice().reverse().join() === t.join(), `kayıttaki ${kn} kenar sırası modelden farklı: ${l}`); }
   baslik('klemens ve ESP32 uçlarının modeldeki yer sırası doğru');
 }
-console.log(`${sayi} denetim, ${hata} hata`); process.exit(hata ? 1 : 0);
+// 9. ikinci ders
+const birinci = sayi; { const { ders2Sina } = await import('./mantik-ders2.mjs'); await ders2Sina({ al, say, baslik, ham: veri, kablolar: kayit, kayitTum: JSON.parse(fs.readFileSync(kayitYolu, 'utf8')), ...model }); }
+console.log(`${sayi} denetim (birinci ders ${birinci}, ikinci ders ${sayi - birinci}), ${hata} hata`); process.exit(hata ? 1 : 0);

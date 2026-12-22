@@ -11,8 +11,10 @@ const L = [
 ];
 export function insanAdi(ad) { const l = L.find(([r]) => r.test(ad)); return l ? { ad: l[1], gorev: l[2] } : { ad: 'Robot parçası', gorev: 'Bu işte kullanılmıyor.' }; }
 /** Tutulacak şeyin cümle içindeki adı ("Şimdi … gerekiyor") */
+/** Dersin kendi nesneleri: kimlik → cümle içindeki ad (dersin dünyası doldurur) */
+export const EK_AD = {};
 export function nesneAdi(id, robotta) {
-  const [k, t] = id.split(':'), r = { kirmizi: 'kırmızı', beyaz: 'beyaz', sari: 'sarı', yesil: 'yeşil', mavi: 'mavi', siyah: 'siyah' }[t];
+  if (EK_AD[id]) return EK_AD[id]; const [k, t] = id.split(':'), r = { kirmizi: 'kırmızı', beyaz: 'beyaz', sari: 'sarı', yesil: 'yeşil', mavi: 'mavi', siyah: 'siyah' }[t];
   if (k === 'tel') return r + ' motor teli'; if (k === 'uz') return r + (robotta ? ' tel' : ' uzatma teli'); if (k === 'prob') return r + ' ölçü ucu';
   return { anahtar: 'ana anahtarın kırmızı kolu', sarj: 'şarj aletinin fişi', usb: 'USB kablosunun fişi', xt60: 'akü fişinin robot tarafı', bts: 'motor sürücüsü', esp: 'ESP32 kartı', espk: 'ESP32 kartı', motor: 'motor', fis: 'altı telli fiş', makaron: 'makaron (ince boru)', demet: 'tel demetinin ucu', uzdemet: 'dört ince telin ucu',
     bag: 'kablo bağı', kuyruk: 'bağın kuyruğu', 'alet:kalem': 'kalem', teker: 'tekerlek', onfis: 'ön sağ motorun fişi', kadran: 'ölçü aletinin düğmesi', isik: 'ışık', 'alet:soyucu': 'tel soyma pensesi', 'alet:havya': 'havya', 'alet:lehimteli': 'lehim teli', 'alet:isitabancasi': 'ısı tabancası', 'alet:tornavida': 'tornavida' }[id] || 'halkadaki parça';

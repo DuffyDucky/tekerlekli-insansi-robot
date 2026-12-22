@@ -69,9 +69,42 @@ export function veriKur({ kayit, yuz, yolMetni }) {
   const yolN02 = [[85, 112, 40], [85, 155, 40], [25, 155, zk], [25, 184, zk], [38, 184, 110], [38, 184, 90]];
   const dl = /motor_kablo_delik=\(\(\d+\.\d, \d+\.\d\), \((\d+\.\d), (\d+\.\d)\)\)/.exec(yolMetni.arayuz); sart(dl && +dl[1] === 80 && +dl[2] === 36, 'motor kablo deliği yeri değişmiş');
 
-  return { kayit: { surum: kayit.surum, tarih: kayit.tarih }, teller, uclar, yolM04, yolN02, delik: [80, 93, 36], kesik: kk.slice(1).map(Number),
+  const d2 = ders2Kur({ kablo, parca, uclar, sart, kayit });
+
+  return { kayit: { surum: kayit.surum, tarih: kayit.tarih }, teller, uclar, d2, yolM04, yolN02, delik: [80, 93, 36], kesik: kk.slice(1).map(Number),
     makaron: { M04: M04.renk.makaron, N02: N02.renk.makaron, M04c: M04.renk.cizim, N02c: N02.renk.cizim },
     teyit: [...new Set([...M04.teyit, ...N02.teyit])] };
+}
+/** İkinci ders (sağ sürücü): M03, G13, B02. Uçlar yuzler.json'dan, damarlar kablolar.json'dan; ikisi tutmazsa üretim durur. */
+function ders2Kur({ kablo, parca, uclar, sart, kayit }) {
+  const M03 = kablo('M03'), G13 = kablo('G13'), B02 = kablo('B02'), M04 = kablo('M04'), G16 = kablo('G16'), damar = (k, ad) => { const d = k.damarlar.find((x) => x.ad === ad); sart(d, `${k.kimlik}: "${ad}" damarı yok`); return d; };
+  // M03: aynı iki klemens, kırmızı +, BEYAZ −, siyah enkoderin toprağı
+  sart(/\+ kırmızı \(1\), − BEYAZ \(2\)/.test(M03.renk.iletken) && /siyah tel \(6\) enkoder GND/.test(M03.renk.iletken), 'M03: renk kaydı değişmiş');
+  sart(/aynı M\+ \/ M− klemensine\s*paralel/.test(M03.sonlandirma), 'M03: iki motor aynı klemense kaydı değişmiş');
+  for (const [d, n] of [['M+', 'motor +'], ['M−', 'motor −']]) { sart(damar(M03, d).a === damar(M04, d).a, 'M03 ' + d + ' arka motorla aynı klemenste değil'); sart(damar(M03, d).b === 'JGB37 ön sağ · ' + n && parca('JGB37 ön sağ').uclar.some((u) => u.dugum === damar(M03, d).b), 'M03 ' + d + ' ön motor ucu yuzler.json ile uyuşmuyor'); }
+  // G13: 12 AWG, sarı M5 pabuç, + A2'ye, − Y2'ye
+  sart(G13.kesit.awg === 12 && /sarı M5 halka pabuç/.test(G13.sonlandirma) && /\+ kırmızı, − \/ GND siyah/.test(G13.renk.iletken) && G13.teyit.some((t) => /çatal pabuç/.test(t)), 'G13: kesit, pabuç ya da renk kaydı değişmiş');
+  const bp = kayit.klemens_turleri['bara-pabuc'], kp = bp.kopruler, sap = (bara, d) => { const l = Object.entries(kp[bara].yerlesim).filter(([, v]) => v.includes(d)).map(([k]) => k); sart(l.length === 1, d + ' için tek saplama bekleniyordu'); return l[0]; };
+  sart(bp.saplama_basina_en_cok_pabuc === 4 && kp['Anahtarlı bara · +'].adet === 3 && kp['Yıldız barası · GND'].adet === 4, 'bara köprü kaydı değişmiş');
+  const bara = [['Anahtarlı bara', 'A'], ['Yıldız barası', 'Y']].flatMap(([ad, h]) => parca(ad).uclar.map((u) => { sart(u.kart_yazisi === h + u.sira, ad + ' etiketi değişmiş'); return { id: 'bara:' + u.kart_yazisi, parca: 'bara', anahtar: u.kart_yazisi, yazi: u.kart_yazisi, dugum: u.dugum, nokta: u.nokta, sira: u.sira, tur: 'saplama', bos: false }; }));
+  sart(bara.length === 9, 'bara saplama sayısı değişmiş');
+  for (const [d, k] of [['+', 'A'], ['−', 'Y']]) { const s = sap(k === 'A' ? 'Anahtarlı bara · +' : 'Yıldız barası · GND', 'G13/' + d); sart(s === '2' && sap(k === 'A' ? 'Anahtarlı bara · +' : 'Yıldız barası · GND', 'G16/' + d) === '2' && new RegExp('G13 \\' + d).test(parca(k === 'A' ? 'Anahtarlı bara' : 'Yıldız barası').uclar[1].not), 'G13 / G16 ' + d + ' saplaması 2 değil'); }
+  sart(G16.kesit.awg === 16, 'G16 kesiti değişmiş');
+  // B02: arayüz kartının iki BTS başlığı
+  const ara = parca('Arayüz kartı').uclar.filter((u) => /^BTS (sol|sağ) başlığı/.test(u.grup || '')).map((u) => { const y = /sol/.test(u.grup) ? '.sol' : '', a = /IS/.test(u.kart_yazisi) ? 'IS' : u.kart_yazisi; return { id: 'ara:' + a + y, parca: 'ara', anahtar: a + y, yazi: u.kart_yazisi, dugum: u.dugum, nokta: u.nokta, sira: u.sira, tur: 'pin', bos: false, grup: y ? 'sol' : 'sağ', olcSart: /T6 ölçülmeden bağlanmaz/.test(u.not || '') }; });
+  sart(ara.length === 8 && ara.filter((u) => u.olcSart).length === 2, 'arayüz kartının BTS başlıkları değişmiş');
+  sart(B02.teyit.some((t) => /T6 \(IS direnci önce ölçülür\)/.test(t)) && B02.kesit.awg === 22 && /\+ kırmızı, GND siyah, sinyal sarı \/ mavi/.test(B02.renk.iletken), 'B02: T6, kesit ya da renk kaydı değişmiş');
+  const uc = [...uclar, ...ara, ...bara], bul = (dugum, on, yan) => uc.filter((u) => u.dugum === dugum && u.id.startsWith(on) && (on !== 'ara:' || u.grup === yan)).map((u) => u.id);
+  const T = [];
+  for (const [kimlik, renk, renkAdi, ad, d] of [['cift-kirmizi', 'kirmizi', 'kırmızı', 'Burulmuş iki kırmızı tel', 'M+'], ['cift-beyaz', 'beyaz', 'beyaz', 'Burulmuş iki beyaz tel', 'M−']]) T.push({ kimlik, renk, renkAdi, ad, kablo: 'M03', damar: d, rol: d === 'M+' ? 'motor +' : 'motor −', a: bul(damar(M03, d).a, 'bts:'), b: [] });
+  T.push({ kimlik: 'g13-arti', renk: 'kirmizi', renkAdi: 'kırmızı', ad: 'Kalın kırmızı tel', kablo: 'G13', damar: '+', rol: '12 V', a: bul(damar(G13, '+').b, 'bts:'), b: ['bara:A' + sap('Anahtarlı bara · +', 'G13/+')] }, { kimlik: 'g13-eksi', renk: 'siyah', renkAdi: 'siyah', ad: 'Kalın siyah tel', kablo: 'G13', damar: '−', rol: 'güç toprağı', a: bul(damar(G13, '−').a, 'bts:'), b: ['bara:Y' + sap('Yıldız barası · GND', 'G13/−')] });
+  for (const [kimlik, renk, renkAdi, ad, d, rol] of [['in1', 'sari', 'sarı', 'Tek uçlu sarı tel', 'IN1 (ileri PWM)', 'ileri komut'], ['in2', 'mavi', 'mavi', 'Tek uçlu mavi tel', 'IN2 (geri PWM)', 'geri komut'], ['en', 'sari', 'sarı', 'Çatallı sarı tel', 'EN1 + EN2', 'açma'], ['is', 'mavi', 'mavi', 'Çatallı mavi tel', 'IS1 + IS2', 'akım ölçümü'], ['vcc', 'kirmizi', 'kırmızı', 'İnce kırmızı tel', 'VCC 5 V', '5 V'], ['gnd', 'siyah', 'siyah', 'İnce siyah tel', 'GND', 'sinyal toprağı']]) {
+    const x = damar(B02, d), e = /^ESP32/.test(x.b); if (x.gpio) sart(x.b === 'ESP32 · GPIO' + x.gpio, 'B02 ' + d + ': gpio alanı düğümle uyuşmuyor'); T.push({ kimlik, renk, renkAdi, ad, kablo: 'B02', damar: d, rol, a: bul(x.a, 'bts:'), b: bul(x.b, e ? 'esp:' : 'ara:', 'sağ') });
+  }
+  const say = { 'cift-kirmizi': [1, 0], 'cift-beyaz': [1, 0], 'g13-arti': [1, 1], 'g13-eksi': [1, 1], in1: [1, 1], in2: [1, 1], en: [2, 1], is: [2, 1], vcc: [1, 1], gnd: [1, 1] };
+  for (const t of T) { sart(t.a.length === say[t.kimlik][0] && t.b.length === say[t.kimlik][1], `${t.kablo} ${t.damar}: uç sayısı beklenmedik (${t.a} / ${t.b})`); t.hedefler = t.kimlik === 'is' ? [] : [...t.a, ...t.b]; t.bekler = t.kimlik === 'is'; }
+  sart(T.reduce((n, t) => n + (t.kablo === 'B02'), 0) === B02.damarlar.length, 'B02 damar sayısı değişmiş');
+  return { teller: T, uclar: uc, teyit: [...new Set([...M03.teyit, ...G13.teyit, ...B02.teyit])], boy: { M03: M03.boy_tahmin.mm, G13: G13.boy_tahmin.mm, B02: B02.boy_tahmin.mm } };
 }
 export function kaynaklariOku() {
   const F = path.join(ROBOT, 'tasarim/freecad');
@@ -83,6 +116,8 @@ export function kaynaklariOku() {
 // ------------------------------------------------------------------------------------------------ 2. CAD bağlamı
 // Kendi modellerimizin aldığı CAD parçaları bağlamdan çıkar, konumları (sınır kutusu) veriye girer.
 const YERINE = { motor: 'Motor JGB37-520 (arka sag)', bts: 'BTS7960 motor surucu sag', esp: 'ESP32 tasiyici kart (pertinaks)', esp32: 'ESP32 DevKit 30 pin', onMotor: 'Motor JGB37-520 (on sag)', salter: 'Ana anahtar ASW-A01 govdesi (tahmini zarf)' };
+// İkinci dersin kendi modelleriyle gösterdiği parçalar: bağlamda kalır (birinci ders onları CAD'den çizer), yalnız konumları veriye eklenir.
+const YER2 = { araKart: 'Arayuz karti (E2/E3)', xlA: 'XL4016 servo 6 V A (sag kol)', xlC: 'XL4016 cevre 5 V', sapA2: 'Bara civatasi M5x25 DIN 933 (anahtarli 2)', sapY2: 'Bara civatasi M5x25 DIN 933 (yildiz 2)', sase1: 'Civata M6x14 (plaka, uzun ray sag, z +235)', sase2: 'Civata M6x14 (plaka, uzun ray sag, z +90)' };
 function katman(q) {
   const [x0, y0, z0, x1, y1, z1] = q.bb;
   if (/[Ee]te[kg]|servis kapagi|Govde|govde|kabu[gk]/.test(q.ad + q.grup)) return q.ad === 'Govde diregi' ? 'sase' : null;
@@ -101,7 +136,7 @@ function katman(q) {
 }
 function cadKur() {
   const dosya = ['v.bin', 'n.bin', 'i.bin', 'parts.json'].map((f) => path.join(CAD, f));
-  const imza = dosya.map((f) => fs.statSync(f)).map((s) => s.size + ':' + s.mtimeMs).join('|') + '|' + zlib.crc32(cadKur.toString() + katman.toString() + kumele.toString());
+  const imza = dosya.map((f) => fs.statSync(f)).map((s) => s.size + ':' + s.mtimeMs).join('|') + '|' + zlib.crc32(cadKur.toString() + katman.toString() + kumele.toString() + JSON.stringify(YER2));
   fs.mkdirSync(ONBELLEK, { recursive: true });
   const ob = path.join(ONBELLEK, 'cad.json');
   if (fs.existsSync(ob)) { const o = json(ob); if (o.imza === imza) return o; }
@@ -129,6 +164,7 @@ function cadKur() {
   };
   const yer = {};
   for (const [a, ad] of Object.entries(YERINE)) { const q = P.find((x) => x.ad === ad); sart(q, `CAD'de "${ad}" yok`); yer[a] = q.bb.map((x) => +x.toFixed(2)); }
+  for (const [a, ad] of Object.entries(YER2)) { const q = P.find((x) => x.ad === ad); sart(q, `CAD'de "${ad}" yok`); yer[a] = q.bb.map((x) => +x.toFixed(2)); }
   const bant = Object.values(YERINE);
   for (const q of P) {
     if (bant.includes(q.ad)) continue;
@@ -169,9 +205,8 @@ function kumele(vb, nb, ib, h) {
 async function uret() {
   const veri = veriKur(kaynaklariOku());
   // adım verisi kayıtla uyuşuyor mu (yanlış hedefli adım üretime giremez)
-  const { ADIMLAR } = await import('./src/adimlar.js');
-  const { adimDenetle } = await import('./src/kurallar.js');
-  const hata = adimDenetle(ADIMLAR, veri); sart(!hata.length, 'adım verisi kayıtla uyuşmuyor:\n  ' + hata.join('\n  '));
+  const { DERSLER } = await import('./src/dersler/dizin.js');
+  for (const d of DERSLER) { const hata = d.denetle(d.ADIMLAR, d.veri(veri)); sart(!hata.length, d.ad + ': adım verisi kayıtla uyuşmuyor:\n  ' + hata.join('\n  ')); }
   const cad = cadKur();
   const esbuild = createRequire(path.join(NPM, 'package.json'))('esbuild');
   const paket = await esbuild.build({ entryPoints: [path.join(KOK, 'src/ana.js')], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', charset: 'utf8',

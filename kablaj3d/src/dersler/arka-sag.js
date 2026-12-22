@@ -1,4 +1,5 @@
-// Adım verisi: arka sağ motor hattı. Motor kodu bu dosyayı bilmez; öbür bölgeler aynı biçimle yazılır.
+// Birinci ders: arka sağ motor hattı. Ortak kod bu dosyayı bilmez; öbür dersler aynı biçimle yazılır (sondaki DERS nesnesi, liste: dizin.js).
+import { sebep, dogruMu, adimDenetle } from '../kurallar.js';
 //   kamera: { konum, bak } mm, CAD eksenleri   canli: renkli kalan katman / nesneler   gizle: görünmeyen katmanlar
 //   talimat: en çok iki kısa cümle (üretim denetler); bekle[i].talimat varsa sıra ona gelince onun yerine geçer
 //   bilgi: kartta görünen kısa satır   neden: isteyene ayrıntı   bak: bitiş listesine giden kontrol   teyit: iş bitince sorulan { soru, farkli }
@@ -267,3 +268,8 @@ export function yerBilgisi(a, is) {
   if (a.asama === 9) return { yazi: SAG_TANIMI, yer: 'bak' };
   return { yazi: 'ESP32: üst katta.', yer: 'bak' };
 }
+/** Dersin ortak koda verdiği her şey. anahtar ve surum değişirse eski kayıt tanınmaz. */
+export const DERS = {
+  kimlik: 'arka-sag', no: 1, ad: 'Arka sağ motor', cumle: 'Motorun altı telini uzatır, sürücüye ve ESP32’ye takar, ölçersin.', anahtar: 'lale-kablaj3d-arka-sag', surum: 4,
+  ASAMALAR, ADIMLAR, ILK, TERIM, GEZI, ELEKTRIK, SAG_TANIMI, yerBilgisi, sonBaslik: 'Arka sağ motor hattı bitti', kural: { uc: /^(bts|esp):/, sebep, dogruMu }, denetle: adimDenetle, veri: (v) => v,
+};

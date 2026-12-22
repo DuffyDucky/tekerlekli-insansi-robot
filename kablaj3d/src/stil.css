@@ -127,3 +127,26 @@ canvas{display:block}
 .mini em:before{content:"";position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#e4572e;opacity:0;animation:nabiz 1.25s linear infinite}
 @keyframes nabiz{from{transform:scale(.8);opacity:.4}to{transform:scale(2.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){.mini em:before{animation:none}}
+
+.ders-sec{position:fixed;inset:0;overflow:auto;padding:max(28px,7vh) 24px 28px;background:#dfe3e4}
+.ders-sec>*{max-width:760px;margin-left:auto;margin-right:auto}
+.ders-sec h1{margin-top:0;margin-bottom:6px;font-size:30px;line-height:1.2}
+.ders-sec .giris{margin-top:0;margin-bottom:22px;font-size:17px;color:#3f4a51;text-wrap:pretty}
+.ders-sec ol{list-style:none;padding:0;margin-top:0;margin-bottom:26px;display:grid;gap:12px}
+.ders-sec li{display:flex;gap:18px;align-items:center;background:var(--kagit);border-radius:12px;padding:16px 20px;box-shadow:0 2px 12px rgba(20,26,32,.12)}
+.ders-sec .no{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--murekkep);color:#fff;font-size:18px}
+.ders-sec .orta{flex:1;min-width:0}
+.ders-sec h2{margin:0;font-size:21px;line-height:1.25}
+.ders-sec li p{margin:3px 0 0;font-size:16px;text-wrap:pretty}
+.ders-sec li .durum{font-size:14px;color:var(--soluk)}
+.ders-sec .dugmeler{margin:0;flex-direction:column;flex:none}
+.ders-sec .dug{justify-content:center;font:inherit;color:inherit;cursor:pointer}
+.ders-sec h3{margin-top:0;margin-bottom:4px;font-size:15px;color:var(--soluk)}
+.ders-sec .sirada{margin-top:0;font-size:16px;color:var(--soluk)}
+@media (max-width:640px){.ders-sec li{flex-wrap:wrap}.ders-sec .dugmeler{width:100%;flex-direction:row}}
+@media (min-width:1700px) and (min-height:900px){.ders-sec>*{max-width:900px}.ders-sec h1{font-size:36px}.ders-sec h2{font-size:25px}.ders-sec li p,.ders-sec .giris{font-size:19px}.ders-sec li .durum{font-size:16.5px}}
+.arayuz:has(.son.acik) .ust{display:none}
+.soru .deger{display:block;margin:8px 0 2px;width:min(320px,100%);padding:9px 12px;font:inherit;font-size:18px;border:2px solid rgba(30,35,39,.3);border-radius:8px;background:#fff;color:var(--murekkep);pointer-events:auto}
+.soru .deger:focus{outline:none;border-color:var(--vurgu)}
+.soru .deger.bos{border-color:var(--uyari)}
+.ders-sec .once{margin:4px 0 0;font-size:15px;font-weight:600;color:var(--uyari)}

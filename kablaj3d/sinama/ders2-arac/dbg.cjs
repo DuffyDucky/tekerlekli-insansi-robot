@@ -1,0 +1,1 @@
+module.exports=async({ev,cek,bekle,boyut,sayfa,arg})=>{const [d,w,h,js,ad]=arg.split('|');await boyut(+w,+h);await sayfa(d,'localStorage.clear()');await bekle(500);console.log(await ev(js));if(ad)await cek(ad)};

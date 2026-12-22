@@ -1,0 +1,40 @@
+sag-surucu 1280x720: tutma bakılan 89, iğne bakılan 59, nesnesi grup değil 37, GÖRÜNMÜYOR 0, istisna 2, durduğu adım no 57
+  (istisna) katla 3 onkuyruk TUT %0
+  (istisna) soy-besleme 1 alet:soyucu TUT %0
+sayfa hatası []
+edge: 0 | bos: 5278 MB
+SONA VARDI sag-surucu 1280x720
+arka-sag 1280x720: tutma bakılan 56, iğne bakılan 22, nesnesi grup değil 28, GÖRÜNMÜYOR 0, istisna 3, durduğu adım no 48
+  (istisna) tanis-esp 1 esp TUT %0
+  (istisna) soy-ek 1 alet:soyucu TUT %0
+  (istisna) soy-kirmizi 1 alet:soyucu TUT %0
+sayfa hatası []
+edge: 0 | bos: 5527 MB
+SONA VARDI arka-sag 1280x720
+sag-surucu 1536x730: tutma bakılan 89, iğne bakılan 59, nesnesi grup değil 37, GÖRÜNMÜYOR 0, istisna 2, durduğu adım no 57
+  (istisna) katla 3 onkuyruk TUT %0
+  (istisna) soy-besleme 1 alet:soyucu TUT %0
+sayfa hatası []
+edge: 0 | bos: 5538 MB
+SONA VARDI sag-surucu 1536x730
+arka-sag 1536x730: tutma bakılan 56, iğne bakılan 22, nesnesi grup değil 28, GÖRÜNMÜYOR 0, istisna 3, durduğu adım no 48
+  (istisna) tanis-esp 1 esp TUT %0
+  (istisna) soy-ek 1 alet:soyucu TUT %0
+  (istisna) soy-kirmizi 1 alet:soyucu TUT %0
+sayfa hatası []
+edge: 0 | bos: 5482 MB
+SONA VARDI arka-sag 1536x730
+sag-surucu 1870x861: tutma bakılan 89, iğne bakılan 59, nesnesi grup değil 37, GÖRÜNMÜYOR 0, istisna 2, durduğu adım no 57
+  (istisna) katla 3 onkuyruk TUT %0
+  (istisna) soy-besleme 1 alet:soyucu TUT %0
+sayfa hatası []
+edge: 0 | bos: 5514 MB
+SONA VARDI sag-surucu 1870x861
+arka-sag 1870x861: tutma bakılan 56, iğne bakılan 22, nesnesi grup değil 28, GÖRÜNMÜYOR 0, istisna 3, durduğu adım no 48
+  (istisna) tanis-esp 1 esp TUT %0
+  (istisna) soy-ek 1 alet:soyucu TUT %0
+  (istisna) soy-kirmizi 1 alet:soyucu TUT %0
+sayfa hatası []
+edge: 0 | bos: 5591 MB
+SONA VARDI arka-sag 1870x861
+BİTTİ

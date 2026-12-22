@@ -5,7 +5,7 @@ import { yardim, V, mal, kutu, silindir, torna, M } from './yardim.js';
 import { Tel, yolKur, yolda, yolYon, yolEnYakin } from './tel.js';
 import { yama, TEZGAH_Y } from './sahne.js';
 import { TEL_BILGI, TEL_RENK, insanAdi } from './adlar.js';
-import { TELLER, K as KAM } from './adimlar.js';
+import { TELLER, K as KAM } from './dersler/arka-sag.js';
 import { olc } from './devre.js';
 import { isaretYerleri, YAZI } from './isaret.js';
 import { SARJ_X } from './modeller/salter.js';
@@ -47,7 +47,7 @@ export class Dunya {
     this.salter = new Parca(this, 'salter'); this.sarjF = new Parca(this, 'xt60', { cins: 'disi', kapak: false, tel: 0 }, { ad: 'Şarj girişi', gorev: 'Akü buradan şarj edilir. Şarj aleti takılıysa robotta elektrik vardır.' }); this.sarjE = new Parca(this, 'xt60', { cins: 'erkek' }, { ad: 'Şarj aletinin fişi', gorev: 'Takılıyken robota elektrik verir, önce bunu çıkar.' }); this.usbF = new Parca(this, 'usb-fisi');
     this.onM = new Parca(this, 'jgb37', {}, { ad: 'Ön sağ motor', gorev: 'Aynı M+ ve M− vidalarına bağlı öbür motor.' }); this.onF = new Parca(this, 'motor-fisi', {}, { ad: 'Ön sağ motorun fişi', gorev: 'Ölçüm yapılırken çıkarılır.' }); this.bag = [0, 1].map(() => new Parca(this, 'kablo-bagi'));
     this.alet = {}; for (const a of ['soyucu', 'tornavida', 'havya', 'lehimteli', 'isitabancasi', 'multimetre', 'kalem']) { this.alet[a] = new Parca(this, a); this.alet[a].hG = 0; this.alet[a].u.gor.value = 0; }
-    this.prob = { kirmizi: new Parca(this, 'prob', { renk: '#c4242b' }, { ad: 'Kırmızı ölçü ucu', gorev: 'Aletin VΩ yuvasından gelir.' }), siyah: new Parca(this, 'prob', { renk: '#1d1f22' }, { ad: 'Siyah ölçü ucu', gorev: 'Aletin COM yuvasından gelir.' }) };
+    this.havada = {}; this.parkXY = {}; this.ucHavada = null; this.prob = { kirmizi: new Parca(this, 'prob', { renk: '#c4242b' }, { ad: 'Kırmızı ölçü ucu', gorev: 'Aletin VΩ yuvasından gelir.' }), siyah: new Parca(this, 'prob', { renk: '#1d1f22' }, { ad: 'Siyah ölçü ucu', gorev: 'Aletin COM yuvasından gelir.' }) };
     for (const p of Object.values(this.prob)) { p.hG = 0; p.u.gor.value = 0; }
     // teller
     this.uTel = { solgun: { value: 0 }, gor: { value: 1 } }; this.hTel = 0; const mt = (r) => yama(new THREE.MeshStandardMaterial({ color: r, roughness: 0.4 }), this.uTel);
@@ -163,8 +163,8 @@ export class Dunya {
     for (const ad of ['M+', 'M-']) this.vidaYaz(ad, S.vida[ad]);
     // aletler
     const nes = this.motor.acik[0]?.nesne; for (const [ad, p] of Object.entries(this.alet)) { const var_ = a?.alet === ad || a?.alet2 === ad; p.hG = var_ ? 1 : 0; p.hOlcek = OLCEK[ad] || p.hOlcek; if (!var_ || this.tasinan === p || this.oturan) continue; if (ad === 'havya' && S.havya === 'ekte') { const y = this.aletYonu('havya'), d = p.durus('uc', V(4.6, MASA + 14, SATIR.siyah), y.yon, y.yan); p.git(d.p, d.q, hemen); } else this.aletPark(ad, hemen || p.u.gor.value < 0.05); if (a.alet2 && ad !== a.alet2 && nes === 'alet:' + a.alet2) p.hS = 0; }
-    const olcum = a?.alet === 'multimetre', prob_ = olcum && (a.tur === 'prob' || a.bekle.some((b) => b.tur === 'olc')); this.siyahUzak = !!(prob_ && S.prob?.siyah && a.kamera === KAM.olcFis); this.kose = this.siyahUzak ? S.prob.siyah : null; for (const [r, p] of Object.entries(this.prob)) { p.hG = prob_ ? 1 : 0; this.probTel[r].grup.visible = p.hG === 1; if (p.hG && this.tasinan !== p) this.probKoy(r, S.prob?.[r], hemen || p.u.gor.value < 0.05); }
-    if (olcum) { const m = this.alet.multimetre, k = m.m.kademe || {}; if (this.tasinan !== 'kadran') this.kadranHedef = k[S.kadran] || 0; if (!this.ekranTut) m.m.yaz(olc(S, S.prob?.kirmizi, S.prob?.siyah).ekran, false); }
+    const olcum = a?.alet === 'multimetre', prob_ = olcum && (a.tur === 'prob' || a.bekle.some((b) => b.tur === 'olc')); this.uzakUc = prob_ && S.prob?.siyah && a.kamera === KAM.olcFis && nes !== 'prob:siyah' ? 'siyah' : null; this.kose = this.uzakUc && S.prob.siyah; for (const [r, p] of this.probSira()) { p.hG = prob_ ? 1 : 0; this.probTel[r].grup.visible = p.hG === 1; if (p.hG && this.tasinan !== p) this.probKoy(r, S.prob?.[r], hemen || p.u.gor.value < 0.05); }
+    if (olcum) { const m = this.alet.multimetre, k = m.m.kademe || {}; if (this.tasinan !== 'kadran') this.kadranHedef = k[S.kadran] || 0; this.ekranYaz(); }
     for (const ad of Object.keys(this.isaret)) this.isaretYaz(ad, Object.values(S.isaret || {}).includes(ad) ? 1 : 0);
     // halkalar
     this.halka.forEach((h, i) => { const ac = a?.bekle.findIndex((b) => b.hedef === 'halka:' + (i + 1)) ?? -1; h.ag.visible = ac >= 0 && !this.motor.biten.includes(ac); h.sirada = this.motor.acik.some((b) => b.hedef === 'halka:' + (i + 1)); });
@@ -172,7 +172,7 @@ export class Dunya {
     // çarpışma kutuları
     this.engel = [[-900, -200, -700, 900, MASA + (robotta ? -2 : 0), 1200, 1]]; for (const g of Object.values(this.kelepce)) if (g.grup.visible) this.engel.push(g.kutu); if (S.yer.motor === 'is') this.engel.push([-145, MASA, 456, -71, MASA + 36, 496.5]); if (robotta) { if (S.yol >= 2) this.engel.push([-173, 90, -250, 173, 94.5, 250, 1]); this.engel.push([95, 94.5, -250, 135, 134.5, 250], [-95, 94.5, 210, 95, 134.5, 250], [43, 102, 140, 92, 127, 190], [17, 103, 52, 82, 126, 99]); if (S.uzYol === 2) this.engel.push([-135, 175, 24, 135, 180, 250, 1], [45, 180, 57, 115, 203, 100]); }
     if (motorGeldi) { this.inisUygula(true); for (const t of TELLER) { const T = this.tel[t]; T.uc.p.copy(T.hUc.p).add(this.inisKay); T.uc.d.copy(T.hUc.d); T.engeller = this.engel; this.telUclari(T, 1); T.kur(); } }
-    if (hemen) { this.guncelle(1 / 60); for (const p of this.parcalar) { p.u.gor.value = p.hG; p.u.solgun.value = p.hS; } for (const k of Object.values(this.sahne.katman)) { k.u.gor.value = k.hG; k.u.solgun.value = k.hS; } this.probKablo(1); for (const t of this.teller) if (t.grup.visible && !t.sabit) { this.telUclari(t, 1); t.engeller = t.engelsiz ? [] : this.engel; t.kur(); } }
+    if (hemen) { this.guncelle(1 / 60); for (const p of this.parcalar) { p.u.gor.value = p.hG; p.u.solgun.value = p.hS; } for (const k of Object.values(this.sahne.katman)) { k.u.gor.value = k.hG; k.u.solgun.value = k.hS; } this.probKablo(1); for (const t of this.teller) if (t.grup.visible && !t.sabit) { this.telUclari(t, 1); t.engeller = t.engelOz || (t.engelsiz ? [] : this.engel); t.kur(); } }
   }
   /** Motor robota yerleşirken (1,4 sn): motor, fişi ve teller birlikte kayarak oturur */
   inisUygula(hemen) { const k = (this.motorInis || 0) ** 2, o = this.inisKay = V(-74 * k, -30 * k, 0); this.motorP.git(this.YER.motor.clone().add(o), null, hemen); if (this.tasinan !== this.fis) this.fis.git(this.fisRobot.p.clone().add(o), null, hemen); }
@@ -212,15 +212,55 @@ export class Dunya {
   aletUc(ad) { return ad !== 'soyucu' ? 'uc' : this.S?.yer.motor === 'robot' ? 'yuva:20' : 'yuva:24'; }
   aletYonu(ad) { const e = this.ekranda(0, 0), asagi = V(0, -1, 0); if (ad === 'lehimteli') return { yon: e.t.clone().multiplyScalar(-0.8).addScaledVector(e.f, 0.35).addScaledVector(e.r, 0.6).normalize(), yan: e.r }; if (ad === 'tornavida') return { yon: asagi, yan: e.r }; if (ad === 'soyucu') return { yon: e.t.clone().multiplyScalar(-1).addScaledVector(e.f, 0.45).normalize(), yan: e.r }; if (ad === 'havya') return { yon: e.t.clone().multiplyScalar(-0.5).addScaledVector(e.f, 0.22).addScaledVector(e.r, -0.84).normalize(), yan: e.r }; /* sapı kadrajın içinde kalır */ if (ad === 'isitabancasi') return { yon: e.t.clone().multiplyScalar(-1).addScaledVector(e.f, 0.35).addScaledVector(e.r, -0.12).normalize(), yan: e.r }; return { yon: e.t.clone().multiplyScalar(-0.8).addScaledVector(e.f, 0.4).addScaledVector(e.r, -0.62).normalize(), yan: e.r }; }
   aletPark(ad, hemen, kam) {
-    const p = this.alet[ad]; if (ad === 'multimetre') { const e = this.ekranda(-0.68, 0.1, 0.8, kam); p.hOlcek = e.u * Math.tan(17 * Math.PI / 180) * 2 * 0.5 / 136 * Math.min(1, this.sahne.kam.aspect * 1.12); /* dar ekranda sol kenardan taşmaz */ const f = e.f.clone().multiplyScalar(-1).addScaledVector(e.r, 0.2).normalize(); p.git(e.p, donus(V(0, 0, 1), V(1, 0, 0), f, e.r), hemen); return; }
+    const p = this.alet[ad]; if (ad === 'multimetre') { const e = this.ekranda(-0.68, 0.1, this.aletOran?.() || 0.8, kam); p.hOlcek = e.u * Math.tan(17 * Math.PI / 180) * 2 * 0.5 / 136 * Math.min(1, this.sahne.kam.aspect * 1.12); /* dar ekranda sol kenardan taşmaz */ const f = e.f.clone().multiplyScalar(-1).addScaledVector(e.r, 0.2).normalize(); p.git(e.p, donus(V(0, 0, 1), V(1, 0, 0), f, e.r), hemen); return; }
     const y = this.aletYonu(ad), e = this.ekranda(ad === 'lehimteli' ? -0.34 : ad === 'havya' ? 0.08 : 0.3, ad === 'tornavida' ? -0.05 : ad === 'havya' ? -0.05 : 0.0, 0.92), d = p.durus('uc', e.p, y.yon, y.yan); p.git(d.p, d.q, hemen);
   }
-  probYonu(r) { /* sap izleyene ve ekranın altına uzanır: ölçülen yerin önünü kapatmaz */ const hd = this.tasinan === this.prob[r] ? this.motor.acik[0]?.nesne === 'prob:' + r ? this.motor.acik[0].hedef : '' : this.S?.prob?.[r] || '';
+  probYonu(r) { /* sap izleyene ve ekranın altına uzanır: ölçülen yerin önünü kapatmaz */ const hd = this.tasinan === this.prob[r] ? this.motor.acik[0]?.nesne === 'prob:' + r ? this.motor.acik[0].hedef : '' : (!this.havada[r] && this.S?.prob?.[r]) || '';
     if (/^olc:yuva/.test(hd)) return V(r === 'kirmizi' ? -0.2 : 0.2, -1, 0.34).normalize();      // yuva deliğine yukarıdan girer; saplar iki yana ve izleyene açılır
     const e = this.ekranda(0, 0, 0.86, /^olc:bts/.test(hd) ? KAM.olcBts : undefined), sag = (r === 'kirmizi') === (this.motor.adim?.id === 'olc-komsu') ? 1 : -1 /* B+ sağda, */ /* kırmızı hep soldaki noktaya gider: iğneler çaprazlaşıp birbirine değmesin */, y = V().addScaledVector(e.f, 0.7).addScaledVector(e.t, 0.5).addScaledVector(e.r, -0.3 * sag); if (e.f.y > -0.35) y.copy(e.f).addScaledVector(e.t, 0.35).addScaledVector(e.r, -0.25); return y.normalize(); }
   probHedef(h) { const [, p, u] = h.split(':'); if (p === 'prob') return this.prob[u].uc('uc').konum; if (p === 'yuva') return this.esp.uc('yuva:' + u).konum; if (p === 'fis') { const c = this.fis.uc('tel:' + u); return c.konum.addScaledVector(c.yon, -1).add(V(-0.7, 0, 0)); } const P = p === 'bts' ? this.bts : this.esp; if (p === 'bts') return P.uc('vida:' + u).konum; const c = P.uc(u); return c.konum.addScaledVector(c.yon, -14.2); }
-  probKoy(r, h, hemen, kam) { const p = this.prob[r]; p.hOlcek = this.siyahUzak && r === 'siyah' ? 0.7 : Math.min(1, V().fromArray(this.sonKamera.konum).distanceTo(V().fromArray(this.sonKamera.bak)) / 330); const y = this.probYonu(r), nokta = h ? this.probHedef(h) : this.ekranda((r === 'kirmizi') === (this.motor.adim?.id === 'olc-sargi' || this.motor.adim?.id === 'olc-komsu') ? 0.62 : 0.46, 0.02, 0.62, kam).p, d = p.durus('uc', nokta, y, V(1, 0, 0)); p.git(d.p, d.q, hemen); }
+  probKoy(r, h, hemen, kam) { const p = this.prob[r]; p.hOlcek = this.uzakUc === r ? 0.7 : Math.min(1, V().fromArray(this.sonKamera.konum).distanceTo(V().fromArray(this.sonKamera.bak)) / 330); const koy = (n) => p.durus('uc', n, this.probYonu(r), V(1, 0, 0)), git = (d, he = hemen) => p.git(d.p, d.q, he);
+    if (kam) { /* kamera yolda: seçilen park yerine doğru ekranda süzülür */ const [x, y, x0, y0, o0, t0] = this.parkXY[r], k = Math.min(1, (this.zaman - t0) / 0.45), s = k * k * (3 - 2 * k); return git(koy(this.ekranda(x0 + (x - x0) * s, y0 + (y - y0) * s, o0 + (0.62 - o0) * s, kam).p)); }
+    this.havada[r] = false; const is = this.motor.acik[0], sira = is?.nesne === 'prob:' + r; if (h) { const d = koy(this.probHedef(h)); if (!this.bakilan().includes(r) || this.gorunur(r, d)) return git(d); }
+    // sıradaki uç (hedef öbür uçsa o da) ekran dışında ya da bir panelin, aletin, sahne parçasının arkasında kalıyorsa görünen, boş bir yere alınır
+    this.havada[r] = !!h; const X = (r === 'kirmizi') === this.kirmiziSagda() ? 0.62 : 0.46, hd = sira && /^olc:/.test(is.hedef) && !/^olc:prob/.test(is.hedef) ? this.izdus(this.probHedef(is.hedef)) : null, o = r === 'kirmizi' ? 'siyah' : 'kirmizi', on = this.uzakUc === o ? null : this.S.prob?.[o] && !this.havada[o] ? this.probHedef(this.S.prob[o]) : (!this.bakilan().includes(r) || this.bakilan().includes(o)) && this.parkXY[o] && this.ekranda(this.parkXY[o][0], this.parkXY[o][1], 0.62).p, ob = []; if (on) { const d = this.prob[o].durus('uc', on, this.probYonu(o), V(1, 0, 0)); for (const y of [0, 22, 45, 68, 90]) { const q = this.izdus(V(0, y * this.prob[o].hOlcek, 0).applyQuaternion(d.q).add(d.p)); if (q) ob.push(q); } } let en = null, ep = -1e9;
+    for (const [x, y] of [[X, 0.02], ...[0.02, 0.24, -0.2, 0.4, -0.4].flatMap((y) => [0.46, 0.3, 0.62, 0.14, 0.74, 0].map((x) => [x, y]))]) { const d = koy(this.ekranda(x, y, 0.62).p), u = this.izdus(this.ekranda(x, y, 0.62).p), t = this.probTut(r, d), q = this.izdus(t), s = this.izdus(V(0, 90 * p.hOlcek, 0).applyQuaternion(d.q).add(d.p)); if (!u || !q || !s) continue; const uzak = (c) => { let m = 1e9; for (let i = 0; i <= 6; i++) { const k = i / 6; m = Math.min(m, Math.hypot(u.x + (s.x - u.x) * k - c.x, u.y + (s.y - u.y) * k - c.y)); } return m; }; let puan = (this.basilir(t) ? 0 : -9000) + (this.basilir(d.p) ? 0 : -5000) + (hd ? Math.min(0, uzak(hd) - 90) * 6 : 0) + ob.reduce((a, c) => a + Math.min(0, uzak(c) - 46) * 3, 0) - (ob.length > 1 && (u.x - ob[0].x) * (s.x - ob.at(-1).x) < 0 ? 2000 : 0) /* iki sap çaprazlaşmasın */; if (puan > ep && !this.gorunur(r, d, true)) puan -= 5000; if (puan > ep) { ep = puan; en = [x, y, d]; } if (puan >= 0) break; }
+    const es = this.izdus(p.p, this.simdiki()), [x, y, d] = en, gor = es && p.u.gor.value > 0.5 && Math.abs(es.x / this.sahne.w - 0.5) < 0.6 && Math.abs(es.y / this.sahne.h - 0.5) < 0.6;
+    const e0 = this.parkXY[r]; if (!e0 || e0[0] !== x || e0[1] !== y || this.kamera?.ev !== this.sonKamera) this.parkXY[r] = gor ? [x, y, es.x / this.sahne.w * 2 - 1, 1 - es.y / this.sahne.h * 2, es.o, this.zaman] : [x, y, x, y, 0.62, -9]; if (this.tasinan !== p) p.tau = 0.07; git(d, hemen || !gor); /* görünmeyen yerden gelen uç süzülmez, hemen yerinde durur: halkası kaçmasın */
+  }
+  kirmiziSagda() { return ['olc-sargi', 'olc-komsu'].includes(this.motor.adim?.id); }
+  /** Ölçü ucunun tutma noktası, verilen duruşta */
+  probTut(r, d) { return V(0, 40 * this.prob[r].hOlcek, 0).applyQuaternion(d.q).add(d.p); }
+  /** Şu an görünmesi şart olan uçlar: sıradaki uç ve hedef öbür uçsa o */
+  bakilan() { const is = this.motor.acik[0]; return [is?.nesne, is?.hedef?.replace(/^olc:/, '')].map((x) => x?.match(/^prob:(.*)/)?.[1]).filter(Boolean); }
+  /** Uç bu duruşta görünür ve tutulur mu: tutma noktası basılır yerde; ne o ne iğne bir sahne parçasının arkasında ya da içinde. yalnizIsin: yalnız örtülme */
+  gorunur(r, d, yalnizIsin) { const n = (y) => V(0, y * this.prob[r].hOlcek, 0).applyQuaternion(d.q).add(d.p); return (yalnizIsin || (this.basilir(n(40)) && this.basilir(n(5)))) && !this.ortulu(n(40)) && [2, 5, 8].filter((y) => this.ortulu(n(y))).length < (yalnizIsin ? 1 : 2); }
+  /** Nokta, iş kamerasından bakınca çizilen bir parçanın arkasında ya da içinde mi (ışın; yalnız iş başında ve kamera durunca). Bu görünümde kaldırılan katlar sayılmaz */
+  ortulu(p) {
+    const k = V().fromArray(this.sonKamera.konum), y = p.clone().sub(k), L = y.length() - 1, R = this.isinR ||= new THREE.Raycaster(); R.set(k, y.normalize()); R.near = 5; R.far = L; const c = this.sahne.parcaBul(R.ray); if (c && c.uzaklik < L) return true;
+    return this.parcalar.some((q) => q.hG > 0.5 && q !== this.alet.multimetre && q !== this.prob.kirmizi && q !== this.prob.siyah && R.intersectObject(q.grup, true).length > 0);
+  }
+  simdiki() { return { konum: this.sahne.kam.position.toArray(), bak: (this.kamera?.bak || V()).toArray() }; }
+  /** Nokta, işin kamerasından bakınca ekranın neresinde (px). o: bakış uzaklığına oranı. Arkadaysa null */
+  izdus(p, kam) { const k = kam || this.sonKamera, e = this.ekranda(0, 0, 1, k), d = p.clone().sub(V().fromArray(k.konum)), f = d.dot(e.f), h = Math.tan(17 * Math.PI / 180) * f; return f < 5 ? null : { x: (d.dot(e.r) / (h * this.sahne.kam.aspect) + 1) / 2 * this.sahne.w, y: (1 - d.dot(e.t) / h) / 2 * this.sahne.h, o: f / e.u }; }
+  /** Nokta, iş kamerasından görünür ve basılır mı: pencerenin içinde, panellerin ve ölçü aletinin dışında */
+  basilir(p) { const q = this.izdus(p), { w, h } = this.sahne; if (!q || q.x < 30 || q.y < 30 || q.x > w - 30 || q.y > h - 30 || this.panelde?.(q.x, q.y, 30)) return false; const m = this.alet.multimetre; if (!m.hG) return true; const c = this.izdus(m.hp), y = h * 0.27 * Math.min(1, this.sahne.kam.aspect * 1.12); return !c || Math.abs(q.x - c.x) > y * 0.62 || Math.abs(q.y - c.y) > y; }
+  /** Yazı ve kamera yerleştikten sonra: sıradaki ölçü ucu hâlâ görünür yerde mi ("İşe dön" de çağırır) */
+  uclariGozet() { if (!this.S) return; for (const r of this.bakilan()) { const p = this.prob[r]; if (!p?.hG || this.tasinan === p || this.gorunur(r, { p: p.hp, q: p.hq })) continue; this.probKoy(r, this.S.prob?.[r]); const o = r === 'kirmizi' ? 'siyah' : 'kirmizi'; if ((this.havada[o] || !this.S.prob?.[o]) && this.tasinan !== this.prob[o]) this.probKoy(o, this.S.prob?.[o]); this.ekranYaz(); } }
+  /** Önce sıradaki uç yer seçer, öbürü ondan uzak durur */
+  probSira() { const b = this.bakilan(); return Object.entries(this.prob).sort((x, y) => b.includes(y[0]) - b.includes(x[0])); }
+  /** Ekrandaki sayı: yalnız iki uç da bir yere değiyorsa ölçüm, biri havadaysa boş ekran (1) */
+  ekranYaz() { if (this.ekranTut || !this.S) return; const u = (r) => (this.havada[r] || this.ucHavada === 'prob:' + r ? null : this.S.prob?.[r]); this.alet.multimetre.m.yaz(olc(this.S, u('kirmizi'), u('siyah')).ekran, false); }
   vidaYaz(ad, k) { const v = this.bts.oynar['vida:' + ad]; if (!v) return; v.userData.y0 ??= v.position.y; v.userData.k = k; v.position.y = v.userData.y0 + k * 1.5; v.rotation.y = k * Math.PI * 2.5 + 0.5; }
+  /** Dönen alet işi: ders dünyası başka bir şeyi (somun) çeviriyorsa üstüne yazar */
+  cevirYaz(l, k) { this.vidaYaz(l.h.uc, l.tur === 'gevset' ? k : 1 - k); }
+  cevirDurus() { return false; }
+  /** Döşenen tel hâlâ yerine kayıyor mu */
+  kayiyor() { return TELLER.some((x) => Math.abs(this.tel[x].S - this.tel[x].Sh) > 1.5); }
+  /** Son gezide kameranın ışığa göre yeri */
+  gezYonu(p) { return p.y < 90 ? V(-172, -34, 26) : V(-96, 150, 168).multiplyScalar(0.95); }
+  /** Uzatma ekinin görünen parçası */
+  ekParcasi(t) { return this.ekB[t]; }
   lehimle(k) { this.ekMetalMal.color.set('#d58a55').lerp(new THREE.Color('#dfe3e6'), k); this.ekMetalMal.roughness = 0.34 - 0.16 * k; this.ekMetal.scale.set(1 + 0.18 * k, 1 + 0.18 * k, 1); }
   // ---------------------------------------------------------------------------------------------- olaylar
   /** t saniye süren canlandırma: f(0..1), bitince son() */
@@ -246,7 +286,7 @@ export class Dunya {
     // çekme denemesinde ek 1-2 mm esner
     { const d = (this.esne || 0) - (this.esneH || 0); if (Math.abs(d) > 1e-4 && this.S?.yer.motor !== 'robot' && this.S?.ek.siyah && this.uz.siyah.hBas) { this.tel.siyah.hUc.p.x += d; this.uz.siyah.hBas.p.x += d; this.ekMetal.position.x += d; this.esneH = this.esne || 0; } }
     // tel benzetimi: sabit adım
-    this.artik = Math.min(0.034, (this.artik || 0) + dt); let n = 0; while (this.artik >= 1 / 120 && n < 4) { this.artik -= 1 / 120; n++; for (const t of this.teller) if (t.grup.visible && !t.sabit) { this.telUclari(t, yumusa(1 / 120, t.tau)); t.adim(1 / 120, t.engelsiz ? [] : this.engel); } }
+    this.artik = Math.min(0.034, (this.artik || 0) + dt); let n = 0; while (this.artik >= 1 / 120 && n < 4) { this.artik -= 1 / 120; n++; for (const t of this.teller) if (t.grup.visible && !t.sabit) { this.telUclari(t, yumusa(1 / 120, t.tau)); t.adim(1 / 120, t.engelOz || (t.engelsiz ? [] : this.engel)); } }
     for (const t of this.teller) if (t.grup.visible) t.ciz();
     // jumper, ek, makaron
     for (const [t, j] of Object.entries(this.jumper)) { if (this.S?.yer.motor !== 'robot') { const g = this.telKangal[t], d = j.durus('tel', _v.copy(g.userData.uc).add(this.uz[t].uc.p), V(-1, 0, 0), V(0, 1, 0)); j.p.copy(d.p); j.q.copy(d.q); j.hp.copy(d.p); j.hq.copy(d.q); j.yaz(); continue; } const T = this.tel[t]; const d = j.durus('tel', T.uc.p, T.uc.d.clone().negate(), Math.abs(T.uc.d.y) > 0.6 ? V(1, 0, 0) : V(0, 1, 0)); j.p.copy(d.p); j.q.copy(d.q); j.hp.copy(d.p); j.hq.copy(d.q); j.yaz(); }
@@ -261,9 +301,9 @@ export class Dunya {
   }
   /** Ölçü aletinin kabloları: jaktan prob sapına yumuşak yay. Siyah uç başka yerdeyse kablo kadrajın sol kenarından çıkar ve sabittir (yeri köşe görünümünde) */
   probKablo(dt) {
-    const al = this.alet.multimetre, uc = this.kamera?.ucus; if (al.hG && uc && this.tasinan !== 'kadran') { const k = { konum: this.sahne.kam.position.toArray(), bak: this.kamera.bak.toArray() }; this.aletPark('multimetre', true, k); for (const [r, p] of Object.entries(this.prob)) if (p.hG && !this.S.prob?.[r] && this.tasinan !== p) this.probKoy(r, null, true, k); }
-    for (const [r, ad] of [['kirmizi', 'v'], ['siyah', 'com']]) { const t = this.probTel[r]; if (!t.grup.visible) continue; const b = al.uc(ad), p = this.prob[r], uz = r === 'siyah' && this.siyahUzak, e = this.ekranda(0, 0, 0.8, uc ? { konum: this.sahne.kam.position.toArray(), bak: this.kamera.bak.toArray() } : undefined), h = e.u * Math.tan(17 * Math.PI / 180), as = e.t.clone().negate(); let son, d2;
-      if (uz) { son = this.ekranda(-1.12, -0.5, 0.8, uc ? { konum: this.sahne.kam.position.toArray(), bak: this.kamera.bak.toArray() } : undefined).p; d2 = son.clone().addScaledVector(e.r, h * 0.3).addScaledVector(e.t, -h * 0.1); } else { const u = p.uc('tel'); son = u.konum; const L = son.distanceTo(b.konum); d2 = son.clone().addScaledVector(u.yon, L * 0.28).addScaledVector(as, L * 0.18); }
+    const al = this.alet.multimetre, uc = this.kamera?.ucus; if (al.hG && uc && this.tasinan !== 'kadran') { const k = { konum: this.sahne.kam.position.toArray(), bak: this.kamera.bak.toArray() }; this.aletPark('multimetre', true, k); for (const [r, p] of Object.entries(this.prob)) if (p.hG && (this.havada[r] || !this.S.prob?.[r]) && this.tasinan !== p && this.parkXY[r]) this.probKoy(r, null, true, k); }
+    for (const [r, ad] of [['kirmizi', 'v'], ['siyah', 'com']]) { const t = this.probTel[r]; if (!t.grup.visible) continue; const b = al.uc(ad), p = this.prob[r], uz = this.uzakUc === r, or = this.aletOran?.() || 0.8, e = this.ekranda(0, 0, or, uc ? { konum: this.sahne.kam.position.toArray(), bak: this.kamera.bak.toArray() } : undefined), h = e.u * Math.tan(17 * Math.PI / 180), as = e.t.clone().negate(); let son, d2;
+      if (uz) { son = this.ekranda(-1.12, -0.5, or, uc ? { konum: this.sahne.kam.position.toArray(), bak: this.kamera.bak.toArray() } : undefined).p; d2 = son.clone().addScaledVector(e.r, h * 0.3).addScaledVector(e.t, -h * 0.1); } else { const u = p.uc('tel'); son = u.konum; const L = son.distanceTo(b.konum); d2 = son.clone().addScaledVector(u.yon, L * 0.28).addScaledVector(as, L * 0.18); }
       const L = son.distanceTo(b.konum), d1 = b.konum.clone().addScaledVector(b.yon, Math.min(h * 0.5, L * 0.4)).addScaledVector(as, L * 0.16); t.k1 ||= d1.clone(); t.k2 ||= d2.clone(); const f = uc || t.k1.distanceTo(d1) > h * 2 ? 1 : yumusa(dt, 0.11); t.k1.lerp(d1, f); t.k2.lerp(d2, f); t.r = t.r2 = 1.3 * Math.max(0.5, p.olcek); t.duz(b.konum, t.k1, t.k2, son); }
   }
   /** Köşe görünümü: siyah ucun durduğu yer. Dönen: kamera + yalnız orada görünmesi gerekenler */
@@ -291,7 +331,7 @@ export class Dunya {
     else { const T = this.telOf(id); T.sakin = true; this.tasinan = T; if (k === 'uz' && this.S.yer.motor !== 'robot') { T.basTut = true; T.hedefEl = { p: konum.clone().addScaledVector(yon, -8), d: yon.clone().negate(), bas: true }; } else { const g = this.S.yer.motor === 'robot' && this.jumper[t] ? this.jumperBoy(t) : T.soyuk; T.hedefEl = { p: konum.clone().addScaledVector(yon, -g), d: yon.clone() }; } }
   }
   elGuncelle(dt) { const f = yumusa(dt, 0.038); for (const T of this.teller) if (T.sakin && T.hedefEl) { const h = T.hedefEl, u = h.bas ? T.bas : T.uc; u.p.lerp(h.p, f); u.d.lerp(h.d, f).normalize(); } }
-  birak() { this.mk.kayar = false; this.esne = 0; for (const p of [this.fis, this.xtR, this.sarjE, this.usbF, this.onF, this.espK, ...this.bag, ...Object.values(this.alet), ...Object.values(this.prob)]) p.tau = 0.14; for (const T of this.teller) { T.sakin = false; T.hedefEl = null; T.basTut = false; T.elle = false; T.el = null; } this.demet = null; this.tasinan = null; this.oturan = null; }
+  birak() { this.ucHavada = null; this.mk.kayar = false; this.esne = 0; for (const p of [this.fis, this.xtR, this.sarjE, this.usbF, this.onF, this.espK, ...this.bag, ...Object.values(this.alet), ...Object.values(this.prob)]) p.tau = 0.14; for (const T of this.teller) { T.sakin = false; T.hedefEl = null; T.basTut = false; T.elle = false; T.el = null; } this.demet = null; this.tasinan = null; this.oturan = null; }
   // ---------------------------------------------------------------------------------------------- hedefler
   hedefler(a) {
     const S = this.S, b = this.motor.acik[0].tur, l = [], R = S.yer.motor === 'robot', ucTel = (t) => { const T = this.tel[t]; return { konum: T.uc.p.clone(), yon: T.uc.d.clone() }; };

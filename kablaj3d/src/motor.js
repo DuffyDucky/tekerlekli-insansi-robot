@@ -1,14 +1,13 @@
 // Adım motoru: saf durum makinesi. Üç boyutlu dünya yalnız "dene" der; izin, ret ve ilerleme burada.
 //   adım.bekle: [{ tur, nesne, hedef, sonuc }]  sıra serbestse adım.serbest = true
 //   durum(): bütün bitmiş işlerin "sonuc" yamaları katlanmış hali → dünya her an bundan sıfırdan kurulabilir (geri al, baştan yap, atla)
-import { sebep, dogruMu } from './kurallar.js';
 
 /** '@siyah' → siyah telin takılı olduğu pinin adı (iki GND'den hangisi seçildiyse) */
 const coz = (h, S) => (typeof h === 'string' && h.includes('@') ? h.replace(/@(\w+)/, (_, t) => S.uc?.[t]?.split(':')[1] ?? '?') : h);
 
-const SURUM = 4;        // adım kimlikleri ya da iş sıraları değişince artar: eski kayıt tanınmaz, alıştırma baştan başlar
 export class AdimMotoru {
-  constructor(adimlar, veri, ilk) { this.adimlar = adimlar; this.veri = veri; this.ilk = ilk; this.no = 0; this.biten = []; this.secim = {}; this.teyit = {}; this.dinle = () => {}; }
+  /** ders: DERS nesnesi (ADIMLAR, ILK, surum, kural). surum, adım kimlikleri ya da iş sıraları değişince artar: eski kayıt tanınmaz, alıştırma baştan başlar */
+  constructor(ders, veri) { this.ders = ders; this.adimlar = ders.ADIMLAR; this.veri = veri; this.ilk = ders.ILK; this.no = 0; this.biten = []; this.secim = {}; this.teyit = {}; this.dinle = () => {}; }
   get adim() { return this.adimlar[this.no]; }
   get bitti() { return this.no >= this.adimlar.length; }
   get kalan() { const S = this.adim && this.durum(); return this.adim ? this.adim.bekle.map((b, i) => ({ ...b, hedef: coz(b.hedef, S), i })).filter((b) => !this.biten.includes(b.i)) : []; }
@@ -34,8 +33,8 @@ export class AdimMotoru {
     this.dinle(); return { sonuc: 'oldu', is: b, adim: a };
   }
   retSebebi(e) {
-    const a = this.adim, [tur, k] = String(e.nesne).split(':');
-    if (e.tur === 'bagla' && /^(bts|esp):/.test(e.hedef) && this.veri.teller.some((t) => t.kimlik === k)) {
+    const a = this.adim, [, k] = String(e.nesne).split(':'), { uc, sebep, dogruMu } = this.ders.kural;
+    if (e.tur === 'bagla' && uc.test(e.hedef) && this.veri.teller.some((t) => t.kimlik === k)) {
       const s = sebep(this.veri, k, e.hedef); if (s) return s;
       if (dogruMu(this.veri, k, e.hedef)) return 'Yer doğru, ama şimdi sırası değil. Önce ekrandaki işi bitir.';
     }
@@ -44,7 +43,7 @@ export class AdimMotoru {
   git(no) { this.no = Math.max(0, Math.min(this.adimlar.length, no)); this.biten = []; this.dinle(); }
   geri() { if (this.biten.length) { this.biten.pop(); this.dinle(); } else this.git(this.no - 1); }
   bastan() { this.biten = []; this.dinle(); }
-  kaydet() { return { surum: SURUM, teyit: { ...this.teyit }, id: this.adim?.id ?? null, no: this.no, biten: [...this.biten], secim: { ...this.secim } }; }
-  yukle(k) { if (!k || k.surum !== SURUM || !Array.isArray(k.biten)) return false; const no = k.id === null ? this.adimlar.length : this.adimlar.findIndex((a) => a.id === k.id); if (no < 0) return false;
+  kaydet() { return { surum: this.ders.surum, teyit: { ...this.teyit }, id: this.adim?.id ?? null, no: this.no, biten: [...this.biten], secim: { ...this.secim } }; }
+  yukle(k) { if (!k || k.surum !== this.ders.surum || !Array.isArray(k.biten)) return false; const no = k.id === null ? this.adimlar.length : this.adimlar.findIndex((a) => a.id === k.id); if (no < 0) return false;
     this.no = no; this.secim = k.secim || {}; this.teyit = k.teyit || {}; this.biten = (k.biten || []).filter((i) => this.adim && i < this.adim.bekle.length); return true; }
 }

@@ -12,6 +12,9 @@ export const OHM = {
 };
 export const BIP_ESIK = 50;                       // DT830 kılavuzu: ≈50 Ω altında öter
 
+/** Dersin kendi devresi varsa: S.ders → devre kurucu (dersin devre dosyası yazar) */
+export const DEVRELER = {};
+const devre = (S) => (DEVRELER[S.ders] || devreKur)(S);
 /** Dirençler: [düğüm, düğüm, ohm]. S.ariza (yalnız sınama): { kopuk: ['kirmizi'], kisa: [['fis:kirmizi', 'fis:sari']], direncYok: true } */
 export function devreKur(S) {
   const k = [], ar = S.ariza || {}, fisli = S.fis === 'takili';
@@ -37,7 +40,7 @@ export const dugum = (h) => h.replace(/^olc:/, '');
 /** Aletin göstereceği: { ohm, bip, ekran }. ekran '1' = ölçü dışı (açık devre), '' = kapalı. tek: öbür uç daha bir yere değmiyor. */
 export function olc(S, p, q, kademe = S.kadran) {
   const bos = { ohm: Infinity, bip: false, ekran: kademe === 'ses' || /^ohm/.test(kademe) ? '1' : kademe === 'kapali' ? '' : '0' }; const degdi = /^olc:prob:/.test(p || '') || /^olc:prob:/.test(q || ''); if (!degdi && (!p || !q)) return { ...bos, tek: true }; if (bos.ekran !== '1') return bos;
-  const ohm = (degdi ? 0 : esdeger(devreKur(S), dugum(p), dugum(q))) + OHM.prob;
+  const ohm = (degdi ? 0 : esdeger(devre(S), dugum(p), dugum(q))) + OHM.prob;
   const tavan = { ses: 2000, ohm200: 200, ohm2000: 2000, ohm20k: 20000 }[kademe] ?? 2000, ekran = ohm >= tavan ? '1' : kademe === 'ohm200' ? ohm.toFixed(1) : kademe === 'ohm20k' ? (ohm / 1000).toFixed(2) : String(Math.round(ohm));
   return { ohm, bip: kademe === 'ses' && ohm < BIP_ESIK, ekran };
 }
@@ -45,10 +48,10 @@ const RENK = { kirmizi: 'kırmızı', beyaz: 'beyaz', sari: 'sarı', yesil: 'ye�
 const virgul = (s) => String(s).replace('.', ',');
 /** Yanlış yere değince: aletin gerçekten yapacağı + ne yapmalı. h: değilen, o: olc() sonucu, iste: doğru yerin sözü */
 export function yanlisSoz(h, o, kademe, iste) {
-  const [, p, u] = h.split(':'), yer = p === 'fis' ? `${RENK[u]} telin deliği` : p === 'bts' ? `${u.replace('-', '−')} vidası` : `${u.replace(/\..*/, '')} deliği`, ad = Buyuk(yer);
+  const [, p, u = ''] = h.split(':'), yer = p === 'fis' ? `${RENK[u]} telin deliği` : p === 'on' ? `ön fişte ${RENK[u]} telin deliği` : p === 'bara' ? `${u} saplaması` : p === 'ara' ? `arayüz kartında ${u.replace(/\..*/, '')} pini` : p === 'esp' ? `ESP32’de ${u.replace(/\..*/, '')} pini` : /^sase/.test(p) ? 'şase vidası' : p === 'bts' ? (/^[MB][+-]$/.test(u) ? `${u.replace('-', '−')} vidası` : `sürücüde ${u} pini`) : `${u.replace(/\..*/, '')} deliği`, ad = Buyuk(yer);
   if (o.tek) return `Burası ${yer}. ${iste}`;
   const sargi = (p === 'fis' ? u === 'beyaz' || u === 'kirmizi' : p === 'bts') && o.ohm > 2 && o.ohm < 40;
   if (kademe === 'ses') return o.bip ? (sargi ? `${ad} de öter, çünkü arada motorun sargısı var. ${iste}` : `Öttü, çünkü ${yer} bu noktayla birleşik. ${iste}`) : `Burası ${yer}, ötmez. ${iste}`;
-  return o.ekran === '1' ? `Ekran 1’de kaldı: ${yer} buraya bağlı değil. ${iste}` : `Burada ${virgul(o.ekran)} Ω okunur${sargi ? ', çünkü arada motorun sargısı var' : ''}. ${iste}`;
+  return o.ekran === '1' ? `Ekran 1’de kaldı: ${yer} buraya bağlı değil. ${iste}` : `Burada ${kademe === 'ohm20k' ? `${o.ekran} (${virgul(o.ekran)} kΩ)` : `${virgul(o.ekran)} Ω`} okunur${sargi ? ', çünkü arada motorun sargısı var' : ''}. ${iste}`;
 }
 export const omSoz = (o) => virgul(o.ekran);

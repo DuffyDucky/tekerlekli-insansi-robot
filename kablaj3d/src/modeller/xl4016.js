@@ -1,0 +1,32 @@
+import { THREE, V, PI, bir, mal, fiz, M, doku, yaz, daire, cizgi, zar, gKutu, gSil, gTorna, gCek, gKart, sekil, yuvDelik, Topla, dizi, basYildiz, smd } from './ortak.js';
+
+export const bilgi = {
+  kimlik: 'xl4016', ad: 'Gerilim düşürücü (XL4016)', gorev: '12 V’u servoların ya da kartların gerilimine düşürür.', guven: 'satıcı',
+  kaynaklar: ['https://robocombo.com/xl4016-8a-dc-dc-step-down-voltaj-regulatoru-2991', 'kablaj/kaynak/yuzler.json (XL4016)'],
+  notlar: ['Bu derste bağlanmaz, komşu parçadır.', 'Satıcı fotoğrafında ayar mavi, vidalı trimpottur; yuzler.json büyük düğmeli türü anlatıyor. Kart gelince bak.', 'Kart 61 x 41 mm; CAD zarfı 65 x 23,5 x 47, kart ortalandı. Soğutucu boyu zarfa göre kısaltıldı.'],
+};
+const ALT = -11.75, T = 1.6, U = ALT + T;
+function yuz(c) {
+  const z = zar(8), b = '#eef3f6'; c.fillStyle = '#14568f'; c.fillRect(0, 0, 61, 41); c.fillStyle = 'rgba(80,170,220,.13)'; c.fillRect(8, 14, 15, 22); c.fillRect(38, 12, 15, 24); c.fillRect(24, 26, 12, 13); for (let i = 0; i < 26; i++) { const x = 8 + z() * 45, y = 14 + z() * 25; daire(c, x, y, 0.4, '#2c7ab8'); daire(c, x, y, 0.2, '#0a2341'); }
+  for (const x of [3.1, 57.9]) for (const y of [3.1, 37.9]) { daire(c, x, y, 2.9, b); daire(c, x, y, 2.3, '#c3c8cc'); }
+  yaz(c, 'IN', 11, 37.6, 2.6, { renk: b, kalin: 600 }); yaz(c, 'OUT', 51, 38.4, 2.4, { renk: b, kalin: 600 }); yaz(c, '+', 5, 32, 3.6, { renk: b, kalin: 600 }); yaz(c, '+', 56, 32, 3.6, { renk: b, kalin: 600 }); yaz(c, 'Radj', 34.4, 38.6, 1.7, { renk: b }); cizgi(c, [[37, 31], [47.4, 31], [47.4, 37.4], [37, 37.4]], 0.2, b, true); c.strokeStyle = b; c.lineWidth = 0.2; for (const x of [17.4, 43.6]) { c.beginPath(); c.arc(x, 24.4, 5.5, 0, 7); c.stroke(); }
+}
+export function yap() {
+  const grup = new THREE.Group(), t = new Topla(), S = M.kalay(), kr = '#14568f', a = mal('#1a1b1e', { metalness: 0.55, roughness: 0.4 });
+  const k = gKart(61, 41, T, { r: 0.8, delik: [-27.4, 27.4].flatMap((x) => [-17.4, 17.4].map((z) => [x, z, 1.6])) }); t.e(k.ust, bir('xlUst', () => new THREE.MeshPhysicalMaterial({ roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.25, map: doku(61, 41, yuz, 24) })), 0, ALT, 0).e(k.alt, mal(kr, { roughness: 0.4 }), 0, ALT, 0).e(k.yan, mal('#8fa38a'), 0, ALT, 0);
+  // iki soğutucu: önü düz levha, kanatlar arkada; önünde vidalı TO-220
+  const n = [[-10.2, 0], [10.2, 0]]; for (let i = 5; i >= 0; i--) { const q = -9.6 + i * 3.84; n.push([q + 0.6, i === 5 ? 0 : 2.2], [q + 0.4, 14.4], [q - 0.4, 14.4], [q - 0.6, i ? 2.2 : 0]); } const ks = sekil([[-10.2, 0], [10.2, 0], [10.2, 1], ...n.slice(2).filter(([, y]) => y > 0), [-10.2, 1]]);
+  for (const x of [-10.6, 10.6]) {
+    t.e(gCek(ks, 21, 0).rotateX(-PI / 2), a, x, U + 0.4, -5.4); const o = x + 1, z = -5.4; t.e(gKutu(12.6, 15, 0.3), mal('#dfe3e6', { roughness: 0.5 }), o, U + 13, z + 0.16); t.e(gKutu(10, 8.6, 4.4, 0.2, 1), M.cip(), o, U + 8.6, z + 2.6); t.e(gCek((() => { const s = sekil([[-5, 0], [5, 0], [5, 6], [-5, 6]]); s.holes.push(yuvDelik(0, 3.2, 1.8)); return s; })(), 1.25), S, o, U + 12.8, z + 0.4);
+    t.e(gTorna([[3.6, 0], [3.6, 0.6], [2.2, 0.8], [2.2, 1.8], [0, 1.8]], 'z', 24, { kes: 40 }), mal('#ecebe4', { roughness: 0.6 }), o, U + 16, z + 1.6); const q = new Topla(); basYildiz(q, 2.4, 1.5, 0, 0, 0, 0.5); for (const [m, l] of q.k) for (const g of l) { g.rotateX(PI / 2); t.e(g, m, o, U + 16, z + 3.3); } for (let i = -2; i <= 2; i++) t.e(gKutu(0.7, 4.4, 0.5), S, o + i * 1.7, U + 2.2, z + 2.6 + (i % 2 ? 1.2 : 0));
+  }
+  // halka bobin: dik durur, ekseni sağa çapraz
+  const bob = new THREE.Group(), e = 0.5; { const q = new Topla(); q.e(gTorna([[4.6, -3.1], [8.2, -3.1], [8.2, 3.1], [4.6, 3.1], [4.6, -3.1]], 'x', 36), M.siyah()); q.bitir(bob, 'xl4016'); const o = new THREE.CatmullRomCurve3([V(-3.7, 8.4, 0), V(-3.3, 8.8, 0), V(3.3, 8.8, 0), V(3.7, 8.4, 0), V(3.7, 4.4, 0), V(3.3, 4, 0), V(-3.3, 4, 0), V(-3.7, 4.4, 0)], true, 'catmullrom', 0.2), g = new THREE.TubeGeometry(o, 26, 0.5, 6, true); bob.add(dizi(g, mal('#c47a4a', { metalness: 0.75, roughness: 0.34 }), [...Array(17)].map((_, i) => [0, 0, 0, (i - 8) * 0.31, 0, 0]), 'xl4016')); bob.position.set(-0.6, U + 9.2, 8); bob.rotation.y = -e; grup.add(bob); }
+  const kf = bir('xlKond', () => new THREE.MeshPhysicalMaterial({ roughness: 0.32, clearcoat: 0.6, map: doku(31.4, 16, (c) => { c.fillStyle = '#121317'; c.fillRect(0, 0, 31.4, 16); c.fillStyle = '#c4c8cc'; c.fillRect(13, 0, 3.4, 16); for (const x of [5, 24]) { yaz(c, '470µF 50V', x, 8, 2.6, { renk: '#dfe3e6', don: PI / 2 }); yaz(c, '105°C', x + 3, 8, 2, { renk: '#c6cbd0', don: PI / 2 }); } }, 24) }));
+  for (const [x, z, d] of [[-13.1, 3.9, 0.4], [13.1, 3.9, 2.6]]) { t.e(gTorna([[4.7, 0], [5, 0.5], [5, 1], [4.75, 1.4], [5, 1.8]], 'y', 32, { kes: 70 }), M.siyah(), x, U, z); t.e(gSil(5, 5, 15, 'y', 32, true), kf, x, U + 9.2, z, 0, d); t.e(gTorna([[5, 16.6], [4.9, 17.4], [4.3, 17.9], [4, 17.6]], 'y', 32, { kes: 70 }), M.siyah(), x, U, z); t.e(gSil(4.05, 4.05, 0.1, 'y', 28), mal('#c9ccd0', { metalness: 1, roughness: 0.36 }), x, U + 17.6, z); for (const w of [0, PI / 2]) t.e(gKutu(6, 0.06, 0.3), mal('#777c81', { metalness: 1, roughness: 0.5 }), x, U + 17.67, z, 0, w + d); }
+  // mavi vidalı klemensler, ağız dışarı bakar
+  const mv = fiz('#2f7fd0', { roughness: 0.36, clearcoat: 0.25 }); for (const s of [-1, 1]) { const p = [[-4, 0], [4, 0], [4, 6.6], [2.6, 10], [-2.8, 10], [-2.8, 8.6], [-4, 7.4]].map(([x, y]) => [x * s, y]); t.e(gCek(sekil(s > 0 ? p : p.reverse()), 10.16, 0.2, 1), mv, s * 25.6, U, 3.2 - 5.08); for (const q of [-1, 1]) { const z = 3.2 + q * 2.54; t.e(gKutu(0.3, 4, 3.6), M.ic(), s * 29.55, U + 3.4, z); t.e(gKutu(0.3, 1, 3), S, s * 29.6, U + 1.9, z); t.e(gSil(1.9, 1.9, 0.1), mal('#1a4d85'), s * 25.4, U + 10, z); basYildiz(t, 1.7, 0.6, s * 25.4, U + 9.7, z, 0.4 + q); } }
+  t.e(gKutu(9.5, 9.8, 4.8, 0.3, 1), fiz('#2a6cc0', { roughness: 0.4 }), 11.7, U + 5.1, 13.7); t.e(gSil(1.2, 1.2, 1.4, 'y', 16), mal('#d2a243', { metalness: 1, roughness: 0.35 }), 8.4, U + 10.6, 13.7); t.e(gKutu(2.2, 0.2, 0.4), M.ic(), 8.4, U + 11.3, 13.7);
+  t.e(gKutu(4.2, 2.2, 2.6, 0.2, 1), M.cip(), -19.6, U + 1.3, 11.6); for (const s of [-1, 1]) t.e(gKutu(1.2, 0.3, 1.5), S, -19.6 + s * 2.5, U + 0.2, 11.6); for (const [x, z] of [[-11.8, 13], [-21, 7.6], [18.6, 11.6], [18.6, 15.4], [-8, 17.6]]) smd(t, x, U, z, 0, 1.25, 2, 0.6, x > 0 ? M.siyah() : mal('#c9a77a', { roughness: 0.5 }));
+  t.bitir(grup, 'xl4016'); return { grup, uclar: {}, oynar: {} };
+}

@@ -1,0 +1,10 @@
+sag-surucu 1280x720: tutma bakılan 89, iğne bakılan 59, nesnesi grup değil 37, GÖRÜNMÜYOR 0, istisna 2, durduğu adım no 57
+  (istisna) katla 3 onkuyruk TUT %0
+  (istisna) soy-besleme 1 alet:soyucu TUT %0
+sayfa hatası []
+SONA VARDI sag-surucu 1280x720
+sag-surucu 1870x861: tutma bakılan 89, iğne bakılan 59, nesnesi grup değil 37, GÖRÜNMÜYOR 0, istisna 2, durduğu adım no 57
+  (istisna) katla 3 onkuyruk TUT %0
+  (istisna) soy-besleme 1 alet:soyucu TUT %0
+sayfa hatası []
+SONA VARDI sag-surucu 1870x861

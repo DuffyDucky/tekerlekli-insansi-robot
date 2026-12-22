@@ -1,0 +1,3 @@
+module.exports=async({ev,bekle,boyut,sayfa})=>{await boyut(1280,720);await sayfa('sag-surucu','localStorage.clear()');await bekle(700);
+console.log(await ev(`(()=>{const D=__sinama.dunya,f=v=>v.toArray().map(x=>+x.toFixed(1)),o={};for(const u of ['B+','B-','M+','M-']){const q=D.btsUc(u);o[u]=[f(q.konum),f(q.yon)]}
+const l=[];D.sahne.scene?0:0;let sc=D.g.arti.grup;while(sc.parent)sc=sc.parent;for(const c of sc.children)l.push([c.name,c.type,c.children.length,c.children.slice(0,3).map(x=>x.name+':'+x.type+':'+(x.geometry?.attributes.position.count||0))]);return JSON.stringify([o,Object.keys(D.sahne),Object.keys(D.sahne.katman||{}),l])})()`))}

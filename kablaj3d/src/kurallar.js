@@ -1,5 +1,5 @@
 // Elektrik kuralları: hangi tel hangi uca girer, yanlışsa ne olur. Saf mantık (three yok, DOM yok); doğru hedef listesi kayıttan (veri) gelir.
-const gorevler = {      // ESP32 pinlerinin bu robottaki işi (kısa; yanlış pin cevabında kullanılır)
+export const gorevler = {      // ESP32 pinlerinin bu robottaki işi (kısa; yanlış pin cevabında kullanılır)
   VP: 'akü ölçümünün', VN: 'mesafe sensörünün', D34: 'mesafe sensörünün', D35: 'mesafe sensörünün', D32: 'sol sürücünün akım ölçümünün', D33: 'sağ sürücünün akım ölçümünün',
   D25: 'sol sürücü komutunun', D26: 'sol sürücü komutunun', D27: 'sağ sürücü komutunun', D14: 'sağ sürücü komutunun', D13: 'sürücü açma komutunun',
   D23: 'acil durdurma bilgisinin', D22: 'servo kartı hattının', D21: 'servo kartı hattının', D19: 'ikinci rölenin', D18: 'sol arka enkoderin', D5: 'güç durumu bilgisinin', TX2: 'sol arka enkoderin', D4: 'birinci rölenin',

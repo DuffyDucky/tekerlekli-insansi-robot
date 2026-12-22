@@ -220,3 +220,43 @@ Kısa kapanış turu; yeni özellik yok.
 - Gölge yalnız nesneler değişince hesaplanır. Üst sınır ≈72 kare/sn. Küçük robottaki atan halka CSS.
 - **İşlemciyle çizen tarayıcı** (SwiftShader, Basic Render): yarı çözünürlük, gölge ve kenar yumuşatma yok, açılışta ne yapılacağını söyleyen kutu çıkar.
 - **Tutucu:** dişler inceldi, gövde tel için katı; yuvadaki tel gergin durur, fazlası motor tarafında sarkar. Son tel de soru ekranından önce yerine oturur; SÜRÜCÜ/ESP32 etiketleri soru sırasında da görünür.
+
+## 12. İkinci ders: sağ sürücüyü tamamla (22.12.2026 14:45, Echo)
+
+Ahmet ilk dersi onayladı (22.12.2026: "Tamam, devam"). Sayfa artık **derslerden** oluşur; ilk ders "Arka sağ motor", ikincisi "Sağ sürücü".
+Kablolar: **M03** (ön sağ motor), **G13** (12 V besleme), **B02** (altı sinyal damarı). Hepsi BTS7960 sağ'a gelir.
+Yeni el becerileri: iki teli aynı vidaya sıkmak, halka pabuç basmak, saplamaya somunla bağlamak, Y ek, kart başlığına fiş takmak.
+
+**Dersin yapısı.** Dersler `src/dersler/<kimlik>.js`; ortak motor, tel, etkileşim ve arayüz tektir. Açılışta sade ders seçimi: ad, bir cümle, süre
+değil adım sayısı, kaldığı yer. Kayıt ders başınadır; eski birinci ders kaydı kaybolmaz. Birinci dersin davranışı DEĞİŞMEZ
+(mantik, bozma ve tam geçiş aynen geçer). Sonraki bölgeler (sol sürücü, güç paneli, sinyal katı, kollar, kafa) aynı yapıya eklenir; dersler arası
+"sonra ne var" listesi hazır olmayanı "sırada" diye gösterir, tıklanmaz.
+
+**Akış** (dersin başlangıç durumu: birinci ders bitmiş, akü ayrık)
+1. *Güvenlik, kısa:* ana anahtar, şarj, USB, akü fişi ayrık mı? Kullanıcı akü fişinin ayrık olduğunu gösterir (bir ya da iki el hareketi). Ders 1'in
+   uzun anlatımı yinelenmez.
+2. *Ön sağ motor (M03):* yalnız kırmızı ve BEYAZ kullanılır. Ön motorun enkoderi bu robotta bağlanmaz: sarı, yeşil, mavi, siyah KESİLMEZ, her ucu ayrı
+   makaronla yalıtılır, katlanır, bağlanır. İlki elle, kalan üçü hızlandırılır. Uzatma ders 1'deki yöntemle, hızlandırılmış; boy "tahmin, robotta ölç"
+   (motorun 150 mm kablosu plaka deliğinden dolaşınca yetmez; kayıttaki 200 mm tahmini bu yolu saymıyor).
+3. *Aynı vidaya iki tel:* M+ vidası gevşer, arka motorun kırmızısı çıkar, iki kırmızı birlikte bükülür, birlikte girer, sıkılır, HER tel ayrı ayrı
+   çekilerek denenir. M− için aynı (beyazlar). Lehimleme / kalaylama yok ("Neden?": kalay ezilir, vida gevşer).
+4. *12 V besleme (G13):* 12 AWG kırmızı B+, siyah B−. "Kendi parçanda bak": klemens 12 AWG alıyor mu? Almazsa çatal pabuç. B+ / B− ters girerse sürücü yanar.
+   Öbür uçlar: sarı halka pabuç (RV5.5-5) pensenin SARI yuvasında basılır, çekilerek denenir. Kırmızı → anahtarlı bara 2. saplama (A2), siyah → yıldız
+   barası 2. saplama (Y2). Kalın pabuç altta, üstüne düz pul, yaylı pul, somun. Köprüler takılı gelir. Sonradan G16 da buraya gelecek: bir cümle.
+   Numara robota ÖNDEN bakınca soldan sağa sayılır; arkadan çalışan için sıra ters görünür, ekranda bunu göster.
+5. *Sinyal (B02):* IN1 = RPWM → GPIO27, IN2 = LPWM → GPIO14, VCC → arayüz kartı çevre 5 V, GND → arayüz kartı GND. R_EN + L_EN bir Y ek ile arayüz EN düğümüne,
+   R_IS + L_IS bir Y ek ile IS bölücüsüne. Kart yazısına göre takılır, sıraya göre değil. **IS teli takılmadan önce IS direnci ölçülür** (kayıt: değer
+   proje sorumlusuna bildirilmeden takma): ölçme bir adımdır, sonuç not edilir, tel etiketlenip boşta bırakılır; takılı gösterilmez.
+6. *Ölç:* ilke § 9 ("sessizlik geçer not değildir"). En az: A2 ↔ B+ öter, Y2 ↔ B− öter, B+ ↔ B− sürekli ötmez (kondansatör ilk anda kısa ötebilir),
+   M+ ↔ B+ ötmez, iki motorun kırmızısı ↔ M+ öter, B+ ↔ her sinyal pini ötmez, VCC ↔ GND ötmez, sinyal telleri uçtan uca. Yalıtılan dört uç metale değmiyor.
+7. *Son:* kısa gezi ve kalıcı "Elektrik vermeden önce" listesi; bu ders bitince robot HÂLÂ enerjiye hazır değildir (köşe: röle, sigorta, arayüz kartı yapılmadı).
+
+**Düzeltme turu 1 (22.12 akşam; ayrıntı `sinama/ders2-duzeltme-1.md`):** 4. maddedeki çatal pabuç önerisi kalktı, "dur ve sor" geldi. Ölçüme M+ ↔ M−, M+ / M− ↔ B−, şase ↔ A2 / M+ / M− eklendi;
+B+ kırmızı uçta kalır, siyah gezer. IS örneği 10 kΩ (20k kademesi). Kat son kez kapanmadan B+ ve B− yeniden çekilir. B− ↔ şase kararı açık.
+
+**Yerler** CAD'den okunur (`parts.json`): ön sağ motor, iki bara tutucusu ve saplamaları (anahtarlı z −115, yıldız z −55), arayüz kartı, XL4016'lar. G13'ün
+CAD'de tasarlanmış yolu yok; seçilen yol "öneri"dir, gerçek kesik / deliklerden geçer, plakanın içinden geçmez, tekerleğe ve keskin kenara değmez.
+Arayüz kartı elde yapılacak: yerleşimi `yuzler.json`'daki öneridir ve öyle söylenir. `uret.mjs` M03, G13, B02 kayıtlarını birinci dersteki gibi çapraz denetler.
+
+**Yeni modeller:** bara tutucusu + saplama + köprü, halka pabuç (sarı, basılmamış / basılmış), pabuç pensesi, somun + düz pul + yaylı pul, 8 mm anahtar,
+arayüz kartı, 12 AWG silikon tel ucu, Y ek; gerekirse XL4016 (soluk komşu).
