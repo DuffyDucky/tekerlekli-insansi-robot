@@ -1,0 +1,222 @@
+# Lale kablaj simülasyonu (3B): tasarım
+
+Tarih: 22.12.2026. Durum: ilk örnek (arka sağ motor hattı) kuruluyor.
+
+## 1. Amaç
+
+Daha önce hiç kablo bağlamamış biri, bu simülasyonda işi bir kez yaptıktan sonra gerçek robotta aynı işi yapabilsin.
+
+Eski rehber (`kablaj/`) neden bırakıldı (Ahmet, 22.12.2026): "ileri seviye simülasyon gibi hissettirmiyor", "adım adım
+kablolama deneyimini vermiyor", "insanın kafası karışıyor", "gerçek modeller kullanılmıyor neyin ne olduğu falan karışıyor".
+
+Ahmet'in onayladığı kararlar (22.12.2026, "herşey önerdiğin gibi olsun"):
+1. Hedef: robotu kablolayan kişi, tezgâhın yanındaki bilgisayarda. Fare + klavye. Telefon hedef değil.
+2. Önce adım adım yönlendirmeli kip. Serbest kip sonra.
+3. Modeller şimdilik internetteki satıcı fotoğrafı ve ölçü çizimlerinden. Parçalar gelince Ahmet fotoğraf çekecek; hem model
+   hem donanım onayı ona göre güncellenecek.
+4. Uzun, kesintisiz çalışma blokları; her blok sonunda açılıp denenebilen bir şey.
+
+## 2. Deneyim ilkeleri (bir özellik bunlarla çelişirse özellik gider)
+
+1. **Yaptırır, okutmaz.** Her adımda kullanıcının eliyle yaptığı bir hareket vardır. "İleri" düğmesiyle geçilen iş adımı yok.
+2. **Ekranda tek iş.** Bir anda bir talimat: en çok iki kısa cümle. Ayrıntı isteyene "Neden?" düğmesinde.
+3. **Neyin ne olduğu her an belli.** Fare bir parçanın üstüne gelince adı ve tek cümlelik görevi çıkar. O adımın parçaları
+   canlı, gerisi soluk.
+4. **Gerçek görünüm.** Parça, satın alınan ürüne benzer: renk, kart yazısı, klemens, pin, konnektör. Düz kutu yok.
+5. **Fizik hissi.** Tel sarkar ve bükülür, fiş oturunca klik, vida dönerek sıkılır, telin kılıfı soyulunca bakır görünür.
+6. **Yanlışa izin var, sonucu anlatılır.** Yanlış uca götürülen tel oturmaz; ne olacağını tek cümleyle söyler ("Siyah tel
+   motorun eksisi değil, enkoderin toprağı. Buraya takılırsa enkoder yanabilir."). Ceza ve puan yok.
+7. **Kamera kafa karıştırmaz.** Adım başında kamera işe yumuşakça gider; kullanıcı döndürebilir; tek tuşla işe döner.
+   Her adımda küçük bir "robotun neresindeyiz" görünümü vardır.
+8. **Emin olunmayan şey gizlenmez.** Kayıtta "teyit edilecek" olan bilgi, gerçek parçada bakılacak bir kontrol olarak sorulur.
+
+## 3. Doğruluk kuralları
+
+- Elektrik bağlantısının tek kaynağı `planlama/adim3/kablolar.json`. Elle kopyalanmaz; üretimde okunur, uyuşmazsa üretim durur.
+- `kablaj/kaynak/yuzler.json` ve `kart-ek.json` pin yüzü için yardımcı kaynaktır; kayıtla çelişirse kayıt kazanır.
+- Kayıtta olmayan yapılış bilgisi (soyma boyu, sıkma, sıra) "öneri" olarak işaretlenir ve kaynağı yazılır.
+- `kablaj3d/` dışındaki hiçbir dosya değişmez.
+- Fotoğraflar yalnız bakılır; dosya olarak depoya konmaz, sayfaya gömülmez.
+
+## 4. İlk örnek: arka sağ motor hattı
+
+Kablolar: **M04** (motor uçları → BTS7960 sağ, M+ / M−) ve **N02** (enkoder → ESP32: A GPIO16, B GPIO15, 3V3, GND).
+Motorun tek 6 telli kablosu ikiye ayrılır: kırmızı ve BEYAZ sürücüye, öbür dördü ESP32'ye.
+Tuzak: **siyah tel motorun eksisi değil, enkoderin toprağıdır.**
+
+Akış:
+1. **Güvenlik:** akünün XT60 fişi ayrık mı? Kullanıcı fişi kendisi ayırır.
+2. **Tanış:** motor, sürücü, ESP32 tezgâhta. Her birini eline alıp çevirir.
+3. **Motor fişi:** 6 yollu fişi motorun arkasındaki enkoder kartına takar (yön kılavuzu görünür).
+4. **Geçir:** kabloyu tabandaki yolundan götürür (yol tutamakları).
+5. **Ayır:** altı teli iki gruba ayırır.
+6. **Uzat (altı tel):** motorun kablosu yalnız 150 mm, hiçbir hedefe yetişmez. Makaronu geçir, soy, lehimle, daralt.
+   İlk tel ayrıntılı yaptırılır, öbür beşi hızlandırılır.
+7. **Tak (kırmızı, beyaz → sürücü):** 6-7 mm soy, klemens vidasını gevşet, kart kenarına bakan ağızdan sok, sık, çekerek
+   dene. **Tak (enkoder dörtlüsü → ESP32):** jumper'ın dişi ucu dört pine.
+8. **Ölç:** `referans/yapilis.md` § 4. İki öğretici sürpriz: sarı (A) hattında bip ÇALMAZ, ≈1 kΩ okunur (doğrusu bu);
+   kırmızı-beyaz arasında bip ÇALAR, ≈5 Ω (kısa devre değil, motor sargısı).
+9. **Son:** ne yaptığını kendi kablolarının üstünde gösteren kısa tur.
+
+Dürüstlük notu (ekranda görünür): gerçek robotta ön sağ motorun telleri (M03) aynı M+ / M− vidalarına girer; iki motorun
+teli aynı anda sıkılır. Bu örnek yalnız arka sağ motoru gösterir.
+
+## 5. Teknik yapı
+
+- Three.js + küçük modüller, tek `index.html` olarak paketlenir: çift tıkla açılır, internet istemez.
+- Kaynak `kablaj3d/src/`, üretim `kablaj3d/uret.mjs`. `node_modules` OneDrive'a konmaz:
+  `<ev>\Documents\Araclar\lale-kablaj3d-npm\`. İzinli paketler yalnız `three` ve `esbuild`.
+- Birim mm, eksenler CAD ile aynı. Robot bağlamı (taban) gerçek CAD ağından alınır:
+  `<ev>\Documents\Lale-film\kaynak\model\` (`v.bin` float32 konum, `n.bin` int16 normal, `i.bin` uint32,
+  `parts.json` dizini). Yalnız gereken parçalar, sıkıştırılmış.
+- Elektronik parçalar kodla modellenir (`src/modeller/<kimlik>.js`); kart yazısı canvas dokusu.
+
+Parça arayüzü (motor ile modeller bu sözleşmeyle ayrı yazılır):
+
+```js
+// src/modeller/<kimlik>.js
+export const bilgi = { kimlik, ad, gorev, guven: 'satıcı' | 'yaygın düzen' | 'tahmin', kaynaklar: [url] };
+export function yap(THREE, yardim) {
+  return {
+    grup,                       // THREE.Group, mm, merkezi gövde merkezi, montaj yüzü -Y
+    uclar: { 'M+': { konum: Vector3, yon: Vector3 /* telin girdiği yön */, tur: 'vidali' | 'pin' | 'soket' } },
+    oynar: { 'vida:M+': Object3D },   // dönen / hareket eden alt parçalar
+  };
+}
+```
+
+- Tel: Verlet zinciri ya da eğri + sarkma; önemli olan görüntünün inandırıcı ve kararlı olması. 60 kare / sn hedefi (RTX 4060).
+- Durum makinesi: adım = { hedef, izin verilen hareketler, yanlış hareket cevapları, bitti koşulu, kamera }. Adımlar veri
+  dosyasında, motor kodunda değil; öbür bölgeler aynı motorla kurulacak.
+- `window.__sinama`: adıma atla, hareketi yap, durumu oku (otomatik sınama için).
+
+## 6. Bitti ölçütü (ilk örnek)
+
+- Baştan sona gerçek fare hareketiyle tamamlanabiliyor; takılma ve konsol hatası yok.
+- Bağlantılar kablolar.json ile aynı (otomatik sınama).
+- Her yanlış bağlantı reddediliyor ve sebebi söyleniyor (otomatik sınama, bütün tel × uç çiftleri).
+- Modeller satıcı fotoğrafıyla yan yana konunca tanınıyor (bağımsız göz).
+- Projeyi bilmeyen bir göz, yalnız ekrana bakarak her adımda ne yapacağını söyleyebiliyor.
+- Son söz Ahmet'in: his onaylanmadan öbür bölgelere geçilmez.
+
+## 7. Araştırmadan gelen kararlar (22.12.2026 00:30, Echo)
+
+- Görünüm ve yapılışın kaynağı `referans/parcalar.md` ve `referans/yapilis.md`.
+- **Kırmızı-beyaz uzatması: 20 AWG, geçici.** Kayıttaki O-16 "uzatma gerekirse 12 AWG, 18 AWG'den inceyse orkestratöre"
+  diyor. İki 12 AWG aynı göze sığmaz (KF128 sınıfı en çok 2,5 mm²). Simülasyon 20 AWG gösterir, "motor gelince
+  kesinleşecek" diye işaretler. `kablolar.json` değişmedi; kayıt değişikliği ayrıca yapılacak.
+- **BTS7960 klemens sırası** (parçalı yüz bize, klemens üst kenarda): [kondansatör] B− · B+ · M+ · M−.
+  `yuzler.json`'daki B+ B− M+ M− sırası kullanılmaz. Ekranda "kendi kartının yazısına bak" kontrolü sorulur.
+- Bağlantı fişteki sıraya göre değil **renge göre** anlatılır.
+- Taşıyıcı kartta tellerin takılacağı pin sırası kayıtta yok; simülasyondaki yerleşim "öneri" olarak işaretlenir.
+- ESP32 30 pin varsayıldı; "kart gelince pin say" kontrolü.
+
+## 8. Düzeltme turu 1 kararları (22.12.2026, Echo; dayanak `sinama/teknik-1.md`, `sinama/acemi-1.md`)
+
+**Güvenlik aşaması** ("gerilim kalmaz" cümlesi kalkar), her biri el hareketi:
+1. Ana anahtarı kapat. 2. Şarj fişini çek. 3. ESP32'nin USB kablosunu çek. 4. XT60'ı gövdesinden tutup ayır.
+Sonra kısa bekleme (1 dakika: öneri; simülasyonda birkaç saniyelik gösterim). Kapanış sözü: "Şarj ve USB takılıyken fişi ayırmak yetmez."
+Ana anahtar ve şarj girişi sahnede yoksa CAD konumunda sade ama tanınır model eklenir; yeri kayıtta olmayan öyle işaretlenir.
+
+**Ölçüm aşaması** baştan kurulur. Koşul baştan söylenir ve gösterilir: akü ayrık, ön sağ motorun fişi çıkarılmış.
+1. ESP32'yi yuvasından çıkar (el hareketi).
+2. Kadran ses: iki probu birbirine değdir, öter (alet sağlam mı).
+3. Ses: mavi (3V3) ↔ siyah (GND): sürekli ötmemeli.
+4. Ses: M+ ↔ dört enkoder teli: ötmemeli. 12 V'un ESP32'ye geçmesini yakalayan ölçüm budur; bunu tek cümleyle söyle.
+5. Kadran Ω 200: M+ ↔ fişteki kırmızının metali ≈0,3; ardından M+ ↔ M− ≈5 Ω (sargı, kısa devre değil).
+6. Kadran Ω 2000: sarı, ESP32 yuvasının RX2 deliği (direncin ÖBÜR ucu) ↔ fişteki sarının metali ≈1 kΩ.
+7. ESP32'yi geri tak (yön: USB tarafı).
+Prob "tele" değil "fişin arkasındaki deliğin içindeki metale" değer. Ses kademesinde ekran sayısına anlam yüklenmez.
+Yanlış cevaplar fiziğe uyar: beyaz da öter, çünkü arada motor sargısı var. İki motor takılıyken ≈2,6 Ω okunacağı "Neden?"de.
+Kalan üç hattın (beyaz, mavi/siyah, yeşil) aynı yolla ölçüleceği bitiş listesinde kontrol satırı olur.
+
+**Uzatma:** lehim teli ayrı nesne (sol el / ikinci hareket); soğumayı bekle; eki çekerek dene; makaron ekten uzakta bekler.
+Kesim boyu yazılır: kırmızı-beyaz ≈35 cm, öbür dördü ≈50 cm; "tahmin, robotta ölç, kısa kesme". Tezgâhta uzatma kangal / uzun görünür.
+**Geçirme:** yumak yok. Teller baştan düzgün demet; kamera "nereden nereye" anlaşılır. Plaka altında iki bağ noktası (kablo bağı) ve
+"tekerleği elle çevir, tele değmesin" kontrolü.
+**"Sağ" tanımı:** ilk adımda ve küçük görünümün altında: "Arka sağ motor: robota önden bakınca sağda, arkada."
+**Teyit:** parça üstünde bakılacak şey adımın içinde kısa kontrol olarak sorulur (en az: klemens yazısı kart takılmadan ALT yüzden,
+motor teli renkleri, ESP32 pin sayısı). Tek düğme "Benimki de böyle" / "Farklı": farklıysa ne yapılacağı. Küçük "kayıtta yok" notları
+ekrandan kalkar, "Neden?" ve bitiş listesinde toplanır; dille güven kırmadan ("kart gelince bak").
+Sarı = A, yeşil = B: "sayım ters çıkarsa yazılımda çevrilir".
+
+**His ve yönlendirme**
+- Sessiz ıska yok: boşa bırakınca, yanlış nesneyi tutunca, halka atlanınca kısa ve yardımcı cevap.
+- Aynı anda tek asıl hedef parlar. Serbest sırada bile sıradaki önerilen tek halka; öbürleri tutulabilir ama halkasız.
+- Kabul noktası, göz neyi uç sanıyorsa orası (pinin ucu, vidanın başı). Etiket değme noktasının hemen yanında. Yakalama payı cömert.
+- Halka her zaman tutulacak nesnenin üstünde ve panellerin dışında; 1024 genişlikte de.
+- "Tanış": yuva açıkça görünüyorsa sayılır, tam kameraya dönmesi beklenmez.
+- Terimler (klemens, makaron, enkoder, GND, RX2, 3V3) ilk geçtiğinde altı noktalı; üstüne gelince bir cümle.
+- Son gezi: ışık hiç kaybolmaz, geri kaçmaz; kısa olsun (≤20 sn), klavyeyle de.
+- Açılışta kayıt varsa sayfa içi seçim: "Kaldığın yerden" / "Baştan başla". Geri al ve "Baştan yap" bütün durumu geri alır (fişin yönü,
+  probların yeri dahil).
+- Klavye yardımı görünür. Odak kaybında elde nesne kalmaz.
+
+## 9. Düzeltme turu 2 kararları (22.12.2026, Echo; dayanak `sinama/teknik-2.md`)
+
+**İlke: "ses yok" tek başına geçer not değildir.** Ötmemesi gereken her ölçümden önce, aynı problarla ötmesi gereken bir yere değilir.
+Altı telin altısı da simülasyonda uçtan uca ölçülür; "kalanını sen ölç" satırı kalkar.
+
+**Ölçüm aşamasının yeni sırası**
+1. `on-fis`: ön sağ motorun fişini çıkar (aynı).
+2. YENİ `isaretle`: ESP32 daha yuvadayken kalemle taşıyıcı karta 3V3, GND, D15, RX2 hizasını ve USB tarafını işaretle (el hareketi).
+   Kart çıkınca bu el yazısı işaretler sahnede KALIR; sonraki adımların etiketi bu işaretlerdir. "Neden?": kart çıkınca yazı kalmaz;
+   30 pinli kartta USB tarafından sayınca 1. delik 3V3, 2. GND, 3. D15, 6. RX2.
+3. `esp-cikar` (aynı; "Neden?" küçük 5'e göre).
+4. `kadran`: ses, problar birbirine (küçük 7: siyah COM, kırmızı VΩ; otomatik kademeli aletin farkı).
+5. YENİ `olc-uctan-uca`, ses: yuvadaki 3V3 ↔ fişteki mavi, GND ↔ siyah, D15 ↔ yeşil. Üçü de ÖTMELİ. Mavi-siyah ters takılması burada yakalanır.
+6. `olc-kisa`, ses: 3V3 ↔ GND ötmemeli.
+7. `olc-12v`, ses: üst katın kaldırıldığı BURADA söylenir ve görünür. Siyah uç M+ vidasında (gerçekte timsah ağızlı kablo ya da ikinci kişi tutar).
+   Önce fişteki KIRMIZI, ötmeli; sonra dört ince tel, ötmemeli.
+8. `olc-kirmizi` (Ω 200), `olc-sargi`, `olc-rx2` + `olc-sari` (Ω 2000), `esp-tak` (işaretlenen USB tarafına göre).
+Her "farklı" metninde: "Onardıysan bütün ölçümleri baştan yap." İğne deliğe sığmazsa ince iğne ("Neden?").
+
+**Bitiş kartı:** en üstte sıralı ve kalıcı "Elektrik vermeden önce" bölümü, kaydırmadan görünür:
+robotun KALAN kabloları da bitti ve ölçüldü (bu alıştırma tek motorun hattı) → ölçü aleti ayrıldı → ön sağ motorun fişi takıldı →
+ESP32 doğru yönde → üst kat vidalandı → robot takozda, tekerlekler boşta → ana anahtar OFF iken akü fişi → en son ana anahtar.
+Koku, ısınma, duman: anahtarı hemen kapat. Teyit cevapları ve "parça gelince bak" satırları bunun altında.
+
+**Küçük bulgular:** 1-13'ün hepsi raporda önerildiği gibi. 14 yalnız "Neden?"de ya da bitiş listesinde bir satır.
+
+**Sınama:** denetçinin kaçan 11 bozması `bozma.mjs`ye eklenir ve hepsi yakalanır: talimattaki pin / vida adı = hedef; klemens ve ESP32 pinlerinin
+modeldeki KONUM sırası; `olc-12v` dört ince teli de kapsar; son durumda vidalar sıkılı, ESP32 takılı; güç kesme sonrası bekleme;
+geri takma satırı; yön sözleri (sağa / sola, USB tarafı). Arıza taramasına eklenir: mavi-siyah ters, mavi VIN'de, kopuk mavi / siyah / yeşil,
+kopuk kırmızı + kırmızı-sarı teması; hepsi ölçümle yakalanır.
+
+**Acemi denemesinden (`sinama/acemi-2.md`) kararlar.** Üç önemli bulgu ve "en sahte 5 an" bu turun his kısmıdır; Ahmet'in asıl şikâyeti buydu.
+- Bakır uç da tutulur; yakalama alanı telin ucuna kadar. Hiçbir basış sessiz kalmaz.
+- Taşınan nesne hiçbir zaman yüzeye batmaz: imleç ışınının değdiği yüzey + nesne payı; gölgesi yüzeye düşer (bütün nesne ve iğneler için ortak kural).
+- Tanış 1/3: bulma koşulu dört ağzın kameraya bakması; soru gelince kart ağızlar öne dönük durur, dört etiket yanar, sorunun yanında
+  alt yüzün küçük etiketli çizimi. Çizim bizim, "örnek" diye yazılı; satıcı fotoğrafı konmaz.
+- Hedef halkası adım başında soluk görünür, nesne tutulunca parlar. Metinler o anda ekranda olmayan bir şeyi anmaz.
+- Siyah ölçü kablosu: kadraj kenarından çıkar ve sabittir; ucun nerede durduğunu gösteren küçük köşe görünümü (M+ vidasında / yuvada).
+  Tel benzetimi yaklaşık 1 sn'de söner, kıvranma yok.
+- Çekme denemesi: ek gerilir, düz durur, makaron tele kilitli, 1-2 mm esner.
+- Kablo bağı: yerine oturunca kuyruğu çekilerek sıkılır (yeni küçük hareket, diş sesi), sonra fazlası kesilmiş görünür.
+- Üst kattaki öbür kartlar: tanınır konektör ve parçalar; yetişmezse hepsi aynı soluk gri + adı. İkisi arası oyuncak görünüm kalmaz.
+- Küçükler: tabloda önerildiği gibi. Ön motorun fişini geri takmak el hareketi olur (Ölç'ün sonu). Bitiş kartı §9'daki güvenlik bölümü +
+  "parça gelince bak" + "yaptıkların"; tek duvar yok. "Motor birden robotta / üst kat birden yerinde": 1-2 sn'lik oturma hareketi.
+- Bu tur yeni özellik eklemez; yukarıdakiler dışında kapsam büyümez.
+
+## 10. Düzeltme turu 3 kararları (22.12.2026, Echo; dayanak `sinama/teknik-3.md`, `sinama/acemi-3.md`)
+
+Kısa kapanış turu; yeni özellik yok.
+1. `olc-12v`: siyah M+ → kırmızı ÖTMELİ → dört ince tel ötmemeli → **yeniden kırmızı, ÖTMELİ** (siyah uç kaymamış). Bilgi satırı: "ikinci bir kişi
+   siyah ucu vidaya bastırsın"; timsah ağzı önerisi kalkar. `olc-kirmizi` "farklı": önce siyah uç kaymış mı bak; kaydıysa 12 V ölçümünü yinele.
+2. YENİ kısa ölçüm, siyah uç hâlâ M+ vidasındayken: kırmızı uç B+ vidasına, sürekli ötmemeli (taşan damar motoru denetimsiz döndürür).
+   Kısa bip olabilir. `sik-kirmizi` / `sik-beyaz`: "klemensin dışında bakır görünmemeli".
+3. Havya: tutma halkası SAPTA, sap kadrajda; "yalnız sapından tut, metal kısmı yakar" ana metinde.
+4. Kabul edilen ölçümden sonra uç yerinden kalkmadan yeni hedefe göre değerlendirme yapılmaz; başarı sözü kalır (bütün ölçüm adımları).
+5. Orta ve küçükler: raporlardaki öneriyle, ucuz olanların hepsi. Özellikle: ESP32'de mavi-siyah ayrımı; D15 yazısı ve halkası doğru pinin altında;
+   "beyaz tel de sağlam" → "beyaz tel de kopuk değil"; "sağ kenar"a "önden bakınca"; kırmızı telin motor gövdesinden geçmesi; ön motorun havada durması
+   ve kameranın plakanın içinden geçmesi; bekleyen dört fiş; OFF oku; yanlış "halkayı atladın".
+6. Sınama: denetçi-3'ün kaçan 16 bozmasından en az şunlar yakalanır: ötmeli / ötmemeli tersliği, OFF → ON, COM ↔ VΩ, kalem işaretinin deliğe hizası,
+   12 V'ta ikinci kırmızı denemesi, M+–B+ ölçümü. Arıza taramasına M+–B+ köprüsü ve kayan siyah uç eklenir.
+
+## 11. Hız ve tutucu (22.12, Ahmet'in ilk denemesinden sonra)
+
+- **Kasmanın nedeni:** Ahmet'in Chrome'unda grafik hızlandırma kapalıydı, 3B'yi işlemci çiziyordu. Ölçüm (başsız Edge, 1870×861): ekran kartıyla 144 kare/sn, işlemciyle 1 kare/sn.
+- **Boşta çizim yok:** `Sahne.imza()` nesnelerin ve kameranın özetini tutar; değişmediyse 3B kare çizilmez (yarım saniyede bir güvenlik tazelemesi var). Yeni bir hareketli şey eklenirse değişen özelliği imzada olmalı.
+- Gölge yalnız nesneler değişince hesaplanır. Üst sınır ≈72 kare/sn. Küçük robottaki atan halka CSS.
+- **İşlemciyle çizen tarayıcı** (SwiftShader, Basic Render): yarı çözünürlük, gölge ve kenar yumuşatma yok, açılışta ne yapılacağını söyleyen kutu çıkar.
+- **Tutucu:** dişler inceldi, gövde tel için katı; yuvadaki tel gergin durur, fazlası motor tarafında sarkar. Son tel de soru ekranından önce yerine oturur; SÜRÜCÜ/ESP32 etiketleri soru sırasında da görünür.

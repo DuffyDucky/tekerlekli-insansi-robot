@@ -1,0 +1,50 @@
+// Adım motoru: saf durum makinesi. Üç boyutlu dünya yalnız "dene" der; izin, ret ve ilerleme burada.
+//   adım.bekle: [{ tur, nesne, hedef, sonuc }]  sıra serbestse adım.serbest = true
+//   durum(): bütün bitmiş işlerin "sonuc" yamaları katlanmış hali → dünya her an bundan sıfırdan kurulabilir (geri al, baştan yap, atla)
+import { sebep, dogruMu } from './kurallar.js';
+
+/** '@siyah' → siyah telin takılı olduğu pinin adı (iki GND'den hangisi seçildiyse) */
+const coz = (h, S) => (typeof h === 'string' && h.includes('@') ? h.replace(/@(\w+)/, (_, t) => S.uc?.[t]?.split(':')[1] ?? '?') : h);
+
+const SURUM = 4;        // adım kimlikleri ya da iş sıraları değişince artar: eski kayıt tanınmaz, alıştırma baştan başlar
+export class AdimMotoru {
+  constructor(adimlar, veri, ilk) { this.adimlar = adimlar; this.veri = veri; this.ilk = ilk; this.no = 0; this.biten = []; this.secim = {}; this.teyit = {}; this.dinle = () => {}; }
+  get adim() { return this.adimlar[this.no]; }
+  get bitti() { return this.no >= this.adimlar.length; }
+  get kalan() { const S = this.adim && this.durum(); return this.adim ? this.adim.bekle.map((b, i) => ({ ...b, hedef: coz(b.hedef, S), i })).filter((b) => !this.biten.includes(b.i)) : []; }
+  /** Şu an yapılabilir işler: sırası gelen (ya da serbestse hepsi). */
+  get acik() { const k = this.kalan; return this.adim?.serbest ? k : k.slice(0, 1); }
+  /** Bulunulan işin görünümü: iş kendi kamerasını getirdiyse o geçerli */
+  get gorunum() { const a = this.adim, g = this.acik[0]?.gorus; return a && g ? { ...a, ...g } : a; }
+  durum(no = this.no, biten = this.biten) {
+    const s = structuredClone(this.ilk);
+    const yaz = (y) => { for (const [p, d] of Object.entries(y || {})) { const l = p.split('/'); let o = s; while (l.length > 1) o = o[l.shift()] ??= {}; o[l[0]] = coz(typeof d === 'object' ? structuredClone(d) : d, s); } };
+    this.adimlar.forEach((a, i) => { if (i > no) return; yaz(a.basta); a.bekle.forEach((b, j) => { if (i < no || biten.includes(j)) { const x = this.secim[a.id + '/' + j]; yaz(x ? Object.fromEntries(Object.entries(b.sonuc).map(([p, d]) => [p, d === b.hedef ? x : d])) : b.sonuc); } }); if (i < no) yaz(a.sonuc); });
+    return s;
+  }
+  /** İşlemeden sorar: doğru mu, değilse neden? */
+  kontrol(e) { const b = this.acik.find((x) => x.tur === e.tur && x.nesne === e.nesne && (x.hedef === e.hedef || x.esdeger?.includes(e.hedef))); return b ? { dogru: true } : { dogru: false, mesaj: this.retSebebi(e) }; }
+  /** eylem: { tur, nesne, hedef } → { sonuc: 'oldu' | 'adim' | 'ret', mesaj } */
+  dene(e) {
+    const a = this.adim; if (!a) return { sonuc: 'ret', mesaj: 'Alıştırma bitti.' };
+    const b = this.acik.find((x) => x.tur === e.tur && x.nesne === e.nesne && (x.hedef === e.hedef || x.esdeger?.includes(e.hedef)));
+    if (!b) return { sonuc: 'ret', mesaj: this.retSebebi(e) };
+    this.biten.push(b.i); if (e.hedef !== b.hedef) this.secim[a.id + '/' + b.i] = e.hedef; else delete this.secim[a.id + '/' + b.i];
+    if (this.biten.length === a.bekle.length) { this.no++; this.biten = []; this.dinle(); return { sonuc: 'adim', is: b, adim: a }; }
+    this.dinle(); return { sonuc: 'oldu', is: b, adim: a };
+  }
+  retSebebi(e) {
+    const a = this.adim, [tur, k] = String(e.nesne).split(':');
+    if (e.tur === 'bagla' && /^(bts|esp):/.test(e.hedef) && this.veri.teller.some((t) => t.kimlik === k)) {
+      const s = sebep(this.veri, k, e.hedef); if (s) return s;
+      if (dogruMu(this.veri, k, e.hedef)) return 'Yer doğru, ama şimdi sırası değil. Önce ekrandaki işi bitir.';
+    }
+    return a.ret?.[`${e.nesne}>${e.hedef}`] || a.ret?.[`>${e.hedef}`] || a.ret?.[`${e.nesne}>`] || a.ret?.['*'] || 'Bu buraya uymuyor. Parlayan halkaya götür.';
+  }
+  git(no) { this.no = Math.max(0, Math.min(this.adimlar.length, no)); this.biten = []; this.dinle(); }
+  geri() { if (this.biten.length) { this.biten.pop(); this.dinle(); } else this.git(this.no - 1); }
+  bastan() { this.biten = []; this.dinle(); }
+  kaydet() { return { surum: SURUM, teyit: { ...this.teyit }, id: this.adim?.id ?? null, no: this.no, biten: [...this.biten], secim: { ...this.secim } }; }
+  yukle(k) { if (!k || k.surum !== SURUM || !Array.isArray(k.biten)) return false; const no = k.id === null ? this.adimlar.length : this.adimlar.findIndex((a) => a.id === k.id); if (no < 0) return false;
+    this.no = no; this.secim = k.secim || {}; this.teyit = k.teyit || {}; this.biten = (k.biten || []).filter((i) => this.adim && i < this.adim.bekle.length); return true; }
+}

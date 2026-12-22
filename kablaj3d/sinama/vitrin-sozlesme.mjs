@@ -1,0 +1,14 @@
+// node sinama/vitrin-sozlesme.mjs: modeller sinama/sozlesme.json'daki sözleşmeyi (kimlik, uç ve oynar adları, uç yönleri) karşılıyor mu; üçgen / çizim / boy tablosu
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath, pathToFileURL } from 'node:url';
+const KOK = path.dirname(path.dirname(fileURLToPath(import.meta.url))), NPM = process.env.LALE_NPM || '<ev>/Documents/Araclar/lale-kablaj3d-npm', esbuild = createRequire(path.join(NPM, 'package.json'))('esbuild');
+const ctx = () => new Proxy({}, { get: (h, k) => (k in h ? h[k] : k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : () => {}), set: (h, k, v) => ((h[k] = v), true) });
+globalThis.document = { createElement: () => { const c = ctx(); return { width: 1, height: 1, getContext: () => c }; } };
+const SOZLESME = JSON.parse(fs.readFileSync(path.join(KOK, 'sinama/sozlesme.json'), 'utf8')), s = (p) => JSON.stringify(path.join(KOK, p));
+const giris = `export { MODELLER } from ${s('src/modeller/dizin.js')}; export * as THREE from 'three'; export { yardim } from ${s('src/yardim.js')};`;
+const cikti = path.join(os.tmpdir(), `vitrin-sozlesme-${process.pid}.mjs`); await esbuild.build({ stdin: { contents: giris, resolveDir: KOK }, bundle: true, format: 'esm', outfile: cikti, nodePaths: [path.join(NPM, 'node_modules')], logLevel: 'error' });
+const { MODELLER, THREE, yardim } = await import(pathToFileURL(cikti)); fs.unlinkSync(cikti); let hata = 0;
+for (const [kimlik, a] of Object.entries(SOZLESME)) { const m = MODELLER[kimlik]; if (!m) { console.log('EKSİK MODEL', kimlik); hata++; continue; } const b = m.yap(THREE, yardim, {});
+  const yok = [...Object.keys(a.uclar).filter((k) => !b.uclar[k]).map((k) => 'uç ' + k), ...a.oynar.filter((k) => !b.oynar[k]).map((k) => 'oynar ' + k), ...a.islev.filter((k) => typeof b[k] !== 'function').map((k) => 'işlev ' + k)]; if (yok.length) { hata++; console.log('SÖZLEŞME', kimlik, yok.join(', ')); }
+  for (const [k, y] of Object.entries(a.uclar)) if (b.uclar[k] && b.uclar[k].yon.dot(new THREE.Vector3(...y)) < 0.9) console.log(`yön farkı ${kimlik} ${k}: ${y} → ${b.uclar[k].yon.toArray()}`); }
+let T = 0, C = 0; for (const [k, m] of Object.entries(MODELLER)) { const { grup } = m.yap(THREE, yardim, {}); let t = 0, c = 0; grup.traverse((o) => { if (!o.isMesh) return; c++; const g = o.geometry; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.count || 1); }); T += t; C += c; const b = new THREE.Box3().setFromObject(grup), f = (v) => v.toArray().map((x) => x.toFixed(1)).join(' '); if (t > 60000) hata++; console.log(`${k.padEnd(15)} ${String(Math.round(t)).padStart(6)} üçgen ${String(c).padStart(3)} çizim  boy ${f(b.getSize(new THREE.Vector3()))}  [${f(b.min)} | ${f(b.max)}]`); }
+console.log(`toplam ${Math.round(T)} üçgen, ${C} çizim; ${hata ? hata + ' HATA' : 'sözleşme tamam'}`); process.exit(hata ? 1 : 0);

@@ -1,0 +1,4 @@
+// Deneme sunucusu: yalnız bu makineden erişilir.  node sinama/sunucu.mjs [kapı]
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), TUR = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json' };
+http.createServer((q, r) => { const y = path.resolve(KOK, '.' + decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html')); if (!y.startsWith(KOK + path.sep) || !fs.existsSync(y) || !fs.statSync(y).isFile()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TUR[path.extname(y)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); fs.createReadStream(y).pipe(r); }).listen(+process.argv[2] || 8791, '127.0.0.1', () => console.log('http://127.0.0.1:' + (+process.argv[2] || 8791)));

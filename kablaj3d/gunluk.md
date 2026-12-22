@@ -1,0 +1,58 @@
+# kablaj3d günlük
+- 22.12: npm kuruldu (three 0.188.0, esbuild 0.28.2, sabit) → Documents/Araclar/lale-kablaj3d-npm. Kaynaklar okundu.
+- Tel renkleri: 1 kırmızı M+, 2 beyaz M−, 3 sarı A (RX2=GPIO16, 1k seri), 4 yeşil B (D15), 5 mavi VCC (3V3), 6 siyah GND. Uzatma: sarı→sarı, mavi→yeşil, kırmızı→mavi, siyah→siyah.
+- kurallar.js, motor.js, adimlar.js, uret.mjs (veri+CAD) yazıldı
+- KURAL (koordinatör, kullanıcı uyuyor): onay penceresi açtıracak hiçbir şey yok. İndirme, alert/confirm/prompt/beforeunload/dosya seçme/print yok (simülasyon kodunda da); yönetici izni ve güvenlik duvarı sorusu yok (sunucu yalnız 127.0.0.1); masaüstünde program açma; tarayıcıda yalnız kendi 127.0.0.1 sayfası. Takılan yolu bırak, buraya yaz.
+- Takılan yol: Git Bash içinde `python` / `python3` çağrısı iki kez süresiz bekledi. Python kullanma, node kullan.
+- yardim.js (sözleşme başında), bts7960.js, jgb37.js yazıldı; kurallar/motor düzeltmeleri işlendi
+- parcalar/ geçici modellerin hepsi yazıldı. Sırada: tel.js, sahne.js, dunya.js, etkilesim.js, arayuz.js, ana.js
+- 22.12 araştırma sonrası (TASARIM §4/§7, referans/): sıra = güvenlik → tanış → fiş → ayır → UZAT → geçir → tak → ölç → son.
+  Gerekçe: motor kablosu 150 mm, eki plakanın altında yapmak gerçekçi değil. Bu yüzden motor fiş/ayır/uzat boyunca TEZGÂHTA durur, sonra teller uzamış halde robottaki yerine gider ve geçirme uzun tellerle yapılır.
+  Eski "mavi→yeşil, kırmızı→mavi" uzatma eşlemesi İPTAL: uzatma telinin rengi ekten sonra aynı kalır (yeşil/beyaz tel yoksa kendi renginde makaron: öneri).
+- BTS7960 gerçek kart: soğutucu ALTTA, parçalı yüz üstte; klemens CAD'deki gibi +Z kenarında, soldan sağa M− M+ B+ B− [kondansatör]. CAD'de burç 8 mm ve soğutucu üstte çizili: gerçek parçayla uyuşmuyor (rapora).
+- CAD yol 4, BTS'nin arka kenarında bitiyor; klemens öne baktığından son bölüm sağ rayın üstünden öne dolaştırıldı (öneri).
+- src/modeller/ ve sinama/vitrin* model ajanının; ben src/parcalar/ + src/parca-kayit.js.
+- geçici modeller referansa uyduruldu; isitabancasi eklendi; adimlar 37 adım, denetim temiz
+- tel.js, sahne.js, kamera.js, ses.js yazıldı. Sırada dunya.js (nesneler, durum→dünya), etkilesim.js, arayuz.js, ana.js, stil.css, adlar.js
+- dunya.js, adlar.js yazıldı (durum → sahne, hedef listesi)
+- etkilesim.js yazıldı (fare + sanal imleç aynı yol)
+- arayuz.js, stil.css, ana.js yazıldı; ilk tam üretim deneniyor
+- 22.12 00:50 ilk tam üretim açıldı (3,9 MB); tarayıcıda 1-16. adımlar sanal imleçle geçti, gerisi deneniyor. Sunucu: node sinama/sunucu.mjs 8791
+- Gerçek fareyle geçen adımlar: guc, fis (ters + düz), ayir, makaron, soy-ek. Sırada esle-siyah ve sonrası
+- Koordinatör: gerçek modeller (src/modeller) bağlanıyor; parcalar/ kaldırılacak, yardim.js → src/yardim.js
+- Gerçek modeller bağlı. Gerçek fareyle güvenlik → uzat bitti (lehim/ısıt basılı tutma sentetik PointerEvent ile). Sırada geçir.
+- Gerçek fareyle sürücü tarafı bitti (soy, gevşet, tak, sık, çek × kırmızı/beyaz; yanlış ağız denemeleri sebep söyledi). Düzeltilen: uyuyan telde bakır yenilenmiyordu; vida açısı her fare olayında toplanıyor. Sırada kat → pinler → ölçü.
+- Probların duruşu, ölçü aleti yeri (sol), kadran bırakınca kalma, etiket çakışması, üst kat tel güzergâhı düzeltildi. Gerçek fareyle kat, 4 pin, kadran, olc-kisa bitti. Sırada olc-sargi → son.
+- Baştan sona gerçek fareyle bitti (son gezi + bitiş paneli). Kalan: sinama/mantik.mjs, parcalar/ silme, kare hızı, klavye/geri al denemesi, son tam geçiş, rapor.
+- src/parcalar/ silindi (sözleşme → sinama/sozlesme.json). sinama/mantik.mjs: 1326 denetim 0 hata.
+- 22.12 01:20 İlk örnek bitti: son yapıda 37 adım sanal imleçle 0 hata, mantık sınaması 1326/0, klavye ve geri al denendi. Sunucu ve sekme kapatıldı. Açık: gerçek ekranda kare hızı, file:// ile açılış, bağımsız göz, Ahmet'in his onayı.
+- 22.12 düzeltme turu 1 başladı (TASARIM §8, sinama/teknik-1.md, sinama/acemi-1.md).
+- düzeltme 1: src/devre.js (ölçüm devresi) ve yeni src/adimlar.js yazıldı; motor.js/kurallar.js uyarlandı. Sırada modeller (salter, usb-fisi, lehimteli, kablo-bagi), dunya, etkilesim, ana, arayuz. Yedek: scratchpad/yedek1
+- dunya/etkilesim/ana/arayuz/stil yeni akışa uyarlandı, ilk üretim deneniyor
+- 22.12 düzeltme 1: 44 adımlık yeni akış sanal imleçle uçtan uca 0 hata; mantik.mjs 1605/0, sinama/bozma.mjs 6 bozmanın 6'sında kalıyor. Sırada görsel denetim (ekran ekran), gerçek fare turu, genişlikler, duzeltme-1.md
+- 22.12 düzeltme 1: görsel denetim bitti (halka/etiket yerleri, prob kordonu, ön motor telleri, ipucu asılı kalması, 1920 yazı boyu, boşa basınca kamera dönmesi düzeltildi). Gerçek fare provası sürüyor; sonra kesintisiz son tur + duzeltme-1.md
+- prova: son gezi imleç uzaklığı yüzünden takılıyordu (kamera ışığı ortaya alınca); basılı tutmak yeterli yapıldı. Makaron kaydırma, pense kavrama, kordon yeri düzeltildi.
+- Klavye: ilk Tab sıradaki nesneye gider, anahtar okla dönüyor (anahtar + pin-siyah tarayıcıda denendi). Sıra: tek kesintisiz tur, sonra sinama/duzeltme-1.md.
+- Son tur sürüyor (dene-iki'ye kadar temiz); tek kusur: kırmızı/beyaz tel klemens önünde üst üste biniyor.
+- Tek kesintisiz tur (bir önceki yapı) 44 adım 523 sn, hata yok. Bulunan pürüzler: ölçüm sonucunda panel boş, kırmızı/beyaz üst üste, siyah uç kablosu havada bitiyor. Düzeltip turu son yapıda yineleyeceğim.
+- Son yapıda ikinci kesintisiz tur: 44 adım, 486 sn, hata 0. Turda görülen: sargı ölçümünde iki iğne çaprazlaşıp değiyor gibi; probYonu düzeltiliyor.
+- 22.12 düzeltme turu 1 BİTTİ: tek kesintisiz tur 44 adım 486 sn 0 hata; ardından prob duruşu + Bana göster beklemesi düzeltildi, son yapı sanal imleçle 44/44. Tablo: sinama/duzeltme-1.md. Sunucu 8791 ve sekme kapatıldı. Açık: insan eliyle his, kare hızı, file://, 12-15 dk ölçümü.
+- 22.12 düzeltme turu 2 başladı (TASARIM §9, sinama/teknik-2.md, sinama/acemi-2.md).
+- 22.12 tur 2: bütün kaynak yeniden okundu, tasarım kararı verildi; kod değişikliği başlıyor (yedek scratchpad/yedek2).
+- tur 2: adimlar.js (47 adım, Ölç yeni sıra) + motor surum 3 + modeller kalem, kablo-bagi (sıkılır), kartlar yazıldı; dunya/etkilesim/ana/arayuz uyarlanacak
+- 05:5x devam: dunya/etkilesim/ana/arayuz/sahne uyarlaması yazıldı; yarım kalan: arayuz.son() yeni bitiş kartı ve stil.css (şimdi yazılıyor), sonra üretim.
+- 05:58 üretildi, konsol hatası 0; sanal imleçle olc-kisa'ya kadar geçti; el yazısı işaretler ve üst kat kartları ekranda görüldü
+- 06:05 sanal imleçle 47 adım son kaynakta bitti (iki parça hâlinde), bitiş kartı görüldü. Sırada mantik/bozma.
+- 06:15 mantik.mjs 1834/0 (yeni akış, 22 arıza taraması, metin↔hedef, model konumu); bozma.mjs 22/22 yakalandı. Sırada ekranda görsel denetim.
+- 06:35 ekranda görüldü: Tanış 1/3, makaron/uzatma taşıma, bakır uçtan tutma; düzeltildi: çekilen tel düz durur (tel.js ger), taşınan tel profil kanalına gömülmez.
+- 06:55 görüldü: bağ sık-kes, işaretle, esp-cikar, olc-uctan-uca/12v (köşe görünümü), sargi, rx2, gecir-alt/ust, kat. Düzeltildi: işaret aralıkları, park eden ölçü uçları, vida etiketleri, direnç sözü. Sırada: on-tak, pin, esle, ayir, anahtar, vida, tornavida, 1280x720.
+- 07:15 1280x720 'Neden?' açık (fis, olc-12v, rx2, isaretle, pin) ve bitiş kartı görüldü; tornavida küçüldü, klemens bakışı kaydı. Sırada klavye/geri al/kaydet denemesi.
+- 07:35 klavye, geri al, baştan yap, kaydet/yenile, eski kayıt (surum 2 -> baştan) denendi. Son yapı için mantik/bozma + kesintisiz tur başlıyor.
+- 08:00 düzeltme turu 2 BİTTİ: son yapıda 47 adım tek kesintisiz tur 301 sn (betikle fare olayları), konsol hatası 0; mantik 1834/0, bozma 22/22. Tablo: sinama/duzeltme-2.md. Kısmen: RX2 direnci fişin arkasında, tornavida sapının üstü, ipucu kutusu gözle denenmedi.
+- 22.12 düzeltme turu 3 başladı (TASARIM §10).
+- 22.12 tur 3: §10 madde 1-4 kaynakta (olc-12v ikinci kırmızı, yeni olc-komsu M+–B+, havya sapı, kabul sonrası uyarı yok); SURUM 4. Sırada tarayıcıda bakış, sonra mantik/bozma.
+- tur 3: madde 1-4 tarayıcıda görüldü, index.html çalışır durumda. Sırada metinler + isaret.js + mantik/bozma.
+- tur 3: madde 5'in çoğu kaynakta ve ekranda görüldü (OFF oku, klemens arkası, mavi halka, dört fiş, işaretler isaret.js, ön motor braket+teker, direnç köşesi, tel aralığı). Kalan: beyaz tel etiketi, telefon, sonra mantik/bozma.
+- tur 3: mantik 1979/0, bozma 48+1 tamam (15 sn, 3 süreç). Sırada tarayıcı: klavye/geri al/yenileme, hızlı halka, telefon, kesintisiz tur.
+- düzeltme turu 3 BİTTİ: son yapı md5 ca59a8d6…; 48 adım tek kesintisiz tur 315 sn (betikle), konsol hatası 0; mantik 1979/0, bozma 48+1. Bitiş kartı, klemens arkası, beyaz tel gözle görüldü. Tablo ve açıklar: sinama/duzeltme-3.md. Sunucu 8791 kapatıldı.
+- 22.12 10:16 Ahmet ilk deneme: "tarzını beğendim", Chrome kastı (grafik hızlandırma kapalı), "edge de hiç kasmadı". Hız + tutucu düzeltildi (TASARIM §11). mantik 1979/0, 48 adım iki yarıda hatasız, sayfa hatası 0.

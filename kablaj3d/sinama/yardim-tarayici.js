@@ -1,0 +1,32 @@
+// Tarayıcı denemesi için küçük fare yardımcıları (sayfaya elle eklenir; simülasyonun parçası değildir). Koordinatlar CSS pikseli.
+(() => {
+  const F = (t, x, y) => document.querySelector('canvas').dispatchEvent(new PointerEvent(t, { clientX: x, clientY: y, button: 0, buttons: t === 'pointerup' ? 0 : 1, pointerId: 1, bubbles: true })), Z = (ms) => new Promise((r) => setTimeout(r, ms)), G = __sinama;
+  const Y = async (x0, y0, x1, y1, ms = 500) => { const n = Math.max(3, ms / 33 | 0); for (let i = 1; i <= n; i++) { F('pointermove', x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n); await Z(33); } };
+  const I = () => G.isler()[0], bekle = async (f, ms = 9000) => { const t = performance.now(); while (!f() && performance.now() - t < ms) await Z(40); };
+  const hazir = () => bekle(() => !G.etk.kilit && !G.kamera.ucus && !G.dunya.oturuyor && I() && isFinite(I().tut.x)), bas = async (x, y) => { F('pointermove', x, y); await Z(60); F('pointerdown', x, y); await Z(120); };
+  window.T = { F, Z, Y, I, hazir, bas, B: () => JSON.stringify([G.durum().id, G.durum().biten.length, G.durum().faz, G.durum().mesaj, G.hatalar.slice(0, 2)]),
+    /** sıradaki işi gerçek fare olaylarıyla yapar: tur başına ayrı hareket */
+    async is() {
+      await hazir(); await Z(350); const i = I(), t = [i.tut.x, i.tut.y], h = i.nereye && [i.nereye.x, i.nereye.y], D = G.dunya, E = G.etk;
+      if (i.tur === 'don') { const d = D.donen(i.nesne), c = E.ekran(d.orta), a0 = Math.atan2(t[1] - c.y, t[0] - c.x), R = Math.hypot(t[0] - c.x, t[1] - c.y); await bas(...t); for (let q = 0; E.el && q < d.hedef + 0.5; q += 0.12) { F('pointermove', c.x + Math.cos(a0 + q) * R, c.y + Math.sin(a0 + q) * R); await Z(33); } if (E.el) F('pointerup', ...t); }
+      else if (i.tur === 'cek') { const ck = D.cekilen(i.nesne), y = i.nesne === 'kuyruk' ? E.kuyrukYon() : ck ? E.yonPx(ck.ev, ck.yon) : D.S.yer.motor === 'robot' ? { x: 0.6, y: 0.8 } : { x: 1, y: 0.1 }; await bas(...t); await Y(...t, t[0] + y.x * 135, t[1] + y.y * 135, 900); await Z(400); F('pointerup', t[0] + y.x * 135, t[1] + y.y * 135); }
+      else if (i.tur === 'bul') { await bas(...t); let [x, y] = t; for (let k = 0; k < 90 && E.el && !E.el.buldu; k++) { const p = i.nesne === 'motor' ? D.motorP : D[i.nesne], kk = D.ekranda(0, 0), n = p.uc(G.motor.adim.incele.uc).yon.negate(), c = kk.f.clone().negate(), v = n.clone().cross(c); x += Math.max(-9, Math.min(9, v.dot(kk.t) * 40)); y += Math.max(-9, Math.min(9, v.dot(kk.r) * 40)); F('pointermove', x, y); await Z(33); } F('pointerup', x, y); }
+      else if (i.tur === 'cevir') { const m = D.alet.multimetre, c = E.ekran(m.oynar.kadran.getWorldPosition(D.isik.position.clone())), f = ((m.m.kademe[i.hedef] - D.kadranHedef + 540) % 360 - 180) * Math.PI / 180, a0 = Math.atan2(t[1] - c.y, t[0] - c.x); await bas(...t); for (let k = 0; k <= 1.001 && E.el; k += 0.05) { F('pointermove', c.x + Math.cos(a0 + f * k) * 50, c.y + Math.sin(a0 + f * k) * 50); await Z(33); } await Z(700); F('pointerup', c.x, c.y); }
+      else if (i.tur === 'kaydir') { const u = E.ekran(E.ekYeri); await bas(...t); await Y(...t, u.x - 6, u.y, 900); await Z(200); F('pointerup', u.x - 6, u.y); }
+      else if (i.tur === 'gez') { await bas(...t); await bekle(() => !E.el, 26000); F('pointerup', ...t); }
+      else if (i.tur === 'gecir' || i.tur === 'olc' && G.motor.adim.gezdir) { const no = G.motor.no; await bas(...t); let y = t; const nes = i.nesne; for (let k = 0; k < 8 && E.el && G.motor.no === no && I().nesne === nes; k++) { const n = I(), p = [n.nereye.x, n.nereye.y], b = G.motor.biten.length; await Y(...y, ...p, 800); y = p; await bekle(() => !E.el || G.motor.biten.length !== b || G.motor.no !== no, 2500); } F('pointerup', ...y); }
+      else { await bas(...t); await Y(...t, ...h, 800); await Z(350);
+        if (E.el?.faz === 'cevir') { const c = h, yon = i.tur === 'gevset' ? -1 : 1; await Y(...h, h[0] + 78, h[1], 200); for (let a = 0; E.el && a < 14; a += 0.22) { F('pointermove', c[0] + Math.cos(a * yon) * 78, c[1] + Math.sin(a * yon) * 78); await Z(33); } }
+        else if (E.el?.faz === 'soy') { const y = E.yonPx(E.el.h.konum, E.el.h.telYon); await Z(250); await Y(...h, h[0] + y.x * 140, h[1] + y.y * 140, 600); }
+        else if (E.el?.faz === 'tut') await bekle(() => !E.el, 6000); if (i.tur === 'olc') await Z(600); F('pointerup', ...h); }
+      return this.B();
+    },
+    /** adım değişene ya da iş bitene dek; ölçüm panelinde Devam, soruda cevap gerçek düğmeyle */
+    async adim(cevap = 'Parça gelince') { const no = G.motor.no, b = G.motor.biten.length; await this.is(); await bekle(() => G.motor.no !== no || G.motor.biten.length !== b, 4000); for (let k = 0; k < 400 && G.etk.kilit; k++) { const d = [...document.querySelectorAll('.bekler .devam, .soru.acik button')].find((x) => x.offsetWidth && (x.classList.contains('devam') || x.textContent.includes(cevap))); if (d) { await Z(700); d.click(); } await Z(50); } return this.B(); },
+  };
+})();
+// Yarı yolda durup bakmak için: T.tasi(kesir) tutar ve taşır, bırakmaz; T.cek(px) çekerken durur; T.birak() bırakır
+T.tasi = async (f = 0.5, dx = 0, dy = 0) => { await T.hazir(); await T.Z(400); const i = T.I(), t = [i.tut.x, i.tut.y], h = [i.nereye.x, i.nereye.y]; await T.bas(...t); const p = [t[0] + (h[0] - t[0]) * f + dx, t[1] + (h[1] - t[1]) * f + dy]; await T.Y(...t, ...p, 700); await T.Z(700); T.son = p; return JSON.stringify([i.nesne, i.hedef, __sinama.etk.el?.faz]); };
+T.cek = async (px = 45) => { const G = __sinama; await T.hazir(); await T.Z(500); const i = T.I(), ck = G.dunya.cekilen(i.nesne), y = i.nesne === 'kuyruk' ? G.etk.kuyrukYon() : ck ? G.etk.yonPx(ck.ev, ck.yon) : G.dunya.S.yer.motor === 'robot' ? { x: 0.6, y: 0.8 } : { x: 1, y: 0 }; await T.bas(i.tut.x, i.tut.y); T.son = [i.tut.x + y.x * px, i.tut.y + y.y * px]; await T.Y(i.tut.x, i.tut.y, ...T.son, 500); await T.Z(700); return JSON.stringify([i.nesne, G.etk.el?.faz, G.etk.el?.k]); };
+T.birak = () => T.F('pointerup', ...T.son);
+T.gor = async (id, f, dx, dy) => { if (__sinama.etk.el) T.birak(); __sinama.git(id); return f === undefined ? (await T.hazir(), await T.Z(700), T.B()) : T.tasi(f, dx, dy); };
