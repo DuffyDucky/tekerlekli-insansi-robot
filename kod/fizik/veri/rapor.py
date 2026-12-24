@@ -1,6 +1,8 @@
 """sonuc/*.json + katalog.csv -> rapor.html (tek dosya; görseller gömülü). Sayılar elle yazılmaz, dosyalardan okunur.
 
-    %V% kod\\fizik\\veri\\rapor.py --asama pilot"""
+    %V% kod\\fizik\\veri\\rapor.py --asama tam --denetim "denetle.py çıktısının özeti"
+
+Tam aşama ayar + sınav sonuçlarını ister. Pilot raporu: git 5c9f54d."""
 
 import argparse
 import base64
@@ -55,29 +57,25 @@ def _cubuk(x, y, w, h, renk, ipucu):
            '<path d="%s" fill="var(--%s)"/></g>' % (html.escape(ipucu), x, y - 1, max(w, 60), h + 2, yol, renk)
 
 
-def cizim_donus(R):
-    """Çekiliş başına 360° dönüşün açı hatası: düzeltmeden önce / sonra (iki yönün en büyüğü)."""
-    W, sol, sag, sat = 720, 150, 40, 34
-    C = R["cekilisler"]
-    ust, alt = 10, 34
-    H = ust + sat * len(C) + alt
-    ol = lambda v: sol + (W - sol - sag) * v / 60.0
+def cizim_donus(A, S):
+    """360° dönüşte sayacın açı hatası: her nokta bir çekiliş (iki yönün büyüğü); üstte düzeltmeden önce, altta sonra."""
+    W, sol, sag, sat, ust, alt, enb = 720, 150, 24, 64, 10, 34, 80.0
+    H = ust + 2 * sat + alt
+    ol = lambda v: sol + (W - sol - sag) * v / enb
     ic = ""
-    for v in range(0, 61, 10):
+    for v in range(0, int(enb) + 1, 10):
         ic += '<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" class="izgara"/>' % (ol(v), ol(v), ust, H - alt)
         ic += _yazi(ol(v), H - alt + 18, "%d°" % v, "t2 sayi", "middle")
-    for i, c in enumerate(C):
-        y = ust + sat * (i + 0.5)
-        K = [k for k in c["kosular"] if k["ad"] in ("don_p360", "don_m360")]
-        a = max(abs(k["aci_hatasi_once_derece"]) for k in K)
-        b = max(abs(k["aci_hatasi_sonra_derece"]) for k in K)
-        ic += _yazi(sol - 12, y + 4, "%s, µ %s" % (c["cekilis"], f(c["puan"]["mu"], 2)), "t1", "end")
-        ic += '<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" class="bag"/>' % (ol(b), ol(a), y, y)
-        for v, renk, ad in ((a, "s2", "düzeltmeden önce"), (b, "s1", "düzeltmeden sonra")):
-            ic += '<g class="im" tabindex="0" data-ipucu="%s"><circle cx="%.1f" cy="%.1f" r="14" fill="transparent"/>' \
-                  '<circle cx="%.1f" cy="%.1f" r="5.5" fill="var(--%s)" class="nokta"/></g>' % (
-                      html.escape("%s° · %s, %s" % (f(v), c["cekilis"], ad)), ol(v), y, ol(v), y, renk)
-    return _svg(W, H, ic, "360 derece dönüşte sayaç açı hatası, düzeltmeden önce ve sonra")
+    for i, (alan, ad) in enumerate((("aci_hatasi_once_derece", "Düzeltmeden önce"), ("aci_hatasi_sonra_derece", "Düzeltmeden sonra"))):
+        ic += _yazi(sol - 12, ust + sat * (i + 0.5) + 4, ad, "t1", "end")
+        for R, renk, kay, bol in ((A, "s1", -13, "ayar"), (S, "s2", 13, "sınav")):
+            for c in R["cekilisler"]:
+                v = max(abs(k[alan]) for k in c["kosular"] if k["ad"] in ("don_p360", "don_m360"))
+                x, y = ol(v), ust + sat * (i + 0.5) + kay
+                ic += '<g class="im" tabindex="-1" data-ipucu="%s"><circle cx="%.1f" cy="%.1f" r="10" fill="transparent"/>' \
+                      '<circle cx="%.1f" cy="%.1f" r="4.5" fill="var(--%s)" class="nokta"/></g>' % (
+                          html.escape("%s° · %s (%s), µ %s" % (f(v), c["cekilis"], bol, f(c["puan"]["mu"], 2))), x, y, x, y, renk)
+    return _svg(W, H, ic, "360 derece dönüşte sayaç açı hatası, 60 robot varsayımı, düzeltmeden önce ve sonra")
 
 
 AD_PARAM = {"teker_zemin_surtunme": "Zemin tutuşu µ, 0,3 – 1,0", "makara_mu_yan": "Omni makara yan sürtünmesi, 0 – 0,15",
@@ -106,26 +104,34 @@ def cizim_duyarlilik(T):
 
 
 YONTEM = (("sayaç", "s1"), ("sayaç + IMU", "s2"), ("SLAM", "s3"), ("SLAM + IMU", "s4"))
-AD_SAHNE = {"koridor_1": "Koridor 1, acemi sürüş", "koridor_3": "Koridor 3, düzgün sürüş", "oda_engelli": "Engelli oda, düzgün",
-            "labirent_9x9_t1": "Labirent 9×9, acemi"}
+SAHNE = ["koridor_%d" % i for i in range(1, 7)] + ["oda_engelli", "labirent_9x9_t1"]
+AD_SAHNE = dict({"koridor_%d" % i: "Koridor %d" % i for i in range(1, 7)}, oda_engelli="Engelli oda", labirent_9x9_t1="Labirent 9×9")
+
+
+def ortanca(L):
+    L = sorted(L)
+    n = len(L)
+    return (L[n // 2] + L[(n - 1) // 2]) / 2
 
 
 def cizim_slam(K):
-    W, sol, sat, ara = 720, 190, 17, 20
+    """Sahne başına ortanca konum hatası (2 hız, 2 sürüş, 2 tohum = 8 koşu)."""
+    W, sol, sat, ara = 720, 130, 15, 14
     grup = 4 * sat + ara
-    H = 6 + grup * len(K)
-    enb = max(k["yontem"][y]["rms_m"] for k in K for y, _ in YONTEM)
+    H = 6 + grup * len(SAHNE)
+    D = {(s, y): [k["yontem"][y]["rms_m"] for k in K if k["sahne"] == s] for s in SAHNE for y, _ in YONTEM}
+    enb = max(ortanca(v) for v in D.values())
     ic = '<line x1="%d" x2="%d" y1="4" y2="%d" class="taban"/>' % (sol, sol, H - ara)
-    for i, k in enumerate(K):
+    for i, s in enumerate(SAHNE):
         y0 = 6 + grup * i
-        ic += _yazi(sol - 12, y0 + 2 * sat + 1, AD_SAHNE[k["sahne"]], "t1", "end")
-        ic += _yazi(sol - 12, y0 + 2 * sat + 17, "%s m yol, %s m/s" % (f(k["yol_m"], 0), f(k["v"], 2)), "t2", "end")
+        ic += _yazi(sol - 12, y0 + 2 * sat + 4, AD_SAHNE[s], "t1", "end")
         for j, (y, renk) in enumerate(YONTEM):
-            v = k["yontem"][y]["rms_m"]
-            w = (W - sol - 70) * v / enb
-            ic += _cubuk(sol, y0 + j * sat, w, sat - 2, renk, "%s m · %s, %s" % (f(v, 3), AD_SAHNE[k["sahne"]], y))
-            ic += _yazi(sol + max(w, 2) + 7, y0 + j * sat + 12, f(v, 2) if v >= 0.1 else f(v, 3), "t1 sayi kucuk")
-    return _svg(W, H, ic, "Yöntem başına konum hatası, dört gezinti kaydı")
+            v = ortanca(D[s, y])
+            w = (W - sol - 60) * v / enb
+            ic += _cubuk(sol, y0 + j * sat, w, sat - 2, renk, "%s m · %s, %s · %d koşu, %s – %s m" % (
+                f(v, 3), AD_SAHNE[s], y, len(D[s, y]), f(min(D[s, y]), 3), f(max(D[s, y]), 2)))
+            ic += _yazi(sol + max(w, 2) + 7, y0 + j * sat + 11, f(v, 2) if v >= 0.1 else f(v, 3), "t1 sayi kucuk")
+    return _svg(W, H, ic, "Yöntem başına ortanca konum hatası, sekiz sahne")
 
 
 def aciklama(S):
@@ -138,220 +144,283 @@ def gorsel(yol, alt):
 
 
 # ------------------------------------------------------------------ bölümler
-AD_ARIZA = {"yok": "Arıza yok (karşılaştırma)", "lidar_kesik": "LiDAR kesildi", "lidar_donuk": "LiDAR dondu (aynı tur tekrar geliyor)",
-            "lidar_gecikme_300ms": "LiDAR 0,3 s gecikiyor", "lidar_gecikme_1000ms": "LiDAR 1 s gecikiyor", "pi_donar": "Pi dondu",
-            "seri_kopuk": "Seri hat koptu", "enkoder_takili": "Sol sayaç takıldı", "enkoder_ters": "Sol sayaç ters sayıyor",
-            "sonar_kapali_lidar_kesik": "LiDAR kesildi, sonar kuralı da yok", "imu_kayar": "IMU 3 °/s kayıyor"}
-SIRA = ("yok", "pi_donar", "seri_kopuk", "sonar_kapali_lidar_kesik", "lidar_kesik", "lidar_donuk", "lidar_gecikme_1000ms",
-        "lidar_gecikme_300ms", "enkoder_takili", "enkoder_ters", "imu_kayar")
+AD_ARIZA = {"yok": "Arıza yok (karşılaştırma)", "pi_donar": "Pi dondu", "seri_kopuk": "Seri hat koptu", "lidar_kesik": "LiDAR kesildi",
+            "lidar_donuk": "LiDAR dondu (aynı tur tekrar geliyor)", "lidar_gecikme_1000ms": "LiDAR 1 s gecikiyor", "lidar_gecikme_300ms": "LiDAR 0,3 s gecikiyor",
+            "enkoder_takili": "Sol sayaç takıldı", "enkoder_ters": "Sol sayaç ters sayıyor", "imu_kayar": "IMU 3 °/s kayıyor"}
+SIRA = ("pi_donar", "seri_kopuk", "lidar_kesik", "lidar_donuk", "lidar_gecikme_1000ms", "lidar_gecikme_300ms", "yok")
+SAYAC = ("enkoder_takili", "enkoder_ters", "imu_kayar")
 
 
-def durum(q):
-    if q["temas"]:
-        return '<span class="d kritik">✕ Çarptı</span>'
-    if q["durdu"]:
-        return '<span class="d iyi">✓ Durdu</span>'
-    if q["ariza"] == "imu_kayar":
-        return '<span class="d iyi">✓ Yolunda sürdü</span>'
-    return '<span class="d uyari">! Durmadı</span>'
+def _aralik(L, n, carpan=1.0, birim=""):
+    a, b = f(carpan * min(L), n), f(carpan * max(L), n)
+    return (a if a == b else "%s – %s" % (a, b)) + birim
 
 
-def sayfa(asama):
-    O, M, S, A, D, C = oku("odometri_" + asama), oku("motor_" + asama), oku("slam_" + asama), oku("ariza_" + asama), \
-        oku("duyarlilik_donus_anma"), oku("slam_canli_anma")
-    kok = os.path.join(_yol.VERI_KOKU, asama)
-    with open(os.path.join(kok, "katalog.csv"), encoding="utf-8-sig", newline="") as d:
+def _kim(Q):
+    s = {}
+    for q in Q:
+        s[q["kim"]] = s.get(q["kim"], 0) + 1
+    return ", ".join("%s%s" % (k, "" if len(s) == 1 else " (%d)" % v) for k, v in sorted(s.items(), key=lambda q: -q[1]))
+
+
+def _sonuc(Q):
+    c, d, n = sum(q["temas"] for q in Q), sum(q["durdu"] and not q["temas"] for q in Q), len(Q)
+    if c:
+        return '<span class="d kritik">✕ %d/%d çarptı</span>' % (c, n)
+    if d == n:
+        return '<span class="d iyi">✓ %d/%d durdu</span>' % (d, n)
+    return '<span class="d uyari">! %d/%d durdu</span>' % (d, n)
+
+
+def sayfa(asama, denetim):
+    O, OS, M, MS, B, BS = (oku(a + asama + b) for a, b in (("odometri_", ""), ("odometri_", "_sinav"), ("motor_", ""), ("motor_", "_sinav"),
+                                                         ("motor_", "_bozuk"), ("motor_", "_bozuk_sinav")))
+    SL, KD, KN = (oku(a + asama)["kosular"] + oku(a + asama + "_sinav")["kosular"] for a in ("slam_", "koridor_", "koridor_deneme_"))
+    Q = oku("ariza_" + asama)["kosular"] + oku("ariza_" + asama + "_sinav")["kosular"]
+    D, C = oku("duyarlilik_donus_anma"), oku("slam_canli_anma")
+    with open(os.path.join(_yol.VERI_KOKU, asama, "katalog.csv"), encoding="utf-8-sig", newline="") as d:
         kat = [s for s in csv.DictReader(d) if s["kume"] != "dis"]
-    say = {k: sum(s["kume"] == k for s in kat) for k in ("k1", "k2", "k3", "k4")}
+    say = {k: (sum(s["kume"] == k and s["bolum"] == "ayar" for s in kat), sum(s["kume"] == k and s["bolum"] == "sinav" for s in kat)) for k in ("k1", "k2", "k2b", "k3", "k4")}
     mb = sum(int(s["boyut_B"]) for s in kat) / 1e6
-    cek = O["cekilisler"]
-    n = len(cek)
 
     # K1
-    oz = O["ozet"]
-    bm = [dict(q, toplam=q["gercek_m"] + q["dur_ek_yol_m"]) for q in O["bir_metre"]]
-    arl = lambda L: (min(L), max(L))
-    sat = []
-    for vary, ad in (("V0", "Bugünkü robot (V0)"), ("ONERI", "Öneri robot (ONERI)")):
-        a, b = arl([q["toplam"] for q in bm if q["varyant"] == vary and q["v"] == 0.25])
-        gec = 0.25 * 0.1
-        sat.append(["“1 m git”, 0,25 m/s, sonra <code>dur</code>", ad, "%s – %s m" % (f(a, 2), f(b + gec, 2)),
-                    "<b>%s – %s m</b>" % (f(a - 0.01, 2), f(b + gec + 0.01, 2)), "teker çapı sabitini ölç"])
-    a, b = arl([q["gercek_derece_son"] for q in O["tur360"]])
-    sat.append(["“360° dön”, düzeltme yok", "Öneri robot (ONERI)", "%s – %s°" % (f(a, 0), f(b, 0)), "<b>%s – %s°</b>" % (f(a - 2, 0), f(b + 2, 0)),
-                "iz sabitini ve ön tekeri kontrol et"])
-    s360 = [k["aci_hatasi_sonra_derece"] for c in cek for k in c["kosular"] if k["ad"] in ("don_p360", "don_m360")]
-    e = max(abs(v) for v in s360)
-    sat.append(["“360° dön”, kare turla düzeltilmiş sayaç", "Öneri robot (ONERI)", "sayaç hatası en çok %s°" % f(e),
-                "<b>± %s°</b>" % f(e + 2, 0), "kareyi aynı zeminde yeniden koş"])
-    t15 = [q["sure_s"] for q in bm if q["varyant"] == "V0" and q["v"] == 0.15]
-    k1_once, k1_sonra = oz["dönüş ±360°"]["aci_once_derece"], oz["dönüş ±360°"]["aci_sonra_derece"]
-    k1 = tablo(["Test", "Robot", ">Beklenen", ">Kabul sınırı", "Dışındaysa"], sat)
-    k1h = tablo(["Koşu (düzeltmede kullanılmayan)", ">Konum hatası, önce", ">sonra", ">Açı hatası, önce", ">sonra"],
-                [[ad, f(v["konum_once_cm"]) + " cm", f(v["konum_sonra_cm"]) + " cm", f(v["aci_once_derece"]) + "°", f(v["aci_sonra_derece"]) + "°"]
+    Sn, Si = O["sinirlar"], OS["sinav"]
+    dis, ns = OS["sinav_ozet"]["disarida_cekilis"], OS["sinav_ozet"]["cekilis"]
+    satir = []
+    for ad, q in Sn.items():
+        if "0.25" not in ad and ad.startswith("1 m"):
+            continue
+        test, vary = [x.strip() for x in ad.split("|")][:2]
+        n, bi = (2, " m") if q["birim"] == "m" else (0, "°")
+        ad_ = "“1 m git”, 0,25 m/s, sonra <code>dur</code>" if test.startswith("1 m") else "“360° dön”, düzeltme yok" if "düzeltmesiz" in test else "“360° dön”, kare turla düzeltilmiş sayacın hatası"
+        satir.append([ad_, vary, "%s – %s%s" % (f(q["beklenen"][0], n), f(q["beklenen"][1], n), bi), "<b>%s – %s%s</b>" % (f(q["sinir"][0], n), f(q["sinir"][1], n), bi),
+                      "%d / %d" % (len(Si[ad]["disarida"]), Si[ad]["n"])])
+    k1 = tablo(["Test", "Robot", ">Beklenen (40 ayar)", ">Kabul sınırı", ">Sınavda dışarıda kalan koşu"], satir)
+    k1hiz = tablo(["“1 m git”", ">Hız", ">Kabul sınırı", ">Sınavda dışarıda"], [
+        [ad.split("|")[1].strip(), f(float(ad.split("|")[2].split()[0]), 2) + " m/s", "%s – %s m" % (f(q["sinir"][0], 2), f(q["sinir"][1], 2)), "%d / %d" % (len(Si[ad]["disarida"]), Si[ad]["n"])]
+        for ad, q in Sn.items() if ad.startswith("1 m")])
+    oz, ozs = O["ozet"], OS["ozet"]
+    k1h = tablo(["Koşu (düzeltmede kullanılmayan)", ">Konum hatası, önce", ">sonra", ">Açı hatası, önce", ">sonra", ">Sınavda açı, sonra"],
+                [[ad, f(v["konum_once_cm"]) + " cm", f(v["konum_sonra_cm"]) + " cm", f(v["aci_once_derece"]) + "°", f(v["aci_sonra_derece"]) + "°", f(ozs[ad]["aci_sonra_derece"]) + "°"]
                  for ad, v in oz.items()])
+    dn, ds = oz["dönüş ±360°"], ozs["dönüş ±360°"]
+    t360 = Sn["360° dön, düzeltmesiz | ONERI"]["beklenen"]
+    kiz = [c["k_iz"] for c in O["cekilisler"] + OS["cekilisler"]]
 
     # K2
-    mo = M["ozet"]
     ANA = "hepsi (+ 5° rampa)"
-    g = lambda ad, hz=10: mo["%s | %d Hz" % (ad, hz)]
-    k2_ad = [("Doğru bilinen kütle ve gerilim, 10 Hz", g(ANA)), ("Aynısı, 50 Hz", g(ANA, 50)), ("Aynısı, 100 Hz", g(ANA, 100)),
-             ("Yalnız düz gidiş", g("yalnız düz gidiş")), ("Kütle %10 yanlış sanılırsa", g("kütle +%10 yanlış")),
-             ("Akü gerilimi %5 yanlış sanılırsa", g("akü gerilimi +%5 yanlış")),
-             ("Rotor ataleti iki kat yanlış sanılırsa", g("rotor ataleti iki kat sanıldı")),
-             ("10° rampa da katılırsa", g("hepsi (+ 5° ve 10° rampa)"))]
-    k2t = tablo(["Durum", ">Tork hatası, en çok", ">Sürtünme hatası, en çok", ">Boş hız hatası, en çok"],
-                [[ad, "%" + f(v["tork_en_cok"]), "%" + f(v["surtunme_en_cok"]), "%" + f(v["bos_hiz_en_cok"])] for ad, v in k2_ad])
-    mu = [t for t in M["mu"]["olculmus_sabit"]["tahmin"]]
-    mu_den = [abs(t["bulunan"] - t["gercek"]) for t in mu if t["bolum"] == "deneme"]
-    test = tablo(["#", "Ne yapılacak", "Komut", ">Tekrar", "Ne ölçülecek", "Alet", "Neden"], [
-        ["1", "Robotu tart", "–", "1", "toplam kütle", "baskül", "kütle %%10 yanlışsa tork ve sürtünme de %%%s yanlış" % f(g("kütle +%10 yanlış")["tork_en_cok"], 0)],
-        ["2", "Her koşunun başında akü gerilimi", "–", "her koşu", "gerilim (motorlar çalışırken)", "multimetre", "gerilim %%5 yanlışsa tork ve boş hız %%%s yanlış" % f(g("akü gerilimi +%5 yanlış")["tork_en_cok"], 0)],
-        ["3", "Düz git, sonra serbest bırak", "<code>sur</code> 0,20 / 0,30 / 0,39 m/s, 3 s; <code>birak</code>", "3", "sayaç kaydı (10 Hz) ve yol", "şerit metre", "sürtünme ve boş hız"],
-        ["4", "5° rampada bırak, sonra tırman", "takozu çek, 3 s; <code>sur</code> 0,30 m/s, 3 s; <code>dur</code>", "3", "rampa açısı, sayaç kaydı", "dijital açıölçer, takoz", "tork ile sürtünmeyi birbirinden ayırır"],
-        ["5", "Kare tur, iki yönde (robot dönebiliyorsa)", "2 m kenar, 0,25 m/s", "3", "bitiş yerinin başlangıca uzaklığı", "şerit metre, bant", "çap ve iz düzeltmesi"],
-        ["6", "Zemin tutuşu ve makara sürtünmesi", "teker kilitli, robotu çek", "3", "kaydıran kuvvet", "el kantarı", "dönüşten çıkmıyor; bu ölçüm simülasyonda denenmedi"]])
+    g = lambda R, ad=ANA, hz=10: R["ozet"]["%s | %d Hz" % (ad, hz)]
+    yz = lambda v, ad: "%%%s (en çok %%%s)" % (f(v[ad + "_medyan"]), f(v[ad + "_en_cok"], 0))
+    k2a = tablo(["Kayıt", ">Tork hatası", ">Sürtünme hatası", ">Boş hız hatası", ">Tork ±%20 içinde", ">Sürtünme ±%15 içinde"], [
+        [ad, yz(v, "tork"), yz(v, "surtunme"), yz(v, "bos_hiz"), "%d / %d" % (v["tork_20_icinde"], v["n"]), "%d / %d" % (v["surtunme_15_icinde"], v["n"])]
+        for ad, v in (("Kusursuz robot, ayar", g(M)), ("Kusursuz robot, <b>sınav</b>", g(MS)), ("Bozuk robot, ayar", g(B)), ("Bozuk robot, <b>sınav</b>", g(BS)))])
+    k2b = tablo(["Bozuk robotta ne değişirse (40 ayar çekilişi)", ">Tork hatası", ">Sürtünme hatası", ">Boş hız hatası"], [
+        [ad, yz(v, "tork"), yz(v, "surtunme"), yz(v, "bos_hiz")] for ad, v in (
+            ("Olduğu gibi, 10 Hz", g(B)), ("50 Hz sayaç", g(B, hz=50)), ("100 Hz sayaç", g(B, hz=100)), ("Yalnız düz gidiş", g(B, "yalnız düz gidiş")),
+            ("Düz gidiş + serbest kayma, rampasız", g(B, "düz + boşta kayma")),
+            ("10° rampa da katılırsa", g(B, "hepsi (+ 5° ve 10° rampa)")), ("Kütle %10 az sanılırsa", g(B, "kütle −%10 yanlış")),
+            ("Gerilim %5 fazla sanılırsa", g(B, "akü gerilimi +%5 yanlış")))])
+    mus = MS["mu"]["olculmus_sabit"]
+    kor = ortanca([abs(t["gercek"] - 0.65) for t in mus["tahmin"]])
 
     # K3
-    K = S["kosular"]
-    ks = {k["sahne"]: k for k in K}
-    y3 = ks["koridor_3"]["yontem"]
-    say_ = lambda s, y: ks[s]["yontem"][y]["rms_m"]
-    k3t = tablo(["Kayıt", "Yöntem", ">Ortalama hata (rms)", ">En çok", ">Sonda", ">Açı, en çok", ">Harita noktası duvarda*"], [
-        [AD_SAHNE[k["sahne"]] if j == 0 else "", y, f(p["rms_m"], 3) + " m", f(p["en_cok_m"], 2) + " m", f(p["son_m"], 2) + " m",
-         f(p["aci_en_cok_derece"]) + "°", "%" + f(100 * p["harita"]["duvara_10cm_icinde"], 0) if "harita" in p else "–"]
-        for k in K for j, (y, _) in enumerate(YONTEM) for p in [k["yontem"][y]]])
+    kor_ad = SAHNE[:6]
+    rms = lambda s, y: [k["yontem"][y]["rms_m"] for k in SL if k["sahne"] == s]
+    kayip = lambda s, v, u: ortanca([100 * (k["gercek_m"] - k["slam_m"]) / k["gercek_m"] for k in KD if (k["sahne"], k["v"], k["surus"]) == (s, v, u)])
+    yz0 = lambda x: "%" + f(x if x > 0.05 else 0.0, 0)
+    k3k = tablo(["Sahne", ">0,15 m/s düzgün", ">0,15 m/s acemi", ">0,30 m/s düzgün", ">0,30 m/s acemi", ">SLAM hatası, en kötü koşu"], [
+        [AD_SAHNE[s]] + [yz0(kayip(s, v, u)) for v in (0.15, 0.30) for u in ("duzgun", "acemi")] + [f(max(rms(s, "SLAM + IMU")), 2) + " m"] for s in SAHNE])
+    bozuk = [k for k in KD if k["sahne"] in kor_ad and k["sahne"] != "koridor_2"]
+    ag = lambda ad: 100 * sum(k["yutulan_turda"][ad] * k["yutulan_tur"] for k in bozuk) / sum(k["yutulan_tur"] for k in bozuk)
+    defter = tablo(["Adım", ">İleri hareket, tur başına", "Ne demek"], [
+        ["Gerçek", f(ag("gercek"), 1, True) + " cm", "robot bu kadar ilerledi"],
+        ["Sayaçtan gelen tahmin", f(ag("onsel"), 1, True) + " cm", "sayaç doğru; SLAM'in öğrendiği ölçek (%s'e kadar düşüyor) bir kısmını yiyor" % f(min(k["k_il_en_az"] for k in bozuk), 1)],
+        ["<b>Kaba arama</b>", "<b>%s cm</b>" % f(ag("kaba"), 1, True), "<b>5 cm'lik ızgarada geri adımı seçiyor</b>"],
+        ["İnce ayar", f(ag("gn"), 1, True) + " cm", "bir kısmını geri veriyor"],
+        ["SLAM'in kabul ettiği", f(ag("kabul"), 1, True) + " cm", "robot yerinde sayıyor ya da geri gidiyor görünüyor"]])
+    DEN = list(dict.fromkeys(k["deneme"] for k in KN))
+    en = lambda R, G: max(k["rms_m"] for k in R if k["sahne"] in G)
+    ayni = lambda R: [k for k in R if k["v"] == 0.30 and k["surus"] == "duzgun" and k["bolum"] == "ayar"]
+    k3d = tablo(["Tek değişiklik", ">Koridorlar, en kötü", ">Oda ve labirent, en kötü"], [
+        [("<b>%s</b>" if R[0]["deneme"].startswith(("sayaca", "kaba arama kapalı")) and "%5" not in R[0]["deneme"] else "%s") % html.escape(R[0]["deneme"]), f(en(R, kor_ad), 2) + " m", f(en(R, SAHNE[6:]), 2) + " m"]
+        for R in [ayni(KD)] + [ayni([k for k in KN if k["deneme"] == d_]) for d_ in DEN]])
+    aday = {d_: [k for k in KN if k["deneme"] == d_] for d_ in DEN[:2]}
+    guv, kab = (next(v for k, v in aday.items() if k.startswith(b)) for b in ("sayaca", "kaba"))
     cn = next(q for q in C["satirlar"] if q["gercek_m"] > 7)
-    kat_ = [say_(s, "sayaç") / say_(s, "sayaç + IMU") for s in ks]
+    kz = [ortanca(rms(s, "sayaç")) / ortanca(rms(s, "sayaç + IMU")) for s in SAHNE]
+    k3t = tablo(["Sahne", "Yöntem", ">Hata, ortanca", ">En iyi – en kötü koşu"], [
+        [AD_SAHNE[s] if j == 0 else "", y, f(ortanca(rms(s, y)), 3) + " m", "%s – %s m" % (f(min(rms(s, y)), 3), f(max(rms(s, y)), 2))] for s in SAHNE for j, (y, _) in enumerate(YONTEM)])
+    har = {k["sahne"]: k["yontem"]["SLAM"]["png"] for k in SL if "png" in k["yontem"]["SLAM"]}
 
     # K4
-    Q = sorted(A["kosular"], key=lambda q: (SIRA.index(q["ariza"]), q["v"]))
-    q_ = {q["kosu"]: q for q in Q}
-    carp = q_["k4_sonar_kapali_lidar_kesik_engel_v025_t1"]
-    kes = q_["k4_lidar_kesik_duz_v025_t1"]
+    sec = lambda ar, *du: [q for q in Q if q["ariza"] == ar and q["duzen"] in du]
+    k4 = []
+    for ar in SIRA:
+        for on, ad in (("", "taslak kural açık"), ("sonar_kapali_", "<b>yok (bugünkü robot gibi)</b>")):
+            e_, y_ = sec(on + ar, "engel"), sec(on + ar, "duz", "donus")
+            if not e_:
+                continue
+            if ar in ("pi_donar", "seri_kopuk"):
+                ad = "fark etmez"
+            du = [q for q in y_ if q["durdu"]]
+            k4.append([AD_ARIZA[ar], ad, _sonuc(e_), _kim(e_), _aralik([max(0, q["kisiye_en_yakin_m"]) for q in e_], 0, 100, " cm"),
+                       "%d / %d" % (len(du), len(y_)), _kim(du) if du else "–"])
+    k4t = tablo(["Arıza", "Sonar kuralı", "Önünde kişi varken", "Durmayı kim yaptı", ">Kişiye kalan", ">Boş yolda durdu", "Kim durdurdu"], k4)
     pi = [q for q in Q if q["ariza"] in ("pi_donar", "seri_kopuk")]
-    k4t = tablo(["Arıza", "Düzen", ">Hız", "Sonuç", "Kim durdurdu", ">Süre", ">Yol", ">Kişiye kalan"], [
-        [AD_ARIZA[q["ariza"]], {"engel": "1,5 m önde kişi", "duz": "boş koridor"}[q["duzen"]], f(q["v"], 2) + " m/s", durum(q),
-         q["kim"], f(q["sure_s"], 1) + " s" if q["durdu"] else "%s s izlendi" % f(q["izlenen_s"], 0), f(q["yol_m"], 2) + " m",
-         f(max(0, q["kisiye_en_yakin_m"]), 2) + " m" if "kisiye_en_yakin_m" in q else "–"] for q in Q])
-    enk = q_["k4_enkoder_takili_duz_v025_t1"]
+    pis = lambda v, du: [q for q in pi if q["v"] == v and q["duzen"] in du]
+    k4p = tablo(["Pi donunca / seri hat kopunca", ">Hız", ">Duruş süresi", ">Aldığı yol", ">Koşu"], [
+        [ad, f(v, 2) + " m/s", _aralik([q["sure_s"] for q in pis(v, du)], 2, 1, " s"), _aralik([q["yol_m"] for q in pis(v, du)], 0, 100, " cm"), str(len(pis(v, du)))]
+        for ad, du in (("Düz giderken", ("duz", "engel")), ("Dönerken", ("donus",))) for v in (0.25, 0.39)])
+    k4s = tablo(["Arıza", "Önünde kişi varken", "Boş yolda", ">Konum hatası, en çok"], [
+        [AD_ARIZA[ar], _sonuc(sec(ar, "engel")), _sonuc(sec(ar, "duz", "donus")), f(max(q["konum_hatasi_en_cok_m"] or 0 for q in sec(ar, "duz", "donus", "engel")), 1) + " m"] for ar in SAYAC])
+    from coz_ariza import ozetle
+    k4d = tablo(["Arıza", "Düzen", ">Hız", ">Durdu", ">Temas", "Durmayı kim yaptı", ">Süre", ">Yol"], [
+        [html.escape(q["ariza"]), {"engel": "kişi", "duz": "düz", "donus": "dönüş"}[q["duzen"]], f(q["v"], 2), "%d / %d" % (q["durdu"], q["n"]), str(q["temas"]), ", ".join("%s %d" % z for z in q["kim"].items()),
+         "%s – %s s" % tuple(f(x, 2) for x in q["sure_s"]) if q["sure_s"] else "–", "%s – %s m" % tuple(f(x, 2) for x in q["yol_m"])] for q in ozetle(Q)])
+    carp = lambda ar: (sum(q["temas"] for q in sec(ar, "engel")), len(sec(ar, "engel")))
+    ck, cd = carp("sonar_kapali_lidar_kesik"), carp("sonar_kapali_lidar_donuk")
+    g1 = _aralik([q["kisiye_en_yakin_m"] for q in sec("sonar_kapali_lidar_gecikme_1000ms", "engel") if q["v"] == 0.39], 0, 100, " cm")
+    g0 = _aralik([q["kisiye_en_yakin_m"] for q in sec("sonar_kapali_yok", "engel") if q["v"] == 0.39], 0, 100, " cm")
+    dv = sum(q["temas"] for q in sec("sonar_kapali_lidar_donuk", "duz", "donus"))
 
+    test = tablo(["#", "Ne yapılacak", "Komut", ">Tekrar", "Ne ölçülecek", "Alet", "Neyi buluyor"], [
+        ["1", "Robotu tart", "–", "1", "toplam kütle", "baskül", "tork ve sürtünme hesabının girdisi: %%10 yanlış kütle ikisini de ≈ %%%s kaydırıyor" % f(g(M, "kütle +%10 yanlış")["tork_medyan"], 0)],
+        ["2", "Motorlar çalışırken gerilim", "her koşuda", "hepsi", "sürücü girişindeki gerilim, <b>yük altında</b>", "multimetre", "tork ve boş hız: %%5 yanlış gerilim ikisini de ≈ %%%s kaydırıyor" % f(g(M, "akü gerilimi +%5 yanlış")["tork_medyan"], 0)],
+        ["3", "Düz git, serbest bırak", "<code>sur</code> 0,10 / 0,20 / 0,30 / 0,39 m/s, 3 s; <code>birak</code>, sonra aynısı <code>dur</code> ile", "3", "sayaç kaydı (10 Hz yeter), yol", "şerit metre", "sürtünme ve boş hız"],
+        ["4", "5° rampada bırak, tırman", "takozu çek, 3 s; <code>sur</code> 0,30 m/s; <code>dur</code>", "3", "rampa açısı, sayaç kaydı", "dijital açıölçer, takoz", "motor torku (10° rampa kullanma)"],
+        ["5", "“1 m git”", "<code>sur</code> 0,25 m/s, sayaç 1 m deyince <code>dur</code>", "3", "gerçek yol", "şerit metre", "teker çapı; kabul sınırı K1 tablosunda"],
+        ["6", "Kare tur, iki yönde, sonra “360° dön” (robot dönebiliyorsa)", "2 m kenar, 0,25 m/s", "3", "bitişin başlangıca uzaklığı, dönüş açısı", "bant, şerit metre", "iz düzeltmesi; zemin değişince yeniden"],
+        ["7", "Zemin tutuşu ve omni yan sürtünmesi", "teker kilitli robotu öne, sonra yana çek", "3", "kaydıran kuvvet", "el kantarı", "µ (dönüşten çıkmıyor; bu çekme testi simülasyonda denenmedi)"],
+        ["8", "Pi'yi dondur (önce tekerler havada)", "sürerken komutu kes", "3", "duruş süresi ve yolu", "bant, video", "ESP32 bekçisi gerçekten durduruyor mu"],
+        ["9", "LiDAR'ı kes (önce tekerler havada)", "sürerken LiDAR fişini çek", "3", "robot duruyor mu", "video", "beyindeki eksik; düzeltilmeden insan yanında deneme yapma"]])
+
+    b25, b39 = pis(0.25, ("duz", "engel")), pis(0.39, ("duz", "engel"))
     kart = [
-        ("K1 · Teker sayacına güvenilir mi?", "Düz gidişte evet, dönüşte düzeltmeden hayır.",
-         "Sayaç 360° dediğinde robot %s–%s° dönmüş oluyor. İki yönlü kare turla düzeltince ortanca hata %s°'den %s°'ye iniyor." % (
-             f(a, 0), f(b, 0), f(k1_once, 0), f(k1_sonra)), kanit("coz_odometri.py", "k1_*_don_*360")),
-        ("K2 · 10 Hz sayaç yayını yeter mi?", "Motor testi için evet; daha hızlısı bir şey kazandırmadı.",
-         "10, 50 ve 100 Hz aynı sonucu verdi. Asıl belirleyici, kütleyi ve akü gerilimini doğru ölçmek. Zemin tutuşu dönüşten bulunamıyor.",
-         kanit("coz_motor.py", "k2_*")),
-        ("K3 · IMU ne kazandırıyor?", "Sayaca çok, SLAM'e bu dört kayıtta neredeyse hiç.",
-         "Sayaç + IMU, yalnız sayaca göre %s–%s kat az şaştı. SLAM labirent ve odada zaten iyi; uzun koridorda ise IMU'yla da bozuldu." % (
-             f(min(kat_), 0), f(max(kat_), 0)), kanit("coz_slam.py", "k3_*")),
-        ("K4 · Bir şey bozulunca robot duruyor mu?", "Pi donarsa duruyor. LiDAR kesilirse beyin durdurmuyor.",
-         "Pi donunca %s–%s s'de, %s–%s cm'de durdu. LiDAR kesilince beyin aynı hızda sürdü; sonar kuralı da olmayınca robot öndeki kişiye çarptı." % (
-             f(min(q["sure_s"] for q in pi), 1), f(max(q["sure_s"] for q in pi), 1), f(100 * min(q["yol_m"] for q in pi), 0),
-             f(100 * max(q["yol_m"] for q in pi), 0)), kanit("coz_ariza.py", "k4_*"))]
+        ("Soru 1 · Hangi gerçek test hangi bilinmeyeni ölçer?", "Düz gidiş, serbest kayma ve 5° rampa: tork, sürtünme, boş hız. Zemin tutuşu ayrı test ister.",
+         "Motorları farklı ve gerilimi oynak robotta, %d sınav varsayımının %d'inde tork ±%%20, %d'inde sürtünme ±%%15 içinde bulundu. Tutuş yalnız %d'inde ±0,1 içinde." % (
+             g(BS)["n"], g(BS)["tork_20_icinde"], g(BS)["surtunme_15_icinde"], mus["hata_01_icinde"]), kanit("coz_motor.py", "motor_%s_bozuk_sinav.json" % asama)),
+        ("Soru 2 · Haritalama hangi kayıtla denenir?", "K3'ün %d kaydıyla. Koridorda bugünkü SLAM güvenilir değil, nedeni belli." % len(SL),
+         "Altı koridordan beşinde ilerlemeyi yutuyor, en kötü koşuda %s m şaşıyor. Oda ve labirentte en çok %s cm. Suçlu adım kaba arama; iki düzeltme adayı da koridor hatasını %s cm'nin altına indirdi." % (
+             f(max(max(rms(s, "SLAM + IMU")) for s in kor_ad), 1), f(100 * max(max(rms(s, "SLAM + IMU")) for s in SAHNE[6:]), 0), f(100 * max(en(guv, kor_ad), en(kab, kor_ad)) + 0.5, 0)), kanit("coz_koridor.py", "k3_koridor_*")),
+        ("Soru 3 · Bir şey bozulunca robot duruyor mu?", "Pi donarsa evet: %s cm. LiDAR kesilir ya da donarsa beyin durdurmuyor." % _aralik([q["yol_m"] for q in b25 + b39], 0, 100),
+         "Sonar kuralı yokken LiDAR kesilince %d koşunun %d'inde, donunca %d koşunun %d'inde öndeki kişiye çarptı. Sonar kuralı firmware'de taslak, bugün yok." % (ck[1], ck[0], cd[1], cd[0]), kanit("coz_ariza.py", "k4_sonar_kapali_*_engel_*"))]
     kartlar = "".join('<section class="kart"><h3>%s</h3><p class="cevap">%s</p><p>%s</p>%s</section>' % k for k in kart)
 
-    govde = f"""
-<header><h1>Lale simülasyon verisi: pilot raporu</h1>
-<p class="ozet">Dört soru için {len(kat)} kısa kayıt üretildi ve çözüldü ({f(mb)} MB). Bu bir pilot: sonuçlar yön gösterir, tam üretim yapılmadı.</p>
+    return SABLON.replace("@@GOVDE@@", f"""
+<header><h1>Lale simülasyon verisi: sonuç raporu</h1>
+<p class="ozet">{len(kat)} kayıt, {f(mb, 0)} MB. Yöntemler {say["k1"][0] and len(O["cekilisler"])} robot varsayımıyla kuruldu, sonra hiç bakılmamış {ns} varsayımda bir kez sınandı.</p>
 <p class="uyari-kutu"><b>Bunlar gerçek robotun sayıları değil.</b> Robot henüz yok; motor, zemin ve sensör değerleri bilinmediği için aralık olarak
-tarandı. <b>V0</b> bugünkü robot (dönemiyor). <b>ONERI</b> öneri yazılım ve öne omni teker takılmış hâli; bugünkü robot değil.</p></header>
+tarandı. <b>V0</b> bugünkü robot (yerinde dönemiyor). <b>ONERI</b> öneri yazılım ve öne omni teker takılmış hâli; bugünkü robot değil.</p></header>
 <div class="kartlar">{kartlar}</div>
 
+<h2>Gerçek robotta yapılacak testler</h2>
+{test}
+<p class="not">Tekrar sayısı simülasyondan çıkmadı; 3 bizim seçimimiz. {kanit("coz_motor.py", "coz_odometri.py", "coz_ariza.py")}</p>
+
 <h2>K1 · Hareket ve teker sayacı</h2>
-<p>Robot gerçek hayata geçince bu iki test ilk kontrol olabilir. Beklenen aralık {n} farklı robot varsayımından geliyor.</p>
+<p>Robot gelince ilk iki kontrol bunlar. Sonuç sınırın dışındaysa ya robotta ya varsayımlarda bir yanlış var.</p>
 {k1}
-<p class="not">Kabul sınırı = beklenen aralık + ölçme payı (1 cm, 2°). “1 m git” aralığına sayacın 10 Hz gelmesinden doğan 2,5 cm gecikme eklendi.
-{n} çekiliş az; tam üretimde sınırlar genişleyebilir. {kanit("sonuc/odometri_%s.json" % asama)}</p>
+<p><b>Sınav:</b> {ns} varsayımdan {len(dis)}'i en az bir testte sınırın dışında kaldı{" (" + ", ".join(dis) + ")" if dis else ""}.
+Sınır = 40 ayar varsayımının en küçüğü ve en büyüğü + ölçme payı (1 cm, 2°). {kanit("sonuc/odometri_%s_sinav.json" % asama)}</p>
+<details><summary>Üç hız için “1 m git” sınırları</summary>{k1hiz}</details>
 <h3>Kare tur düzeltmesi dönüş hatasını büyük ölçüde siliyor</h3>
-<p>360° dönüşte sayacın söylediği ile gerçek arasındaki fark. Her satır bir robot varsayımı.</p>
-{aciklama((("Düzeltmeden önce", "s2"), ("Sonra", "s1")))}
-{cizim_donus(O)}
-<details><summary>Bütün koşu türleri, tablo</summary>{k1h}
-<p class="not">Ortanca değerler. Düzeltme yalnız iki kare ve bir düz gidişten bulundu; tablodaki koşular düzeltmede kullanılmadı.</p></details>
-<p>Düzeltme zemine bağlı: tutuş ve ön omninin sürtünmesi değişince iz düzeltmesi {f(min(c["k_iz"] for c in cek), 2)} ile {f(max(c["k_iz"] for c in cek), 2)} arasında
-değişti. Zemin değişirse kare tur yeniden yapılmalı. {kanit("coz_odometri.py")}</p>
-<p>Bugünkü robot 0,15 m/s komutuyla 1 m'yi {f(min(t15), 0)}–{f(max(t15), 0)} saniyede aldı (tam hızda {f(1 / 0.15, 0)} s olurdu): hız denetimi olmadığından
-sürtünme yüksekse robot neredeyse duruyor. {kanit("k1_*_duz_V0_v015")}</p>
+<p>Sayaç 360° dediğinde robot {f(t360[0], 0)}–{f(t360[1], 0)}° dönmüş oluyor. İki yönlü kare turla düzeltince ortanca hata {f(dn["aci_once_derece"], 0)}°'den
+{f(dn["aci_sonra_derece"])}°'ye indi (sınavda {f(ds["aci_sonra_derece"])}°). Her nokta bir robot varsayımı.</p>
+{aciklama((("Ayar (40)", "s1"), ("Sınav (20)", "s2")))}
+{cizim_donus(O, OS)}
+<details><summary>Bütün koşu türleri, tablo</summary>{k1h}<p class="not">Ortanca değerler. Düzeltme yalnız iki kare ve bir düz gidişten bulundu.</p></details>
+<p>Düzeltme zemine bağlı: iz düzeltmesi varsayımdan varsayıma {f(min(kiz), 2)} ile {f(max(kiz), 2)} arasında değişti. Zemin değişirse kare tur yeniden yapılmalı. {kanit("coz_odometri.py")}</p>
 
 <h2>K2 · Motor ve sürtünme</h2>
-<p>Sayaç kaydından motor torku, sürtünme ve boş hız geri hesaplandı.</p>
-{k2t}
-<p class="not"><b>İlk satırdaki küçük hata başarı kanıtı değil:</b> hesap ile simülatör aynı motor denklemini kullanıyor ve ölçümde bozukluk yok. Gerçekte dört
-motor farklı, gerilim oynak olacak. İşe yarayan bilgi alttaki satırlar: hangi yanlış bilgi sonucu ne kadar kaydırıyor. {kanit("sonuc/motor_%s.json" % asama)}</p>
-<p>10° rampa kullanılmamalı: tutuşu düşük varsayımda (c48, µ 0,31) ön tekerler patinaj yaptı, sayaç da önde olduğu için hesap bozuldu.
-{kanit("k2_c48_rampa10", "denetle.py")}</p>
+<p>Sayaç kaydından motor torku, sürtünme ve boş hız geri hesaplandı. “Bozuk robot”ta dört motor birbirinden biraz farklı ve gerilim koşu içinde oynuyor; hesap bunları bilmiyor.</p>
+{k2a}
+<p class="not">Ortanca hata, parantezde en kötü çekiliş. Kusursuz robot satırları iyimser: hesap ile simülatör aynı denklemi kullanıyor. Bozukluğun büyüklüğü varsayım
+(motorlar arası tork farkı ≈ %5, boş hız ≈ %3, yükte gerilim düşmesi %3–15). {kanit("kume_motor_bozuk.py", "sonuc/motor_%s_bozuk_sinav.json" % asama)}</p>
+{k2b}
+<p>10 Hz sayaç yayını yetiyor; 50 ve 100 Hz bir şey kazandırmadı. Hesap torku düşük bulma eğiliminde (ortanca {f(g(B)["tork_kayma"], 0, True)}%), çünkü gerilimi yükte de anma değerinde sanıyor: gerilim yük altında ölçülmeli.</p>
 <h3>Zemin tutuşu dönüşten bulunamıyor</h3>
-<p>Dönüşte sayaç / gerçek oranı, tutuş kadar ön omninin yan sürtünmesiyle de oynuyor. İkisi birbirine karışıyor: ayrı tutulan iki denemede tahmin
-{f(min(mu_den), 1)} ve {f(max(mu_den), 1)} şaştı (hedef 0,1). Çubuk, değer aralığı boyunca oranın ne kadar değiştiğini gösterir.</p>
+<p>Dönüşte sayaç / gerçek oranı, tutuş kadar ön omninin yan sürtünmesiyle de oynuyor; ikisi karışıyor. Sınavda ortanca hata {f(mus["hata_medyan"], 2)} (hedef 0,1).
+Hiç ölçmeden hep 0,65 demek {f(kor, 2)} hata verirdi. Çubuk, değer aralığı boyunca oranın ne kadar değiştiğini gösterir.</p>
 {cizim_duyarlilik(D["tablo"])}
-<p class="not">{kanit("duyarlilik_donus.py", "sonuc/duyarlilik_donus_anma.json")}</p>
-<h3>Gerçek robotta yapılacak testler</h3>
-{test}
-<p class="not">Tekrar sayısı simülasyondan çıkmadı (simülasyonda ölçüm dağılımı yok); 3 bizim seçimimiz.</p>
+<p class="not">{kanit("duyarlilik_donus.py", "sonuc/motor_%s_sinav.json" % asama)}</p>
 
-<h2>K3 · Haritalama ve IMU</h2>
-<p>Dört gezinti kaydında robotun kendini sandığı yer ile gerçek yeri arasındaki ortalama hata (metre).</p>
+<h2>K3 · Haritalama: koridorda SLAM neden kayboluyor</h2>
+<p>Robotun kendini sandığı yer ile gerçek yeri arasındaki ortalama hata (metre). Her çubuk 8 koşunun ortancası.</p>
 {aciklama(YONTEM)}
-{cizim_slam(K)}
-<details><summary>Bütün sayılar, tablo</summary>{k3t}<p class="not">* Haritadaki dolu noktalardan gerçek duvara 10 cm'den yakın olanların payı.</p></details>
-<h3>SLAM uzun koridorda ilerlediğini anlamıyor</h3>
-<p>Robot giderken harita onu yerinde sayıyor. Olası neden: yan duvarlar boyuna hep aynı göründüğü için tarama ilerlemeyi belli etmiyor. Koridor 3'te hata {f(y3["SLAM"]["en_cok_m"])} m'ye çıktı;
-yalnız sayaç + IMU ise en çok {f(y3["sayaç + IMU"]["en_cok_m"])} m şaştı. Kayıttan beslemenin hatası olmasın diye SLAM kaydedici olmadan, canlı da denendi:
-robot {f(cn["gercek_m"])} m gittiğinde SLAM {f(cn["slam_m"])} m gösterdi. {kanit("sinama_slam_canli.py", "k3_koridor_3_v030_duzgun_t1")}</p>
+{cizim_slam(SL)}
+<details><summary>Bütün sayılar, tablo</summary>{k3t}</details>
+<p>IMU sayaca çok yarıyor: sahneye göre hatayı {f(min(kz), 1)}–{f(max(kz), 0)} kat azalttı. SLAM'in koridor sorununu ise çözmüyor. {kanit("coz_slam.py")}</p>
+<h3>Hangi koridorda, hangi hızda</h3>
+<p>Gerçek ilerlemenin SLAM'de kaybolan payı (düz giderken).</p>
+{k3k}
+<p>Sorun hıza özgü değil, iki hızda da var; dur-kalk yapan “acemi” sürüşte daha az. {kanit("sonuc/koridor_%s.json" % asama, "k3_koridor_*")}</p>
+<h3>Hangi adımda</h3>
+<p>Evet, eşleştirme sayacı eziyor. İlerlemenin yutulduğu turların ortalaması:</p>
+{defter}
+<p>Neden: yan duvarlar boyuna hep aynı göründüğünden lazer turu ilerlemeyi belli etmiyor. SLAM sayaca tur başına yalnız 3 cm güvenle bağlı olduğu için “geri kaldım” demenin cezası
+çok küçük; kaba arama da 5 cm'lik adımlarla o yanlış yeri seçiyor. SLAM'in kendi kalite puanı bu sırada {f(min(k["yutulan_turda"]["kalite"] for k in bozuk), 2)}'un altına inmiyor (en çok 1), yani uyarı vermiyor.
+{kanit("coz_koridor.py", "kesif/eslestir.py: _kaba_arama", "kesif/slam.py: s_t0")}</p>
+<h3>Tek şey değişince ne oluyor</h3>
+{k3d}
+<p class="not">En kötü koşunun ortalama hatası; 0,30 m/s düzgün sürüş, tohum 1. İki koyu satır bütün sürüşlerde ve sınav tohumunda da koşuldu: sayaca güven en kötü {f(en(guv, kor_ad), 2)} m,
+kaba arama kapalı en kötü {f(en(kab, kor_ad), 2)} m (koridor); oda ve labirentte {f(100 * en(guv, SAHNE[6:]), 0)} ve {f(100 * en(kab, SAHNE[6:]), 0)} cm. {kanit("sonuc/koridor_deneme_%s.json" % asama)}</p>
+<p><b>Düzeltme önerisi (uygulanmadı):</b> <code>SlamAyari.s_t0</code> 0,03 → 0,005 m. Tek satır, oda ve labirenti bozmadı, sayaç %5 yanlış sayarken de tuttu.
+<b>Denenmeyen:</b> teker kayması, sayacın takılması ve robotun elle taşınması; sayaca fazla güvenen SLAM bunlarda daha geç toparlanabilir. Uygulamadan önce bu üçü sınanmalı.</p>
 <div class="haritalar">
-<figure>{gorsel(ks["koridor_3"]["yontem"]["SLAM + IMU"]["png"], "Koridor 3 haritası gerçek duvarlardan kaymış")}<figcaption><b>Koridor 3:</b> harita kısalmış, köşe yanlış yerde.</figcaption></figure>
-<figure>{gorsel(ks["labirent_9x9_t1"]["yontem"]["SLAM + IMU"]["png"], "Labirent haritası gerçek duvarlarla çakışıyor")}<figcaption><b>Labirent:</b> gezilen bölüm duvarlarla çakışıyor.</figcaption></figure>
+<figure>{gorsel(har["koridor_3"], "Koridor 3 haritası gerçek duvarlardan kaymış")}<figcaption><b>Koridor 3, bugünkü ayar:</b> harita kısalmış, köşe yanlış yerde.</figcaption></figure>
+<figure>{gorsel(har["labirent_9x9_t1"], "Labirent haritası gerçek duvarlarla çakışıyor")}<figcaption><b>Labirent:</b> gezilen bölüm duvarlarla çakışıyor.</figcaption></figure>
 </div>
-<p class="not">Gri: gerçek duvar. Kırmızı: SLAM'in çizdiği duvar. Yeşil: gerçek yol. Mavi: SLAM'in sandığı yol.</p>
+<p class="not">Gri: gerçek duvar. Kırmızı: SLAM'in çizdiği duvar. Yeşil: gerçek yol. Mavi: SLAM'in sandığı yol. Kayıttan okumanın hatası değil: canlı koşuda da robot
+{f(cn["gercek_m"])} m giderken SLAM {f(cn["slam_m"])} m gösterdi ({kanit("sinama_slam_canli.py")}).</p>
 
 <h2>K4 · Arıza</h2>
-<p>Öneri robot koridorda A'dan B'ye giderken tek bir şey bozuldu. Her satır tek koşu.</p>
+<p class="uyari-kutu"><b>Sonar kuralı bugünkü firmware'de (0.5.0) yok, taslak.</b> “Yok” yazan satırlar bugünkü koruma durumunu gösterir. Bütün satırlar yine de öneri robotla (ONERI) koşuldu.</p>
+<p>Robot koridorda giderken tek şey bozuldu. Kişi 1,5 m önde duruyor. Her hücrede 0,25 ve 0,39 m/s, 5'er tohum.</p>
 {k4t}
-<p><b>LiDAR kesilince beyin sürmeye devam ediyor.</b> Boş koridorda {f(kes["izlenen_s"], 0)} s boyunca {f(kes["yol_m"], 2)} m daha gitti. Önünde kişi varken
-sonar kuralı durdurdu, ama bu kural taslak: bugünkü ESP32 yazılımında (0.5.0) yok. Kural kapalıyken robot {f(carp["sure_s"], 1)} s sonra kişiye çarptı.
-{kanit("k4_lidar_kesik_duz_v025_t1", "k4_sonar_kapali_lidar_kesik_engel_v025_t1")}</p>
-<p>Sayaç takılınca ya da ters sayınca robot durmadı, dönmeye başladı ve yerini kaybetti (konum hatası {f(enk["konum_hatasi_en_cok_m"], 0)} m'ye çıktı).
-{kanit("k4_enkoder_takili_duz_v025_t1", "k4_enkoder_ters_duz_v025_t1")}</p>
-
-<h2>İş sırasında çıkan başka bulgular</h2>
 <ul>
-<li><b>Eski bir “0 temas” sonucu yeniden bakılmalı.</b> <code>Duzenek.engel_tasi</code> ile sonradan getirilen engeli LiDAR görüyor ama fizik çarpışmayı saymıyor;
-robot içinden geçti. <code>deneyler/harita_eskimesi/kos_mujoco.py</code> insanları böyle taşıyor. {kanit("gunluk.md, 21:07")}</li>
-<li><b>Fizik modeli çizimden eski.</b> <code>testler/test_fizik.py</code> 6 testten 2'sinde kalıyor (kütle merkezi 5,7 mm, ön aks yükü); bu iş başlamadan önce de
-böyleydi. <code>model/lale.xml</code>, yenilenen <code>taban-analiz.json</code> ile uyuşmuyor.</li>
-</ul>
+<li><b>LiDAR kesilince ya da donunca beyin durmuyor.</b> Durduran hep sonar kuralı; o da yokken robot kişiye çarptı.{" Donmuş LiDAR'la boş koridorda da %d kez duvara değdi." % dv if dv else ""}
+{kanit("k4_sonar_kapali_lidar_kesik_engel_*", "k4_sonar_kapali_lidar_donuk_engel_*")}</li>
+<li><b>1 s gecikmede beyin yine durdurdu ama payı azaldı:</b> 0,39 m/s'de kişiye {g1} kaldı, arızasız koşuda {g0}. {kanit("k4_sonar_kapali_lidar_gecikme_1000ms_engel_v039_*")}</li>
+<li>5 tohum birbirine çok yakın çıktı: aynı robot, yalnız sensör gürültüsü farklı. “10/10” geniş bir güvence değil.</li></ul>
+<h3>Pi donunca kaç cm'de duruyor</h3>
+{k4p}
+<p class="not">Durduran her koşuda ESP32 bekçisi. {kanit("k4_pi_donar_*", "k4_seri_kopuk_*")}</p>
+<h3>Sayaç ve IMU arızaları</h3>
+{k4s}
+<p class="not">Sayaç bozulunca robot yerini kaybediyor ve kimse durdurmuyor. IMU kayması yolculuğu bozmadı. {kanit("k4_enkoder_*", "k4_imu_kayar_*")}</p>
+<details><summary>Her arıza, düzen ve hız</summary>{k4d}</details>
+
+<h2>Yan bulgu: sonradan taşınan engele çarpma sayılmıyor</h2>
+<p><code>Duzenek.engel_tasi</code> ile getirilen engeli LiDAR görüyor ama fizik görmeyebiliyor. <code>koridor_3</code>'te robot engelin içinden geçti, 0 temas yazıldı; boş zeminde sorun yok.
+Neden: MuJoCo'nun açılışta kurduğu çarpışma kutuları taşınan parçayı izlemiyor. Kutuları kapatınca temas geri geldi. {kanit("engel_tasi_hatasi.py", "sonuc/engel_tasi_hatasi_anma.json")}</p>
+<p><b>Düzeltme önerisi (uygulanmadı):</b> <code>engel_tasi</code> içinde <code>mj_forward</code>'dan önce <code>self.w.m.opt.disableflags |= mujoco.mjtDisableBit.mjDSBL_MIDPHASE</code>.
+<code>deneyler/harita_eskimesi/kos_mujoco.py</code> insanları böyle taşıyor; oradaki “0 temas” sonucu yeniden koşulmalı.</p>
 
 <h2>Plandan sapmalar</h2>
 <ul>
-<li>UMBmark'ın hazır formülü yerine aynı ölçümlere en küçük kareler uyduruldu: formül küçük açı hatası varsayıyor, burada bir turda {f(min(abs(k["aci_hatasi_once_derece"]) for c in cek for k in c["kosular"] if "360" in k["ad"]), 0)}–{f(max(abs(k["aci_hatasi_once_derece"]) for c in cek for k in c["kosular"] if "360" in k["ad"]), 0)}° var.</li>
-<li>10, 50 ve 100 Hz ayrı koşu değil; aynı koşudan okundu. Labirentte kapalı döngü yok; robot START'tan gidip START'a döndü.</li>
-<li>Sonar bugünkü yazılımda olmadığı için kayıtlarda “öneri” katmanında duruyor.</li>
-<li>Denetimin sayaç kuralı ilk koşuda 24 sağlam kaydı hatalı saydı. Yerinde dönüşte pay artık tekerin aldığı yola göre (oran aynı, %8); patinajın beklendiği
-rampa kaydı ayrıca bildiriliyor (1 kayıt).</li>
+<li>Kare tur için UMBmark'ın hazır formülü yerine en küçük kareler: formül küçük açı hatası varsayıyor.</li>
+<li>10, 50 ve 100 Hz aynı koşudan okundu. Labirentte kapalı döngü yok; robot başlangıca aynı yoldan döndü.</li>
+<li>K3 ve K4 tek robot varsayımıyla koştu; buradaki “sınav” yalnız yeni tohum demek (K3'te 1, K4'te 2).</li>
+<li>10° rampa hesaba katılmadı: µ 0,40'ın altındayken ön teker kayıyor ve sayaç yanlış yol gösteriyor. {kanit("denetle.py")}</li>
 </ul>
 
 <h2>Denenmeyenler</h2>
 <ul>
-<li>Sınav çekilişleri açılmadı; bu sayılar ayar ve deneme çekilişlerinden. Tam üretim (aşama D) yapılmadı.</li>
-<li>K3 ve K4 tek tohum, tek IMU hatası. K4'te dönüş sırasında arıza hiç koşulmadı; 0,39 m/s yalnız Pi donmasında var.</li>
-<li>LiDAR donması ve gecikmesi sonar kuralı kapalıyken denenmedi.</li>
-<li>Akü boşalması, dört motorun farklı olması, teker aşınması, kaygan leke ve gerçek IMU'nun mıknatıs etkisi modelde yok.</li>
-<li><code>labirent</code> ve <code>konumlama</code> testleri ile öteki <code>kesif</code> testleri koşulmadı.</li>
+<li>Akünün koşular boyunca boşalması, teker aşınması, kaygan leke, dişli boşluğu ve gerçek IMU'nun mıknatıs etkisi modelde yok.</li>
+<li>K4 yalnız <code>koridor_3</code>'te ve tek kişi konumuyla koştu; hareket eden insan yok. Bugünkü robotla (V0) arıza koşulmadı.</li>
+<li>SLAM önerisi teker kayması ve elle taşımayla denenmedi. Öbür ayar denemeleri yalnız 0,30 m/s düzgün sürüşte koşuldu.</li>
+<li><code>labirent</code> ve <code>konumlama</code> testleri ile öteki <code>kesif</code> testleri koşulmadı. <code>test_fizik.py</code>'nin 2 testi bu işten önce de kalıyordu (<code>lale.xml</code> çizimden eski).</li>
 </ul>
 
 <h2>Kayıtlar</h2>
-{tablo(["Küme", ">Kayıt", "İçerik"], [["K1", str(say["k1"]), "düz gidiş, dönüş, kare, yay"], ["K2", str(say["k2"]), "basamak, serbest kayma, fren, rampa, 360°"], ["K3", str(say["k3"]), "iki koridor, oda, labirent"], ["K4", str(say["k4"]), "10 arıza + arızasız karşılaştırma"]])}
-<p class="not">Yer: <code>Belgeler\\Lale-Veri\\{asama}\\katalog.csv</code>. Denetim: {len(kat)} kayıtta 0 hata, rastgele 5 koşu yeniden üretilince birebir aynı
-({kanit("denetle.py --asama %s --yeniden 5" % asama)}). Bilerek bozulan 5 kaydın 5'i de yakalandı ({kanit("testler/test_veri.py")}).</p>
-"""
-    return SABLON.replace("@@GOVDE@@", govde)
+{tablo(["Küme", ">Ayar", ">Sınav", "İçerik"], [[ad, str(say[k][0]), str(say[k][1]), ic] for k, ad, ic in (("k1", "K1", "düz gidiş, dönüş, kare, yay"), ("k2", "K2", "basamak, serbest kayma, fren, rampa, 360°"), ("k2b", "K2b", "K2'nin aynısı, bozuk robotla"), ("k3", "K3", "altı koridor, oda, labirent"), ("k4", "K4", "13 arıza + 2 arızasız karşılaştırma, üç düzen, iki hız"))])}
+<p class="not">Yer: <code>Belgeler\\Lale-Veri\\{asama}\\katalog.csv</code>. {denetim}</p>
+""")
 
 
 SABLON = """<!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lale simülasyon verisi: pilot raporu</title>
+<title>Lale simülasyon verisi: sonuç raporu</title>
 <style>
 :root{color-scheme:light;--zemin:#f9f9f9;--yuzey:#fff;--t1:#191919;--t2:#666;--cizgi:#e7e7e7;--taban:#c2c2c2;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;
 --iyi:#0aac23;--uyari:#fbb315;--kritik:#dc3c3d}
@@ -395,10 +464,11 @@ e.addEventListener("blur",()=>k.style.opacity=0)}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--asama", default="pilot")
+    ap.add_argument("--asama", default="tam")
+    ap.add_argument("--denetim", default="")
     a = ap.parse_args()
     yol = os.path.join(_yol.VERI_KOD, "rapor.html")
-    s = sayfa(a.asama)
+    s = sayfa(a.asama, html.escape(a.denetim))
     with open(yol, "w", encoding="utf-8", newline="\n") as d:
         d.write(s)
     print("yazıldı:", yol, "%.0f KB" % (len(s.encode()) / 1e3))

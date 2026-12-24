@@ -1,5 +1,6 @@
 """Tüketicilerin ortak parçaları: katalog okuma, sonuç yazma, SE(2)."""
 
+import argparse
 import csv
 import json
 import math
@@ -19,6 +20,23 @@ def katalog(asama, kume, bolumler=None):
         s["yol"] = os.path.join(kok, s["dosya"])
         s["deney"] = json.loads(s["deney"])
     return S
+
+
+def secenek(ek=None):
+    """Ortak komut satırı. -> (args, bölümler, dosya eki). Sınav yalnız --sinav ile; ayarda kurulan sayılar dosyadan okunur."""
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--asama", default="pilot")
+    ap.add_argument("--sinav", action="store_true")
+    if ek:
+        ek(ap)
+    a = ap.parse_args()
+    b = None if a.asama == "pilot" else ("sinav",) if a.sinav else ("ayar",)
+    return a, b, a.asama + ("_sinav" if a.sinav else "")
+
+
+def sonuc_oku(ad):
+    with open(os.path.join(SONUC, ad + ".json"), encoding="utf-8") as f:
+        return json.load(f)
 
 
 def yaz(ad, asama, veri):

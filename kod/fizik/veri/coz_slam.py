@@ -7,7 +7,7 @@ iletisi gelince işlenir (≤ 0,1 s gecikme): SLAM'in çarpıklık giderici ara 
 Karşılaştırma: sayaç / sayaç + IMU yaw / SLAM / SLAM + IMU yaw. IMU yaw 2. katmandan (`oneri_imu`, bugünkü robotta yok).
 Yer gerçeği yalnız puanlamada; başlangıç pozu ortak, hizalama (en iyi oturtma) yok."""
 
-import argparse
+import json
 import math
 import multiprocessing
 import os
@@ -17,8 +17,10 @@ import _yol
 _yol.dusuk_oncelik()
 import numpy as np  # noqa: E402
 
-from coz_ortak import SONUC, katalog, sar, yaz  # noqa: E402
+from coz_ortak import SONUC, katalog, sar, secenek, yaz  # noqa: E402
 from oku import gercek_oku, oku  # noqa: E402
+
+HARITA_KOSU = "v030_duzgun_t1"      # tam üretimde yalnız bunların görüntüsü saklanır (depo şişmesin)
 
 DINGIL = -0.185
 YONTEMLER = ("sayaç", "sayaç + IMU", "SLAM", "SLAM + IMU")
@@ -111,10 +113,11 @@ def harita(s, g, sahne_ad, png, P, gercek):
     for Y, renk in ((gercek, (90, 150, 40)), (P[:, :2], (200, 110, 30))):
         q = np.array([pt(x0 + c * a - si * b, y0 + si * a + c * b) for a, b in Y[::3]], np.int32)
         cv2.polylines(im, [q], False, renk, 1, cv2.LINE_AA)
-    os.makedirs(os.path.dirname(png), exist_ok=True)
-    ok, b = cv2.imencode(".png", im)
-    with open(png, "wb") as f:                      # cv2.imwrite Türkçe karakterli yola yazamıyor
-        f.write(b.tobytes())
+    if png:
+        os.makedirs(os.path.dirname(png), exist_ok=True)
+        ok, b = cv2.imencode(".png", im)
+        with open(png, "wb") as f:                  # cv2.imwrite Türkçe karakterli yola yazamıyor
+            f.write(b.tobytes())
     return dict(dolu_hucre=int(len(wx)), duvara_10cm_icinde=float((u < 0.10).mean()), duvara_uzaklik_medyan_cm=100 * float(np.median(u)),
                 duvara_uzaklik_p95_cm=100 * float(np.percentile(u, 95)))
 
@@ -130,7 +133,11 @@ def kosu_coz(s):
         n = max(1, len(T) // 150)                                       # rapordaki iz ve hata eğrisi için seyreltilmiş
         p["egri"] = [[round(float(a), 3) for a in q] for q in np.column_stack([T - T[0], np.hypot(*(P[:, :2] - ger).T)])[::n]]
         if ad.startswith("SLAM"):
-            png = os.path.join(SONUC, "harita", "%s_%s.png" % (s["kosu"], "slam_imu" if "IMU" in ad else "slam"))
+            if "/tam" in s["yol"].replace("\\", "/") and not (HARITA_KOSU in s["kosu"] and ad == "SLAM"):
+                p["harita"] = harita(sl, g, d["sahne"], None, P, ger)
+                sat["yontem"][ad] = p
+                continue
+            png = os.path.join(SONUC, "harita" if "/pilot" in s["yol"].replace("\\", "/") else "harita_tam", "%s_%s.png" % (s["kosu"], "slam_imu" if "IMU" in ad else "slam"))
             p["harita"] = harita(sl, g, d["sahne"], png, P, ger)
             p["png"] = os.path.relpath(png, _yol.VERI_KOD).replace("\\", "/")
             p["istatistik"], p["k_don"] = dict(sl.istatistik), sl.k_don
@@ -141,17 +148,32 @@ def kosu_coz(s):
     return sat
 
 
-def coz(asama, bolumler=None, yalniz=None, surec=2):
+def coz(asama, bolumler=None, yalniz=None, surec=2, sure_dk=4.0):
+    """Tam aşamada biten kayıtların sonucu veri klasöründe saklanır; süre dolarsa aynı komut kaldığı yerden sürer."""
     S = [s for s in katalog(asama, "k3", bolumler) if not yalniz or yalniz in s["kosu"]]
+    kok = os.path.join(_yol.VERI_KOKU, asama, "_slam")
+    os.makedirs(kok, exist_ok=True)
+    sakli = lambda s: os.path.join(kok, "%s_%s.json" % (s["kosu"], s["icerik_ozeti"][:12]))
+    kalan, t0 = [s for s in S if not os.path.exists(sakli(s))], time.time()
     with multiprocessing.Pool(surec, initializer=_yol.dusuk_oncelik) as h:
-        return dict(asama=asama, kosular=h.map(kosu_coz, S, chunksize=1))
+        for s, r in zip(kalan, h.imap(kosu_coz, kalan, chunksize=1)):
+            with open(sakli(s), "w", encoding="utf-8") as f:
+                json.dump(r, f, ensure_ascii=False)
+            if time.time() - t0 > 60 * sure_dk:
+                h.terminate()
+                break
+    eksik = sum(not os.path.exists(sakli(s)) for s in S)
+    if eksik:
+        raise SystemExit("süre doldu, %d kayıt kaldı; aynı komut kaldığı yerden sürer" % eksik)
+    out = []
+    for s in S:
+        with open(sakli(s), encoding="utf-8") as f:
+            out.append(json.load(f))
+    return dict(asama=asama, kosular=out)
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--asama", default="pilot")
-    ap.add_argument("--yalniz")
-    a = ap.parse_args()
-    r = coz(a.asama, None if a.asama == "pilot" else ("ayar",), a.yalniz)
+    a, bolumler, ek = secenek(lambda ap: ap.add_argument("--yalniz"))
+    r = coz(a.asama, bolumler, a.yalniz)
     if not a.yalniz:
-        yaz("slam", a.asama, r)
+        yaz("slam", ek, r)

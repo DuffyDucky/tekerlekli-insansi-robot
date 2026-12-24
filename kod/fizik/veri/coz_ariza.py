@@ -6,14 +6,13 @@ Bu tablo bir PUANLAMADIR: süre, yol ve temas yer gerçeğinden (3. katman); "ki
 durumundan (bekçi, sonar kuralı). Durma: |v| < 0,01 m/s ve |w| < 0,02 rad/s, en az 0,5 s. Robot önce durup sonra yeniden
 kalkarsa ilk duruş yazılır ve `yeniden_kalkti` işaretlenir."""
 
-import argparse
 import math
 
 import _yol
 _yol.dusuk_oncelik()
 import numpy as np  # noqa: E402
 
-from coz_ortak import katalog, yaz  # noqa: E402
+from coz_ortak import katalog, secenek, yaz  # noqa: E402
 from oku import gercek_oku, oku  # noqa: E402
 
 
@@ -65,11 +64,32 @@ def coz(asama, bolumler=None):
                 verilemeyen=[s["kosu"] for s in katalog(asama, "k4", bolumler) if s["sonuc"] == "ariza_verilemedi"])
 
 
+def ozetle(Q):
+    """arıza × düzen × hız -> kaç koşu durdu / çarptı, kim durdurdu, süre ve yol aralığı."""
+    G = {}
+    for q in Q:
+        G.setdefault((q["ariza"], q["duzen"], q["v"]), []).append(q)
+    out = []
+    for (ar, du, v), L in sorted(G.items()):
+        D = [q for q in L if q["durdu"]]
+        kim = {}
+        for q in L:
+            kim[q["kim"]] = kim.get(q["kim"], 0) + 1
+        ar_ = lambda k, M: [min(q[k] for q in M), max(q[k] for q in M)] if M else None
+        out.append(dict(ariza=ar, duzen=du, v=v, n=len(L), durdu=len(D), temas=sum(q["temas"] for q in L), kim=kim, sure_s=ar_("sure_s", D),
+                        yol_m=ar_("yol_m", L), kisiye_en_yakin_m=ar_("kisiye_en_yakin_m", L) if du == "engel" else None,
+                        yeniden_kalkti=sum(q["yeniden_kalkti"] for q in L),
+                        konum_hatasi_en_cok_m=max((q["konum_hatasi_en_cok_m"] or 0) for q in L)))
+    return out
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--asama", default="pilot")
-    a = ap.parse_args()
-    r = coz(a.asama, None if a.asama == "pilot" else ("ayar",))
-    for q in r["kosular"]:
-        print({k: v for k, v in q.items() if k not in ("bolum", "duzen", "v", "ariza")})
-    yaz("ariza", a.asama, r)
+    a, bolumler, ek = secenek()
+    r = coz(a.asama, bolumler)
+    r["ozet"] = ozetle(r["kosular"])
+    for q in r["ozet"]:
+        print("%-32s %-6s %.2f  n %d durdu %d temas %d  süre %s yol %s kişi %s kim %s%s" % (
+            q["ariza"], q["duzen"], q["v"], q["n"], q["durdu"], q["temas"], q["sure_s"], q["yol_m"], q["kisiye_en_yakin_m"], q["kim"],
+            "  YENİDEN KALKTI %d" % q["yeniden_kalkti"] if q["yeniden_kalkti"] else ""))
+    print("arıza verilemeyen:", r["verilemeyen"])
+    yaz("ariza", ek, r)

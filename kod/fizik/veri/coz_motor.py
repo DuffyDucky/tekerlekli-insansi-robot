@@ -8,7 +8,6 @@ u(t) gönderilen komutlardan firmware 0.5.0'ın bilinen rampasıyla (0,5 / fren 
 Bilinen sayılan: kütle (tartılmış), r, akü gerilimi, rotor ataleti (0,005 kg·m², TAHMİN). F = dişli + yuvarlanma direnci toplamı;
 ikisi düz zeminde ayrılamaz. Girdi 1. katman (10 Hz `odo`) ya da 2. katman (50 / 100 Hz tik). Yer gerçeği yalnız puanlamada."""
 
-import argparse
 import math
 import multiprocessing
 
@@ -16,7 +15,7 @@ import _yol
 _yol.dusuk_oncelik()
 import numpy as np  # noqa: E402
 
-from coz_ortak import katalog, yaz  # noqa: E402
+from coz_ortak import katalog, secenek, sonuc_oku, yaz  # noqa: E402
 from oku import gercek_oku, oku  # noqa: E402
 
 R_TEKER, G = 0.0625, 9.81
@@ -191,9 +190,12 @@ def cekilis_coz(is_):
     K = [Kosu(s) for s in L if s["deney"]["tur"] != "don360"]
     g = gercek_oku(L[0]["yol"]).parametreler                             # yalnız puanlama
     ger = np.array([g["motor_durma_torku_Nm"], g["teker_surtunme_Nm"], g["motor_bos_hiz_dev_dk"] * 2 * math.pi / 60])
+    b = g.get("bozukluk")
+    if b:                                                                # dört motorun ortalaması
+        ger = np.array([ger[0] * np.mean(b["tork"]), ger[1] + g["motor_disli_surtunme_Nm"] * (np.mean(b["disli"]) - 1), ger[2] * np.mean(b["bos_hiz"])])
     I = istek_listesi()
     sat = dict(cekilis=c, bolum=L[0]["bolum"], uydurma=[], gercek=dict(
-        tork=ger[0], surtunme=ger[1], bos_hiz_dev_dk=g["motor_bos_hiz_dev_dk"], mu=g["teker_zemin_surtunme"], disli=g["motor_disli_surtunme_Nm"]))
+        tork=ger[0], surtunme=ger[1], bos_hiz_dev_dk=ger[2] * 30 / math.pi, mu=g["teker_zemin_surtunme"], disli=g["motor_disli_surtunme_Nm"]))
     for q, (x, rms, rho, std) in zip(I, uydur(K, I, it)):
         sat["uydurma"].append(dict(ad=q["ad"], hz=q["hz"], tork=x[0], surtunme=x[1], bos_hiz_dev_dk=x[2] * 60 / 2 / math.pi, artik_tik=rms,
                                    ilinti_tork_surtunme=rho, std_goreli=[float(v) for v in std],
@@ -203,42 +205,45 @@ def cekilis_coz(is_):
     return sat
 
 
-def coz(asama, bolumler=None, surec=2):
-    S = katalog(asama, "k2", bolumler)
+def coz(asama, bolumler=None, kume="k2", surec=2):
+    S = katalog(asama, kume, bolumler)
     it = _teker_ataleti()
     isler = [(c, [s for s in S if s["cekilis"] == c], it) for c in sorted({s["cekilis"] for s in S})]
     with multiprocessing.Pool(surec, initializer=_yol.dusuk_oncelik) as h:
         out = dict(asama=asama, teker_ataleti_kgm2=it, cekilisler=h.map(cekilis_coz, isler, chunksize=1))
-    # µ: ayar çekilişlerinde doğru uydur, öbürlerinde dene
+    # µ: ayar çekilişlerinde doğru uydur, öbürlerinde dene (sınavda katsayılar ayar sonucundan okunur)
     ay = [q for q in out["cekilisler"] if q["bolum"] == "ayar"]
     out["mu"] = {}
     for tur in ("olculmus_sabit", "imu", "ham"):
-        x, y = np.array([q["donus_orani"][tur] for q in ay]), np.array([q["gercek"]["mu"] for q in ay])
-        egim, kes = np.polyfit(y, x, 1)                                 # oran = kes + egim µ
-        out["mu"][tur] = dict(oran_kesisim=kes, oran_egim=egim, tahmin=[
-            dict(cekilis=q["cekilis"], bolum=q["bolum"], oran=q["donus_orani"][tur], gercek=q["gercek"]["mu"],
-                 bulunan=float((q["donus_orani"][tur] - kes) / egim)) for q in out["cekilisler"]])
+        if ay:
+            x, y = np.array([q["donus_orani"][tur] for q in ay]), np.array([q["gercek"]["mu"] for q in ay])
+            egim, kes = np.polyfit(y, x, 1)                             # oran = kes + egim µ
+        else:
+            onceki = sonuc_oku("motor_%s%s" % (asama, "" if kume == "k2" else "_bozuk"))["mu"][tur]
+            egim, kes = onceki["oran_egim"], onceki["oran_kesisim"]
+        T = [dict(cekilis=q["cekilis"], bolum=q["bolum"], oran=q["donus_orani"][tur], gercek=q["gercek"]["mu"],
+                  bulunan=float((q["donus_orani"][tur] - kes) / egim)) for q in out["cekilisler"]]
+        out["mu"][tur] = dict(oran_kesisim=float(kes), oran_egim=float(egim), tahmin=T,
+                              hata_medyan=float(np.median([abs(t["bulunan"] - t["gercek"]) for t in T])),
+                              hata_01_icinde=int(sum(abs(t["bulunan"] - t["gercek"]) <= 0.1 for t in T)), n=len(T))
     out["ozet"] = {}
     for q0 in out["cekilisler"][0]["uydurma"]:
-        H = np.abs([q["hata_yuzde"] for c in out["cekilisler"] for q in c["uydurma"] if (q["ad"], q["hz"]) == (q0["ad"], q0["hz"])])
-        out["ozet"]["%s | %d Hz" % (q0["ad"], q0["hz"])] = dict(
-            tork_medyan=float(np.median(H[:, 0])), tork_en_cok=float(H[:, 0].max()), surtunme_medyan=float(np.median(H[:, 1])),
-            surtunme_en_cok=float(H[:, 1].max()), bos_hiz_en_cok=float(H[:, 2].max()))
+        H = np.array([q["hata_yuzde"] for c in out["cekilisler"] for q in c["uydurma"] if (q["ad"], q["hz"]) == (q0["ad"], q0["hz"])])
+        d = {}
+        for j, ad in enumerate(("tork", "surtunme", "bos_hiz")):
+            m = np.abs(H[:, j])
+            d.update({ad + "_medyan": float(np.median(m)), ad + "_p90": float(np.percentile(m, 90)), ad + "_en_cok": float(m.max()),
+                      ad + "_kayma": float(np.median(H[:, j]))})        # kayma: işaretli ortanca (yanlılık)
+        d.update(n=len(H), tork_20_icinde=int((np.abs(H[:, 0]) <= 20).sum()), surtunme_15_icinde=int((np.abs(H[:, 1]) <= 15).sum()))
+        out["ozet"]["%s | %d Hz" % (q0["ad"], q0["hz"])] = d
     return out
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--asama", default="pilot")
-    a = ap.parse_args()
-    r = coz(a.asama, None if a.asama == "pilot" else ("ayar",))
-    for c in r["cekilisler"]:
-        print(c["cekilis"], {k: round(v, 3) for k, v in c["gercek"].items()}, {k: round(v, 4) for k, v in c["donus_orani"].items()})
-        for u in c["uydurma"]:
-            print("   %-30s %3d Hz  tork %.3f F %.3f w0 %.1f | hata %% %s | artık %.1f tik ρ %.2f" % (
-                u["ad"], u["hz"], u["tork"], u["surtunme"], u["bos_hiz_dev_dk"], [round(q, 1) for q in u["hata_yuzde"]], u["artik_tik"], u["ilinti_tork_surtunme"]))
+    a, bolumler, ek = secenek(lambda ap: ap.add_argument("--bozuk", action="store_true", help="K2b: motorlar farklı, gerilim oynuyor"))
+    r = coz(a.asama, bolumler, "k2b" if a.bozuk else "k2")
     for k, v in r["ozet"].items():
         print("%-42s" % k, {a: round(b, 1) for a, b in v.items()})
     for k, v in r["mu"].items():
-        print("µ", k, round(v["oran_kesisim"], 3), round(v["oran_egim"], 3), [(t["cekilis"], round(t["gercek"], 2), round(t["bulunan"], 2)) for t in v["tahmin"]])
-    yaz("motor", a.asama, r)
+        print("µ", k, {q: round(b, 3) for q, b in v.items() if q != "tahmin"})
+    yaz("motor", a.asama + ("_bozuk" if a.bozuk else "") + ("_sinav" if a.sinav else ""), r)

@@ -26,3 +26,14 @@ Plan: vault `Lale/Simulasyon-veri-kumeleri-tarifi.md`. Saatler bilgisayar saatin
 - 2026-12-24 21:32 **Aşama D başladı** (Yönetim onayladı; ders 7 bekleme şartı kalktı). Eklenenler: `k2b` (motor farkı + gerilim oynaması, `kurulum.motor_boz`), K4'te sonar kapalı donma / gecikme / arızasız, K3'te koşuya göre değişen IMU hatası.
   - `engel_tasi`: `engel_tasi_hatasi.py`. MuJoCo'nun derlemede kurduğu kutu ağacı taşınan geom'u izlemiyor. **Düzeltme:** hata her sahnede yok; `koridor_3`'te var, boş zeminde yok (pilotta genel sanmıştım).
   - Üretim: `uret.py --kume k3 k4 k1 k2 k2b --asama tam --surec 2` (kaldığı yerden sürer); sınav yalnız `--sinav-ac` ile, tüketiciler donduktan sonra BİR KEZ.
+- 2026-12-24 22:18 **DURAKLATILDI** (Yönetim istedi, bilgisayar boşalacak; "devam" gelmeden başlama).
+  - Bitti: ayar üretimi 1862 kayıt, 333,8 MB (≈ 25 dk); `denetle.py --asama tam --yeniden 5` 0 hata, 5/5 aynı. `coz_ariza` ve `coz_koridor` (asıl ayar, 32 kayıt) çözüldü: `sonuc/ariza_tam.json`, `sonuc/koridor_tam.json`. Yarım kayıt yok.
+  - **Bulgu:** SLAM ilerlemeyi kaba arama adımında kaybediyor: koridor 1, 3, 4, 5, 6'da iki hızda da var (koridor 4 yavaş acemi sürüşte yalnız 9 cm), koridor 2, labirent ve odada yok. Kaba arama kapalı: rms en çok 0,46 m. Sayaca güven (`s_t0` 0,005): en çok 0,09 m, labirent ve oda bozulmadı.
+  - Yarım: karşı-olgular (`coz_koridor --deneme`) 73 / 120; `koridor_deneme_tam.json` daha yazılmadı. Kalanlar arasında sayacın %5 yanlış saydığı durum var: "sayaca güven" önerisi o görülmeden kesin değil (K3'te sayaç neredeyse hatasız).
+  - Devam (bu klasörde): `%LOCALAPPDATA%\\lale-sim-venv\\Scripts\\python.exe -X utf8 coz_koridor.py --asama tam --deneme` (biten çözümleri atlar).
+  - Sonra: `coz_odometri`, `coz_motor` (+ `--bozuk`), `coz_slam` tam ayar; `sinav` seçenekleri yazıldı ama denenmedi; dondur, commit; `uret.py --sinav-ac` ve `--sinav` BİR KEZ; `rapor.py` tam aşamaya uyarlanacak. Sınav açılmadı, son commit `09f0f31`, sonraki değişiklikler commit'siz.
+- 2026-12-24 23:28 Devam edildi (23:14), sonra **BEKLİYOR**: boş bellek 1,9 GB (oyun açık), sınır 3 GB.
+  - Bitti: karşı-olgular 120 / 120 (`sonuc/koridor_deneme_tam.json`); sayaç %5 yanlış sayarken de iki aday koridorda ≤ 13 cm. K1 sınırları ve K2 / K2b ayar sonuçları yazıldı.
+  - **Donduruldu (sınavdan önce):** K1 sınırları `odometri_tam.json: sinirlar`; K2 yöntemi "hepsi (+ 5° rampa)", 10 Hz; µ doğrusu `motor_tam*.json: mu`. SLAM tüketicisinde ayarlanan sayı yok.
+  - Yarım: `coz_slam --asama tam` 19 / 32 kayıt (saklı). `rapor.py` tam aşamaya göre yazıldı, henüz koşulmadı; `rapor.html` hâlâ pilot raporu.
+  - Sıra: `coz_slam.py --asama tam` (bitene dek), `uret.py --asama tam --surec 2 --sure-dk 4.5 --sinav-ac` (bitene dek), `denetle.py --asama tam --yeniden 5`; `--sinav` ile BİR KEZ `coz_odometri`, `coz_motor`, `coz_motor --bozuk`, `coz_ariza`, `coz_slam`, `coz_koridor`, `coz_koridor --deneme`; `rapor.py`.

@@ -7,14 +7,13 @@ UMBmark'ın kapalı formülü küçük açı hatası varsayar; burada yerinde d�
 olmayan en küçük karelerle üç sayıya uydurulur: k_cap (ortalama çap), k_iz (etkin iz), e_d (sağ / sol çap oranı).
 Girdi yalnız 1. katman: `odo` iletileri + operatörün ölçümü (meta deney.olculen). Yer gerçeği yalnız puanlamada."""
 
-import argparse
 import math
 
 import _yol
 _yol.dusuk_oncelik()
 import numpy as np  # noqa: E402
 
-from coz_ortak import katalog, tik_yolu, yaz  # noqa: E402
+from coz_ortak import katalog, secenek, sonuc_oku, tik_yolu, yaz  # noqa: E402
 from oku import gercek_oku, oku  # noqa: E402
 
 
@@ -94,9 +93,11 @@ def coz(asama, bolumler=None):
             t = k.robot.odo_t[(k.robot.odo_t >= a - 0.1)][:len(s)]
             t1 = float(np.interp(1.0, s, t))
             x0 = G.x[G.an(a)]
+            t10 = float(t[np.argmax(s >= 1.0)])                    # operatörün göreceği: 1 m'yi geçen İLK 10 Hz iletisi
             td, son = k.isaret("dur")[0], k.isaret("son")[0]
             out["bir_metre"].append(dict(kosu=K[ad]["kosu"], varyant=ad.split("_")[1], v=int(ad[-3:]) / 100,
                                          gercek_m=float(np.interp(t1, G.t, G.x)) - x0,
+                                         toplam_m=float(np.interp(t10, G.t, G.x)) - x0 + float(G.x[G.an(son)] - G.x[G.an(td)]),
                                          dur_ek_yol_m=float(G.x[G.an(son)] - G.x[G.an(td)]),
                                          yana_kayma_m=float(abs(G.y[G.an(son)] - G.y[G.an(a)])),
                                          sure_s=t1 - a))
@@ -127,14 +128,59 @@ def coz(asama, bolumler=None):
     return out
 
 
+OKUMA = dict(m=0.01, derece=2.0)              # 2 sigma: şerit metre 5 mm, açı 1° (operator_.py)
+
+
+def olcumler(r):
+    """Kabul testlerinin çekiliş başına değerleri: {test: [(koşu, değer)]}."""
+    out = {}
+    for q in r["bir_metre"]:
+        out.setdefault("1 m git | %s | %.2f m/s" % (q["varyant"], q["v"]), []).append((q["kosu"], q["toplam_m"]))
+    out["360° dön, düzeltmesiz | ONERI"] = [(q["kosu"], q["gercek_derece_son"]) for q in r["tur360"]]
+    out["360° dön, kare turla düzeltilmiş: hata | ONERI"] = [
+        (h["kosu"], h["aci_hatasi_sonra_derece"]) for c in r["cekilisler"] for h in c["kosular"] if h["ad"] in ("don_p360", "don_m360")]
+    return out
+
+
+def sinir_kur(r):
+    """Ayar çekilişlerinin en azı ve en çoğu, iki yana okuma payı."""
+    S = {}
+    for ad, L in olcumler(r).items():
+        v = [x for _, x in L]
+        pay = OKUMA["m"] if ad.startswith("1 m") else OKUMA["derece"]
+        S[ad] = dict(birim="m" if ad.startswith("1 m") else "derece", beklenen=[min(v), max(v)], sinir=[min(v) - pay, max(v) + pay], n=len(v))
+    return S
+
+
+def sinir_sina(S, r):
+    """Dondurulmuş sınırların dışında kalan sınav koşuları."""
+    out = {}
+    for ad, L in olcumler(r).items():
+        a, b = S[ad]["sinir"]
+        d = [(k, x) for k, x in L if not a <= x <= b]
+        c, e = S[ad]["beklenen"]
+        out[ad] = dict(n=len(L), disarida=d, payda_kalan=sum(not c <= x <= e for _, x in L) - len(d), en_az=min(x for _, x in L), en_cok=max(x for _, x in L))
+    return out
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--asama", default="pilot")
-    a = ap.parse_args()
-    r = coz(a.asama, None if a.asama == "pilot" else ("ayar",))
+    a, bolumler, ek = secenek()
+    r = coz(a.asama, bolumler)
     for c in r["cekilisler"]:
         print("%s k_cap %.4f (gerçek %.4f)  k_iz %.4f  e_d %.4f  artık %.1f mm  µ %.2f" % (
             c["cekilis"], c["k_cap"], c["puan"]["gercek_cap_duzeltmesi"], c["k_iz"], c["e_d"], 1000 * c["artik_m"], c["puan"]["mu"]))
     for k, v in list(r["ozet"].items()) + list(r["tablo"].items()):
         print(k, {a: round(b, 3) for a, b in v.items()})
-    yaz("odometri", a.asama, r)
+    if a.sinav:
+        S = sonuc_oku("odometri_" + a.asama)["sinirlar"]
+        r["sinav"] = sinir_sina(S, r)
+        dis = sorted({k.split("_")[1] for q in r["sinav"].values() for k, _ in q["disarida"]})
+        r["sinav_ozet"] = dict(cekilis=len(r["cekilisler"]), disarida_cekilis=dis)
+        for ad, q in r["sinav"].items():
+            print("SINAV %-52s %d / %d dışarıda  %s" % (ad, len(q["disarida"]), q["n"], [(k, round(x, 3)) for k, x in q["disarida"]]))
+        print("en az bir testte dışarıda kalan çekiliş:", len(dis), "/", len(r["cekilisler"]), dis)
+    else:
+        r["sinirlar"] = sinir_kur(r)
+        for ad, q in r["sinirlar"].items():
+            print("SINIR %-52s beklenen %.3f .. %.3f  kabul %.3f .. %.3f  (n %d)" % (ad, *q["beklenen"], *q["sinir"], q["n"]))
+    yaz("odometri", ek, r)
