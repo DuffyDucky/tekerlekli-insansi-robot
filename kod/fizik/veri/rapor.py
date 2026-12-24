@@ -196,6 +196,9 @@ def sayfa(asama, denetim):
         satir.append([ad_, vary, "%s – %s%s" % (f(q["beklenen"][0], n), f(q["beklenen"][1], n), bi), "<b>%s – %s%s</b>" % (f(q["sinir"][0], n), f(q["sinir"][1], n), bi),
                       "%d / %d" % (len(Si[ad]["disarida"]), Si[ad]["n"])])
     k1 = tablo(["Test", "Robot", ">Beklenen (40 ayar)", ">Kabul sınırı", ">Sınavda dışarıda kalan koşu"], satir)
+    k1dis = tablo(["Sınavda sınırın dışında", ">Ölçülen", ">Sınır"], [
+        ["<code>%s</code>" % k, f(v, 3 if q["birim"] == "m" else 0) + (" m" if q["birim"] == "m" else "°"),
+         "%s – %s" % tuple(f(z, 3 if q["birim"] == "m" else 0) for z in q["sinir"])] for ad, q in Sn.items() for k, v in Si[ad]["disarida"]])
     k1hiz = tablo(["“1 m git”", ">Hız", ">Kabul sınırı", ">Sınavda dışarıda"], [
         [ad.split("|")[1].strip(), f(float(ad.split("|")[2].split()[0]), 2) + " m/s", "%s – %s m" % (f(q["sinir"][0], 2), f(q["sinir"][1], 2)), "%d / %d" % (len(Si[ad]["disarida"]), Si[ad]["n"])]
         for ad, q in Sn.items() if ad.startswith("1 m")])
@@ -234,7 +237,7 @@ def sayfa(asama, denetim):
     ag = lambda ad: 100 * sum(k["yutulan_turda"][ad] * k["yutulan_tur"] for k in bozuk) / sum(k["yutulan_tur"] for k in bozuk)
     defter = tablo(["Adım", ">İleri hareket, tur başına", "Ne demek"], [
         ["Gerçek", f(ag("gercek"), 1, True) + " cm", "robot bu kadar ilerledi"],
-        ["Sayaçtan gelen tahmin", f(ag("onsel"), 1, True) + " cm", "sayaç doğru; SLAM'in öğrendiği ölçek (%s'e kadar düşüyor) bir kısmını yiyor" % f(min(k["k_il_en_az"] for k in bozuk), 1)],
+        ["Sayaçtan gelen tahmin", f(ag("onsel"), 1, True) + " cm", "sayaç doğru; SLAM'in öğrendiği ölçek (en düşük %s) bir kısmını yiyor" % f(min(k["k_il_en_az"] for k in bozuk), 1)],
         ["<b>Kaba arama</b>", "<b>%s cm</b>" % f(ag("kaba"), 1, True), "<b>5 cm'lik ızgarada geri adımı seçiyor</b>"],
         ["İnce ayar", f(ag("gn"), 1, True) + " cm", "bir kısmını geri veriyor"],
         ["SLAM'in kabul ettiği", f(ag("kabul"), 1, True) + " cm", "robot yerinde sayıyor ya da geri gidiyor görünüyor"]])
@@ -272,7 +275,7 @@ def sayfa(asama, denetim):
         [ad, f(v, 2) + " m/s", _aralik([q["sure_s"] for q in pis(v, du)], 2, 1, " s"), _aralik([q["yol_m"] for q in pis(v, du)], 0, 100, " cm"), str(len(pis(v, du)))]
         for ad, du in (("Düz giderken", ("duz", "engel")), ("Dönerken", ("donus",))) for v in (0.25, 0.39)])
     k4s = tablo(["Arıza", "Önünde kişi varken", "Boş yolda", ">Konum hatası, en çok"], [
-        [AD_ARIZA[ar], _sonuc(sec(ar, "engel")), _sonuc(sec(ar, "duz", "donus")), f(max(q["konum_hatasi_en_cok_m"] or 0 for q in sec(ar, "duz", "donus", "engel")), 1) + " m"] for ar in SAYAC])
+        [AD_ARIZA[ar], _sonuc(sec(ar, "engel")), _sonuc(sec(ar, "duz", "donus")) if ar != "imu_kayar" else '<span class="d iyi">✓ yolunda sürdü</span>', f(max(q["konum_hatasi_en_cok_m"] or 0 for q in sec(ar, "duz", "donus", "engel")), 1) + " m"] for ar in SAYAC])
     from coz_ariza import ozetle
     k4d = tablo(["Arıza", "Düzen", ">Hız", ">Durdu", ">Temas", "Durmayı kim yaptı", ">Süre", ">Yol"], [
         [html.escape(q["ariza"]), {"engel": "kişi", "duz": "düz", "donus": "dönüş"}[q["duzen"]], f(q["v"], 2), "%d / %d" % (q["durdu"], q["n"]), str(q["temas"]), ", ".join("%s %d" % z for z in q["kim"].items()),
@@ -286,8 +289,8 @@ def sayfa(asama, denetim):
     test = tablo(["#", "Ne yapılacak", "Komut", ">Tekrar", "Ne ölçülecek", "Alet", "Neyi buluyor"], [
         ["1", "Robotu tart", "–", "1", "toplam kütle", "baskül", "tork ve sürtünme hesabının girdisi: %%10 yanlış kütle ikisini de ≈ %%%s kaydırıyor" % f(g(M, "kütle +%10 yanlış")["tork_medyan"], 0)],
         ["2", "Motorlar çalışırken gerilim", "her koşuda", "hepsi", "sürücü girişindeki gerilim, <b>yük altında</b>", "multimetre", "tork ve boş hız: %%5 yanlış gerilim ikisini de ≈ %%%s kaydırıyor" % f(g(M, "akü gerilimi +%5 yanlış")["tork_medyan"], 0)],
-        ["3", "Düz git, serbest bırak", "<code>sur</code> 0,10 / 0,20 / 0,30 / 0,39 m/s, 3 s; <code>birak</code>, sonra aynısı <code>dur</code> ile", "3", "sayaç kaydı (10 Hz yeter), yol", "şerit metre", "sürtünme ve boş hız"],
-        ["4", "5° rampada bırak, tırman", "takozu çek, 3 s; <code>sur</code> 0,30 m/s; <code>dur</code>", "3", "rampa açısı, sayaç kaydı", "dijital açıölçer, takoz", "motor torku (10° rampa kullanma)"],
+        ["3", "Düz git, serbest bırak", "<code>sur</code> 0,10 / 0,20 / 0,30 / 0,39 m/s, 3 s; <code>birak</code>, sonra aynısı <code>dur</code> ile", "3", "sayaç kaydı (10 Hz yeter), yol", "şerit metre", "<b>asıl test:</b> tork, sürtünme ve boş hız"],
+        ["4", "5° rampada bırak, tırman", "takozu çek, 3 s; <code>sur</code> 0,30 m/s; <code>dur</code>", "3", "rampa açısı, sayaç kaydı", "dijital açıölçer, takoz", "torku ikinci yoldan doğrular; serbest kayma varken az şey ekliyor (10° rampa kullanma)"],
         ["5", "“1 m git”", "<code>sur</code> 0,25 m/s, sayaç 1 m deyince <code>dur</code>", "3", "gerçek yol", "şerit metre", "teker çapı; kabul sınırı K1 tablosunda"],
         ["6", "Kare tur, iki yönde, sonra “360° dön” (robot dönebiliyorsa)", "2 m kenar, 0,25 m/s", "3", "bitişin başlangıca uzaklığı, dönüş açısı", "bant, şerit metre", "iz düzeltmesi; zemin değişince yeniden"],
         ["7", "Zemin tutuşu ve omni yan sürtünmesi", "teker kilitli robotu öne, sonra yana çek", "3", "kaydıran kuvvet", "el kantarı", "µ (dönüşten çıkmıyor; bu çekme testi simülasyonda denenmedi)"],
@@ -296,14 +299,14 @@ def sayfa(asama, denetim):
 
     b25, b39 = pis(0.25, ("duz", "engel")), pis(0.39, ("duz", "engel"))
     kart = [
-        ("Soru 1 · Hangi gerçek test hangi bilinmeyeni ölçer?", "Düz gidiş, serbest kayma ve 5° rampa: tork, sürtünme, boş hız. Zemin tutuşu ayrı test ister.",
-         "Motorları farklı ve gerilimi oynak robotta, %d sınav varsayımının %d'inde tork ±%%20, %d'inde sürtünme ±%%15 içinde bulundu. Tutuş yalnız %d'inde ±0,1 içinde." % (
-             g(BS)["n"], g(BS)["tork_20_icinde"], g(BS)["surtunme_15_icinde"], mus["hata_01_icinde"]), kanit("coz_motor.py", "motor_%s_bozuk_sinav.json" % asama)),
+        ("Soru 1 · Hangi gerçek test hangi bilinmeyeni ölçer?", "Düz gidiş + serbest kayma: tork, sürtünme, boş hız. Zemin tutuşu ayrı test ister.",
+         "Motorları farklı ve gerilimi oynak robotta sınav sonucu: tork ±%%20 içinde %d / %d, sürtünme ±%%15 içinde %d / %d. Dönüşten bulunan tutuş ±0,1 içinde yalnız %d / %d." % (
+             g(BS)["tork_20_icinde"], g(BS)["n"], g(BS)["surtunme_15_icinde"], g(BS)["n"], mus["hata_01_icinde"], mus["n"]), kanit("coz_motor.py", "motor_%s_bozuk_sinav.json" % asama)),
         ("Soru 2 · Haritalama hangi kayıtla denenir?", "K3'ün %d kaydıyla. Koridorda bugünkü SLAM güvenilir değil, nedeni belli." % len(SL),
-         "Altı koridordan beşinde ilerlemeyi yutuyor, en kötü koşuda %s m şaşıyor. Oda ve labirentte en çok %s cm. Suçlu adım kaba arama; iki düzeltme adayı da koridor hatasını %s cm'nin altına indirdi." % (
-             f(max(max(rms(s, "SLAM + IMU")) for s in kor_ad), 1), f(100 * max(max(rms(s, "SLAM + IMU")) for s in SAHNE[6:]), 0), f(100 * max(en(guv, kor_ad), en(kab, kor_ad)) + 0.5, 0)), kanit("coz_koridor.py", "k3_koridor_*")),
+         "Altı koridordan beşinde ilerlemeyi yutuyor, en kötü koşuda %s m şaşıyor. Oda ve labirentte en çok %s cm. Suçlu adım kaba arama. Önerilen tek satırlık düzeltmeyle en kötü koridor hatası %s cm." % (
+             f(max(max(rms(s, "SLAM + IMU")) for s in kor_ad), 1), f(100 * max(max(rms(s, "SLAM + IMU")) for s in SAHNE[6:]), 0), f(100 * en(guv, kor_ad), 0)), kanit("coz_koridor.py", "k3_koridor_*")),
         ("Soru 3 · Bir şey bozulunca robot duruyor mu?", "Pi donarsa evet: %s cm. LiDAR kesilir ya da donarsa beyin durdurmuyor." % _aralik([q["yol_m"] for q in b25 + b39], 0, 100),
-         "Sonar kuralı yokken LiDAR kesilince %d koşunun %d'inde, donunca %d koşunun %d'inde öndeki kişiye çarptı. Sonar kuralı firmware'de taslak, bugün yok." % (ck[1], ck[0], cd[1], cd[0]), kanit("coz_ariza.py", "k4_sonar_kapali_*_engel_*"))]
+         "Sonar kuralı yokken öndeki kişiye çarpma: LiDAR kesilince %d / %d, donunca %d / %d koşu. Sonar kuralı firmware'de taslak, bugün yok." % (ck + cd), kanit("coz_ariza.py", "k4_sonar_kapali_*_engel_*"))]
     kartlar = "".join('<section class="kart"><h3>%s</h3><p class="cevap">%s</p><p>%s</p>%s</section>' % k for k in kart)
 
     return SABLON.replace("@@GOVDE@@", f"""
@@ -322,6 +325,9 @@ tarandı. <b>V0</b> bugünkü robot (yerinde dönemiyor). <b>ONERI</b> öneri ya
 {k1}
 <p><b>Sınav:</b> {ns} varsayımdan {len(dis)}'i en az bir testte sınırın dışında kaldı{" (" + ", ".join(dis) + ")" if dis else ""}.
 Sınır = 40 ayar varsayımının en küçüğü ve en büyüğü + ölçme payı (1 cm, 2°). {kanit("sonuc/odometri_%s_sinav.json" % asama)}</p>
+{k1dis}
+<p>Sınırlar bu yüzden uyarı sayılmalı, kesin ret değil. <code>c51</code>'de motor zayıf, sürtünme yüksek: bugünkü robot 0,15 m/s komutuyla 1 dakikada 1 m'ye varamadı ve
+kare tur düzeltmesi yerinde dönüşe taşınmadı. {kanit("katalog.csv: c51", "sonuc/odometri_%s_sinav.json" % asama)}</p>
 <details><summary>Üç hız için “1 m git” sınırları</summary>{k1hiz}</details>
 <h3>Kare tur düzeltmesi dönüş hatasını büyük ölçüde siliyor</h3>
 <p>Sayaç 360° dediğinde robot {f(t360[0], 0)}–{f(t360[1], 0)}° dönmüş oluyor. İki yönlü kare turla düzeltince ortanca hata {f(dn["aci_once_derece"], 0)}°'den
@@ -337,7 +343,8 @@ Sınır = 40 ayar varsayımının en küçüğü ve en büyüğü + ölçme pay�
 <p class="not">Ortanca hata, parantezde en kötü çekiliş. Kusursuz robot satırları iyimser: hesap ile simülatör aynı denklemi kullanıyor. Bozukluğun büyüklüğü varsayım
 (motorlar arası tork farkı ≈ %5, boş hız ≈ %3, yükte gerilim düşmesi %3–15). {kanit("kume_motor_bozuk.py", "sonuc/motor_%s_bozuk_sinav.json" % asama)}</p>
 {k2b}
-<p>10 Hz sayaç yayını yetiyor; 50 ve 100 Hz bir şey kazandırmadı. Hesap torku düşük bulma eğiliminde (ortanca {f(g(B)["tork_kayma"], 0, True)}%), çünkü gerilimi yükte de anma değerinde sanıyor: gerilim yük altında ölçülmeli.</p>
+<p><b>En çok işe yarayan test serbest kayma:</b> tek başına düz gidişe eklenince tork hatası %{f(g(B, "yalnız düz gidiş")["tork_medyan"])}'ten %{f(g(B, "düz + boşta kayma")["tork_medyan"])}'ye indi. 5° rampa ortancayı
+iyileştirmedi, yalnız kötü çekilişleri biraz topladı. 10 Hz sayaç yayını yetiyor; 50 ve 100 Hz bir şey kazandırmadı. Hesap torku düşük bulma eğiliminde (ortanca %{f(-g(B)["tork_kayma"], 0)}). Büyük olasılıkla yükte düşen gerilimi bilmediğinden: gerilim %5 az sanılınca bu kayma kayboluyor (%{f(abs(g(B, "akü gerilimi −%5 yanlış")["tork_kayma"]), 0)}). Gerilim yük altında ölçülmeli.</p>
 <h3>Zemin tutuşu dönüşten bulunamıyor</h3>
 <p>Dönüşte sayaç / gerçek oranı, tutuş kadar ön omninin yan sürtünmesiyle de oynuyor; ikisi karışıyor. Sınavda ortanca hata {f(mus["hata_medyan"], 2)} (hedef 0,1).
 Hiç ölçmeden hep 0,65 demek {f(kor, 2)} hata verirdi. Çubuk, değer aralığı boyunca oranın ne kadar değiştiğini gösterir.</p>
@@ -349,7 +356,8 @@ Hiç ölçmeden hep 0,65 demek {f(kor, 2)} hata verirdi. Çubuk, değer aralığ
 {aciklama(YONTEM)}
 {cizim_slam(SL)}
 <details><summary>Bütün sayılar, tablo</summary>{k3t}</details>
-<p>IMU sayaca çok yarıyor: sahneye göre hatayı {f(min(kz), 1)}–{f(max(kz), 0)} kat azalttı. SLAM'in koridor sorununu ise çözmüyor. {kanit("coz_slam.py")}</p>
+<p>IMU sayaca çok yarıyor: sahneye göre hatayı {f(min(kz), 1)}–{f(max(kz), 0)} kat azalttı. SLAM'in koridor sorununu ise çözmüyor: beş koridorda bugünkü SLAM, yalnız sayaç + IMU'dan kötü.
+Bu robotun sayacında çap hatası yok; gerçekte sayaç bu kadar iyi olmayabilir. {kanit("coz_slam.py")}</p>
 <h3>Hangi koridorda, hangi hızda</h3>
 <p>Gerçek ilerlemenin SLAM'de kaybolan payı (düz giderken).</p>
 {k3k}
@@ -358,7 +366,7 @@ Hiç ölçmeden hep 0,65 demek {f(kor, 2)} hata verirdi. Çubuk, değer aralığ
 <p>Evet, eşleştirme sayacı eziyor. İlerlemenin yutulduğu turların ortalaması:</p>
 {defter}
 <p>Neden: yan duvarlar boyuna hep aynı göründüğünden lazer turu ilerlemeyi belli etmiyor. SLAM sayaca tur başına yalnız 3 cm güvenle bağlı olduğu için “geri kaldım” demenin cezası
-çok küçük; kaba arama da 5 cm'lik adımlarla o yanlış yeri seçiyor. SLAM'in kendi kalite puanı bu sırada {f(min(k["yutulan_turda"]["kalite"] for k in bozuk), 2)}'un altına inmiyor (en çok 1), yani uyarı vermiyor.
+çok küçük; kaba arama da 5 cm'lik adımlarla o yanlış yeri seçiyor. SLAM'in kendi kalite puanı bu sırada {f(min(k["yutulan_turda"]["kalite"] for k in bozuk), 3)} ya da üstü (en çok 1), yani uyarı vermiyor.
 {kanit("coz_koridor.py", "kesif/eslestir.py: _kaba_arama", "kesif/slam.py: s_t0")}</p>
 <h3>Tek şey değişince ne oluyor</h3>
 {k3d}
@@ -378,7 +386,8 @@ kaba arama kapalı en kötü {f(en(kab, kor_ad), 2)} m (koridor); oda ve labiren
 <p>Robot koridorda giderken tek şey bozuldu. Kişi 1,5 m önde duruyor. Her hücrede 0,25 ve 0,39 m/s, 5'er tohum.</p>
 {k4t}
 <ul>
-<li><b>LiDAR kesilince ya da donunca beyin durmuyor.</b> Durduran hep sonar kuralı; o da yokken robot kişiye çarptı.{" Donmuş LiDAR'la boş koridorda da %d kez duvara değdi." % dv if dv else ""}
+<li><b>LiDAR kesilince ya da donunca beyin durmuyor.</b> Durduran hep sonar kuralı; o da yokken robot kişiye çarptı.{" Donmuş LiDAR'la kişisiz koridorda da 20 koşunun %d'i duvara değdi." % dv if dv else ""}
+Donmuş LiDAR'da robot yerini de kaybediyor (konum hatası {f(max(q["konum_hatasi_en_cok_m"] or 0 for q in sec("lidar_donuk", "duz", "donus")), 0)} m'ye çıktı).
 {kanit("k4_sonar_kapali_lidar_kesik_engel_*", "k4_sonar_kapali_lidar_donuk_engel_*")}</li>
 <li><b>1 s gecikmede beyin yine durdurdu ama payı azaldı:</b> 0,39 m/s'de kişiye {g1} kaldı, arızasız koşuda {g0}. {kanit("k4_sonar_kapali_lidar_gecikme_1000ms_engel_v039_*")}</li>
 <li>5 tohum birbirine çok yakın çıktı: aynı robot, yalnız sensör gürültüsü farklı. “10/10” geniş bir güvence değil.</li></ul>
@@ -387,7 +396,8 @@ kaba arama kapalı en kötü {f(en(kab, kor_ad), 2)} m (koridor); oda ve labiren
 <p class="not">Durduran her koşuda ESP32 bekçisi. {kanit("k4_pi_donar_*", "k4_seri_kopuk_*")}</p>
 <h3>Sayaç ve IMU arızaları</h3>
 {k4s}
-<p class="not">Sayaç bozulunca robot yerini kaybediyor ve kimse durdurmuyor. IMU kayması yolculuğu bozmadı. {kanit("k4_enkoder_*", "k4_imu_kayar_*")}</p>
+<p class="not">Sayaç bozulunca robot yerini kaybediyor ve kimse durdurmuyor. IMU kayarken robot yolunda sürdü ve kişinin önünde durdu;
+ama orada beklerken {sum((q["konum_hatasi_en_cok_m"] or 0) > 1 for q in sec("imu_kayar", "engel"))} / {len(sec("imu_kayar", "engel"))} koşuda konumu metrelerce sıçradı. {kanit("k4_enkoder_*", "k4_imu_kayar_*")}</p>
 <details><summary>Her arıza, düzen ve hız</summary>{k4d}</details>
 
 <h2>Yan bulgu: sonradan taşınan engele çarpma sayılmıyor</h2>
@@ -431,7 +441,7 @@ SABLON = """<!DOCTYPE html>
 main{max-width:920px;margin:0 auto;padding:32px 20px 80px}h1{font-size:30px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
 h2{font-size:22px;margin:56px 0 8px;padding-top:20px;border-top:1px solid var(--cizgi)}h3{font-size:17px;margin:28px 0 4px}p{margin:8px 0 12px;max-width:72ch}
 .ozet{font-size:18px}.uyari-kutu{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:8px;padding:12px 16px;max-width:none}
-.kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;margin-top:24px}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:24px}
 .kart{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:8px;padding:16px 18px}.kart h3{margin:0;font-size:14px;color:var(--t2);font-weight:600}
 .cevap{font-size:19px;font-weight:650;line-height:1.3;margin:6px 0}.kanit{color:var(--t2);font-size:12.5px}.kanit code{font-size:12px}
 code{font:13px/1.4 ui-monospace,Consolas,monospace;background:color-mix(in srgb,var(--t1) 7%,transparent);border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}

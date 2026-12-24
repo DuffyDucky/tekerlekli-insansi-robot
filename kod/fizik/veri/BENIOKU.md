@@ -12,15 +12,21 @@ sorularına cevap içindir. **V0** = bugünkü robot (firmware 0.5.0, dört last
 ```
 %V% sinama_bolum2.py                                # ilk kapı: ön denemenin sayıları ± %2 (≈ 4 s)
 %V% -m unittest testler.test_veri                   # birim testleri (≈ 10 s)
-%V% uret.py --kume k1 k2 k3 k4 --asama pilot --surec 2   # kaldığı yerden sürer; 9 dk'da kendisi durur (--sure-dk)
+%V% uret.py --asama pilot --surec 2                        # kaldığı yerden sürer; 9 dk'da kendisi durur (--sure-dk)
 %V% denetle.py --asama pilot --yeniden 5            # 0 hata beklenir
 %V% coz_odometri.py  &  %V% coz_motor.py  &  %V% coz_slam.py  &  %V% coz_ariza.py      # -> sonuc/*.json
 %V% duyarlilik_donus.py  &  %V% sinama_slam_canli.py  # µ neyle karışıyor; SLAM koridorda canlı da şaşıyor mu (≈ 25'er s)
-%V% rapor.py                                        # sonuc/*.json -> rapor.html
+%V% coz_motor.py --asama tam --bozuk                 # K2b: motorları farklı, gerilimi oynak robot
+%V% coz_koridor.py --asama tam [--deneme]            # SLAM ilerlemeyi hangi adımda yutuyor; tek ayar değişince ne oluyor
+%V% engel_tasi_hatasi.py                             # taşınan engele çarpma neden sayılmıyor (en küçük yeniden üretme)
+%V% rapor.py --asama tam --denetim "..."             # sonuc/*_tam*.json -> rapor.html
 %V% uret.py --kosu <katalogdaki koşu adı> --asama pilot  # tek koşuyu yeniden üret (Lale-Veri\deneme\)
 ```
 
-`--asama tam` (aşama D) 40 ayar çekilişini üretir; 20 sınav çekilişi yalnız `--sinav-ac` ile (bir kez, aşama E).
+`--asama tam` 40 ayar çekilişini üretir (1862 kayıt), `--sinav-ac` 20 sınav çekilişini de (toplam 2854 kayıt, 543 MB, iki süreçle ≈ 45 dk).
+Tüketiciler tam aşamada yalnız ayarı okur; `--sinav` yalnız sınavı okur ve ayarda kurulan sayıları `sonuc/*_tam.json`'dan alır.
+**Sınav 25.12.2026'da açıldı:** yöntemi bu 20 çekilişe bakarak değiştirirsen yeni sınav için yeni çekiliş gerekir. `coz_slam` ve
+`coz_koridor` süre dolunca durur, aynı komut kaldığı yerden sürer (`tam\_slam`, `tam\_koridor`).
 Veri: `%USERPROFILE%\Documents\Lale-Veri\{pilot,tam}\k1..k4\` (depoya girmez; `LALE_VERI` ortam değişkeni değiştirir).
 
 ## Kayıt sözleşmesi (sürüm 2)
@@ -68,14 +74,14 @@ işareti ölçümü · `kume_*.py` K1–K4 · `uret.py` · `denetle.py` · `coz_
 
 ## Sınırlar
 
-- `kesif/slam.py` uzun düz koridorda ilerlemeyi yutuyor (`koridor_3`'te ≈ 7 m); `coz_slam` hatası değil, canlı koşuda da aynı
-  (`sinama_slam_canli.py`). Labirent ve odada iyi (≤ 6 cm).
+- `kesif/slam.py` altı koridordan beşinde ilerlemeyi yutuyor (en kötü koşuda ≈ 10 m); kaba arama adımında (`coz_koridor.py`).
+  `coz_slam` hatası değil, canlı koşuda da aynı (`sinama_slam_canli.py`). Labirent ve odada iyi (≤ 3 cm).
 - 10° rampada µ < 0,40 ise ön teker kayar ve sayaç (önde) gerçek yolu göstermez; `denetle.py` bunu NOT olarak yazar. Hesapta 5°
   rampa kullanılır.
 - Rampada takozluyken robot ≈ 5–10 mm/s akar (MuJoCo'nun yumuşak sürtünmesi); duruş testleri için kullanılmamalı.
 
 - Uydurma ve ölçüm aynı benzeticiden: K2'deki isabet gerçek robottakinden iyimserdir (lastik esnemesi, dişli boşluğu, zemin
-  düzgünsüzlüğü, akü çökmesi modelde yok). Rotor ataleti (0,005 kg·m², TAHMİN) taranmadı; etkisi `coz_motor.py`'de ayrı satır.
+  düzgünsüzlüğü modelde yok). K2b motor farkını ve yükte gerilim düşmesini ekler (büyüklükleri VARSAYIM). Rotor ataleti (0,005 kg·m², TAHMİN) taranmadı; etkisi `coz_motor.py`'de ayrı satır.
 - `model/lale.xml` son CAD çözümlemesinden eski (kütle merkezi ≈ 5,7 mm geride); `testler/test_fizik.py`'nin 2 testi bu yüzden kalıyor.
 - IMU'nun kalan yaw kayması ve montaj yeri VARSAYIM; manyetometre yok, titreşim yok.
 - K4'te sonar kuralı ve ONERI firmware bugünkü kartta yok. K3'te robotu yer gerçeğini gören bir kumandacı sürer.

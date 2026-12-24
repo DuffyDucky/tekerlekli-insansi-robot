@@ -93,7 +93,7 @@ def coz(asama, bolumler=None):
             t = k.robot.odo_t[(k.robot.odo_t >= a - 0.1)][:len(s)]
             t1 = float(np.interp(1.0, s, t))
             x0 = G.x[G.an(a)]
-            t10 = float(t[np.argmax(s >= 1.0)])                    # operatörün göreceği: 1 m'yi geçen İLK 10 Hz iletisi
+            t10 = float(t[np.argmax(s >= 1.0)]) if (s >= 1.0).any() else float(t[-1])                    # operatörün göreceği: 1 m'yi geçen İLK 10 Hz iletisi
             td, son = k.isaret("dur")[0], k.isaret("son")[0]
             out["bir_metre"].append(dict(kosu=K[ad]["kosu"], varyant=ad.split("_")[1], v=int(ad[-3:]) / 100,
                                          gercek_m=float(np.interp(t1, G.t, G.x)) - x0,

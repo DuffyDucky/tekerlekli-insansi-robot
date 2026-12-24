@@ -37,3 +37,8 @@ Plan: vault `Lale/Simulasyon-veri-kumeleri-tarifi.md`. Saatler bilgisayar saatin
   - **Donduruldu (sınavdan önce):** K1 sınırları `odometri_tam.json: sinirlar`; K2 yöntemi "hepsi (+ 5° rampa)", 10 Hz; µ doğrusu `motor_tam*.json: mu`. SLAM tüketicisinde ayarlanan sayı yok.
   - Yarım: `coz_slam --asama tam` 19 / 32 kayıt (saklı). `rapor.py` tam aşamaya göre yazıldı, henüz koşulmadı; `rapor.html` hâlâ pilot raporu.
   - Sıra: `coz_slam.py --asama tam` (bitene dek), `uret.py --asama tam --surec 2 --sure-dk 4.5 --sinav-ac` (bitene dek), `denetle.py --asama tam --yeniden 5`; `--sinav` ile BİR KEZ `coz_odometri`, `coz_motor`, `coz_motor --bozuk`, `coz_ariza`, `coz_slam`, `coz_koridor`, `coz_koridor --deneme`; `rapor.py`.
+- 2026-12-25 00:28 **Aşama D ve E bitti.** Sınav kayıtları 00:04'te tamamlandı, sınav 00:05–00:27 arasında bir kez koşuldu. Toplam 2854 kayıt, 543 MB, denetim 0 hata, 5/5 aynı.
+  - K1: 20 sınav çekilişinin 3'ü en az bir testte dışarıda (c04 1,5 mm ile, c35, c51). K2b: tork ve sürtünme 20/20 hedefte; µ 4/20 (kusursuz robotta), 3/20 (bozuk).
+  - K3: iki düzeltme adayı sınav tohumunda da tuttu (güven ≤ 0,09 m, kaba arama kapalı ≤ 0,46 m). K4: 5 tohum aynı sonucu verdi.
+  - Sınavdan SONRA değişen tek kod: `coz_odometri`, 1 m'ye hiç varamayan koşuyu (c51, V0, 0,15 m/s) 0,001 m yazıyordu; şimdi vardığı yeri (0,954 m) yazıyor. Karar aynı (dışarıda), ayar sonuçları bit düzeyinde aynı.
+  - Yeni bulgu: IMU kayarken robot kişinin önünde beklerken 3/10 koşuda konumu metrelerce sıçradı (`k4_imu_kayar_engel_*`); nedeni araştırılmadı.
