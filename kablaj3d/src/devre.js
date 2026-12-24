@@ -46,11 +46,19 @@ export function olc(S, p, q, kademe = S.kadran) {
 }
 const RENK = { kirmizi: 'kırmızı', beyaz: 'beyaz', sari: 'sarı', yesil: 'yeşil', mavi: 'mavi', siyah: 'siyah' }, Buyuk = (s) => s[0].toLocaleUpperCase('tr') + s.slice(1);
 const virgul = (s) => String(s).replace('.', ',');
+/** Kalıp derslerinin yer adları: düğüm öneki → (uç) => söz (devre-kalip.js yazar) */
+export const YER_ADI = {};
+/** Bir ölçüm yerinin adı: 'olc:btsL:B+' → 'sol sürücüde B+ vidası' */
+export function yerAdi(h) { const [, p, u = ''] = h.split(':'); return YER_ADI[p] ? YER_ADI[p](u) : p === 'fis' ? `${RENK[u]} telin deliği` : p === 'on' ? `ön fişte ${RENK[u]} telin deliği` : p === 'bara' ? `${u} saplaması` : p === 'ara' ? `arayüz kartında ${u.replace(/\..*/, '')} pini` : p === 'esp' ? `ESP32’de ${u.replace(/\..*/, '')} pini` : /^sase/.test(p) ? 'şase vidası' : p === 'bts' ? (/^[MB][+-]$/.test(u) ? `${u.replace('-', '−')} vidası` : `sürücüde ${u} pini`) : `${u.replace(/\..*/, '')} deliği`; }
+/** 'B+ vidası' → 'B+ vidasına' */
+const yerE = (s) => s + ([...s].reverse().find((c) => /[aeıioöuü]/.test(c)).match(/[aıou]/) ? 'na' : 'ne');
+/** Ölçü ucu boşa bırakılınca: hangi uç, nereye değmedi (işin kendi sözü) */
+export const iskaSoz = (r, h) => (/^olc:prob:/.test(h) ? `${Buyuk(RENK[r])} uç ${RENK[h.split(':')[2]]} uca değmedi. İki iğnenin ucunu birbirine getir.` : `${Buyuk(RENK[r])} uç ${yerE(/^olc:sase2/.test(h) ? 'öbür şase vidası' : yerAdi(h))} değmedi. İğnenin ucunu mavi halkanın ortasına getir.`);
 /** Yanlış yere değince: aletin gerçekten yapacağı + ne yapmalı. h: değilen, o: olc() sonucu, iste: doğru yerin sözü */
 export function yanlisSoz(h, o, kademe, iste) {
-  const [, p, u = ''] = h.split(':'), yer = p === 'fis' ? `${RENK[u]} telin deliği` : p === 'on' ? `ön fişte ${RENK[u]} telin deliği` : p === 'bara' ? `${u} saplaması` : p === 'ara' ? `arayüz kartında ${u.replace(/\..*/, '')} pini` : p === 'esp' ? `ESP32’de ${u.replace(/\..*/, '')} pini` : /^sase/.test(p) ? 'şase vidası' : p === 'bts' ? (/^[MB][+-]$/.test(u) ? `${u.replace('-', '−')} vidası` : `sürücüde ${u} pini`) : `${u.replace(/\..*/, '')} deliği`, ad = Buyuk(yer);
+  const [, p, u = ''] = h.split(':'), yer = yerAdi(h), ad = Buyuk(yer);
   if (o.tek) return `Burası ${yer}. ${iste}`;
-  const sargi = (p === 'fis' ? u === 'beyaz' || u === 'kirmizi' : p === 'bts') && o.ohm > 2 && o.ohm < 40;
+  const sargi = (/^(btsL|arkaL|onL)$/.test(p) ? /^(M[+-]|kirmizi|beyaz)$/.test(u) : p === 'fis' ? u === 'beyaz' || u === 'kirmizi' : p === 'bts') && o.ohm > 2 && o.ohm < 40;
   if (kademe === 'ses') return o.bip ? (sargi ? `${ad} de öter, çünkü arada motorun sargısı var. ${iste}` : `Öttü, çünkü ${yer} bu noktayla birleşik. ${iste}`) : `Burası ${yer}, ötmez. ${iste}`;
   return o.ekran === '1' ? `Ekran 1’de kaldı: ${yer} buraya bağlı değil. ${iste}` : `Burada ${kademe === 'ohm20k' ? `${o.ekran} (${virgul(o.ekran)} kΩ)` : `${virgul(o.ekran)} Ω`} okunur${sargi ? ', çünkü arada motorun sargısı var' : ''}. ${iste}`;
 }

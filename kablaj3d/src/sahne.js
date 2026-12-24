@@ -21,6 +21,9 @@ export function yama(m, u) {
   m.customProgramCacheKey = () => 'yama'; UNI.set(m, u); return m;
 }
 async function coz(b64, T) { const b = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)); return new T(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); }
+/** Sayfadaki CAD verisi bir kez okunur, bir kez açılır: robot haritası ile ders sahnesi aynı diziyi kullanır */
+let _cad; export const cadOku = () => (_cad ||= JSON.parse(document.getElementById('cad').textContent));
+export const cadCoz = (c) => (c.acik ||= Promise.all([coz(c.pos, Int16Array), coz(c.nor, Int8Array), coz(c.idx, Uint16Array)]));
 
 export class Sahne {
   constructor(kap) {
@@ -50,7 +53,7 @@ export class Sahne {
   /** haric: bu derste kendi modeliyle gösterilen CAD parçaları (ad deseni) */
   async cadKur(c, haric) {
     if (haric) c.parcalar = c.parcalar.filter((q) => q.k === 'mini' || !haric.test(q.ad));
-    const [P, Nn, I] = await Promise.all([coz(c.pos, Int16Array), coz(c.nor, Int8Array), coz(c.idx, Uint16Array)]);
+    const [P, Nn, I] = await cadCoz(c);
     const top = {}; for (const q of c.parcalar) if (q.k !== 'katOn' || !KART_AD.test(q.ad)) ((top[q.k] ||= {})[q.r] ||= []).push(q);
     for (const [k, renkler] of Object.entries(top)) {
       const g = new THREE.Group(), mini = k === 'mini', olcek = mini ? c.olcekMini : c.olcek, u = { solgun: { value: 0 }, gor: { value: 1 } };
@@ -64,7 +67,7 @@ export class Sahne {
       if (mini) this.miniKur(g); else { this.katman[k] = { grup: g, u, hS: 0, hG: 1 }; this.s.add(g); }
     }
     for (const q of c.parcalar) if (q.k === 'katOn' && KART_AD.test(q.ad)) { const g = kartYap(q.ad), b = q.bb, u = this.katman.katOn.u, es = new Map(); g.position.set((b[0] + b[3]) / 2, b[1], (b[2] + b[5]) / 2); g.traverse((a) => { if (!a.isMesh) return; if (!es.has(a.material)) es.set(a.material, yama(a.material.clone(), u)); a.material = es.get(a.material); }); this.katman.katOn.grup.add(g); }   // CAD'deki düz bloğun yerine ayrıntılı kart
-    this.yer = c.yer; this.P = P; this.I = I; this.olcek = c.olcek; this.parcalar = c.parcalar.filter((q) => q.k !== 'mini');
+    this.yer = c.yer; this.P = P; this.I = I; this.olcek = c.olcek; this.parcalar = c.parcalar.filter((q) => q.k !== 'mini'); c.pos = c.nor = c.idx = null;
   }
   miniKur(g) {
     const s = this.mini = new THREE.Scene(); s.background = new THREE.Color('#e9edee'); s.add(g, new THREE.HemisphereLight('#ffffff', '#9aa3a8', 2.1)); const d = new THREE.DirectionalLight('#fff', 1.8); d.position.set(300, 900, 700); s.add(d);

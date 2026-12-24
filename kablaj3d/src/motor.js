@@ -33,12 +33,13 @@ export class AdimMotoru {
     this.dinle(); return { sonuc: 'oldu', is: b, adim: a };
   }
   retSebebi(e) {
-    const a = this.adim, [, k] = String(e.nesne).split(':'), { uc, sebep, dogruMu } = this.ders.kural;
+    const a = this.adim, [, k] = String(e.nesne).split(':'), { uc, sebep, dogruMu, siraDisi } = this.ders.kural;
     if (e.tur === 'bagla' && uc.test(e.hedef) && this.veri.teller.some((t) => t.kimlik === k)) {
       const s = sebep(this.veri, k, e.hedef); if (s) return s;
-      if (dogruMu(this.veri, k, e.hedef)) return 'Yer doğru, ama şimdi sırası değil. Önce ekrandaki işi bitir.';
+      if (dogruMu(this.veri, k, e.hedef)) return siraDisi?.(this.veri, k, e.hedef, this.acik[0]) || 'Yer doğru, ama şimdi sırası değil. Önce ekrandaki işi bitir.';
     }
-    return a.ret?.[`${e.nesne}>${e.hedef}`] || a.ret?.[`>${e.hedef}`] || a.ret?.[`${e.nesne}>`] || a.ret?.['*'] || 'Bu buraya uymuyor. Parlayan halkaya götür.';
+    if (e.tur === 'etiket' && this.kalan.some((x) => x.nesne === e.nesne && x.hedef === e.hedef)) return 'Doğru yer, ama sırası sonra. Önce sıradaki etiketi tak.';
+    return a.ret?.[`${e.nesne}>${e.hedef}`] || a.ret?.[`>${e.hedef}`] || a.ret?.[`${e.nesne}>`] || this.acik[0]?.ret?.replace('{bu}', String(e.hedef).split(':').pop().replace('-', '−')) || a.ret?.['*'] || 'Bu buraya uymuyor. Parlayan halkaya götür.';
   }
   git(no) { this.no = Math.max(0, Math.min(this.adimlar.length, no)); this.biten = []; this.dinle(); }
   geri() { if (this.biten.length) { this.biten.pop(); this.dinle(); } else this.git(this.no - 1); }

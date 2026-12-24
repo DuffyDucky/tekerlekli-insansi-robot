@@ -5,6 +5,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { ders3Kur, ders4Kur } from './uret-bloka.mjs';
 
 const KOK = path.dirname(fileURLToPath(import.meta.url));
 const ROBOT = path.dirname(KOK);
@@ -69,9 +70,9 @@ export function veriKur({ kayit, yuz, yolMetni }) {
   const yolN02 = [[85, 112, 40], [85, 155, 40], [25, 155, zk], [25, 184, zk], [38, 184, 110], [38, 184, 90]];
   const dl = /motor_kablo_delik=\(\(\d+\.\d, \d+\.\d\), \((\d+\.\d), (\d+\.\d)\)\)/.exec(yolMetni.arayuz); sart(dl && +dl[1] === 80 && +dl[2] === 36, 'motor kablo deliği yeri değişmiş');
 
-  const d2 = ders2Kur({ kablo, parca, uclar, sart, kayit });
+  const d2 = ders2Kur({ kablo, parca, uclar, sart, kayit }), d3 = ders3Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar }), d4 = ders4Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar });
 
-  return { kayit: { surum: kayit.surum, tarih: kayit.tarih }, teller, uclar, d2, yolM04, yolN02, delik: [80, 93, 36], kesik: kk.slice(1).map(Number),
+  return { kayit: { surum: kayit.surum, tarih: kayit.tarih }, teller, uclar, d2, d3, d4, yolM04, yolN02, delik: [80, 93, 36], kesik: kk.slice(1).map(Number),
     makaron: { M04: M04.renk.makaron, N02: N02.renk.makaron, M04c: M04.renk.cizim, N02c: N02.renk.cizim },
     teyit: [...new Set([...M04.teyit, ...N02.teyit])] };
 }
@@ -117,7 +118,8 @@ export function kaynaklariOku() {
 // Kendi modellerimizin aldığı CAD parçaları bağlamdan çıkar, konumları (sınır kutusu) veriye girer.
 const YERINE = { motor: 'Motor JGB37-520 (arka sag)', bts: 'BTS7960 motor surucu sag', esp: 'ESP32 tasiyici kart (pertinaks)', esp32: 'ESP32 DevKit 30 pin', onMotor: 'Motor JGB37-520 (on sag)', salter: 'Ana anahtar ASW-A01 govdesi (tahmini zarf)' };
 // İkinci dersin kendi modelleriyle gösterdiği parçalar: bağlamda kalır (birinci ders onları CAD'den çizer), yalnız konumları veriye eklenir.
-const YER2 = { araKart: 'Arayuz karti (E2/E3)', xlA: 'XL4016 servo 6 V A (sag kol)', xlC: 'XL4016 cevre 5 V', sapA2: 'Bara civatasi M5x25 DIN 933 (anahtarli 2)', sapY2: 'Bara civatasi M5x25 DIN 933 (yildiz 2)', sase1: 'Civata M6x14 (plaka, uzun ray sag, z +235)', sase2: 'Civata M6x14 (plaka, uzun ray sag, z +90)' };
+const YER2 = { araKart: 'Arayuz karti (E2/E3)', xlA: 'XL4016 servo 6 V A (sag kol)', xlC: 'XL4016 cevre 5 V', sapA2: 'Bara civatasi M5x25 DIN 933 (anahtarli 2)', sapY2: 'Bara civatasi M5x25 DIN 933 (yildiz 2)', sase1: 'Civata M6x14 (plaka, uzun ray sag, z +235)', sase2: 'Civata M6x14 (plaka, uzun ray sag, z +90)',
+  btsL: 'BTS7960 motor surucu sol', motAS: 'Motor JGB37-520 (arka sol)', motOS: 'Motor JGB37-520 (on sol)', xlB: 'XL4016 servo 6 V B (sol kol)' /* ders 3 ve 4 */ };
 function katman(q) {
   const [x0, y0, z0, x1, y1, z1] = q.bb;
   if (/[Ee]te[kg]|servis kapagi|Govde|govde|kabu[gk]/.test(q.ad + q.grup)) return q.ad === 'Govde diregi' ? 'sase' : null;
@@ -201,18 +203,30 @@ function kumele(vb, nb, ib, h) {
   return { vb: v, nb: n, ib: o };
 }
 
+// ------------------------------------------------------------------------------------------------ robot haritası
+/** 73 kablo: adı, rengi kayıttan; yolu harita-uret.py'nin çıktısından (kaynak değiştiyse DURUR); dersi dizin.js PLAN'dan */
+export function haritaVeri({ kayit, yollar, PLAN, DERSLER, imza, adlar }) {
+  for (const [f, i] of Object.entries(yollar.imza)) sart(imza(f) === i, `harita yolları eski (${f} değişmiş): py -3 harita-uret.py`);
+  const dersi = new Map(); for (const p of PLAN) for (const k of p.kablolar) { sart(!dersi.has(k), k + ' iki derste'); dersi.set(k, p.no); }
+  sart(kayit.kablolar.length === 73 && dersi.size === 73, `73 kablo bekleniyordu: kayıt ${kayit.kablolar.length}, ders planı ${dersi.size}`);
+  for (const d of DERSLER) sart(PLAN[d.no - 1]?.ad === d.ad, `ders ${d.no} adı planla tutmuyor: ${d.ad}`);
+  const out = kayit.kablolar.map((k) => { const y = yollar.yollar[k.kimlik]; sart(y && dersi.has(k.kimlik), k.kimlik + ': yolu ya da dersi yok'); sart(adlar[k.kimlik], k.kimlik + ': haritadaki sade adı yok (src/harita-adlar.json)'); return { k: k.kimlik, is: adlar[k.kimlik], ad: k.ad, ...(/tasarlanmış yol yok/.test(k.boy_not || '') && { cizim: 1 }) /* kayıt: yolu CAD’de tasarlanmamış */, n: k.damarlar.length, r: k.renk.cizim, ders: dersi.get(k.kimlik), ...y }; });
+  sart(out.reduce((a, k) => a + k.n, 0) === 175, '175 damar bekleniyordu'); return out;
+}
+
 // ------------------------------------------------------------------------------------------------ 3. paket
 async function uret() {
   const veri = veriKur(kaynaklariOku());
   // adım verisi kayıtla uyuşuyor mu (yanlış hedefli adım üretime giremez)
-  const { DERSLER } = await import('./src/dersler/dizin.js');
+  const { DERSLER, PLAN } = await import('./src/dersler/dizin.js');
   for (const d of DERSLER) { const hata = d.denetle(d.ADIMLAR, d.veri(veri)); sart(!hata.length, d.ad + ': adım verisi kayıtla uyuşmuyor:\n  ' + hata.join('\n  ')); }
   const cad = cadKur();
+  const harita = haritaVeri({ kayit: json(path.join(ROBOT, 'planlama/adim3/kablolar.json')), yollar: json(path.join(KOK, 'src/harita-yollar.json')), adlar: json(path.join(KOK, 'src/harita-adlar.json')), PLAN, DERSLER, imza: (f) => zlib.crc32(fs.readFileSync(path.join(ROBOT, f))) });
   const esbuild = createRequire(path.join(NPM, 'package.json'))('esbuild');
   const paket = await esbuild.build({ entryPoints: [path.join(KOK, 'src/ana.js')], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', charset: 'utf8',
     nodePaths: [path.join(NPM, 'node_modules')], legalComments: 'none',
     plugins: [{ name: 'veri', setup(b) { b.onResolve({ filter: /^veri:/ }, (a) => ({ path: a.path, namespace: 'veri' }));
-      b.onLoad({ filter: /.*/, namespace: 'veri' }, () => ({ contents: JSON.stringify(veri), loader: 'json' })); } }] });
+      b.onLoad({ filter: /.*/, namespace: 'veri' }, (a) => ({ contents: JSON.stringify(a.path === 'veri:harita' ? harita : veri), loader: 'json' })); } }] });
   const js = paket.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
   const css = (await esbuild.transform(fs.readFileSync(path.join(KOK, 'src/stil.css'), 'utf8'), { loader: 'css', minify: true, charset: 'utf8' })).code;
   const { imza, ...c } = cad;
@@ -221,9 +235,9 @@ async function uret() {
 <link rel="icon" href="data:,"><style>${css}</style></head><body>
 <script type="application/json" id="cad">${JSON.stringify(c)}</script>
 <script>${js}</script></body></html>`;
-  fs.writeFileSync(path.join(KOK, 'index.html'), html);
+  const cikti = process.env.LALE_CIKTI || path.join(KOK, 'index.html'); fs.mkdirSync(path.dirname(cikti), { recursive: true }); fs.writeFileSync(cikti, html);      // LALE_CIKTI: denemeyi başka yere yaz, canlıya dokunma
   const mb = (n) => (n / 1048576).toFixed(2) + ' MB';
-  console.log(`index.html ${mb(Buffer.byteLength(html))}  (kod ${mb(js.length)}, CAD ${mb(JSON.stringify(c).length)}: ${cad.parcalar.length} parça, ${cad.nv} köşe, ${cad.ni / 3} üçgen)`);
+  console.log(`${process.env.LALE_CIKTI ? cikti : 'index.html'} ${mb(Buffer.byteLength(html))}  (kod ${mb(js.length)}, CAD ${mb(JSON.stringify(c).length)}: ${cad.parcalar.length} parça, ${cad.nv} köşe, ${cad.ni / 3} üçgen)`);
   console.log('bağlantılar: ' + veri.teller.map((t) => `${t.renkAdi} → ${t.hedefler.join(' / ')}`).join(', '));
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

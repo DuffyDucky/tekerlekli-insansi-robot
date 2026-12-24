@@ -4,10 +4,11 @@ import { DERSLER } from './dersler/dizin.js';
 import { TELLER } from './dersler/arka-sag.js';
 import { dersSec, derslereDon } from './ders-secimi.js';
 import { AdimMotoru } from './motor.js';
-import { Sahne } from './sahne.js';
+import { Sahne, cadOku } from './sahne.js';
 import { Kamera } from './kamera.js';
 import { Dunya } from './dunya.js';
 import { DunyaSurucu } from './dersler/sag-surucu-dunya.js';
+import { DunyaKalip } from './dersler/kaliplar/dunya-kalip.js';
 import { Etkilesim } from './etkilesim.js';
 import { Arayuz } from './arayuz.js';
 import { V } from './yardim.js';
@@ -16,7 +17,7 @@ import { olc, omSoz } from './devre.js';
 import { nesneAdi, buyukHarf } from './adlar.js';
 
 /** Dersin sahnesi (varsayılan: Dunya) */
-const DUNYALAR = { 'sag-surucu': DunyaSurucu };
+const DUNYALAR = { 'sag-surucu': DunyaSurucu, 'sol-surucu': DunyaKalip, donusturucu: DunyaKalip };
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms)), TURUNCU = '#ff6a2b', MAVI = '#4db4ff', BEYAZ = '#ffffff', YESIL = '#3ddc84';
 const GENEL = { konum: [430, 430, 640], bak: [-30, 60, -10] };
 
@@ -24,23 +25,29 @@ const hatalar = []; addEventListener('error', (e) => { if (hatalar.length < 20) 
 async function basla() {
   const { ders, giris } = await dersSec(DERSLER), { ADIMLAR, ASAMALAR, GEZI, ELEKTRIK, yerBilgisi, anahtar: ANAHTAR } = ders, veri = ders.veri(hamVeri), D1 = ders.no === 1;
   const kap = document.createElement('div'); document.body.appendChild(kap); const bos = document.createElement('div'); bos.className = 'bosluk'; bos.textContent = 'Tezgâh hazırlanıyor…'; document.body.appendChild(bos); await bekle(30);
-  const sahne = new Sahne(kap), dv = document.getElementById('cad'); await sahne.cadKur(JSON.parse(dv.textContent), ders.cadHaric); dv.remove();
+  const sahne = new Sahne(kap), dv = document.getElementById('cad'); await sahne.cadKur(cadOku(), ders.cadHaric); dv.remove();
   const motor = new AdimMotoru(ders, veri), kamera = new Kamera(sahne.kam); try { motor.yukle(JSON.parse(localStorage.getItem(ANAHTAR))); } catch {}
   motor.dinle = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(motor.kaydet())); } catch {} };
   const dunya = new (DUNYALAR[ders.kimlik] || Dunya)(sahne, veri, motor, kamera); let ipT = 0, sonFare = '', nesil = 0, devamEt = null, hiz = 1, gosterildi = -1;
   const is = {
     geri() { iptal(); motor.geri(); ac(); }, bastan() { iptal(); motor.bastan(); ac(); }, kamera() { kamera.eve(); dunya.uclariGozet(); }, ses() { arayuz.ses(sesDegistir()); }, cevir() { etk.fisCevir(); }, devam() { devamEt?.(); }, dersler() { derslereDon(); },
+    sonraki: ders.no > 2 && DERSLER.some((d) => d.no === ders.no + 1) ? () => { location.hash = DERSLER.find((d) => d.no === ders.no + 1).kimlik; location.reload(); } : null,
     async goster() { if (etk.kilit || etk.sanal || !motor.adim || arayuz.secimde) return; if (!kamera.evde) kamera.eve(); arayuz.mesajKapat(); gosterildi = motor.no; await etk.jest(); },
   };
-  const arayuz = new Arayuz(document.body, is, ders), etk = new Etkilesim({ motor, sahne, dunya, kamera, arayuz }); arayuz.ses(sesAcik()); dunya.panelde = (x, y, p) => arayuz.panelde(x, y, p); etk.ilerledi = () => { arayuz.talimatYaz((motor.biten.length && motor.adim?.ara) || motor.acik[0]?.talimat || motor.adim?.talimat); if (motor.adim) arayuz.isYaz(motor.biten.length + 1, motor.adim.bekle.length); arayuz.yerYaz(yerBilgisi(motor.adim, motor.acik[0]).yazi); const k = motor.gorunum?.kamera; if (k && kamera.ev !== k) kamera.git(k); /* iş telin öbür ucundaysa kamera oraya gider */ dunya.uclariGozet(); etk.gosterT = 0; };
+  const arayuz = new Arayuz(document.body, is, ders), etk = new Etkilesim({ motor, sahne, dunya, kamera, arayuz }); arayuz.ses(sesAcik()); dunya.panelde = (x, y, p) => arayuz.panelde(x, y, p); etk.ilerledi = () => { arayuz.talimatYaz((motor.biten.length && motor.adim?.ara) || motor.acik[0]?.talimat || motor.adim?.talimat); if (motor.adim) { arayuz.isYaz(motor.biten.length + 1, motor.adim.bekle.length, olcumSira()); arayuz.bilgiYaz(motor.acik[0]?.bilgi ?? motor.adim.bilgi); } arayuz.yerYaz(yerBilgisi(motor.adim, motor.acik[0]).yazi); const k = motor.gorunum?.kamera; if (k && kamera.ev !== k) kamera.git(k); /* iş telin öbür ucundaysa kamera oraya gider */ dunya.uclariGozet(); etk.gosterT = 0; };
+  /** Ölçme aşamasında (ders.sayac) kaçıncı ölçüm: yalnız sonucu okunan dokunuşlar sayılır */
+  const OKUMA = ADIMLAR.flatMap((a, i) => (a.asama === ders.sayac ? a.bekle.map((b, j) => (b.tur === 'olc' && (b.beklenen || (a.beklenen && j === a.bekle.length - 1)) ? i * 100 + j : -1)).filter((x) => x >= 0) : []));
+  function olcumSira() { const a = motor.adim; if (a.asama !== ders.sayac || !a.bekle.some((b) => b.tur === 'olc')) return null; const y = motor.no * 100 + motor.biten.length; return [Math.min(OKUMA.length, OKUMA.filter((x) => x < y).length + 1), OKUMA.length]; }
   function iptal() { nesil++; etk.dur = true; etk.iptal(); etk.kilit = false; devamEt = null; sur('bip', false); dunya.ekranTut = false; dunya.birak(); arayuz.mesajKapat(); arayuz.soruKapat(); arayuz.yardimAc(false); }
   /** Bulunulan adımı aç: dünya, kamera, yazı */
   function ac(hemen = false) {
-    const a = motor.adim, S = motor.durum(); dunya.fisTers = S.fis !== 'takili'; dunya.isikS = 0; dunya.kur(S, hemen); arayuz.adim(a, motor.no, ADIMLAR); if (a) kamera.git(motor.gorunum.kamera, hemen); etk.ilerledi(); soruda = null;
+    acildi = performance.now(); const a = motor.adim, S = motor.durum(); dunya.fisTers = S.fis !== 'takili'; dunya.isikS = 0; dunya.kur(S, hemen); arayuz.adim(a, motor.no, ADIMLAR); if (a) kamera.git(motor.gorunum.kamera, hemen); etk.ilerledi(); soruda = null;
     if (a); else { kamera.git(GENEL, hemen); arayuz.son(ELEKTRIK, ADIMLAR.filter((x) => x.bak).map((x) => ({ s: x.bak })), ADIMLAR.filter((x) => x.teyit).map((x) => ({ s: x.teyit.soru, f: x.teyit.farkli, t: motor.teyit[x.id] || 'sonra' })), sifirla); }
     sesGezi = -1; ipT = 300; arayuz.ipucuYaz(null);          // eski adımın ipucu yeni adımda asılı kalmasın
   }
-  let soruda = null;
+  let soruda = null, acildi = 0;
+  /** Düşünme sorusu (adım.dusun): doğru yer bir yanlıştan, ≈ 8 saniyeden ya da “Bana göster”den sonra parlar */
+  const dusunuyor = (a) => !!a.dusun && !etk.sanal && gosterildi !== motor.no && !(arayuz.retT > acildi) && (performance.now() - acildi) * hiz < 8000;
   function sifirla() { iptal(); motor.secim = {}; motor.teyit = {}; motor.git(0); ac(); }
   let boyZ = 0; addEventListener('resize', () => { clearTimeout(boyZ); boyZ = setTimeout(() => { if (motor.adim && !etk.el && !etk.bekleyen && !etk.kilit && !etk.eldeki) dunya.kur(motor.durum()); }, 250); });      // pencere boyu değişince alet ve uçlar yeni kadraja oturur
   let sesGezi = -1; etk.gezi = (s) => { let i = 0; GEZI.forEach(([t], j) => { if (s >= t) i = j; }); if (i !== sesGezi) { sesGezi = i; arayuz.mesaj(GEZI[i][1], '', 0); } };
@@ -56,7 +63,7 @@ async function basla() {
       dunya.birak(); dunya.adimTut = { ...a, ...r.is.gorus }; dunya.kur(motor.durum(motor.no - 1, a.bekle.map((_, i) => i))); dunya.adimTut = null; if (t === 'gecir') { const t0 = performance.now(); await bekle(120); while (performance.now() - t0 < 1700 / hiz && dunya.kayiyor()) { await bekle(40); if (!gel()) return; } } else await bekle(250 / hiz); if (!gel()) return; }
     if (a.sonra) { dunya.birak(); dunya.adimTut = a; dunya.kur(motor.durum(motor.no - 1, a.bekle.map((_, i) => i))); dunya.adimTut = null; const T = a.sonra.sure * 1000 / hiz, t0 = performance.now(); for (let k = 0; k < 1;) { k = Math.min(1, (performance.now() - t0) / T); arayuz.sayac(a.sonra.yazi + (a.sonra.sayac ? ` · ${Math.round(a.sonra.sayac * (1 - k))} sn (hızlı gösterim)` : ''), k); await bekle(40); if (!gel()) return; } }
     cal(motor.bitti ? 'bitti' : 'tamam');
-    if (a.beklenen) { arayuz.sonucYaz(soz, a.farkli && 'Sende farklı çıkarsa: ' + a.farkli); arayuz.bekliyor(true); setTimeout(() => { if (gel()) sur('bip', false); }, 900 / hiz); await devam(); devamEt = null; if (!gel()) return; sur('bip', false); arayuz.mesajKapat(); arayuz.bekliyor(false); dunya.ekranTut = false; }
+    if (a.beklenen) { arayuz.sonucYaz(soz, a.farkli && 'Sende farklı çıkarsa: ' + a.farkli); if (a.biz) { const S = motor.durum(motor.no - 1, a.bekle.map((_, i) => i)); arayuz.bizYaz(a.biz.map(([x, y, , ad]) => ({ ad, oldu: olc(S, 'olc:' + x, 'olc:' + y).bip ? 'öttü' : 'ses yok' }))); } arayuz.bekliyor(true); setTimeout(() => { if (gel()) sur('bip', false); }, 900 / hiz); await devam(); devamEt = null; if (!gel()) return; sur('bip', false); arayuz.mesajKapat(); arayuz.bekliyor(false); dunya.ekranTut = false; }
     else { arayuz.mesaj(soz + (gosterildi === motor.no - 1 && !a.teyit ? ' Kendin denemek istersen Geri al’a bas.' : ''), '', a.teyit ? 0 : 4600); await bekle((a.sonra ? 1500 : t === 'gevset' || t === 'sik' || t === 'soy' ? 520 : t === 'bul' && !a.teyit ? 1900 : t === 'cek' && a.tur === 'ayir' ? 1250 : 850) / hiz); if (!gel()) return; }
     if (a.teyit) {                                   // kendi parçasına baksın: cevap bitiş listesine gider
       const c = await new Promise((f) => { devamEt = () => f('sonra'); soruda = a; if (a.teyit.kamera) kamera.git(a.teyit.kamera); arayuz.sor(a.teyit, f); }); soruda = null; devamEt = null; if (!gel()) return; motor.teyit[a.id] = c; motor.dinle(); arayuz.soruKapat(); arayuz.mesajKapat();
@@ -87,9 +94,9 @@ async function basla() {
     // tek asıl hedef: elde bir şey yokken tutulacak TEK nesne, eldeyken götürülecek TEK yer parlar
     const parlak = performance.now() - (arayuz.retT || -1e9) < 3000 ? 1 : 0.45, isi = motor.acik[0], bosta = !etk.kilit && !l && !kamera.ucus && !arayuz.vurguF && !etk.eldeki;   // hedef halkası baştan soluk görünür; uyarıda 3 sn parlar
     const halkalar = [], halka = (x, y, r, ...o) => { arayuz.halka(x, y, r, ...o); halkalar.push({ x, y }); };
-    if (!etk.kilit && !l && !kamera.ucus && !arayuz.vurguF && etk.adaylar().length) { etk.gosterT += Math.max(0, t - (etk.gT0 ?? t)); const g = Math.min(1, etk.gosterT * 2), id = etk.asil(), q = E(dunya.tutma(id)); const kd = motor.acik[0].tur === 'cevir'; halka(q.x, q.y, a.tur === 'incele' ? 58 : kd ? 46 : 24, TURUNCU, t, g); if (g > 0.6 && a.tur !== 'incele' && !kd) { const ad = buyukHarf(nesneAdi(id, S.yer.motor === 'robot')), w = ad.length * 3.6 + 12, L = isi.tur === 'ayir' ? [[96, 0]] : isi.tur === 'don' ? [[0, D1 ? -42 : 72]] : [[0, 42], [-32 - w, 0], [-32 - w, 34], [0, -42], [32 + w, 0]], [dx, dy] = L.find(([x, y]) => !arayuz.panelde(q.x + x - w, q.y + y, 14) && !arayuz.panelde(q.x + x + w, q.y + y, 14)) || L[0]; et.push({ yazi: ad, x: q.x + dx, y: q.y + dy, sinif: 'kucuk' }); } /* etiket hiçbir panelin altında kalmaz */ }
-    if (bosta) { const h = dunya.hedefler(a).find((x) => x.id === isi.hedef && !x.halka); if (h) { const q = E(h.im || h.kol || h.nokta || (h.satir ? etk.satir({ id: isi.nesne }, h) : h.konum)); halka(q.x, q.y, h.dar ? 11 : h.satir ? 26 : 20, MAVI, undefined, parlak); } if (isi.tur === 'kaydir') { const u = E(etk.ekYeri); halka(u.x, u.y, 22, MAVI, undefined, parlak); } }
-    if (l?.faz === 'tasi') for (const h of l.hedefler) { if (h.halka || !motor.acik.some((b) => b.nesne === l.id && b.hedef === h.id)) continue; const q = E(h.im || h.kol || h.nokta || h.konum); halka(q.x, q.y, h.dar ? 11 : h.satir ? 26 : 20, l.yer === h ? YESIL : MAVI, l.yer === h ? undefined : t); break; }
+    if (!etk.kilit && !l && !kamera.ucus && !arayuz.vurguF && etk.adaylar().length) { etk.gosterT += Math.max(0, t - (etk.gT0 ?? t)); const g = Math.min(1, etk.gosterT * 2), id = etk.asil(), q = E(dunya.tutma(id)); const kd = motor.acik[0].tur === 'cevir'; halka(q.x, q.y, a.tur === 'incele' ? 58 : kd ? 46 : 24, TURUNCU, t, g); if (g > 0.6 && a.tur !== 'incele' && !kd && !dunya.yaziliMi?.(id)) { const ad = buyukHarf(nesneAdi(id, S.yer.motor === 'robot')), w = ad.length * 3.6 + 12, L = isi.tur === 'ayir' ? [[96, 0]] : isi.tur === 'don' ? [[0, D1 ? -42 : 72]] : [[0, 42], [-32 - w, 0], [-32 - w, 34], [0, -42], [32 + w, 0]], [dx, dy] = L.find(([x, y]) => !arayuz.panelde(q.x + x - w, q.y + y, 14) && !arayuz.panelde(q.x + x + w, q.y + y, 14)) || L[0]; et.push({ yazi: ad, x: q.x + dx, y: q.y + dy, sinif: 'kucuk' }); } /* etiket hiçbir panelin altında kalmaz */ }
+    const dusun = dusunuyor(a); if (bosta && !dusun) { const h = dunya.hedefler(a).find((x) => x.id === isi.hedef && (!x.halka || ders.no > 2)); if (h) { const q = E(h.im || h.kol || h.nokta || (h.satir ? etk.satir({ id: isi.nesne }, h) : h.konum)); halka(q.x, q.y, h.dar ? 11 : h.satir ? 26 : 20, MAVI, undefined, parlak); } if (isi.tur === 'kaydir') { const u = E(etk.ekYeri); halka(u.x, u.y, 22, MAVI, undefined, parlak); } }
+    if (l?.faz === 'tasi' && !dusun) for (const h of l.hedefler) { if ((h.halka && !(ders.no > 2)) || !motor.acik.some((b) => b.nesne === l.id && b.hedef === h.id)) continue; const q = E(h.im || h.kol || h.nokta || h.konum); halka(q.x, q.y, h.dar ? 11 : h.satir ? 26 : 20, l.yer === h ? YESIL : MAVI, l.yer === h ? undefined : t); break; }
     if (l?.faz === 'don' || (motor.acik[0]?.tur === 'don' && !etk.kilit && !l && !kamera.ucus)) { const id = l?.id || motor.acik[0].nesne, D = l?.d || dunya.donen(id), q = E(D.orta), u = E(id === 'anahtar' ? dunya.donen(id).tut : D.tut), R = Math.hypot(u.x - q.x, u.y - q.y); if (id === 'anahtar') { const s = E(dunya.kolOff()); arayuz.yayOk(q.x, q.y, R + 30, Math.atan2(u.y - q.y, u.x - q.x), Math.atan2(s.y - q.y, s.x - q.x), TURUNCU, t); } else arayuz.donenOk(q.x, q.y, Math.max(52, a.id === 'teker' ? R * 0.72 : R + 34), l?.yon || 1, TURUNCU, t); if (l) arayuz.ilerleme(q.x, q.y, 20, l.k || 0, YESIL); }
     if (l?.faz === 'cevir') { const q = E(l.h.konum), y = l.tur === 'gevset' ? -1 : 1; arayuz.ilerleme(q.x, q.y, 60, Math.max(0, l.k || 0), YESIL); arayuz.okBasi(q.x, q.y, 60, y, TURUNCU, t); }   // tek halka: ilerleme + yön
     if (l?.faz === 'soy') { const q = E(l.h.konum), y = etk.yonPx(l.h.konum, l.h.telYon); arayuz.ok(q.x, q.y, y.x, y.y, 46, TURUNCU, t); if (l.k > 0.05) arayuz.ilerleme(q.x, q.y, 22, l.k, YESIL); }
@@ -114,7 +121,7 @@ async function basla() {
     dunya.etiketle?.({ a, l, bek, uz, ekle, E, et, t, halka: (p, r, ...o) => { const q = E(p); halka(q.x, q.y, r, ...o); } });
     if (l?.tur === 'olc' && l.h?.dar && l.h.d < 40 && !bek.includes(l.h.id) && l.h.id.startsWith('olc:yuva')) ekle(uz(l.h.id).replace(/\..*/, ''), l.h.konum, '', 0, 34);
     if (a.id === 'olc-rx2') { const p = dunya.esp.uc('direnc').konum; if (!motor.biten.length && !kamera.ucus) { const q = E(p); halka(q.x, q.y, 15, BEYAZ, t); } ekle('1000 Ω direnç, fişin arkasında', p, 'kucuk', -128, -34); }
-    arayuz.kacin = [...et, ...halkalar];
+    arayuz.kacin = [...et, ...halkalar]; arayuz.mesajKacir(halkalar);
     if (etk.sanal || etk.klavye) arayuz.el(etk.p.x, etk.p.y, !!etk.el); arayuz.etiket(et);
   }
   function ipucuBak() { const l = etk.el || etk.sanal || etk.bekleyen, f = etk.p; if (l || etk.yorunge || kamera.ucus || !fareVar || devamEt || arayuz.secimde || etk.kilit) { arayuz.ipucuYaz(null); document.body.style.cursor = etk.el ? 'grabbing' : ''; return; } const y = `${f.x | 0},${f.y | 0}`; if (y !== sonFare) { sonFare = y; ipT = 0; } if (++ipT === 7) { const g = !!etk.bulAday(); document.body.style.cursor = g ? 'grab' : ''; } else if (ipT === 26) { arayuz.ipucuYaz(dunya.adBul(etk.isin()), f.x, f.y); } else if (ipT === 230) arayuz.ipucuYaz(null); /* okundu: işin önünde durmasın */ else if (ipT < 7 && ipT > 1) { /* bekle */ } else if (ipT === 1) arayuz.ipucuYaz(null); }

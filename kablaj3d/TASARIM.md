@@ -260,3 +260,45 @@ Arayüz kartı elde yapılacak: yerleşimi `yuzler.json`'daki öneridir ve öyle
 
 **Yeni modeller:** bara tutucusu + saplama + köprü, halka pabuç (sarı, basılmamış / basılmış), pabuç pensesi, somun + düz pul + yaylı pul, 8 mm anahtar,
 arayüz kartı, 12 AWG silikon tel ucu, Y ek; gerekirse XL4016 (soluk komşu).
+
+## 13. Blok A: kalıplar, robot haritası, "Sol sürücü" (ders 3) ve "Dönüştürücüler" (ders 4) (23.12.2026, Echo)
+
+Dayanak: Ahmet'in 23.12 onayladığı bütün rehber planı (`montaj3d/PLAN.md` sonu, blok 2). Tek kaynak yine `kablolar.json`; uyuşmazsa üretim durur.
+**Ders 1 ve 2'nin davranışı, görünümü ve kaydı DEĞİŞMEZ** (mantik, bozma, geçiş, piksel denetimi aynen geçer).
+
+### 13.1 Kalıplar (`src/dersler/kaliplar/`)
+Ders 1–2'nin hareketleri veriyle çağrılan üreticiler olur: soy, bur, uzatma eki (lehim + makaron), klemense tel, aynı vidaya iki tel, halka pabuç bas,
+saplamaya yığ, başlığa fiş, Y ek, ucu yalıt, halkalardan geçir, bağla, etiketle + bantla, çek-dene, ölç. Yeni ders yalnız veri + kendi tuzakları + metindir.
+Ders 1–2 kodu kalıba TAŞINMAZ (onaylı); kalıp onlardan türetilir. Kalıp sınaması: ders 3 iki dersin verisiyle aynı devreyi kurabilmeli.
+Montajın denetiminden gelen kurallar kalıba baştan girer (`montaj3d/TASARIM.md` § 9.5): varır varmaz bırakılan parça havada kalmaz; "Geri al" önce yarım hareketi
+bırakır, bitmiş işe dokunmaz; sıra dışı ama doğru işin sözü ne yapıldığını ve sıradakini adıyla söyler; vidaya başından bakılır, sıkma saat yönünde görünür;
+yön yazısı (ÖN, ARKA, SAĞ, SOL) yönü soran işte sahnededir; tekil / çoğul doğru.
+
+### 13.2 Robot haritası
+Ders seçimi ekranında bütün robot saydam, 73 kablo üstünde: yapılan renkli, hazır ders canlı, kalan soluk. Kabloya ya da listedeki derse gelince ikisi birlikte yanar; tıklayınca ders açılır.
+Hazır olmayan ders "sırada" der, açılmaz. Eski sade liste kalır, harita onun yanındadır (küçük ekranda liste önce). CAD'de tasarlanmış yolu olan kablo o yoldan, olmayan uçtan uca
+yumuşak eğriyle çizilir ve "yolu tasarlanmadı, şematik" der. Robot ağı sadeleştirilir; dosya artışı en çok ~1 MB. Harita boşta çizim yapmaz.
+
+### 13.3 Ders 3: Sol sürücü (M01, M02, N01, G12, B01; 16 damar)
+Yeni beceri yok. Amaç: dersin 1 ve 2'de öğrendiğini az yardımla, hızlı yapmak ve **ayna tuzaklarını** görmek. Hedef en çok ~45 iş.
+- Sıkıcı tekrar yok: uzatma, soyma, yalıtım toplu ya da tek hareket. Hangi tel, hangi uç, hangi pin seçimi hiçbir zaman hızlandırılmaz.
+- Tuzaklar: sol tarafın pinleri farklı (IN1 → GPIO25, IN2 → GPIO26; enkoder A → GPIO18, B → GPIO17; sağın 27 / 14 / 16 / 15'i yanlış cevaptır ve sözü bunu söyler);
+  siyah tel yine enkoder toprağı; ön motorun dört enkoder teli yalıtılır; G12 **1. saplamaya** (A1 / Y1), sağınki 2.'deydi; önden / arkadan bakınca sol-sağ yer değiştirir.
+- A1 ve Y1'in somunu bu derste elle bırakılır, SIKILMAZ: ders 4 aynı saplamaya iki pabuç daha koyar. Bitiş kartı bunu söyler.
+- Aynadaki motorun hangi yöne döndüğü (kabloyu çevirmek mi, yazılım mı) kayıttan bulunur; kayıt yoksa "ilk enerjide yön sınanır" denir, uydurulmaz.
+- IS teli ders 2'deki gibi: direnç ölçülür, tel etiketlenip boşta kalır.
+
+### 13.4 Ders 4: Dönüştürücüler (G14, G15, SV1, SV2, G18, G19; 12 damar)
+Üç XL4016: A ve B kolların servosu için 6 V, "çevre" 5 V. Yeni öğrettiği: **IN / OUT ayrımı** ve **hat sigortası**. Hedef ~45–55 iş.
+- Tanış: üç kart aynı görünür, etiketi farklı; IN tarafı 12 V, OUT tarafı düşük gerilim. Tuzak: girişle çıkışı karıştırmak kartı yakar.
+- Ön koşul sorusu: "Bu kart tezgâhta ayarlandı mı?" Ayar ders 5'tedir. Ayarlanmamış kartın çıkışına yük bağlanmaz; ders bunu etiketle sorar, ayarı burada yaptırmaz.
+- G14 / G15: + damarında 7,5 A mini sigorta yuvası **bara ucunda** (kaynağın dibinde). Kuyruk ucu mavi halka pabuç, öbür kuyruk tele lehim + makaron. Neden bara ucunda: sigorta kendinden sonraki teli korur.
+- G19: 2 A yuva "çevre" kartın OUT+ ucunun dibinde. **Bütün yuvalar BOŞ kalır**, sigortalar ilk enerjide takılır (ders 17).
+- Saplama yığını: A1 / Y1'de G12 + G14 + G15 = 3 pabuç (sınır 4), kalın pabuç altta; pul, yaylı pul, somun ve şimdi son sıkma. G18 −: Y4, + ucu sigorta kutusu F4 (o uç ders 8'e kadar etiketli ve bantlı kalabilir: kayıttaki aşamaya bak).
+- SV1 → dağıtım kartı A, SV2 → B, G19 → arayüz kartı çevre 5 V: üst kat uçlarının ne zaman takıldığı kayıttan alınır; o gün takılmayan uç etiketlenip bantlanır.
+- G18 18 AWG, öbürleri 16 AWG: renk ve kesit karışmasın.
+- Ölç: her + hat uçtan uca (boş yuva yüzünden ötmemesi DOĞRU olan yerler ayrıca sorulur), + ↔ − kısa devre yok, IN+ ↔ OUT+ ile IN− ↔ OUT− beklentisi kart kaynağından; § 9 ilkesi geçerli.
+
+### 13.5 Bitti ölçütü
+`mantik`, `bozma`, gerçek fare (1280×720, 1870×861), klavye varsa klavye, piksel görünürlüğü, "varır varmaz bırak + Geri al" kipi, tel ↔ CAD kesişmesi; ders 1–2 yeniden. Yedek yola düşen iş 0, konsol hatası 0.
+Yönü, boyu, saplamayı, GPIO'yu ve güvenlik sözünü değiştiren bozmalar metinde de yakalanır. Sonra Echo + bağımsız teknik ve acemi denetçi.

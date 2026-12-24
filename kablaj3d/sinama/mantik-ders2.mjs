@@ -5,7 +5,7 @@ export async function ders2Sina({ al, say, baslik, ham, kablolar, kayitTum, MODE
   const son = (() => { const m = yeni(); m.no = ADIMLAR.length; return m.durum(); })();
   baslik('— ikinci ders: ' + DERS.ad);
   // 0. ders listesi ve başlangıç: ders 2, ders 1'in bittiği yerden başlar
-  say(DERSLER.length === 2 && DERSLER[0].kimlik === 'arka-sag' && DERSLER[1].kimlik === 'sag-surucu' && new Set(DERSLER.map((d) => d.anahtar)).size === 2, 'ders listesi yanlış'); say(!SIRADA.includes('Sağ motor sürücüsü') && SIRADA[0] === 'Sol motor sürücüsü', 'sıradaki dersler yanlış');
+  say(DERSLER.length >= 2 && DERSLER[0].kimlik === 'arka-sag' && DERSLER[1].kimlik === 'sag-surucu' && new Set(DERSLER.map((d) => d.anahtar)).size === DERSLER.length, 'ders listesi yanlış'); say(DERSLER.every((d) => !SIRADA.includes(d.ad)), 'yapılmış ders hâlâ sırada görünüyor');
   { const m = new AdimMotoru(D1.DERS, ham); m.no = D1.ADIMLAR.length; const S = m.durum(); for (const k of ['anahtar', 'sarj', 'usb', 'xt60', 'uc', 'ek', 'yer', 'yol', 'uzYol', 'esp32', 'fis']) say(JSON.stringify(S[k]) === JSON.stringify(ILK[k]), `başlangıç ders 1'in sonundan farklı: ${k}`); say(ILK.onfis === 'cikik' && ILK.onyer === 'tezgah', 'ön motor başta bağlı görünüyor'); say(!ADIMLAR.some((a) => D1.ADIMLAR.some((b) => b.id === a.id && !['olc-komsu', 'olc-12v'].includes(a.id))), 'adım kimliği ders 1 ile çakışıyor'); }
 
   // 1. kayıtla eşitlik: kablolar.json AYRICA okunur

@@ -1,0 +1,3 @@
+// ayrı el hareketi: motorun gerçek kuralı (etkilesim.js faz_tasi): aynı adım + gezdir + aynı uç + aynı gorus nesnesi ise uç elden bırakılmadan sürer
+import { pathToFileURL } from 'node:url';
+for (const kok of process.argv.slice(2)) for (const d of ['sol-surucu','donusturucu']) { const D=await import(pathToFileURL(kok+'/src/dersler/'+d+'.js')); let T=0,E=0; const s=[]; for(const a of D.ADIMLAR){ let e=0,o=0; a.bekle.forEach((b,j)=>{ if(b.tur!=='olc')return; o++; const p=a.bekle[j-1]; if(!(a.gezdir&&p?.tur==='olc'&&p.nesne===b.nesne&&p.gorus===b.gorus))e++; }); if(o)s.push(`${a.id} ${o}/${e}`); T+=o;E+=e; } console.log(kok.slice(-14),d,'dokunuş',T,'el hareketi',E,'|',s.join(', ')); }

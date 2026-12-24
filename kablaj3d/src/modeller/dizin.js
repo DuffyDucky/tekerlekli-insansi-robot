@@ -6,5 +6,9 @@ import * as salter from './salter.js'; import * as usbFisi from './usb-fisi.js';
 // ikinci ders (sağ sürücü)
 import * as bara from './bara.js'; import * as pabuc from './pabuc.js'; import * as pabucPensesi from './pabuc-pensesi.js'; import * as somunTakimi from './somun-takimi.js'; import * as anahtar8 from './anahtar8.js';
 import * as arayuzKarti from './arayuz-karti.js'; import * as tel12 from './tel12.js'; import * as yEk from './y-ek.js'; import * as makaronKapak from './makaron-kapak.js'; import * as xl4016 from './xl4016.js';
+// blok A (sol sürücü, dönüştürücüler): referans/blokA-parcalar.md § 8
+import * as klemens508 from './klemens-508.js'; import * as xl4016Yakin from './xl4016-yakin.js'; import * as sigortaYuvasi from './sigorta-yuvasi.js'; import * as miniSigorta from './mini-sigorta.js'; import * as pabucInce from './pabuc-ince.js';
+import * as tel16 from './tel16.js'; import * as ek16 from './ek16.js'; import * as dagitimKarti from './dagitim-karti.js'; import * as sigortaKutusu from './sigorta-kutusu.js';
 export const MODELLER = Object.fromEntries([bts7960, jgb37, motorFisi, esp32, esp32Tasiyici, xt60, jumperUcu, telUcu, ek, makaron, soyucu, tornavida, havya, isiTabancasi, multimetre, prob, salter, usbFisi, lehimteli, kabloBagi, kalem,
   bara, pabuc, pabucPensesi, somunTakimi, anahtar8, arayuzKarti, tel12, yEk, makaronKapak, xl4016].map((m) => [m.bilgi.kimlik, m]));
+for (const m of [klemens508, xl4016Yakin, sigortaYuvasi, miniSigorta, pabucInce, tel16, ek16, dagitimKarti, sigortaKutusu]) MODELLER[m.bilgi.kimlik] = m;   // blok A
