@@ -14,7 +14,9 @@ from gezinme.izleyici import IzleyiciAyar
 from kurulum import VeriDuzenek, anma
 
 ARIZALAR = ("yok", "lidar_kesik", "lidar_donuk", "lidar_gecikme_300ms", "lidar_gecikme_1000ms", "pi_donar", "seri_kopuk",
-            "enkoder_takili", "enkoder_ters", "sonar_kapali_lidar_kesik", "imu_kayar")
+            "enkoder_takili", "enkoder_ters", "imu_kayar",
+            "sonar_kapali_yok", "sonar_kapali_lidar_kesik", "sonar_kapali_lidar_donuk", "sonar_kapali_lidar_gecikme_300ms",
+            "sonar_kapali_lidar_gecikme_1000ms")
 BASLANGIC = {"duz": (5.0, 2.2, 0.0), "engel": (5.0, 2.2, 0.0), "donus": (13.6, 2.2, 0.0)}
 ARIZA_X = 7.0                       # düz düzenlerde arıza bu x'te (robot seyir hızına varmış olur)
 IZLE_S, DURDU_S = 15.0, 3.0         # arızadan sonra en çok bu kadar izle; bu kadar kesintisiz duruyorsa bitir
@@ -67,11 +69,13 @@ def kos(g):
     from gezinme.beyinler import AbBeyni
     d = g["deney"]
     ariza, duzen = d["ariza"], d["duzen"]
+    sonar = not ariza.startswith("sonar_kapali_")               # kapalı = bugünkü firmware 0.5.0 (kural TASLAK)
+    ariza = ariza.removeprefix("sonar_kapali_")
     b = BASLANGIC[duzen]
     rng = random.Random(g["tohum"])
     gercek = (b[0], b[1] + rng.uniform(-0.05, 0.05), math.radians(rng.uniform(-1.5, 1.5)))
     dz = VeriDuzenek("koridor_3", "ONERI", tohum=g["tohum"], baslangic=gercek, p=g["p"],
-                     sonar_acik=ariza != "sonar_kapali_lidar_kesik", ek_engeller=[KISI] if duzen == "engel" else [])
+                     sonar_acik=sonar, ek_engeller=[KISI] if duzen == "engel" else [])
     lid = LidarArizasi(dz)
     beyin = AbBeyni("koridor_3", b, "son", tohum=500000 + g["tohum"], ayar=IzleyiciAyar(v_max=d["v"]))
     s = dict(t=None, durma=None, pi=True)
@@ -79,7 +83,7 @@ def kos(g):
     def ver():
         s["t"] = dz.t
         dz.isaret("ariza")
-        if ariza in ("lidar_kesik", "sonar_kapali_lidar_kesik"):
+        if ariza == "lidar_kesik":
             lid.kip = "kesik"
         elif ariza == "lidar_donuk":
             lid.kip = "donuk"

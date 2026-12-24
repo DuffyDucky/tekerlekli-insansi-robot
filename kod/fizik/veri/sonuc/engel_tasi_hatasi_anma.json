@@ -1,0 +1,102 @@
+{
+ "mujoco": "4.0.1",
+ "saf": [
+  {
+   "durum": "baştan yerinde",
+   "duvar": 40,
+   "isin_m": 0.5,
+   "temasli_adim": 39,
+   "son_x_m": 0.27355968422521354
+  },
+  {
+   "durum": "geom_pos ile getirildi",
+   "duvar": 0,
+   "isin_m": 0.5,
+   "temasli_adim": 0,
+   "son_x_m": 2.9999999999997806
+  },
+  {
+   "durum": "geom_pos ile getirildi",
+   "duvar": 2,
+   "isin_m": 0.5,
+   "temasli_adim": 0,
+   "son_x_m": 2.9999999999997806
+  },
+  {
+   "durum": "geom_pos ile getirildi",
+   "duvar": 4,
+   "isin_m": 0.5,
+   "temasli_adim": 0,
+   "son_x_m": 2.9999999999997806
+  },
+  {
+   "durum": "geom_pos ile getirildi",
+   "duvar": 8,
+   "isin_m": 0.5,
+   "temasli_adim": 0,
+   "son_x_m": 2.9999999999997806
+  },
+  {
+   "durum": "geom_pos ile getirildi",
+   "duvar": 16,
+   "isin_m": 0.5,
+   "temasli_adim": 0,
+   "son_x_m": 2.9999999999997806
+  },
+  {
+   "durum": "geom_pos ile getirildi",
+   "duvar": 40,
+   "isin_m": 0.5,
+   "temasli_adim": 0,
+   "son_x_m": 2.9999999999997806
+  },
+  {
+   "durum": "geom_pos, orta evre kapalı",
+   "duvar": 40,
+   "isin_m": 0.5,
+   "temasli_adim": 39,
+   "son_x_m": 0.27355968422521354
+  },
+  {
+   "durum": "mocap gövde, mocap_pos ile",
+   "duvar": 40,
+   "isin_m": 0.5,
+   "temasli_adim": 39,
+   "son_x_m": 0.27355968422521354
+  }
+ ],
+ "duzenek": [
+  {
+   "durum": "baştan yerinde",
+   "sahne": "koridor_3",
+   "temas_dilimi": 330,
+   "son_x_m": 8.13576925668519,
+   "kisi_x_m": 8.6,
+   "sure_s": 0.701129499997478
+  },
+  {
+   "durum": "engel_tasi",
+   "sahne": "duz_zemin",
+   "temas_dilimi": 330,
+   "son_x_m": 21.13576925668521,
+   "kisi_x_m": 21.6,
+   "sure_s": 0.5475516000005882
+  },
+  {
+   "durum": "engel_tasi",
+   "sahne": "koridor_3",
+   "temas_dilimi": 0,
+   "son_x_m": 8.949372288206863,
+   "kisi_x_m": 8.6,
+   "sure_s": 0.6886964000004809
+  },
+  {
+   "durum": "engel_tasi, orta evre kapalı",
+   "sahne": "koridor_3",
+   "temas_dilimi": 330,
+   "son_x_m": 8.13576925668519,
+   "kisi_x_m": 8.6,
+   "sure_s": 0.7095085000037216
+  }
+ ]
+}

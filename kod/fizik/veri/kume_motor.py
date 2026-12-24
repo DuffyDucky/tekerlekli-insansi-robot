@@ -31,7 +31,7 @@ def gorevler(asama):
 def _rampa(g, d):
     sahne = dict(ACIK_ALAN, ad="rampa_%d" % d["egim_derece"],
                  rampalar=[dict(x=RAMPA_X, y=20.0, aci_derece=0, egim_derece=d["egim_derece"], uzunluk_m=RAMPA_L, genislik_m=2.0)])
-    dz = VeriDuzenek(sahne, "V0", tohum=g["tohum"], p=g["p"], lidar=False)
+    dz = VeriDuzenek(sahne, "V0", tohum=g["tohum"], p=g["p"], lidar=False, bozuk=g.get("bozuk"))
     dz.takoz(True)
     dz.rampaya_koy(RAMPA_X, 20.0, math.radians(d["egim_derece"]), RAMPA_S)
     dz.devreye_al()
@@ -52,7 +52,7 @@ def kos(g):
     d = g["deney"]
     if d["tur"] == "rampa":
         return _rampa(g, d), dict(deney=d), "tamam"
-    dz = VeriDuzenek(ACIK_ALAN, d["varyant"], tohum=g["tohum"], p=g["p"], lidar=False)
+    dz = VeriDuzenek(ACIK_ALAN, d["varyant"], tohum=g["tohum"], p=g["p"], lidar=False, bozuk=g.get("bozuk"))
     dz.devreye_al()
     dz.bekle(0.5)
     yer, odo = YerIsareti(dz, g["tohum"]), SeriOdo(dz)

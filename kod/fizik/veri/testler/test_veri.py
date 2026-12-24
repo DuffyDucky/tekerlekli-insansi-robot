@@ -81,6 +81,22 @@ class Imu(unittest.TestCase):
         self.assertLess(abs(math.degrees(i[-1, 7] - yaw0 - yer.aci)), 1e-3)     # gürültüsüz yaw = yer gerçeği
 
 
+class Bozukluk(unittest.TestCase):
+    def _kos(self, **k):
+        dz = K.VeriDuzenek(K.ACIK_ALAN, "V0", tohum=1, lidar=False, **k)
+        dz.devreye_al()
+        dz.surt(0.3, 0.0, 1.5)
+        return np.array(dz.gercek100)
+
+    def test_sifir_bozukluk_asilla_ayni(self):
+        bos = dict(tork=[1.0] * 4, bos_hiz=[1.0] * 4, disli=[1.0] * 4, yukte_dusme=0.0, dalgalanma_std=0.0, dalgalanma_tohumu=1)
+        a, b = self._kos(), self._kos(bozuk=bos)
+        self.assertTrue(np.array_equal(a, b))
+        c = self._kos(bozuk=K.bozukluk(3, 1))
+        self.assertFalse(np.array_equal(a, c))
+        self.assertTrue(np.array_equal(c, self._kos(bozuk=K.bozukluk(3, 1))))
+
+
 class Kayit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

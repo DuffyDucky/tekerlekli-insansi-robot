@@ -85,7 +85,7 @@ def kayit_denetle(yol, satir=None):
     if len(d["oneri_t"]) != len(d["oneri_imu"]) or len(d["oneri_t"]) != len(d["oneri_tik_100hz"]):
         hata.append("oneri_*: boylar farklı")
     # taranan arıza koşullarının bilerek kestiği akışlar
-    ariza = (m.get("deney") or {}).get("ariza", "")
+    ariza = (m.get("deney") or {}).get("ariza", "").removeprefix("sonar_kapali_")
     kt = d["komut_t"][np.isfinite(d["komut_t"])]
     so = d["seri_odo"]
     for ad, t in (("t", d["t"]), ("seri_odo", so[:, 0]), ("seri_odo ms", so[:, 1]), ("oneri_t", d["oneri_t"]),

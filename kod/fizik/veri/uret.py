@@ -19,7 +19,7 @@ import time
 import _yol
 _yol.dusuk_oncelik()
 
-MODUL = {"k1": "kume_hareket", "k2": "kume_motor", "k3": "kume_gezinti", "k4": "kume_ariza"}
+MODUL = {"k1": "kume_hareket", "k2": "kume_motor", "k2b": "kume_motor_bozuk", "k3": "kume_gezinti", "k4": "kume_ariza"}
 ALANLAR = ["kosu", "kume", "bolum", "cekilis", "varyant", "sahne", "tohum", "deney", "sure_s", "yol_m", "temas_olay", "sonuc",
            "dosya", "boyut_B", "sha256", "icerik_ozeti", "sozlesme", "git_commit", "git_kirli", "mujoco", "parametreler", "etiketler",
            "uretim_s", "yeniden_uret"]

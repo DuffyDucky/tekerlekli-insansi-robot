@@ -100,7 +100,53 @@ def anma():
     return p
 
 
+def bozukluk(cekilis_no, kosu_no):
+    """K2b: motorlar arası fark ve gerilim oynaması. Motor farkları çekilişe (robota), dalgalanma koşuya bağlı."""
+    t = {k: v for k, v in araliklar()["bozukluk"].items() if not k.startswith("_")}
+    r = random.Random(880000 + cekilis_no)
+    dort = lambda ad: [round(1.0 + _deger(t[ad], r.random()), 5) for _ in range(4)]
+    return dict(tork=dort("motor_tork_farki"), bos_hiz=dort("motor_bos_hiz_farki"), disli=dort("motor_disli_farki"),
+                yukte_dusme=round(_deger(t["yukte_dusme"], r.random()), 5), dalgalanma_std=round(_deger(t["dalgalanma_std"], r.random()), 5),
+                dalgalanma_tohumu=1000 * cekilis_no + kosu_no)
+
+
 # ------------------------------------------------------------------ fizik yaması
+def motor_boz(w, b):
+    """`FizikDunya.adim`'ı bu nesnede, motor başına çarpanlı ve gerilimi oynayan eşdeğeriyle değiştir (dosya değişmez).
+    Bütün çarpanlar 1, düşme ve dalgalanma 0 iken asılla bit düzeyinde aynı (testler.test_veri)."""
+    rng = np.random.default_rng(b["dalgalanma_tohumu"])
+    dt = float(w.m.opt.timestep)
+    x = [0.0]                                             # gerilimin bağıl sapması: ilinti süresi 1 s
+    a, s = dt / 1.0, b["dalgalanma_std"] * math.sqrt(2 * dt / 1.0)
+    for i, dof in enumerate(w.teker_dof):
+        w.m.dof_frictionloss[dof] += w.p["motor_disli_surtunme_Nm"] * (b["disli"][i] - 1.0)
+
+    def adim(dt_s, u_sol=0.0, u_sag=0.0, suruluyor=False, dis_kuvvet=None):
+        d = w.d
+        for _ in range(max(1, int(round(dt_s / dt)))):
+            yuk = sum(abs(q) for q in w.son_tork) / (4 * w.tau_durma)
+            x[0] += -a * x[0] + s * rng.standard_normal()
+            kV = w.k_V * (1.0 - b["yukte_dusme"] * yuk + x[0])
+            for i, dof in enumerate(w.teker_dof):
+                if suruluyor and i not in w.tahriksiz:
+                    u = u_sol if i < 2 else u_sag
+                    t = w.tau_durma * b["tork"][i] * (u * kV - d.qvel[dof] / (w.w0 * b["bos_hiz"][i]))
+                else:
+                    t = 0.0
+                d.ctrl[w.motor[i]] = t
+                w.son_tork[i] = t
+                w.en_cok_tork[i] = max(w.en_cok_tork[i], abs(t))
+            if dis_kuvvet is not None:
+                dis_kuvvet(w)
+            D.mujoco.mj_step(w.m, d)
+            for q in w.makara_qpos:
+                d.qpos[q] = 0.0
+            w.zaman_s += dt
+            if w.adim_kaydi is not None:
+                w.adim_kaydi(w)
+    w.adim = adim
+
+
 def kutle_olcekle(w, k):
     """Bütün gövdelerin kütle ve ataletini k ile çarp; teker sürtünmesini FizikDunya kurucusunun formülüyle yenile."""
     if k == 1.0:
@@ -146,10 +192,13 @@ class VeriDuzenek(Duzenek):
     """Duzenek + parametre çekilişi + 100 Hz kancalar + ileti günlüğü. `kos()` yerine kendi döngüleri (`surt`, `beyinle`)."""
 
     def __init__(self, sahne, varyant, tohum=0, baslangic=None, p=None, lidar=True, sonar_acik=False, ek_engeller=(),
-                 gercek_seyrelt=1, imu_gurultulu=True):
+                 gercek_seyrelt=1, imu_gurultulu=True, bozuk=None):
         self.par = dict(anma(), **(p or {}))
         with _esp_yamasi(self.par):
             super().__init__(sahne, varyant, tohum, baslangic, ek_engeller=ek_engeller, sonar_acik=sonar_acik)
+        if bozuk:
+            self.par["bozukluk"] = dict(bozuk)
+            motor_boz(self.w, bozuk)
         self.lidar_var = lidar
         if not lidar:
             self.lidar.ayir()

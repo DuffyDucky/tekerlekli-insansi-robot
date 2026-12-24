@@ -23,3 +23,6 @@ Plan: vault `Lale/Simulasyon-veri-kumeleri-tarifi.md`. Saatler bilgisayar saatin
   - **Bulgu:** LiDAR kesilince beyin sürüyor; bugünkü firmware'de olmayan sonar kuralı kapalıyken kişiye çarptı.
   - Sapma: UMBmark kapalı formülü yerine en küçük kareler. K2'deki %0,1–0,3 hata iyimser (hesap ile benzetici aynı denklem).
   - Aşama D için öneri: K4'e "sonar kapalı + LiDAR donuk / gecikmeli" ekle.
+- 2026-12-24 21:32 **Aşama D başladı** (Yönetim onayladı; ders 7 bekleme şartı kalktı). Eklenenler: `k2b` (motor farkı + gerilim oynaması, `kurulum.motor_boz`), K4'te sonar kapalı donma / gecikme / arızasız, K3'te koşuya göre değişen IMU hatası.
+  - `engel_tasi`: `engel_tasi_hatasi.py`. MuJoCo'nun derlemede kurduğu kutu ağacı taşınan geom'u izlemiyor. **Düzeltme:** hata her sahnede yok; `koridor_3`'te var, boş zeminde yok (pilotta genel sanmıştım).
+  - Üretim: `uret.py --kume k3 k4 k1 k2 k2b --asama tam --surec 2` (kaldığı yerden sürer); sınav yalnız `--sinav-ac` ile, tüketiciler donduktan sonra BİR KEZ.

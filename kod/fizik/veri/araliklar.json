@@ -25,5 +25,13 @@
     "imu_bant_Hz": {"deger": 47.0, "etiket": "VARSAYIM", "kaynak": "belgedeki jiro bant seçeneklerinden biri (s. 14-15); ivme için de aynı bant alındı"},
     "imu_hizi_Hz": {"deger": 100, "etiket": "VERI_SAYFASI", "kaynak": "aynı belge s. 31, Tablo 3-14: IMU kipi füzyon çıkışı 100 Hz"},
     "imu_yeri": {"deger": "taban gövdesi kökeni, eksenler gövdeyle aynı", "etiket": "VARSAYIM", "kaynak": "BNO055'in montaj yeri belirlenmedi"}
+  },
+  "bozukluk": {
+    "_not": "yalnız K2b: tüketicinin BİLMEDİĞİ farklar (kurulum.bozukluk). Kaynak yok, hepsi VARSAYIM; amaç uydurma modeli ile benzeticinin aynı denklem olmasını bozmak.",
+    "motor_tork_farki": {"dagilim": "normal", "std": 0.05, "kirp": 0.10, "etiket": "VARSAYIM", "kaynak": "motor başına durma torku çarpanı 1 + x"},
+    "motor_bos_hiz_farki": {"dagilim": "normal", "std": 0.03, "kirp": 0.06, "etiket": "VARSAYIM", "kaynak": "motor başına boş hız çarpanı 1 + x"},
+    "motor_disli_farki": {"dagilim": "duzgun", "alt": -0.3, "ust": 0.3, "etiket": "VARSAYIM", "kaynak": "motor başına dişli sürtünmesi çarpanı 1 + x"},
+    "yukte_dusme": {"dagilim": "duzgun", "alt": 0.03, "ust": 0.15, "etiket": "VARSAYIM", "kaynak": "dört motor birden durma torkunda iken gerilim bu oranda düşer; tork toplamıyla orantılı (akü iç direnci + kablo)"},
+    "dalgalanma_std": {"dagilim": "duzgun", "alt": 0.005, "ust": 0.02, "etiket": "VARSAYIM", "kaynak": "gerilimin koşu içi rastgele oynaması, bağıl std; ilinti süresi 1 s (öteki yükler)"}
   }
 }

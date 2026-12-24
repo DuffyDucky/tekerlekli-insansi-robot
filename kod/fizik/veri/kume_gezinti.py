@@ -11,7 +11,7 @@ import random
 
 import _yol
 from gezinme.izleyici import IzleyiciAyar, YolIzleyici
-from kurulum import VeriDuzenek, anma
+from kurulum import VeriDuzenek, _deger, anma, araliklar
 
 KORIDORLAR = ["koridor_%d" % i for i in range(1, 7)]
 LABIRENT = "labirent_9x9_t1"
@@ -107,6 +107,9 @@ def gorevler(asama):
     for s, v, u, t in L:
         p = anma()                                     # fizik anma değerinde; IMU'ya tipik (1 sigma) hatalar
         p.update(imu_olcek_hatasi=0.01, imu_ham_kayma_derece_s=1.0, imu_kalan_kayma_derece_s=0.05)
+        if asama != "pilot":                           # tam üretim: IMU hatası koşudan koşuya değişir (aynı dağılım)
+            r, tan = random.Random("imu %s %.2f %s %d" % (s, v, u, t)), araliklar()["taranan"]
+            p.update({k: round(_deger(tan[k], r.random()), 6) for k in p if k.startswith("imu_")})
         out.append(dict(id="k3_%s_v%03d_%s_t%d" % (s, round(v * 100), u, t), kume="k3", cekilis="anma", bolum="ayar" if t == 1 else "sinav",
                         tohum=300 + 10 * SAHNELER.index(s) + t, p=p,
                         deney=dict(tur="gezinti", sahne=s, varyant="ONERI", v=v, surus=u)))
