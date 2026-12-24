@@ -1,0 +1,29 @@
+{
+  "ad": "Lale simülasyon veri kümeleri: taranan parametreler",
+  "tarih": "2026-12-24",
+  "not_": "etiket: TAHMIN = depodaki kaynak kendisi tahmin diyor ya da aralık bizim seçimimiz; VARSAYIM = kaynak yok; VERI_SAYFASI = üretici belgesi. Dağılım 'duzgun' [alt, ust] arasında düzgün; 'normal' ortalama 0, std, ±kirp ile kesilir. Örnekleme Latin hiperküp (kurulum.cekilisler).",
+  "ornekleme": {"ana_tohum": 20261224, "cekilis": 60, "ayar": 40, "sinav": 20, "deneme_tohumu": 777, "deneme": 2},
+  "taranan": {
+    "motor_durma_torku_Nm": {"dagilim": "duzgun", "alt": 0.883, "ust": 2.059, "etiket": "TAHMIN", "kaynak": "iki satıcı kaynağı 9 / 21 kg·cm (kod/fizik/fizik_parametreleri.json motor_durma_torku_Nm)"},
+    "motor_disli_surtunme_Nm": {"dagilim": "duzgun", "alt": 0.03, "ust": 0.25, "etiket": "TAHMIN", "kaynak": "ölçülmedi; fizik_parametreleri.json 0,05 (alternatif 0,2) çevresi"},
+    "yuvarlanma_direnci_katsayisi": {"dagilim": "duzgun", "alt": 0.015, "ust": 0.05, "etiket": "TAHMIN", "kaynak": "ölçülmedi; taban-analiz.json crr 0,03 çevresi"},
+    "teker_zemin_surtunme": {"dagilim": "duzgun", "alt": 0.3, "ust": 1.0, "etiket": "TAHMIN", "kaynak": "ölçülmedi; fizik_parametreleri.json 0,8 (alternatif 0,5 / 1,0)"},
+    "motor_bos_hiz_dev_dk": {"dagilim": "duzgun", "alt": 55.0, "ust": 66.0, "etiket": "TAHMIN", "kaynak": "satıcı değeri 60 dev/dk (BOM), yük altında ölçülmedi"},
+    "kutle_carpani": {"dagilim": "duzgun", "alt": 0.9, "ust": 1.1, "etiket": "TAHMIN", "kaynak": "26,28 kg CAD toplamı; robot tartılmadı. Bütün gövdelerin kütle ve ataleti aynı oranla çarpılır"},
+    "teker_capi_sabit_hatasi": {"dagilim": "duzgun", "alt": -0.02, "ust": 0.02, "etiket": "VARSAYIM", "kaynak": "odometri HESABINDAKİ sabit (0,125 m) bu oranda bozulur; geometri değişmez"},
+    "iz_sabit_hatasi": {"dagilim": "duzgun", "alt": -0.03, "ust": 0.03, "etiket": "VARSAYIM", "kaynak": "odometri HESABINDAKİ sabit (0,426 m) bu oranda bozulur; geometri değişmez"},
+    "makara_mu_yan": {"dagilim": "duzgun", "alt": 0.0, "ust": 0.15, "etiket": "TAHMIN", "kaynak": "varyantlar.py MAKARA_MU_YAN duyarlılığı 0 / 0,05 / 0,15; yalnız ONERI'de etkili"},
+    "imu_olcek_hatasi": {"dagilim": "normal", "std": 0.01, "kirp": 0.03, "etiket": "VERI_SAYFASI", "kaynak": "BNO055 veri sayfası BST-BNO055-DS000-12 (Kasım 2014) s. 14: Sensitivity tolerance ±1 % tipik, ±3 % en çok; tipik değer 1 sigma sayıldı (VARSAYIM)"},
+    "imu_ham_kayma_derece_s": {"dagilim": "normal", "std": 1.0, "kirp": 3.0, "etiket": "VERI_SAYFASI", "kaynak": "aynı belge s. 14: Zero-rate offset ±1 °/s tipik, ±3 °/s en çok; ham açısal hıza eklenir"},
+    "imu_kalan_kayma_derece_s": {"dagilim": "normal", "std": 0.05, "kirp": 0.15, "etiket": "VARSAYIM", "kaynak": "belgede IMU kipi yaw kayması YOK. Duruşta kalibre edildikten sonra kalan kayma varsayıldı; yalnız yaw çıkışına girer"}
+  },
+  "sabit": {
+    "aku_v": {"deger": 13.1, "etiket": "TAHMIN", "kaynak": "kod/ortak/robot_parametreleri.json aku_v (yazilim-plani.md 'st' örneği); taranmaz, deşarj modellenmez"},
+    "imu_jiro_gurultu_derece_s_karekok_Hz": {"deger": 0.014, "etiket": "VERI_SAYFASI", "kaynak": "aynı belge s. 14: 0,014 °/s/√Hz (47 Hz'te 0,1 °/s rms tipik)"},
+    "imu_ivme_gurultu_ug_karekok_Hz": {"deger": 150.0, "etiket": "VERI_SAYFASI", "kaynak": "aynı belge s. 14: 150 µg/√Hz tipik, 190 en çok"},
+    "imu_ivme_sifir_mg": {"deger": 0.0, "etiket": "VARSAYIM", "kaynak": "belge s. 13: zero-g offset ±80 mg tipik, ±150 en çok; kalibre edilmiş sayıldı, 0 alındı"},
+    "imu_bant_Hz": {"deger": 47.0, "etiket": "VARSAYIM", "kaynak": "belgedeki jiro bant seçeneklerinden biri (s. 14-15); ivme için de aynı bant alındı"},
+    "imu_hizi_Hz": {"deger": 100, "etiket": "VERI_SAYFASI", "kaynak": "aynı belge s. 31, Tablo 3-14: IMU kipi füzyon çıkışı 100 Hz"},
+    "imu_yeri": {"deger": "taban gövdesi kökeni, eksenler gövdeyle aynı", "etiket": "VARSAYIM", "kaynak": "BNO055'in montaj yeri belirlenmedi"}
+  }
+}

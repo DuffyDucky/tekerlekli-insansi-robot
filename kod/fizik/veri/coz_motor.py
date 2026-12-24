@@ -1,0 +1,223 @@
+"""K2 tüketicisi: sayaç kayıtlarından durma torku, toplam sürtünme, boş hız; ONERI 360° dönüşünden zemin tutuşu µ.
+
+    %V% kod\\fizik\\veri\\coz_motor.py --asama pilot
+
+Yöntem: tek serbestlikli model (MuJoCo değil) tik eğrisine uydurulur (sönümlü Gauss-Newton, üç bilinmeyen):
+    J dω/dt = τ_durma (u k_V - ω / ω0) - F sgn(ω) - τ_eğim ;  J = (M r² / 4) + I_teker + I_rotor,  k_V = V_akü / 12
+u(t) gönderilen komutlardan firmware 0.5.0'ın bilinen rampasıyla (0,5 / fren 1,8 m/s²) kurulur; `birak` = tork 0.
+Bilinen sayılan: kütle (tartılmış), r, akü gerilimi, rotor ataleti (0,005 kg·m², TAHMİN). F = dişli + yuvarlanma direnci toplamı;
+ikisi düz zeminde ayrılamaz. Girdi 1. katman (10 Hz `odo`) ya da 2. katman (50 / 100 Hz tik). Yer gerçeği yalnız puanlamada."""
+
+import argparse
+import math
+
+import _yol
+_yol.dusuk_oncelik()
+import numpy as np  # noqa: E402
+
+from coz_ortak import katalog, yaz  # noqa: E402
+from oku import gercek_oku, oku  # noqa: E402
+
+R_TEKER, G = 0.0625, 9.81
+I_ROTOR = 0.005                       # fizik_parametreleri.json motor_yansiyan_atalet_kgm2 (TAHMİN)
+IVME, FREN = 0.5, 1.8                 # firmware düz sürüş sınırları (robot_parametreleri.json)
+TESTLER = {"yalnız düz gidiş": ("duz",), "düz + boşta kayma": ("duz", "birak"), "düz + kayma + fren": ("duz", "birak", "dur"),
+           "hepsi (+ rampa)": ("duz", "birak", "dur", "rampa")}
+HIZLAR = (10, 50, 100)
+
+
+def _teker_ataleti():
+    """CAD: teker gövdesinin kendi ekseni çevresindeki ataleti (dört tekerin ortalaması, y ekseni)."""
+    import dunya as D
+    m = D.FizikDunya(None, None, (0, 0, 0)).m
+    out = []
+    for ad in D.TEKERLER:
+        b = D.mujoco.mj_name2id(m, D.mujoco.mjtObj.mjOBJ_BODY, ad)
+        R = np.zeros(9)
+        D.mujoco.mju_quat2Mat(R, m.body_iquat[b])
+        R = R.reshape(3, 3)
+        out.append(float((R @ np.diag(m.body_inertia[b]) @ R.T)[1, 1]))
+    return float(np.mean(out))
+
+
+class Kosu:
+    """Bir kaydın giriş çizelgesi (10 ms) ve tik ölçümleri."""
+
+    def __init__(self, s):
+        k = oku(s["yol"])
+        d, r = k.meta["deney"], k.meta["robot"]
+        self.ad, self.tur = s["kosu"], d["tur"]
+        self.kutle, self.kV, self.tik_tur = r["kutle_kg"], r["aku_v"] / 12.0, r["tik_tur"]
+        rampa = d["tur"] == "rampa"
+        self.bitis = "rampa" if rampa else d["bitis"]
+        self.egim = math.radians(d["egim_derece"]) if rampa else 0.0
+        t0 = k.isaret("takoz_cekildi" if rampa else "basla")[0]
+        self.t_kes = k.isaret("dur" if rampa else d["bitis"])[0] - t0
+        n = int(round((k.isaret("son")[0] - t0) * 100))
+        olay = [(t - t0, "sur", v) for t, (v, w) in zip(k.robot.komut_t, k.robot.komut) if np.isfinite(t)]
+        olay += [(t - t0, o["k"], 0.0) for t, y, o in k.robot.olay if y == ">" and o["k"] in ("dur", "birak") and t >= t0]
+        olay.sort()
+        u, en, hedef, hiz, guc, j = np.zeros(n), np.ones(n), 0.0, 0.0, 1.0, 0
+        for i in range(n):                          # i. dilim: [i, i + 1] × 10 ms; komut gönderildiği dilimde işlenir
+            while j < len(olay) and olay[j][0] <= i * 0.01 + 1e-6:
+                hedef = olay[j][2]
+                if olay[j][1] == "birak":
+                    guc, hiz = 0.0, 0.0
+                j += 1
+            if guc:
+                hiz = max(hiz - FREN * 0.01, hedef) if hiz > hedef else min(hiz + IVME * 0.01, hedef)
+            u[i], en[i] = hiz / r["teker_azami_hiz_m_s"], guc
+        self.u, self.en, self.n = np.clip(u, -1, 1), en, n
+        self.olcum = {}
+        T = k.robot.tik.mean(1)
+        self.olcum[10] = self._kes(k.robot.odo_t - t0, T)
+        T100 = k.oneri.tik.astype(float).mean(1)
+        self.olcum[100] = self._kes(k.oneri.t - t0, T100)
+        self.olcum[50] = self._kes(k.oneri.t[::2] - t0, T100[::2])
+
+    def _kes(self, t, T):
+        s = (t > -1e-6) & (t <= self.n * 0.01 + 1e-6)
+        t, T = t[s], T[s]
+        return np.round(t * 100).astype(int), T - T[0]
+
+
+def benzet(X, K, i_teker, kutle_k=1.0, i_rotor=I_ROTOR, alt=4):
+    """X (P×3: τ_durma, F, ω0) -> tik eğrileri (P × koşu × (n+1)); sıkı Coulomb (yapışma) ile açık Euler."""
+    n = max(k.n for k in K)
+    U, E = np.zeros((n, len(K))), np.zeros((n, len(K)))
+    for j, k in enumerate(K):
+        U[:k.n, j], E[:k.n, j] = k.u * k.kV, k.en
+    kut = np.array([k.kutle for k in K]) * kutle_k
+    J = kut * R_TEKER ** 2 / 4 + i_teker + i_rotor
+    tg = kut * G * np.sin([k.egim for k in K]) * R_TEKER / 4
+    tau, F, w0 = (X[:, i:i + 1] for i in range(3))
+    w = np.zeros((len(X), len(K)))
+    aci = np.zeros_like(w)
+    out = np.zeros((n + 1,) + w.shape)
+    h = 0.01 / alt
+    for i in range(n):
+        for _ in range(alt):
+            m = E[i] * tau * (U[i] - w / w0) - tg                       # sürtünmesiz tork
+            yeni = w + h / J * (m - F * np.sign(w))
+            dur = w == 0
+            yeni = np.where(dur, np.where(np.abs(m) > F, h / J * (m - F * np.sign(m)), 0.0), np.where(yeni * w < 0, 0.0, yeni))
+            aci += h * (w + yeni) / 2
+            w = yeni
+        out[i + 1] = aci
+    return np.moveaxis(out, 0, 2) / (2 * math.pi) * K[0].tik_tur
+
+
+def uydur(K, testler, hz, i_teker, **k):
+    """-> (x, artık rms tik, τ-F ilintisi, göreli standart hata). Tik kuantası 1 tik gürültü sayılır."""
+    sec = [q for q in K if q.bitis in testler or "duz" in testler and q.tur == "basamak"]
+
+    def artik(X):
+        B = benzet(X, sec, i_teker, **k)
+        out = []
+        for j, q in enumerate(sec):
+            i, T = q.olcum[hz]
+            tut = i <= (10 ** 9 if q.bitis in testler else round(q.t_kes * 100))
+            f = B[:, j][:, i[tut]] - T[tut] - B[:, j][:, i[:1]]
+            out.append(f / math.sqrt(hz / 10.0))                        # hız artınca örnek sayısı tek başına ağırlık olmasın
+        return np.concatenate(out, 1)
+    en = None
+    for x0 in ((1.0, 0.3, 6.5), (1.9, 0.2, 6.2)):
+        p, lam = np.log(np.array(x0)), 1e-2
+        f = artik(np.exp(p)[None])[0]
+        for _ in range(30):
+            Y = artik(np.exp(p + np.eye(3) * 1e-3))
+            Jc = ((Y - f) / 1e-3).T
+            H = Jc.T @ Jc
+            adim = np.clip(np.linalg.solve(H + lam * np.diag(np.diag(H) + 1e-9), -Jc.T @ f), -0.4, 0.4)
+            f2 = artik(np.exp(p + adim)[None])[0]
+            if (f2 ** 2).sum() < (f ** 2).sum():
+                p, f, lam = p + adim, f2, max(lam / 5, 1e-7)
+                if np.abs(adim).max() < 1e-5:
+                    break
+            else:
+                lam *= 8
+                if lam > 1e6:
+                    break
+        if en is None or (f ** 2).sum() < en[0]:
+            en = ((f ** 2).sum(), p, H, len(f))
+    C = np.linalg.pinv(en[2] + 1e-12 * np.eye(3))
+    std = np.sqrt(np.diag(C)) * max(1.0, math.sqrt(en[0] / en[3]))
+    return np.exp(en[1]), math.sqrt(en[0] / en[3]), float(C[0, 1] / math.sqrt(C[0, 0] * C[1, 1])), std
+
+
+def donus_orani(s):
+    """Sayacın söylediği dönüş / yerdeki işaretle ölçülen dönüş: (robotun sabitiyle, ölçülmüş sabitle, IMU'ya göre)."""
+    k = oku(s["yol"])
+    r = k.meta["robot"]
+    a, b = k.isaret("basla")[0], k.isaret("son")[0]
+    sec = (k.robot.odo_t >= a - 0.1) & (k.robot.odo_t <= b + 1e-6)
+    T = k.robot.tik[sec]
+    fark = float((T[-1, 1] - T[-1, 0]) - (T[0, 1] - T[0, 0])) * math.pi / r["tik_tur"]
+    i, j = (int(np.searchsorted(k.oneri.t, q - 1e-6)) for q in (a, b))
+    imu = float(k.oneri.imu_yaw[min(j, len(k.oneri.t) - 1)] - k.oneri.imu_yaw[i])
+    olc = k.meta["deney"]["olculen"]["aci_rad"]
+    return dict(ham=fark * r["teker_capi_m"] / r["iz_m"] / olc, olculmus_sabit=fark * 0.125 / 0.426 / olc,
+                imu=fark * 0.125 / 0.426 / imu)
+
+
+def coz(asama, bolumler=None):
+    S = katalog(asama, "k2", bolumler)
+    it = _teker_ataleti()
+    out = dict(asama=asama, teker_ataleti_kgm2=it, cekilisler=[])
+    for c in sorted({s["cekilis"] for s in S}):
+        L = [s for s in S if s["cekilis"] == c]
+        K = [Kosu(s) for s in L if s["deney"]["tur"] != "don360"]
+        g = gercek_oku(L[0]["yol"]).parametreler                         # yalnız puanlama
+        ger = np.array([g["motor_durma_torku_Nm"], g["teker_surtunme_Nm"], g["motor_bos_hiz_dev_dk"] * 2 * math.pi / 60])
+        sat = dict(cekilis=c, bolum=L[0]["bolum"], gercek=dict(tork=ger[0], surtunme=ger[1], bos_hiz_dev_dk=g["motor_bos_hiz_dev_dk"],
+                                                             mu=g["teker_zemin_surtunme"], disli=g["motor_disli_surtunme_Nm"]), uydurma=[])
+
+        def ekle(ad, testler, hz, **k):
+            x, rms, rho, std = uydur(K, testler, hz, it, **k)
+            sat["uydurma"].append(dict(ad=ad, hz=hz, tork=x[0], surtunme=x[1], bos_hiz_dev_dk=x[2] * 60 / 2 / math.pi, artik_tik=rms,
+                                       ilinti_tork_surtunme=rho, std_goreli=[float(q) for q in std],
+                                       hata_yuzde=[float(q) for q in 100 * (x / ger - 1)]))
+        for ad, t in TESTLER.items():
+            for hz in HIZLAR if ad.startswith("hepsi") or "kayma" in ad and "fren" not in ad else (10,):
+                ekle(ad, t, hz)
+        hepsi = TESTLER["hepsi (+ rampa)"]
+        ekle("kütle +%10 yanlış", hepsi, 10, kutle_k=1.1)
+        ekle("kütle −%10 yanlış", hepsi, 10, kutle_k=0.9)
+        ekle("rotor ataleti yarı sanıldı", hepsi, 10, i_rotor=I_ROTOR / 2)
+        ekle("rotor ataleti iki kat sanıldı", hepsi, 10, i_rotor=I_ROTOR * 2)
+        D = [donus_orani(s) for s in L if s["deney"]["tur"] == "don360"]
+        sat["donus_orani"] = {k: float(np.mean([q[k] for q in D])) for k in D[0]}
+        out["cekilisler"].append(sat)
+    # µ: ayar çekilişlerinde doğru uydur, öbürlerinde dene
+    ay = [q for q in out["cekilisler"] if q["bolum"] == "ayar"]
+    out["mu"] = {}
+    for tur in ("olculmus_sabit", "imu", "ham"):
+        x, y = np.array([q["donus_orani"][tur] for q in ay]), np.array([q["gercek"]["mu"] for q in ay])
+        egim, kes = np.polyfit(y, x, 1)                                 # oran = kes + egim µ
+        out["mu"][tur] = dict(oran_kesisim=kes, oran_egim=egim, tahmin=[
+            dict(cekilis=q["cekilis"], bolum=q["bolum"], oran=q["donus_orani"][tur], gercek=q["gercek"]["mu"],
+                 bulunan=float((q["donus_orani"][tur] - kes) / egim)) for q in out["cekilisler"]])
+    out["ozet"] = {}
+    for q0 in out["cekilisler"][0]["uydurma"]:
+        H = np.abs([q["hata_yuzde"] for c in out["cekilisler"] for q in c["uydurma"] if (q["ad"], q["hz"]) == (q0["ad"], q0["hz"])])
+        out["ozet"]["%s | %d Hz" % (q0["ad"], q0["hz"])] = dict(
+            tork_medyan=float(np.median(H[:, 0])), tork_en_cok=float(H[:, 0].max()), surtunme_medyan=float(np.median(H[:, 1])),
+            surtunme_en_cok=float(H[:, 1].max()), bos_hiz_en_cok=float(H[:, 2].max()))
+    return out
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--asama", default="pilot")
+    a = ap.parse_args()
+    r = coz(a.asama, None if a.asama == "pilot" else ("ayar",))
+    for c in r["cekilisler"]:
+        print(c["cekilis"], {k: round(v, 3) for k, v in c["gercek"].items()}, {k: round(v, 4) for k, v in c["donus_orani"].items()})
+        for u in c["uydurma"]:
+            print("   %-30s %3d Hz  tork %.3f F %.3f w0 %.1f | hata %% %s | artık %.1f tik ρ %.2f" % (
+                u["ad"], u["hz"], u["tork"], u["surtunme"], u["bos_hiz_dev_dk"], [round(q, 1) for q in u["hata_yuzde"]], u["artik_tik"], u["ilinti_tork_surtunme"]))
+    for k, v in r["ozet"].items():
+        print("%-42s" % k, {a: round(b, 1) for a, b in v.items()})
+    for k, v in r["mu"].items():
+        print("µ", k, round(v["oran_kesisim"], 3), round(v["oran_egim"], 3), [(t["cekilis"], round(t["gercek"], 2), round(t["bulunan"], 2)) for t in v["tahmin"]])
+    yaz("motor", a.asama, r)
