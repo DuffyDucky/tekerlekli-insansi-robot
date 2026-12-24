@@ -14,3 +14,12 @@ Plan: vault `Lale/Simulasyon-veri-kumeleri-tarifi.md`. Saatler bilgisayar saatin
 - 2026-12-24 21:11 **Aşama A bitti.** § 2 kapısı yeniden geçti; `testler.test_veri` 12/12. Düzeltilen hata: IMU `qpos`'u okuyordu, yer gerçeği (`dunya.poz()`) ise `mj_step` sonrası 1 ms geride olan `xquat`'ı; dönerken 0,03° fark çıkıyordu. IMU aynı kaynağa bağlandı (ölçüt gevşetilmedi).
   - Var olan testler: `gezinme.testler` 19 geçti, `kesif.testler.test_kesif` 10, `test_lidar + test_enkoder_ariza` 17, `kod/testler/kos.py` 78 geçti + 2 atlandı; `test_fizik` 4 geçti, 2 kaldı (benden önce var, yukarıda). Koşulmayan: `labirent` testleri (başkasının commit'siz sonuç dosyasını yazıyor), `konumlama` ve öteki `kesif` testleri. Fizik dosyalarının özetleri iş öncesiyle aynı.
   - Ders 7 sınaması bitti ("SON"), pilot üretim serbest.
+- 2026-12-24 21:27 **Aşama B ve C bitti, DURULDU** (aşama D'ye geçilmedi; Yönetim "devam" demeden `--asama tam` koşma).
+  - B: 179 kayıt, 34,5 MB, 124 s (iki süreç). `denetle.py --asama pilot --yeniden 5`: 0 hata, 5/5 aynı, 1 not (c48 10° rampa patinajı).
+  - İlk denetim 24 hata verdi, kayıtlar sağlamdı: yerinde dönüşte dönme merkezi dingil ortasından 6–12 mm yanda (robot 2 cm oynuyor ama işaretli ileri yol birikiyor), pay artık tekerin yoluna göre (oran aynı, %8). c48 / 10°'de ön teker gereken T/N 0,39 > µ 0,31: gerçek patinaj, ayrı bildiriliyor.
+  - C: dört `coz_*` çalışıyor, `rapor.html` hazır. `coz_motor` toplu hesaba çevrildi (dakikalar -> 5 s).
+  - **Bulgu:** `kesif/slam.py` `koridor_3`'te ilerlemeyi yutuyor; `sinama_slam_canli.py` ile kaydedici olmadan da doğrulandı (gerçek 7,2 m, SLAM 0,3 m). Labirentte rms 2,6 cm.
+  - **Bulgu:** 360° dönüşten µ çıkmıyor: omni makaranın yan sürtünmesi oranı µ'den çok oynatıyor (`duyarlilik_donus.py`).
+  - **Bulgu:** LiDAR kesilince beyin sürüyor; bugünkü firmware'de olmayan sonar kuralı kapalıyken kişiye çarptı.
+  - Sapma: UMBmark kapalı formülü yerine en küçük kareler. K2'deki %0,1–0,3 hata iyimser (hesap ile benzetici aynı denklem).
+  - Aşama D için öneri: K4'e "sonar kapalı + LiDAR donuk / gecikmeli" ekle.

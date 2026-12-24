@@ -156,6 +156,13 @@ class Kayit(unittest.TestCase):
         self.assertIn("sayaç", " ".join(boz("sayaç sıçraması", tik)))
         self.assertIn("SHA", " ".join(boz("sonradan değişen dosya", tek_deger, satir_yenile=False)))
 
+    def test_beklenen_patinaj(self):
+        m = lambda e, mu, tur="rampa": dict(deney=dict(tur=tur, egim_derece=e), gercek_parametreler=dict(teker_zemin_surtunme=mu))
+        self.assertTrue(denetle.beklenen_patinaj(m(10, 0.31)))
+        self.assertIsNone(denetle.beklenen_patinaj(m(10, 0.50)))
+        self.assertIsNone(denetle.beklenen_patinaj(m(5, 0.31)))
+        self.assertIsNone(denetle.beklenen_patinaj(m(10, 0.31, "basamak")))
+
     def test_katalog_eslesmesi(self):
         kok = os.path.join(self.d, "kume")
         os.makedirs(os.path.join(kok, "k4"))

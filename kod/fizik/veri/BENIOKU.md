@@ -15,7 +15,8 @@ sorularına cevap içindir. **V0** = bugünkü robot (firmware 0.5.0, dört last
 %V% uret.py --kume k1 k2 k3 k4 --asama pilot --surec 2   # kaldığı yerden sürer; 9 dk'da kendisi durur (--sure-dk)
 %V% denetle.py --asama pilot --yeniden 5            # 0 hata beklenir
 %V% coz_odometri.py  &  %V% coz_motor.py  &  %V% coz_slam.py  &  %V% coz_ariza.py      # -> sonuc/*.json
-%V% rapor.py                                        # -> rapor.html
+%V% duyarlilik_donus.py  &  %V% sinama_slam_canli.py  # µ neyle karışıyor; SLAM koridorda canlı da şaşıyor mu (≈ 25'er s)
+%V% rapor.py                                        # sonuc/*.json -> rapor.html
 %V% uret.py --kosu <katalogdaki koşu adı> --asama pilot  # tek koşuyu yeniden üret (Lale-Veri\deneme\)
 ```
 
@@ -62,9 +63,16 @@ başlangıcı kayık). Arkada kör sektör [134°, 226°] (maske payı dahil).
 ## Dosyalar
 
 `kurulum.py` düzenek sarmalayıcısı ve çekilişler · `imu.py` sanal IMU · `kaydedici.py`, `oku.py` · `operator_.py` betikle sürüş ve yer
-işareti ölçümü · `kume_*.py` K1–K4 · `uret.py` · `denetle.py` · `coz_*.py` tüketiciler · `rapor.py` · `testler/`.
+işareti ölçümü · `kume_*.py` K1–K4 · `uret.py` · `denetle.py` · `coz_*.py` tüketiciler · `duyarlilik_donus.py`,
+`sinama_slam_canli.py` ek kontroller · `rapor.py` · `testler/`.
 
 ## Sınırlar
+
+- `kesif/slam.py` uzun düz koridorda ilerlemeyi yutuyor (`koridor_3`'te ≈ 7 m); `coz_slam` hatası değil, canlı koşuda da aynı
+  (`sinama_slam_canli.py`). Labirent ve odada iyi (≤ 6 cm).
+- 10° rampada µ < 0,40 ise ön teker kayar ve sayaç (önde) gerçek yolu göstermez; `denetle.py` bunu NOT olarak yazar. Hesapta 5°
+  rampa kullanılır.
+- Rampada takozluyken robot ≈ 5–10 mm/s akar (MuJoCo'nun yumuşak sürtünmesi); duruş testleri için kullanılmamalı.
 
 - Uydurma ve ölçüm aynı benzeticiden: K2'deki isabet gerçek robottakinden iyimserdir (lastik esnemesi, dişli boşluğu, zemin
   düzgünsüzlüğü, akü çökmesi modelde yok). Rotor ataleti (0,005 kg·m², TAHMİN) taranmadı; etkisi `coz_motor.py`'de ayrı satır.

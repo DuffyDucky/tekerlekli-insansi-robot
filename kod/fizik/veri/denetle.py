@@ -39,6 +39,18 @@ def _hiz(ad, t, hz, hata, pay=0.02):
             hata.append("%s: %.2f s boşluk" % (ad, np.diff(t).max()))
 
 
+def beklenen_patinaj(m):
+    """Rampada ön tekerin gereken T/N oranı µ'den büyükse gerekçe, değilse None.
+    Dört teker eşit çeker (sin θ / 4); teker başına ön yük payı 0,236 cos θ - 0,72 sin θ (dunya.teker_yukleri ile ölçüldü:
+    0 / 5 / 10°'de 0,236 / 0,173 / 0,110). Sayaç ön tekerde: ön kayınca sayaç gerçek yolu göstermez."""
+    d = m.get("deney") or {}
+    if d.get("tur") != "rampa":
+        return None
+    th, mu = math.radians(d["egim_derece"]), m["gercek_parametreler"]["teker_zemin_surtunme"]
+    gerek = math.sin(th) / 4 / (0.236 * math.cos(th) - 0.72 * math.sin(th))
+    return "ön teker T/N %.2f > µ %.2f" % (gerek, mu) if gerek > mu else None
+
+
 def kayit_denetle(yol, satir=None):
     """Tek kayıt -> hata listesi."""
     from gezinme.duzenek import kayit_oku
@@ -91,9 +103,11 @@ def kayit_denetle(yol, satir=None):
         dolu = (d["tarama_mm"] > 0).mean() if len(d["tarama_mm"]) else 0
         if dolu < 0.2:
             hata.append("tarama_mm: ölçüm oranı %.2f" % dolu)
-    # sayaç yolu / gerçek yol (arka dingil): düz gidişte ± %8, dönüşte ayrı oran; enkoder arızası hariç
+    # sayaç yolu / gerçek yol (arka dingil): tekerlerin zeminde aldığı yolun ± %8'i (yerinde dönüşte dönme merkezi dingil
+    # ortasından 6-12 mm yanda; robot yerinde kalsa da işaretli ileri yol turla birikir). Enkoder arızası ve tutuşun
+    # yetmediği rampa hariç (`beklenen_patinaj`).
     H = d["gercek_hareket"].astype(float)
-    if not ariza.startswith("enkoder"):
+    if not ariza.startswith("enkoder") and not beklenen_patinaj(m):
         r = m["robot"]
         tm = math.pi * r["teker_capi_m"] / r["tik_tur"]
         T = d["oneri_tik_100hz"].astype(float)
@@ -101,7 +115,8 @@ def kayit_denetle(yol, satir=None):
         dx, dy = H[:, 0] - 0.185 * np.cos(yaw), H[:, 1] - 0.185 * np.sin(yaw)
         gs = np.sum(np.diff(dx) * np.cos(yaw[:-1]) + np.diff(dy) * np.sin(yaw[:-1])) / max(math.cos(float(np.median(H[:, 6]))), 0.5)
         ss = float((T[-1] - T[0]).sum()) / 2 * tm
-        if abs(ss - gs) > 0.05 + 0.08 * float(np.hypot(np.diff(dx), np.diff(dy)).sum()):
+        teker_yolu = np.hypot(np.diff(dx), np.diff(dy)).sum() + np.abs(np.diff(yaw)).sum() * r["iz_m"] / 2
+        if abs(ss - gs) > 0.05 + 0.08 * float(teker_yolu):
             hata.append("sayaç yolu %.3f m, gerçek %.3f m" % (ss, gs))
         sy = float(np.diff(T[-1] - T[0])[0]) * tm / r["iz_m"]
         gy = float(yaw[-1] - yaw[0])
@@ -123,7 +138,13 @@ def kume_denetle(kok, yeniden=0, tohum=1, yaz=print):
     out += [(k, "katalogda var, dosya yok") for k in katalog if k not in dosya]
     out += [(k, "dosya var, katalogda yok") for k in dosya if k not in katalog]
     for k in sorted(dosya & set(katalog)):
-        out += [(k, h) for h in kayit_denetle(os.path.join(kok, k), katalog[k])]
+        y = os.path.join(kok, k)
+        out += [(k, h) for h in kayit_denetle(y, katalog[k])]
+        if "rampa" in k:
+            from gezinme.duzenek import kayit_oku
+            p = beklenen_patinaj(kayit_oku(y)[0])
+            if p:
+                yaz("NOT %s: patinaj beklenen, sayaç yolu denetlenmedi (%s)" % (k, p))
     if yeniden:
         import uret
         for s in random.Random(tohum).sample(S, min(yeniden, len(S))):

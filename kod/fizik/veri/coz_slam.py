@@ -9,6 +9,7 @@ Yer gerçeği yalnız puanlamada; başlangıç pozu ortak, hizalama (en iyi otur
 
 import argparse
 import math
+import multiprocessing
 import os
 import time
 
@@ -118,29 +119,32 @@ def harita(s, g, sahne_ad, png, P, gercek):
                 duvara_uzaklik_p95_cm=100 * float(np.percentile(u, 95)))
 
 
-def coz(asama, bolumler=None, yalniz=None):
-    out = []
-    for s in katalog(asama, "k3", bolumler):
-        if yalniz and yalniz not in s["kosu"]:
-            continue
-        k, g = oku(s["yol"]), gercek_oku(s["yol"])
-        d = s["deney"]
-        sat = dict(kosu=s["kosu"], sahne=d["sahne"], v=d["v"], surus=d["surus"], sure_s=float(s["sure_s"]), yol_m=float(s["yol_m"]), yontem={})
-        for ad in YONTEMLER:
-            t0 = time.perf_counter()
-            T, P, sl = yurut(k, "IMU" in ad, ad.startswith("SLAM"))
-            p, ger = puanla(T, P, g)
-            if ad.startswith("SLAM"):
-                png = os.path.join(SONUC, "harita", "%s_%s.png" % (s["kosu"], "slam_imu" if "IMU" in ad else "slam"))
-                p["harita"] = harita(sl, g, d["sahne"], png, P, ger)
-                p["png"] = os.path.relpath(png, _yol.VERI_KOD).replace("\\", "/")
-                p["istatistik"], p["k_don"] = dict(sl.istatistik), sl.k_don
-            sat["yontem"][ad] = p
-            print("%-34s %-12s rms %.3f  en çok %.3f  son %.3f m  açı en çok %.1f°  %s  (%.0f s)" % (
-                s["kosu"], ad, p["rms_m"], p["en_cok_m"], p["son_m"], p["aci_en_cok_derece"],
-                p.get("harita", {}).get("duvara_10cm_icinde", ""), time.perf_counter() - t0), flush=True)
-        out.append(sat)
-    return dict(asama=asama, kosular=out)
+def kosu_coz(s):
+    k, g = oku(s["yol"]), gercek_oku(s["yol"])
+    d = s["deney"]
+    sat = dict(kosu=s["kosu"], sahne=d["sahne"], v=d["v"], surus=d["surus"], sure_s=float(s["sure_s"]), yol_m=float(s["yol_m"]), yontem={})
+    for ad in YONTEMLER:
+        t0 = time.perf_counter()
+        T, P, sl = yurut(k, "IMU" in ad, ad.startswith("SLAM"))
+        p, ger = puanla(T, P, g)
+        n = max(1, len(T) // 150)                                       # rapordaki iz ve hata eğrisi için seyreltilmiş
+        p["egri"] = [[round(float(a), 3) for a in q] for q in np.column_stack([T - T[0], np.hypot(*(P[:, :2] - ger).T)])[::n]]
+        if ad.startswith("SLAM"):
+            png = os.path.join(SONUC, "harita", "%s_%s.png" % (s["kosu"], "slam_imu" if "IMU" in ad else "slam"))
+            p["harita"] = harita(sl, g, d["sahne"], png, P, ger)
+            p["png"] = os.path.relpath(png, _yol.VERI_KOD).replace("\\", "/")
+            p["istatistik"], p["k_don"] = dict(sl.istatistik), sl.k_don
+        sat["yontem"][ad] = p
+        print("%-34s %-12s rms %.3f  en çok %.3f  son %.3f m  açı en çok %.1f°  %s  (%.0f s)" % (
+            s["kosu"], ad, p["rms_m"], p["en_cok_m"], p["son_m"], p["aci_en_cok_derece"],
+            p.get("harita", {}).get("duvara_10cm_icinde", ""), time.perf_counter() - t0), flush=True)
+    return sat
+
+
+def coz(asama, bolumler=None, yalniz=None, surec=2):
+    S = [s for s in katalog(asama, "k3", bolumler) if not yalniz or yalniz in s["kosu"]]
+    with multiprocessing.Pool(surec, initializer=_yol.dusuk_oncelik) as h:
+        return dict(asama=asama, kosular=h.map(kosu_coz, S, chunksize=1))
 
 
 if __name__ == "__main__":

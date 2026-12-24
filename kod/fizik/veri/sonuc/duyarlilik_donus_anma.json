@@ -1,0 +1,89 @@
+{
+ "tablo": [
+  {
+   "parametre": "anma",
+   "deger": null,
+   "oran": 1.133033969213338
+  },
+  {
+   "parametre": "teker_zemin_surtunme",
+   "deger": 0.3,
+   "oran": 1.0583550954434335
+  },
+  {
+   "parametre": "teker_zemin_surtunme",
+   "deger": 0.5,
+   "oran": 1.087365348441649
+  },
+  {
+   "parametre": "teker_zemin_surtunme",
+   "deger": 1.0,
+   "oran": 1.153882215519687
+  },
+  {
+   "parametre": "makara_mu_yan",
+   "deger": 0.0,
+   "oran": 1.0782380259213753
+  },
+  {
+   "parametre": "makara_mu_yan",
+   "deger": 0.05,
+   "oran": 1.133033969213338
+  },
+  {
+   "parametre": "makara_mu_yan",
+   "deger": 0.15,
+   "oran": 1.2279731427924567
+  },
+  {
+   "parametre": "motor_disli_surtunme_Nm",
+   "deger": 0.03,
+   "oran": 1.1307691079995776
+  },
+  {
+   "parametre": "motor_disli_surtunme_Nm",
+   "deger": 0.25,
+   "oran": 1.133355417327936
+  },
+  {
+   "parametre": "yuvarlanma_direnci_katsayisi",
+   "deger": 0.015,
+   "oran": 1.132198924575758
+  },
+  {
+   "parametre": "yuvarlanma_direnci_katsayisi",
+   "deger": 0.05,
+   "oran": 1.1334415960284367
+  },
+  {
+   "parametre": "motor_durma_torku_Nm",
+   "deger": 0.883,
+   "oran": 1.13847581296003
+  },
+  {
+   "parametre": "motor_durma_torku_Nm",
+   "deger": 2.059,
+   "oran": 1.133033969213338
+  },
+  {
+   "parametre": "motor_bos_hiz_dev_dk",
+   "deger": 55.0,
+   "oran": 1.1306563585648157
+  },
+  {
+   "parametre": "motor_bos_hiz_dev_dk",
+   "deger": 66.0,
+   "oran": 1.132485860902315
+  },
+  {
+   "parametre": "kutle_carpani",
+   "deger": 0.9,
+   "oran": 1.1218109248036805
+  },
+  {
+   "parametre": "kutle_carpani",
+   "deger": 1.1,
+   "oran": 1.143949749892033
+  }
+ ]
+}

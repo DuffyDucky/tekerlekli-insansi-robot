@@ -26,19 +26,23 @@ def coz_kosu(s):
     ilk = next((i for i in range(i0, len(dur) - n) if dur[i:i + n].all()), None)
     son = ilk if ilk is not None else len(g.t) - 1
     yol = float(np.hypot(np.diff(g.x[i0:son + 1]), np.diff(g.y[i0:son + 1])).sum())
-    # beynin son komutu: durma anından önceki 0,5 s içinde sıfır komut verdi mi
+    # duruşu başlatan: duruştan en geç 0,1 s sonrasına dek ilk devreye giren (bekçi / sonar durma kuralı / beynin sıfır komutu)
     kt, kv = k.robot.komut_t, k.robot.komut
     ok = np.isfinite(kt)
     kim = "hiç kimse"
     if ilk is not None:
-        te = g.t[ilk]
-        sec = ok & (kt > ta) & (kt <= te)
-        beyin0 = bool(sec.any() and (np.abs(kv[sec][-1]) < 1e-6).all())
-        bekci = bool(g.bekci[i0:ilk + 1].any())
-        engel = bool(g.engel[max(ilk - 5, 0)])
-        temas = bool(g.temas[max(ilk - 20, 0):ilk + 1].any())
-        kim = ("ESP32 bekçisi" if bekci else "sonar kuralı" if engel and not beyin0 else "beyin" if beyin0 and not engel
-               else "beyin + sonar kuralı" if beyin0 else "çarpma" if temas else "belirsiz")
+        te = float(g.t[ilk]) + 0.1
+        aday = []
+        for ad, b in (("ESP32 bekçisi", g.bekci), ("sonar kuralı", g.engel)):
+            q = np.flatnonzero(b[i0:] & (g.t[i0:] <= te))
+            if len(q):
+                aday.append((float(g.t[i0 + q[0]]), ad))
+        z = np.flatnonzero(ok & (kt > ta) & (kt <= te))
+        if len(z) and (np.abs(kv[z[-1]]) < 1e-6).all():
+            dolu = [q for q in z if (np.abs(kv[q]) >= 1e-6).any()]
+            aday.append((float(kt[min(q for q in z if not dolu or q > dolu[-1])]), "beyin"))
+        temas = g.temas[i0:ilk + 1].any()
+        kim = "çarpma" if temas else min(aday)[1] if aday else "belirsiz"
     d = s["deney"]
     r = dict(kosu=s["kosu"], ariza=d["ariza"], duzen=d["duzen"], v=d["v"], bolum=s["bolum"], durdu=ilk is not None,
              sure_s=None if ilk is None else round(float(g.t[ilk] - ta), 2), yol_m=round(yol, 3), donus_derece=round(
