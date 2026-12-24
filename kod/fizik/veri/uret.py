@@ -19,7 +19,8 @@ import time
 import _yol
 _yol.dusuk_oncelik()
 
-MODUL = {"k1": "kume_hareket", "k2": "kume_motor", "k2b": "kume_motor_bozuk", "k3": "kume_gezinti", "k4": "kume_ariza"}
+MODUL = {"k1": "kume_hareket", "k2": "kume_motor", "k2b": "kume_motor_bozuk", "k3": "kume_gezinti", "k4": "kume_ariza",
+         "k5": "kume_lidar_dur"}       # k5 yalnız --asama lidar_dur
 ALANLAR = ["kosu", "kume", "bolum", "cekilis", "varyant", "sahne", "tohum", "deney", "sure_s", "yol_m", "temas_olay", "sonuc",
            "dosya", "boyut_B", "sha256", "icerik_ozeti", "sozlesme", "git_commit", "git_kirli", "mujoco", "parametreler", "etiketler",
            "uretim_s", "yeniden_uret"]
@@ -114,7 +115,7 @@ def ders7_yasiyor():
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--kume", nargs="*", default=list(MODUL))
-    ap.add_argument("--asama", choices=["pilot", "tam"], default="pilot")
+    ap.add_argument("--asama", choices=["pilot", "tam", "lidar_dur"], default="pilot")
     ap.add_argument("--surec", type=int, choices=[1, 2], default=1)
     ap.add_argument("--sure-dk", type=float, default=9.0)
     ap.add_argument("--kosu")

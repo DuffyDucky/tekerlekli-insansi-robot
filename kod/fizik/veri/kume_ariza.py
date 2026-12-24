@@ -73,12 +73,15 @@ def kos(g):
     ariza = ariza.removeprefix("sonar_kapali_")
     b = BASLANGIC[duzen]
     rng = random.Random(g["tohum"])
+    kisi = dict(KISI, x=KISI["x"] - 1.5 + d.get("kisi_m", 1.5))
     gercek = (b[0], b[1] + rng.uniform(-0.05, 0.05), math.radians(rng.uniform(-1.5, 1.5)))
     dz = VeriDuzenek("koridor_3", "ONERI", tohum=g["tohum"], baslangic=gercek, p=g["p"],
-                     sonar_acik=sonar, ek_engeller=[KISI] if duzen == "engel" else [])
+                     sonar_acik=sonar, ek_engeller=[kisi] if duzen == "engel" else [])
     lid = LidarArizasi(dz)
     beyin = AbBeyni("koridor_3", b, "son", tohum=500000 + g["tohum"], ayar=IzleyiciAyar(v_max=d["v"]))
-    s = dict(t=None, durma=None, pi=True)
+    if not d.get("bekci"):
+        beyin.lidar_bekcisi_ayar = None      # K4 kaydı LiDAR bekçisinden ÖNCEKİ beyindir: aynen yeniden üretilebilsin (K5: açık)
+    s = dict(t=None, durma=None, pi=True, kay=d.get("kay", 0))
 
     def ver():
         s["t"] = dz.t
@@ -102,17 +105,25 @@ def kos(g):
         x, y, th = dz.gercek_poz()
         if s["t"] is None:
             if (duzen == "donus" and th > math.radians(30)) or (duzen != "donus" and x >= ARIZA_X):
-                ver()
+                s["kay"] -= 1                # K5: arıza `kay` denetim adımı geç verilir (turun başka evresine düşsün)
+                if s["kay"] < 0:
+                    ver()
             return False
         v, w = dz.w.hiz()
         if abs(v) < 0.005 and abs(w) < 0.01:
             s["durma"] = dz.t if s["durma"] is None else s["durma"]
         else:
             s["durma"] = None
+        if d.get("geri_s"):                  # K5: LiDAR geri gelir, robotun yeniden sürüşü izlenir
+            if dz.t - s["t"] >= d["geri_s"] and lid.kip != "saglam":
+                lid.kip = "saglam"
+                dz.isaret("geri")
+            return dz.t - s["t"] >= d["geri_s"] + 8.0
         return dz.t - s["t"] >= IZLE_S or (s["durma"] is not None and dz.t - s["durma"] >= DURDU_S)
     dz.beyinle(beyin, 60.0, pi_calisiyor=lambda: s["pi"], bitti=bitti,
                yaw_kaynagi=(lambda: dz.imu.yaw) if ariza == "imu_kayar" else None)
     dz.isaret("son")
     if s["t"] is None:
         return dz, dict(deney=d), "ariza_verilemedi"
-    return dz, dict(deney=d, ariza_t=round(s["t"], 3)), "durdu" if s["durma"] is not None else "durmadi"
+    olay = dict(beyin_olaylari=beyin.olaylar) if d.get("bekci") else {}
+    return dz, dict(deney=d, ariza_t=round(s["t"], 3), **olay), "durdu" if s["durma"] is not None else "durmadi"

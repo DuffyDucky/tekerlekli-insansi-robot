@@ -1,0 +1,818 @@
+{
+ "kosular": [
+  {
+   "tur": "ab",
+   "sahne": "koridor_1",
+   "v": 0.25,
+   "bitis": "beyin",
+   "sure_s": 116.61,
+   "yol_m": 28.351,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "duran_tur": 10,
+   "duran_degisen_isin": [
+    204,
+    222.0
+   ],
+   "uretim_s": 31.5
+  },
+  {
+   "tur": "ab",
+   "sahne": "koridor_1",
+   "v": 0.39,
+   "bitis": "beyin",
+   "sure_s": 76.91,
+   "yol_m": 28.353,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "duran_tur": 10,
+   "duran_degisen_isin": [
+    204,
+    219.0
+   ],
+   "uretim_s": 19.2
+  },
+  {
+   "tur": "ab",
+   "sahne": "koridor_2",
+   "v": 0.25,
+   "bitis": "beyin",
+   "sure_s": 44.66,
+   "yol_m": 10.351,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.0
+   },
+   "duran_tur": 11,
+   "duran_degisen_isin": [
+    208,
+    223.0
+   ],
+   "uretim_s": 8.9
+  },
+  {
+   "tur": "ab",
+   "sahne": "koridor_2",
+   "v": 0.39,
+   "bitis": "beyin",
+   "sure_s": 30.51,
+   "yol_m": 10.352,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "duran_tur": 10,
+   "duran_degisen_isin": [
+    209,
+    220.0
+   ],
+   "uretim_s": 5.6
+  },
+  {
+   "tur": "ab",
+   "sahne": "koridor_3",
+   "v": 0.25,
+   "bitis": "beyin",
+   "sure_s": 95.71,
+   "yol_m": 22.131,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "duran_tur": 10,
+   "duran_degisen_isin": [
+    201,
+    231.0
+   ],
+   "uretim_s": 20.7
+  },
+  {
+   "tur": "ab",
+   "sahne": "koridor_3",
+   "v": 0.39,
+   "bitis": "beyin",
+   "sure_s": 67.31,
+   "yol_m": 22.131,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "duran_tur": 10,
+   "duran_degisen_isin": [
+    201,
+    229.0
+   ],
+   "uretim_s": 14.3
+  },
+  {
+   "tur": "ab",
+   "sahne": "koridor_4",
+   "v": 0.25,
+   "bitis": "beyin",
+   "sure_s": 84.61,
+   "yol_m": 20.351,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "duran_tur": 10,
+   "duran_degisen_isin": [
+    199,
+    223.0
+   ],
+   "uretim_s": 19.4
+  },
+  {
+   "tur": "ab",
+   "sahne": "koridor_4",
+   "v": 0.39,
+   "bitis": "beyin",
+   "sure_s": 56.21,
+   "yol_m": 20.35,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "duran_tur": 11,
+   "duran_degisen_isin": [
+    199,
+    219.0
+   ],
+   "uretim_s": 12.7
+  },
+  {
+   "tur": "ab",
+   "sahne": "koridor_5",
+   "v": 0.25,
+   "bitis": "beyin",
+   "sure_s": 92.61,
+   "yol_m": 22.352,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "duran_tur": 10,
+   "duran_degisen_isin": [
+    202,
+    234.0
+   ],
+   "uretim_s": 20.4
+  },
+  {
+   "tur": "ab",
+   "sahne": "koridor_5",
+   "v": 0.39,
+   "bitis": "beyin",
+   "sure_s": 61.36,
+   "yol_m": 22.351,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.0
+   },
+   "duran_tur": 11,
+   "duran_degisen_isin": [
+    202,
+    223.0
+   ],
+   "uretim_s": 13.3
+  },
+  {
+   "tur": "ab",
+   "sahne": "koridor_6",
+   "v": 0.25,
+   "bitis": "beyin",
+   "sure_s": 92.61,
+   "yol_m": 22.351,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "duran_tur": 10,
+   "duran_degisen_isin": [
+    202,
+    228.5
+   ],
+   "uretim_s": 20.6
+  },
+  {
+   "tur": "ab",
+   "sahne": "koridor_6",
+   "v": 0.39,
+   "bitis": "beyin",
+   "sure_s": 61.41,
+   "yol_m": 22.352,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "duran_tur": 11,
+   "duran_degisen_isin": [
+    202,
+    234.0
+   ],
+   "uretim_s": 13.2
+  },
+  {
+   "tur": "kayip",
+   "sahne": "koridor_1",
+   "v": 0.25,
+   "bitis": "beyin",
+   "sure_s": 22.91,
+   "yol_m": 4.223,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "duran_tur": 10,
+   "duran_degisen_isin": [
+    204,
+    215.0
+   ],
+   "uretim_s": 12.1
+  },
+  {
+   "tur": "kayip",
+   "sahne": "koridor_2",
+   "v": 0.25,
+   "bitis": "beyin",
+   "sure_s": 40.91,
+   "yol_m": 9.227,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "duran_tur": 11,
+   "duran_degisen_isin": [
+    209,
+    226.0
+   ],
+   "uretim_s": 16.0
+  },
+  {
+   "tur": "kayip",
+   "sahne": "koridor_3",
+   "v": 0.25,
+   "bitis": "beyin",
+   "sure_s": 34.01,
+   "yol_m": 7.026,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "duran_tur": 11,
+   "duran_degisen_isin": [
+    201,
+    218.0
+   ],
+   "uretim_s": 14.4
+  },
+  {
+   "tur": "kayip",
+   "sahne": "koridor_4",
+   "v": 0.25,
+   "bitis": "beyin",
+   "sure_s": 24.56,
+   "yol_m": 5.121,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.0
+   },
+   "duran_tur": 11,
+   "duran_degisen_isin": [
+    199,
+    216.0
+   ],
+   "uretim_s": 16.5
+  },
+  {
+   "tur": "kayip",
+   "sahne": "koridor_5",
+   "v": 0.25,
+   "bitis": "beyin",
+   "sure_s": 33.56,
+   "yol_m": 6.128,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.0
+   },
+   "duran_tur": 11,
+   "duran_degisen_isin": [
+    202,
+    222.0
+   ],
+   "uretim_s": 14.3
+  },
+  {
+   "tur": "kayip",
+   "sahne": "koridor_6",
+   "v": 0.25,
+   "bitis": "beyin",
+   "sure_s": 75.26,
+   "yol_m": 14.738,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.0
+   },
+   "duran_tur": 11,
+   "duran_degisen_isin": [
+    202,
+    233.0
+   ],
+   "uretim_s": 27.8
+  },
+  {
+   "tur": "kesif",
+   "sahne": "labirent_5x5_t1",
+   "v": 0.25,
+   "bitis": "sure",
+   "sure_s": 300.36,
+   "yol_m": 33.56,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "cikis",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.0
+   },
+   "en_az_dolu_isin": 0,
+   "bos_tur": 2208,
+   "duran_tur": 2,
+   "duran_degisen_isin": [
+    220,
+    223.0
+   ],
+   "uretim_s": 88.3
+  },
+  {
+   "tur": "kesif",
+   "sahne": "labirent_7x7_t1",
+   "v": 0.25,
+   "bitis": "sure",
+   "sure_s": 300.36,
+   "yol_m": 51.833,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "cikis",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.0
+   },
+   "en_az_dolu_isin": 0,
+   "bos_tur": 343,
+   "duran_tur": 2,
+   "duran_degisen_isin": [
+    220,
+    223.0
+   ],
+   "uretim_s": 105.9
+  },
+  {
+   "tur": "kesif",
+   "sahne": "labirent_9x9_t2",
+   "v": 0.25,
+   "bitis": "sure",
+   "sure_s": 300.36,
+   "yol_m": 47.362,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "cikis",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.0
+   },
+   "en_az_dolu_isin": 0,
+   "bos_tur": 1225,
+   "duran_tur": 2,
+   "duran_degisen_isin": [
+    203,
+    213.5
+   ],
+   "uretim_s": 105.4
+  },
+  {
+   "tur": "bekle",
+   "sahne": "koridor_3",
+   "v": 0.25,
+   "gurultusuz": false,
+   "bitis": "sure",
+   "sure_s": 600.36,
+   "yol_m": 2.224,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bekle",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.0
+   },
+   "en_az_dolu_isin": 373,
+   "bos_tur": 0,
+   "duran_tur": 5870,
+   "duran_degisen_isin": [
+    197,
+    228.0
+   ],
+   "uretim_s": 108.7
+  },
+  {
+   "tur": "bekle",
+   "sahne": "koridor_3",
+   "v": 0.25,
+   "gurultusuz": true,
+   "bitis": "sure",
+   "sure_s": 600.36,
+   "yol_m": 2.235,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bekle",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 5867,
+    "taze_yas_s": 0.0
+   },
+   "en_az_dolu_isin": 373,
+   "bos_tur": 0,
+   "duran_tur": 5870,
+   "duran_degisen_isin": [
+    0,
+    0.0
+   ],
+   "uretim_s": 111.7
+  },
+  {
+   "tur": "atla",
+   "sahne": "koridor_3",
+   "v": 0.25,
+   "hz": 10.0,
+   "bitis": "beyin",
+   "sure_s": 95.76,
+   "yol_m": 22.13,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.1
+   },
+   "en_az_dolu_isin": 355,
+   "bos_tur": 0,
+   "duran_tur": 10,
+   "duran_degisen_isin": [
+    201,
+    226.5
+   ],
+   "uretim_s": 19.7
+  },
+  {
+   "tur": "atla",
+   "sahne": "koridor_3",
+   "v": 0.39,
+   "hz": 10.0,
+   "bitis": "beyin",
+   "sure_s": 67.31,
+   "yol_m": 22.134,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "en_az_dolu_isin": 355,
+   "bos_tur": 0,
+   "duran_tur": 10,
+   "duran_degisen_isin": [
+    201,
+    226.0
+   ],
+   "uretim_s": 14.2
+  },
+  {
+   "tur": "atla",
+   "sahne": "koridor_5",
+   "v": 0.25,
+   "hz": 10.0,
+   "bitis": "beyin",
+   "sure_s": 92.61,
+   "yol_m": 22.352,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "en_az_dolu_isin": 356,
+   "bos_tur": 0,
+   "duran_tur": 9,
+   "duran_degisen_isin": [
+    202,
+    229.0
+   ],
+   "uretim_s": 20.1
+  },
+  {
+   "tur": "atla",
+   "sahne": "koridor_5",
+   "v": 0.39,
+   "hz": 10.0,
+   "bitis": "beyin",
+   "sure_s": 61.41,
+   "yol_m": 22.352,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "en_az_dolu_isin": 356,
+   "bos_tur": 0,
+   "duran_tur": 11,
+   "duran_degisen_isin": [
+    202,
+    226.0
+   ],
+   "uretim_s": 13.2
+  },
+  {
+   "tur": "atla",
+   "sahne": "koridor_3",
+   "v": 0.25,
+   "hz": 8.0,
+   "bitis": "beyin",
+   "sure_s": 95.81,
+   "yol_m": 22.134,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.15
+   },
+   "en_az_dolu_isin": 355,
+   "bos_tur": 0,
+   "duran_tur": 8,
+   "duran_degisen_isin": [
+    217,
+    229.0
+   ],
+   "uretim_s": 19.1
+  },
+  {
+   "tur": "atla",
+   "sahne": "koridor_3",
+   "v": 0.39,
+   "hz": 8.0,
+   "bitis": "beyin",
+   "sure_s": 67.46,
+   "yol_m": 22.134,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.05
+   },
+   "en_az_dolu_isin": 355,
+   "bos_tur": 0,
+   "duran_tur": 8,
+   "duran_degisen_isin": [
+    204,
+    223.0
+   ],
+   "uretim_s": 14.6
+  },
+  {
+   "tur": "atla",
+   "sahne": "koridor_5",
+   "v": 0.25,
+   "hz": 8.0,
+   "bitis": "beyin",
+   "sure_s": 92.61,
+   "yol_m": 22.351,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.1
+   },
+   "en_az_dolu_isin": 356,
+   "bos_tur": 0,
+   "duran_tur": 7,
+   "duran_degisen_isin": [
+    203,
+    222.0
+   ],
+   "uretim_s": 18.7
+  },
+  {
+   "tur": "atla",
+   "sahne": "koridor_5",
+   "v": 0.39,
+   "hz": 8.0,
+   "bitis": "beyin",
+   "sure_s": 61.51,
+   "yol_m": 22.352,
+   "temas_olay": 0,
+   "durus": 0,
+   "olaylar": [],
+   "son_mod": "bitti",
+   "bekci": {
+    "durum": "suruyor",
+    "neden": null,
+    "durma_sayisi": 0,
+    "ayni_tur": 0,
+    "taze_yas_s": 0.0
+   },
+   "en_az_dolu_isin": 356,
+   "bos_tur": 0,
+   "duran_tur": 9,
+   "duran_degisen_isin": [
+    213,
+    222.0
+   ],
+   "uretim_s": 13.0
+  }
+ ],
+ "toplam_durus": 0,
+ "toplam_s": 3848,
+ "toplam_m": 613.4
+}

@@ -31,6 +31,7 @@ Gövde orta hatta ve koridor boyunca bakarken arka dingil de orta hattadır: en 
 | Dosya | Ne |
 | --- | --- |
 | `izleyici.py` | `YolIzleyici` rota izleyici (saf mantık, yalnız standart kütüphane) + `on_mesafe_hesapla` |
+| `lidar_bekcisi.py` | LiDAR kesilince / donunca durma kuralı: `@lidar_bekcili` (saf mantık, yalnız standart kütüphane) |
 | `duzenek.py` | `Duzenek` başsız MuJoCo düzeneği, `Kayit` / `kayit_oku`, `HedefHakemi`, `varsayilan_varyant` |
 | `beyinler.py` | `OdometriBeyni` (yalnız odometri), `AbBeyni` (tek harita MCL), `KayipBeyni` (6 harita MCL + keşif), `Kesif` |
 | `rota.py` | koridor çizgesi (`Cizge`), duraklar (`k5_kapi_3`, `k5_bas`, `k5_son` ...), `rota()` |
@@ -38,7 +39,7 @@ Gövde orta hatta ve koridor boyunca bakarken arka dingil de orta hattadır: en 
 | `canli.py` | 3B pencere katmanı (`gorunum3b.py --senaryo ab|kayip`, `--beyin modul:Sinif`, `--hakem labirent` gösterimi: `kod\labirent.bat`) |
 | `ornek_beyin.py` | `--beyin` kancası + harita katmanı örneği (odometri ızgarası; SLAM değil) |
 | `olcum_robot.py` | yukarıdaki robot ölçüleri |
-| `testler/` | `test_izleyici` (13, saf), `test_duzenek` (6, MuJoCo; yoksa atlanır) |
+| `testler/` | `test_izleyici` (13, saf), `test_lidar_bekcisi` (19, saf + beyinler), `test_duzenek` (6, MuJoCo; yoksa atlanır) |
 
 ## Arayüzler
 
@@ -71,6 +72,32 @@ pencerede 31 s, harita duvarlarla çakışıyor, tahmin − gerçek ≈ 0,07 m.
 **Hakem**: `guncelle(t, gercek_poz, temas_var)`, `.bitti`, `.sonuc`. Labirent hakemi (`labirent/hakem.py`) doğrudan
 takılır (sınandı: `test_labirent_start_ve_hakem`). Temas olayı labirent hakemiyle aynı kuralla sayılır: 1 s içinde
 yeniden başlayan temas aynı olay (`temas_olay`); ham başlangıç sayısı `temas_kenar`.
+
+## LiDAR bekçisi (`lidar_bekcisi.py`, 25.12.2026)
+
+Beynin komutu tek noktadan çıkar: `@lidar_bekcili`, `adim`i sarar. Bağlı beyinler: `OdometriBeyni`, `AbBeyni`, `KayipBeyni`,
+`OrnekHaritaBeyni`, `kesif.beyin.KesifBeyni`. Yeni beyin yazan aynı süsü ekler. Bağlı DEĞİL: `kesif/taban.py` beyinleri (2B taban
+çizgisi), operatörün elle sürüşü (`istemci.sur`). Beynin gördüğü tarama ve odometri değişmez; bekçi yalnız (v, w)'yi (0, 0) yapar.
+
+| Ne | Değer | Neden |
+| --- | --- | --- |
+| Zaman aşımı | son TAZE taramadan 0,35 s sonra dur | en yavaş turda (8 Hz) bir tur atlanınca 0,25 + 0,05 s geçer; 0,39 m/s'de 0,40 s = 16 cm + fren 4 cm |
+| Taze | geldi + zaman damgası ilerledi + içerik değişti | dönüş veren ışın < 20 ise ya da robot içerik değişmeden < 2 cm / 0,02 rad kıpırdadıysa içerik aranmaz |
+| Kalkış | art arda 3 taze tarama (≈ 0,3 s) | ilk kalkışta ve her duruştan sonra |
+
+Neden: "kesik", "donuk" ya da "damga ilerlemiyor". Göründüğü yerler: `beyin.olaylar` (kayıtta `meta.beyin_olaylari`),
+`logging` "lale.lidar_bekcisi", `durum()["mod"] == "lidar_dur"`, `durum()["ek"]["lidar_bekcisi"]`. Kapatma (yalnız eski
+davranışla karşılaştırma için): ilk adımdan önce `beyin.lidar_bekcisi_ayar = None`.
+
+Ölçüm (MuJoCo, ONERI, sonar kapalı; `veri/coz_lidar_dur.py`, `veri/sinama_lidar_dur.py`):
+
+- Kesik ya da donuk: kişi 1,5 m öndeyken eski beyin 20 / 20, yeni beyin 0 / 20 çarptı; kişi 0,35–1,0 m öndeyken 80 / 80 ve 0 / 80.
+  Beyin bu kişiyi arızadan önce görmüş, yakındakine yavaşlamıştı. Duruş yolu 0,25 m/s'de ≤ 12 cm, 0,39 m/s'de ≤ 19,4 cm: arızadan
+  önce GÖRÜLMEMİŞ bir engel bundan yakındaysa kural yetişmez.
+- Gecikme (sürücü bildirmiyor): 0,3 s'de bekçi devreye girmez; 1 s'de başta bir kez durur, eski taramalar akınca yeniden kalkar.
+  Kişiye kalan uzaklık değişmez (29–31 cm ve 15–27 cm). Bu arıza AÇIK.
+- Hep boş gelen tarama (üstü örtülü LiDAR) yakalanmaz: açık alandan ayırt edilemiyor. AÇIK.
+- Benzetimde duran robotta ardışık iki turda 500 ışının en az 197'si değişti (gürültü σ 10 mm VARSAYIM). Gerçek C1'de ölçülmedi.
 
 ## Kayıt biçimi (`.npz`, `kayit_oku(yol) -> (meta, diziler)`)
 

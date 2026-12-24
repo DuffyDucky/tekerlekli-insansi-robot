@@ -1,4 +1,4 @@
-# veri: simülasyon veri kümeleri (K1–K4)
+# veri: simülasyon veri kümeleri (K1–K4) ve LiDAR bekçisi sınaması (K5)
 
 Plan: vault `Lale/Simulasyon-veri-kumeleri-tarifi.md`. İlerleme: `gunluk.md`. Sonuç: `rapor.html`.
 
@@ -19,6 +19,8 @@ sorularına cevap içindir. **V0** = bugünkü robot (firmware 0.5.0, dört last
 %V% coz_motor.py --asama tam --bozuk                 # K2b: motorları farklı, gerilimi oynak robot
 %V% coz_koridor.py --asama tam [--deneme]            # SLAM ilerlemeyi hangi adımda yutuyor; tek ayar değişince ne oluyor
 %V% engel_tasi_hatasi.py                             # taşınan engele çarpma neden sayılmıyor (en küçük yeniden üretme)
+%V% uret.py --kume k5 --asama lidar_dur --surec 1 --sure-dk 4.5   # K5: LiDAR bekçisi eski / yeni beyin (440 kayıt, 108 MB)
+%V% coz_lidar_dur.py  &  %V% sinama_lidar_dur.py     # -> sonuc/lidar_dur_k5.json, sonuc/lidar_dur_yanlis_alarm.json
 %V% rapor.py --asama tam --denetim "..."             # sonuc/*_tam*.json -> rapor.html
 %V% uret.py --kosu <katalogdaki koşu adı> --asama pilot  # tek koşuyu yeniden üret (Lale-Veri\deneme\)
 ```
@@ -84,4 +86,5 @@ işareti ölçümü · `kume_*.py` K1–K4 · `uret.py` · `denetle.py` · `coz_
   düzgünsüzlüğü modelde yok). K2b motor farkını ve yükte gerilim düşmesini ekler (büyüklükleri VARSAYIM). Rotor ataleti (0,005 kg·m², TAHMİN) taranmadı; etkisi `coz_motor.py`'de ayrı satır.
 - `model/lale.xml` son CAD çözümlemesinden eski (kütle merkezi ≈ 5,7 mm geride); `testler/test_fizik.py`'nin 2 testi bu yüzden kalıyor.
 - IMU'nun kalan yaw kayması ve montaj yeri VARSAYIM; manyetometre yok, titreşim yok.
+- K4 beyni LiDAR bekçisinden ÖNCEKİ beyindir (`kume_ariza.py` bekçiyi kapatır; eski kayıtlar aynen yeniden üretilir). Bekçili hâli K5.
 - K4'te sonar kuralı ve ONERI firmware bugünkü kartta yok. K3'te robotu yer gerçeğini gören bir kumandacı sürer.

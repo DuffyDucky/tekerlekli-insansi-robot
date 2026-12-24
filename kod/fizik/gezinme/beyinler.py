@@ -5,6 +5,8 @@
   hat boyunca, konumlayıcının tahmini pozuyla sürer; önde engel çıkarsa dur-bekle.
 - `KayipBeyni`: senaryo 2 (kayıp robot): 6 koridor haritası aday, poz ve yön bilinmez. Güvenli keşif sürüşü (öne ilerle,
   engelde dön) -> konumlayıcı kararlı olunca rota -> hedef durak; konumlayıcı fikir değiştirirse yeniden planlar.
+
+Hepsinin komutu LiDAR bekçisinden geçer (`lidar_bekcisi.py`): LiDAR kesilince ya da donunca (0, 0).
 """
 
 import math
@@ -14,6 +16,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from gezinme import _yol  # noqa: E402,F401
 from gezinme.izleyici import IzleyiciAyar, YolIzleyici, on_mesafe_hesapla, sar  # noqa: E402
+from gezinme.lidar_bekcisi import lidar_bekcili  # noqa: E402
 
 XR = -0.185          # dönme merkezi / odometri noktası (arka dingil), gövde merkezine göre
 
@@ -32,6 +35,7 @@ def noktadan_govdeye(r, px=XR):
     return (r[0] - px * math.cos(r[2]), r[1] - px * math.sin(r[2]), r[2])
 
 
+@lidar_bekcili
 class OdometriBeyni:
     """Ölü hesap: bilinen başlangıç + enkoder artımları (arka dingil noktası). Yer gerçeğini görmez."""
 
@@ -117,6 +121,7 @@ class _Konumlu:
         return None if self.r is None else noktadan_govdeye(self.r)
 
 
+@lidar_bekcili
 class AbBeyni(_Konumlu):
     """Senaryo 1: bilinen koridor + bilinen başlangıç pozu -> hedef durak, orta hat boyunca.
 
@@ -231,6 +236,7 @@ class Kesif:
 KORIDORLAR = ["koridor_%d" % i for i in range(1, 7)]
 
 
+@lidar_bekcili
 class KayipBeyni(_Konumlu):
     """Senaryo 2: robot bilinmeyen bir koridorda, bilinmeyen poz ve yönle. 6 koridor haritası aday.
 

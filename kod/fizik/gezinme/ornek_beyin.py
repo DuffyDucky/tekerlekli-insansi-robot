@@ -13,8 +13,10 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from gezinme.beyinler import Kesif, bilesik, govdeden_noktaya, noktadan_govdeye  # noqa: E402
+from gezinme.lidar_bekcisi import lidar_bekcili  # noqa: E402
 
 
+@lidar_bekcili
 class OrnekHaritaBeyni:
     def __init__(self, boyut_m=40.0, cozunurluk_m=0.05):
         self.r = govdeden_noktaya((0.0, 0.0, 0.0))

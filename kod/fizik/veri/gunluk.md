@@ -42,3 +42,9 @@ Plan: vault `Lale/Simulasyon-veri-kumeleri-tarifi.md`. Saatler bilgisayar saatin
   - K3: iki düzeltme adayı sınav tohumunda da tuttu (güven ≤ 0,09 m, kaba arama kapalı ≤ 0,46 m). K4: 5 tohum aynı sonucu verdi.
   - Sınavdan SONRA değişen tek kod: `coz_odometri`, 1 m'ye hiç varamayan koşuyu (c51, V0, 0,15 m/s) 0,001 m yazıyordu; şimdi vardığı yeri (0,954 m) yazıyor. Karar aynı (dışarıda), ayar sonuçları bit düzeyinde aynı.
   - Yeni bulgu: IMU kayarken robot kişinin önünde beklerken 3/10 koşuda konumu metrelerce sıçradı (`k4_imu_kayar_engel_*`); nedeni araştırılmadı.
+- 2026-12-25 02:08 **LiDAR bekçisi** (Ahmet: "LiDAR kesilince dur"; haritaya dokunulmadı). Kural `gezinme/lidar_bekcisi.py`, beş beynin komutu oradan geçiyor; sınırlar ve ölçüm `gezinme/BENIOKU.md`.
+  - K5 (`kume_lidar_dur.py`, tohum 406–410, sonar kapalı, 440 kayıt, `Lale-Veri\lidar_dur`): LiDAR kesik / donuk + kişi 1,5 m önde eski 20/20, yeni 0/20 çarpma; 0,35–1,0 m'de 80/80 ve 0/80; engelsiz düz ve dönüşte eski 3/40 duvara değdi, yeni 0/40. Duruş yolu ≤ 12 cm (0,25 m/s), ≤ 19,4 cm (0,39 m/s), hepsini bekçi durdurdu. LiDAR 3 s sonra gelince 40/40 yeniden sürdü (0,25–0,35 s), konum hatası ≤ 3 cm.
+  - 0,3 s gecikmede bekçi devreye girmiyor, 1 s'de bir kez durup yeniden kalkıyor; kişiye kalan uzaklık eskisiyle aynı. AÇIK.
+  - Yanlış alarm (`sinama_lidar_dur.py`): 31 koşu, 3848 s, 613 m, 0 gereksiz duruş. Kuralın ilk hâli labirentten açık alana çıkınca (LiDAR boş) 2 koşuda 3 kez boşuna durdu; `en_az_isin` ile düzeltildi. İlk kayıtlar `_yanlis_alarm_ilk_kural`'da. K5'in her turunda ≥ 356 dönüşlü ışın var, düzeltme oraya değmiyor (2 koşu yeniden üretildi, aynı).
+  - Eski K4 kayıtları aynen üretiliyor (`kume_ariza.py` bekçiyi kapatıyor; 2 koşu aynı özet). K5'te arıza anı tohum 9–10'da (8'de kesik dışında) 50 ms kaydırıldı: tur evresi değişsin.
+  - Var olan bütün testler koşuldu; yalnız `test_fizik`'in 2 testi kalıyor (benden önce var).

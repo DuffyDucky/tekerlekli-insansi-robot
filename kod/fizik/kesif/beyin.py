@@ -29,6 +29,7 @@ from .slam import HafifSLAM, SlamAyari, birlestir
 
 try:
     from gezinme.izleyici import IzleyiciAyar, YolIzleyici
+    from gezinme.lidar_bekcisi import lidar_bekcili
 except ImportError:   # pragma: no cover
     raise
 
@@ -190,6 +191,7 @@ def _sar(a):
     return (a + math.pi) % (2 * math.pi) - math.pi
 
 
+@lidar_bekcili
 class KesifBeyni:
     def __init__(self, ayar=None, start_cizgisi=None, hafiza=None, robot=None, ozellik=None):
         # ayar verilmezse varsayılan sürüm (VARSAYILAN_SURUM; canli.py / kos_mujoco ayarsız kurar)
@@ -638,6 +640,10 @@ class KesifBeyni:
         if len(self.zaman["adim_ms"]) > 20000:
             del self.zaman["adim_ms"][:10000]
         return v, w
+
+    def komut_kesildi(self):
+        """LiDAR bekçisi bu adımın komutunu (0, 0) yaptı: sıkışma denetimi robotu "komut var, hareket yok" sanmasın."""
+        self.son_komut = (0.0, 0.0)
 
     def durum(self):
         g = self.slam.izgara

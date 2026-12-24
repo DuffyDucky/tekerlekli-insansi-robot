@@ -237,6 +237,10 @@ class YolIzleyici:
         self._v = self._w = 0.0
         return self._komut(0.0, 0.0, **k)
 
+    def durduruldu(self):
+        """Verdiğim komut uygulanmadı, robot durduruldu: hız rampası sıfırdan başlasın (yol ve bacak korunur)."""
+        self._v = self._w = 0.0
+
     # ------------------------------------------------------------ ana döngü
     def komut(self, poz, on_mesafe=None):
         a = self.ayar
