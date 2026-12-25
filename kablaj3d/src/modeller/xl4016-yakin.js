@@ -8,7 +8,7 @@ export const bilgi = {
   notlar: ['Kartta basılı olan: iki “+”, “OUT”, “Radj”. “IN” fotoğrafta klemensin arkasında kalıyor (tahmin). “−” basılı değil: IN+ / IN− / OUT+ / OUT− yazan küçük etiketler bizim önerimizdir.', '+ vidası trimpot tarafında, − vidası soğutucu tarafında (fotoğraf).', 'Kart 61 x 41 mm (veri sayfası); satıcı 60 x 37 yazıyor. Soğutucu boyu CAD zarfına göre.', 'Kart etiketinin yeri öneri.'],
 };
 const ALT = -11.75, T = 1.6, U = ALT + T, W = 61, D = 41, KZ = 3.2, MAVI = '#14568f';
-export const KART = { A: { yazi: 'A   6 V', serit: '#e2b714' }, B: { yazi: 'B   6 V', serit: '#e2b714' }, CEVRE: { yazi: 'ÇEVRE  5 V', serit: '#2f86d4' } };
+export const KART = { A: { yazi: 'A   6 V', serit: '#e2b714' }, B: { yazi: 'B   6 V', serit: '#e2b714' }, C: { yazi: 'C   6 V', serit: '#e2b714' }, CEVRE: { yazi: 'ÇEVRE  5 V', serit: '#2f86d4' } };
 function yuz(c) {
   const z = zar(8), b = '#eef3f6'; c.fillStyle = MAVI; c.fillRect(0, 0, W, D); c.fillStyle = 'rgba(80,170,220,.13)'; c.fillRect(8, 14, 15, 22); c.fillRect(38, 12, 15, 24); c.fillRect(24, 26, 12, 13); for (let i = 0; i < 26; i++) { const x = 8 + z() * 45, y = 14 + z() * 25; daire(c, x, y, 0.4, '#2c7ab8'); daire(c, x, y, 0.2, '#0a2341'); }
   for (const x of [3.1, 57.9]) for (const y of [3.1, 37.9]) { daire(c, x, y, 2.9, b); daire(c, x, y, 2.3, '#c3c8cc'); }
@@ -16,11 +16,16 @@ function yuz(c) {
   yaz(c, 'OUT', 56.2, 14.6, 3, { renk: b, kalin: 500 }); yaz(c, 'IN', 4.4, 14.6, 3, { renk: b, kalin: 500 });
   yaz(c, 'Radj', 39.2, 39.3, 1.9, { renk: b }); cizgi(c, [[37, 31], [47.4, 31], [47.4, 37.4], [37, 37.4]], 0.2, b, true); c.strokeStyle = b; c.lineWidth = 0.2; for (const x of [17.4, 43.6]) { c.beginPath(); c.arc(x, 24.4, 5.5, 0, 7); c.stroke(); }
 }
-// secenek: kart null | 'A' | 'B' | 'CEVRE'; ayarli: tezgâhta ayarlanmış mı (kart etiketi + trimpotta boya); ucEtiket: klemenslerde IN+ … etiketleri
+/** Alt yüz (altYazi: true): uç adları burada açık yazar; lehim noktaları temsili. Alttan bakınca düz okunur: OUT solda, IN sağda */
+function altYuz(c) {
+  const b = '#eef3f6'; c.fillStyle = '#1a64a4'; c.fillRect(0, 0, W, D); cizgi(c, [[8, 22], [8, 33], [22, 33], [22, 28], [25, 26]], 0.25, '#0f4274'); cizgi(c, [[52, 20], [52, 34], [40, 34], [40, 27]], 0.25, '#0f4274'); for (const x of [3.1, 57.9]) for (const y of [3.1, 37.9]) { daire(c, x, y, 2.9, b); daire(c, x, y, 2.3, '#c3c8cc'); }
+  for (const [s, x, y] of [['OUT−', 11.6, D / 2 + KZ - 2.54], ['OUT+', 11.6, D / 2 + KZ + 2.54], ['IN−', 49.4, D / 2 + KZ - 2.54], ['IN+', 49.4, D / 2 + KZ + 2.54]]) yaz(c, s, x, y, 3.1, { renk: b, kalin: 700 }); yaz(c, 'DC-DC', 30.5, 17.4, 3.4, { renk: b, kalin: 700, font: 'Georgia, serif' }); yaz(c, 'XL4016', 30.5, 22, 4.2, { renk: b, kalin: 700, font: 'Georgia, serif' }); c.fillStyle = b; c.fillRect(33.5, 5, 20, 4); yaz(c, 'MH-ET LIVE', 43.5, 7.1, 3, { renk: '#1a64a4', kalin: 700 });
+}
+// secenek: altYazi: alt yüzde uç adları ve lehimler (tezgâhta kart çevrilince); kart null | 'A' | 'B' | 'CEVRE'; ayarli: tezgâhta ayarlanmış mı (kart etiketi + trimpotta boya); ucEtiket: klemenslerde IN+ … etiketleri
 // Yön: soğutucular arkada (−Z), trimpot önde (+Z): IN solda (−X), OUT sağda (+X), + uçları önde.
-export function yap(_T, _y, { kart = null, ayarli = true, ucEtiket = true } = {}) {
+export function yap(_T, _y, { kart = null, ayarli = true, ucEtiket = true, altYazi = false } = {}) {
   const grup = new THREE.Group(), t = new Topla(), S = M.kalay(), a = mal('#1a1b1e', { metalness: 0.55, roughness: 0.4 }), uclar = {}, oynar = {};
-  const k = gKart(W, D, T, { r: 0.8, delik: [-27.4, 27.4].flatMap((x) => [-17.4, 17.4].map((z) => [x, z, 1.6])) }); t.e(k.ust, bir('xlYakinUst', () => new THREE.MeshPhysicalMaterial({ roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.25, map: doku(W, D, yuz, 33) })), 0, ALT, 0).e(k.alt, mal(MAVI, { roughness: 0.4 }), 0, ALT, 0).e(k.yan, mal('#8fa38a'), 0, ALT, 0);
+  const k = gKart(W, D, T, { r: 0.8, delik: [-27.4, 27.4].flatMap((x) => [-17.4, 17.4].map((z) => [x, z, 1.6])) }); t.e(k.ust, bir('xlYakinUst', () => new THREE.MeshPhysicalMaterial({ roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.25, map: doku(W, D, yuz, 33) })), 0, ALT, 0).e(k.alt, altYazi ? bir('xlYakinAlt', () => new THREE.MeshPhysicalMaterial({ roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.25, map: doku(W, D, altYuz, 33) })) : mal(MAVI, { roughness: 0.4 }), 0, ALT, 0).e(k.yan, mal('#8fa38a'), 0, ALT, 0);
   // iki soğutucu: önü düz levha, kanatlar arkada; önünde vidalı TO-220
   const n = [[-10.2, 0], [10.2, 0], [10.2, 1]]; for (let i = 5; i >= 0; i--) { const q = -9.6 + i * 3.84; n.push([q + 0.6, i === 5 ? 1 : 2.2], [q + 0.4, 14.4], [q - 0.4, 14.4], [q - 0.6, i ? 2.2 : 1]); } n.push([-10.2, 1]);
   for (const x of [-10.6, 10.6]) {
@@ -36,6 +41,7 @@ export function yap(_T, _y, { kart = null, ayarli = true, ucEtiket = true } = {}
   t.e(gKutu(9.5, 9.8, 4.8, 0.3, 1), fiz('#2a6cc0', { roughness: 0.4 }), 11.7, U + 5.1, 13.7); const av = vidaDuz(1.2, 1.5), ap = V(8.4, U + 11.2, 13.7); av.position.copy(ap); av.traverse((o) => { if (o.isMesh) o.material = mal('#d9ab4a', { metalness: 1, roughness: 0.34, vertexColors: true }); }); grup.add(av); oynar.ayar = av; const a0 = av.rotation.y = 0.5; uclar.ayar = { konum: ap.clone(), yon: V(0, -1, 0), tur: 'vida' };
   const yz = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 4), bir('xlTrim', () => new THREE.MeshStandardMaterial({ roughness: 0.45, transparent: true, map: doku(6.5, 4, (c) => { yaz(c, 'W103', 3.25, 1.3, 1.6, { renk: '#d8e2ee' }); yaz(c, '3296', 3.25, 3, 1.4, { renk: '#d8e2ee' }); }, 30) }))); yz.position.set(12.4, U + 5.4, 16.13); yz.userData.yaprak = true; yz.name = 'trimpot-yazi'; grup.add(yz);
   t.e(gKutu(4.2, 2.2, 2.6, 0.2, 1), M.cip(), -17.4, U + 1.3, 13.2); for (const s of [-1, 1]) t.e(gKutu(1.2, 0.3, 1.5), S, -17.4 + s * 2.5, U + 0.2, 13.2); for (const [x, z] of [[-11.8, 13], [-19.8, 9.6], [18.6, 11.6], [18.6, 15.4], [-8, 17.6]]) smd(t, x, U, z, 0, 1.25, 2, 0.6, x > 0 ? M.siyah() : mal('#c9a77a', { roughness: 0.5 }));
+  if (altYazi) { for (const x of [-25.6, 25.6]) for (const z of [KZ - 2.54, KZ + 2.54]) t.e(gTorna([[0, 0], [1.3, 0], [0.9, 0.7], [0.5, 1.3], [0, 1.4]], 'y', 12), M.lehim(), x, ALT, z, PI); for (const x of [-15.6, -9.6, -3.8, 3.8, 9.6, 15.6]) for (const z of [-8, 3]) if (z < 0 || Math.abs(x) > 5) t.e(gTorna([[0, 0], [1, 0], [0.6, 0.6], [0, 0.9]], 'y', 10), M.lehim(), x, ALT, z, PI); }
   t.bitir(grup, 'xl4016-yakin');
   // klemens uç etiketleri: telin geldiği yandan okunur, eğik yüzün üstünde
   const ue = new THREE.Group(); ue.name = 'ucEtiket'; for (const [ad, x, z] of [['IN-', -1, -2.54], ['IN+', -1, 2.54], ['OUT+', 1, 2.54], ['OUT-', 1, -2.54]]) { const w = etiket(ad.replace('-', '−'), 4.6, 2.9, ad.length > 3 ? 2 : 2.3, { renk: ad.endsWith('+') ? '#c0181d' : '#16181a', px: 60 }), g = new THREE.Group(), eg = Math.atan2(1.4, 3.4); w.rotation.x = -eg; w.position.set(0, 8.25, 3.36); g.add(w); g.rotation.y = x * PI / 2; g.position.set(x * 25.6, U, KZ + z); ue.add(g); } ue.visible = ucEtiket; grup.add(ue); oynar.ucEtiket = ue;

@@ -302,3 +302,61 @@ Yeni beceri yok. Amaç: dersin 1 ve 2'de öğrendiğini az yardımla, hızlı ya
 ### 13.5 Bitti ölçütü
 `mantik`, `bozma`, gerçek fare (1280×720, 1870×861), klavye varsa klavye, piksel görünürlüğü, "varır varmaz bırak + Geri al" kipi, tel ↔ CAD kesişmesi; ders 1–2 yeniden. Yedek yola düşen iş 0, konsol hatası 0.
 Yönü, boyu, saplamayı, GPIO'yu ve güvenlik sözünü değiştiren bozmalar metinde de yakalanır. Sonra Echo + bağımsız teknik ve acemi denetçi.
+
+## 14. Blok B: "Tezgâh ayarı" (ders 5), "Kart yapımı" (ders 6), "Elektronik katı" (ders 7) (24.12.2026, Echo)
+
+Dayanak: Ahmet 24.12.2026 "Beğendim, devam" (blok A). Gerçekler, devre listeleri, ölçüm değerleri: `referans/blokB-gercekler.md` (kısaca BG). Bu bölümle çelişirse bu bölüm geçerli; elektrik değeri için BG ve `kablolar.json`.
+**Ders 1–4'ün işleri, yazıları, görünümü ve kayıtlı ilerlemesi DEĞİŞMEZ** (`regres.mjs`, `mantik`, `bozma` aynen geçer). § 13.1'deki kalıp kuralları ve blok A denetimlerinin dersleri geçerli.
+
+### 14.1 Kararlar (BG § 5'in cevapları)
+1. **X01.12 yapılmaz:** seçili PC817 modülünde VCC ucu yok. Sahnede bu tel yoktur, bir cümleyle söylenir. Kapsam denetiminde "yapılmaz, gerekçeli" diye geçer.
+2. **PC817 jumper'larının ikisi takılı kalır**, X01.13 bir çıkış `G`'sine gider. Dışarıdan 10 kΩ pull-up takılmaz; tezgâh denemesi 47 kΩ ile yapılır.
+3. **PC817 modülü arayüz kartının yanında** ayrı parça; "yeri öneri" denir.
+4. **1N5819 arayüz kartında**, bant ESP32 VIN tarafında.
+5. **Taşıyıcıya `GND.5` pini** eklenir, yalnız ders 7'nin sahnesinde (model seçeneği). Ders 1–4'ün görüntüsü değişmez.
+6. **BNO055** iki vida delikli küçük bir taşıyıcı plakette gösterilir ("öneri": kartın kendi vida deliği yok).
+7. **PCA9685'in sağ başlığı ile BNO055'in başlığı ders 6'nın son işi.**
+8. **Dağıtım kartının sinyal girişi tek pin** (mevcut model). V+ teli takılacak yer olmadığı söylenir.
+9. **18 kΩ** derste doğru değeriyle görünür; "sette yok, ayrıca al" bitiş kartında.
+10. Göğüs regülatörü ders 15'e, mantar ders 9'a, sigorta kutusu ders 8'e gider. **Ön şarj kartı ders 9'a gider** (röle pimleri orada öğretiliyor); ders 6'da yalnız adı geçer.
+11. **Kart mengenesi** gösterilir: kart elde tutulmaz.
+
+### 14.2 Ders 5: Tezgâh ayarı (hedef: el hareketi ≤ 32)
+Yeni öğrettiği: **enerjili ilk ders**. Kaynağı sınırlamak, ekrana bakarak ayarlamak, küçük parçaları sınamak.
+- *Tanış:* aynı görünen dört dönüştürücü, hiçbiri ayarlı değil. Tezgâh kaynağı: V, A, çıkış düğmesi, CV / CC ışığı. Yeşil soket − değildir.
+- *Kaynak:* çıkış KAPALI iken 12 V ve 0,5 A ayarlanır.
+- *A kartı elle:* kart çevrilip alt yazı okunur (IN+ IN− OUT+ OUT−) → kaynak kıskaçları klemensteki kısa tellere → ölçer DCV 20, kıskaçla OUT'a → çıkışı AÇ → trimpotu çevir, ekran akar → 6,00 → çıkışı KAPAT → boya → etiket. Ekrandaki sayı eldeki dönüşe bağlıdır; hızlı ve ince çevirme olmalı, kabul aralığı 5,95–6,05. İlk değer her kartta farklı. "Saat yönü artırır, ama kendi kartında ekrana bakarak doğrula."
+- *B ve C:* "A gibi, biz ayarladık"; öğrenci yalnız ekran değerini okuyup karar verir (biri 6,00, öbürü tuzak: 6,40 gösterir, yeniden ayarlanır).
+- *ÇEVRE elle:* hedef 5,00 (4,90–5,10). Tuzak: 6'da bırakmak. Sebebi söylenir: ESP32'nin pinine 4,08 V gider, sınırı 3,6 V.
+- *PC817:* 12 V → IN1, 47 kΩ ile 3,3 V → V1. 12 V varken ≈ 0,3–0,4 V, yokken ≈ 3,3 V: iki durum da öğrencide. İkinci kanal "biz ölçtük".
+- *Küçük parçalar (enerjisiz):* 1N4007 ile 1N5819 aynı görünür → gövde yazısı + diyot kademesi (≈ 600 ↔ ≈ 170) → ayrı kutuya. Bant = katot. BC337: düz yüz sana, C-B-E.
+- **Kurallar:** çıkış AÇIKKEN bağlantı değiştirilmez (denenirse reddedilir, sebebi söylenir). Ters giriş, OUT'a 12 V, 5 V ile PC817: reddedilir. CC yanarsa "bir şey yanlış, kapat". Gerçek kısa devre canlandırılmaz.
+
+### 14.3 Ders 6: Kart yapımı (hedef: el hareketi ≤ 45)
+Yeni öğrettiği: **delikli karta lehim**. Yön, alçaktan yükseğe sıra, bakır yüz, kısa devre ölçümü.
+- *Tanış:* sekiz kart tek bakışta; hangisi elle, hangisi hazır. Plaketin iki yüzü: üst boş, altta her delik ayrı bakır ada, komşu delikler birleşik DEĞİL.
+- *Dağıtım kartı A (tamamı):* çıkış başlıkları ve IN pinleri → klemens (ağzı kenara) → V+ ve GND barası (soyulmuş 16 AWG, boydan boya lehim) → iki 2200 µF, yatık, **eksi şeridi GND'ye**. Her lehim aynı hareket değildir: ilk başlıkta "tek bacak → dik mi bak → kalanlar" elle, sonrakiler toplu.
+- *Lehim hareketi:* havya ada + bacağa birlikte, 1–2 s sonra tel birleşime. İyi / soğuk / köprülenmiş lehim yan yana gösterilir; köprü tuzağı bir kez bulunup temizlenir. Süre sayacı baskı kurmaz.
+- *Arayüz kartının üç parçası elle:* sağ sonarın bölücüsü (4,7 kΩ girişten, 10 kΩ toprağa: yer değişirse ölçüm yakalar) · Q1 (BC337, C-B-E; 270 Ω ve 2,2 kΩ hazır) · 1N5819 (bant VIN'e). Kalan parçalar hazır gelir.
+- *Kalanlar:* B "A'nın aynısı", C yarısı, taşıyıcı, kafa girişi, acil stop düğümü: birer cümle, elle iş yok.
+- *İki başlık:* PCA9685'in sağ ucu, BNO055.
+- *Ölç (enerjisiz):* BG § 2.5'ten: dağıtımda V+ ↔ GND (kondansatör kısa öter, sonra susar: **2 saniye bekle**), IN n ↔ Ç n; arayüzde sonar çıkışı ↔ GND ≈ 10 kΩ, girişi ≈ 14,7 kΩ, +5V ↔ GND, diyot iki yön, Q1. Hepsi öğrencide değil: her türden biri öğrencide, eşleri "biz ölçtük".
+- Yerleşim "öneri"dir, devre kayıttandır: sahnedeki kartların düğümleri BG'deki JSON ile üretimde karşılaştırılır, uyuşmazsa üretim durur.
+
+### 14.4 Ders 7: Elektronik katı (X01, I01, I02, P01, P02; hedef: el hareketi ≤ 42)
+Yeni öğrettiği: **pin saymak** ve I2C zinciri. Kat tezgâhtadır, enerji yoktur, ESP32 başta taşıyıcıdan sökülüdür.
+- *Tanış:* kat, kartların yeri ve yönü (USB önden bakınca sağda). ESP32'nin iki sırası, USB ucu.
+- *5 V (X01.14) ve toprak:* tek tek, elle. Tuzak: 5 V telini 3V3'e takmak. Önce ölç, sonra tak.
+- *Sinyaller:* X01.1–4 dörtlü demet (sıra korunur: VP, VN, D34, D35; D34 ile D35 kartta sıralı dizilmez, öğrenci kendi sayar), X01.7, 8, 11 elle; X01.5 ve 6 (IS) takılmaz, etiketlenir. D12, D2, EN, TX0, RX0 boş kalır.
+- *PC817:* V1 → D23, V2 → D5, G → GND; vidalı uç, çıplak tel.
+- *I2C:* ESP32 → PCA (VCC ile V+ yan yana: tuzak) → PCA'nın sağ ucu → BNO055 (sıra farklı, teller çaprazlanır; VIN ile GND tuzağı).
+- *Servo sinyalleri:* P01 K0–K3 → A, yalnız sarı sıra. P02 K5–K8 → B: **K4 atlanır**, öğrenci yalnız başlangıç kanalını seçer.
+- *ESP32'yi tak:* USB yönü; 180° ters tuzağı.
+- *Ölç:* BG § 3.10 (düzeltilmiş kapı 4). ESP32 takılmadan yapılacaklar takmadan önce.
+- Gerçek sıra (önce ders 5, 6, sonra alt kat) girişte bir cümle, bitiş kartında liste.
+
+### 14.5 Bitti ölçütü (her ders)
+- § 13.5'in tamamı; `ariza.mjs`'e bu derslerin arızaları (BG § 2.3, § 2.5, § 3.9'un her satırı ya yakalanır ya gerekçeyle kaçar).
+- İş bitince ekranda kalan sayı beklenene uyar; ölçü aletinin ekranı dört boyda örtülmez; "biz ölçtük" kutusunda kaydırma yok; 1280×720 ve 1254×627'de yazı üstüne düğme binmez.
+- Ekran metni acemiye: kısa cümle, ilk geçen terim açıklamalı, uzun çizgi yok. Tahmin olan "tahmin", öneri olan "öneri".
+- Kayıtlar (`kablolar.json`, `sira.json`…) değişmez; çelişki rapora yazılır.

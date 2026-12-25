@@ -5,6 +5,8 @@ export const bilgi = {
   notlar: ['DT-830D varsayıldı; kendi ölçerin farklıysa kadran farklıdır.', 'Bu ekranda birim ve ses simgesi yoktur, yalnız sayı çıkar; açık devrede solda tek 1 durur (OL yazmaz). yaz("OL") bu yüzden 1 gösterir.', 'Fişlerin açısı ve boyu fotoğraftan orantı.'],
 };
 export const KADRAN = [['OFF', 0], ['ACV750', 18], ['ACV200', 36], ['DCA2000u', 54], ['DCA20m', 72], ['DCA200m', 90], ['DCA10A', 108], ['hFE', 126], ['kare', 144], ['ses', 162], ['ohm200', 180], ['ohm2000', 198], ['ohm20k', 216], ['ohm200k', 234], ['ohm2000k', 252], ['DCV200m', 270], ['DCV2000m', 288], ['DCV20', 306], ['DCV200', 324], ['DCV1000', 342]];
+/** Yüzdeki iki simgenin yeri (mm, sol üst köşeden) ve düğmenin merkezi: çizim de, “simge hangi kademede” denetimi de buradan */
+export const MERKEZ = [33, 64.3], SIMGE = { diyot: [25.3, 92.7], ses: [40.2, 91.6] };
 const W = 70, B = 126, DX = 33 - W / 2, DY = B / 2 - 64.3, yx = (x) => x - W / 2, yy = (y) => B / 2 - y;    // çizim (sol üst köşe) → yerel
 
 function onYuz(c) {
@@ -12,7 +14,7 @@ function onYuz(c) {
   // ekran çevresi: ince yatay oluklar
   c.fillStyle = '#1a1b1e'; c.beginPath(); c.roundRect(3.2, 4.6, 62.6, 29.6, 2); c.fill(); for (let i = 0; i < 21; i++) { c.fillStyle = i % 2 ? '#2c2e32' : '#121315'; c.fillRect(4, 5.6 + i * 1.32, 61, 0.66); }
   c.fillStyle = '#1b1c1f'; c.beginPath(); c.roundRect(2.6, 36, 64.6, 87, 1.6); c.fill();
-  const cx = 33, cy = 64.3, P = (a, r) => { const t = a * PI / 180; return [cx + Math.sin(t) * r, cy - Math.cos(t) * r]; }, G = (n, renk) => cizgi(c, n, 0.42, renk, true); c.lineJoin = 'round';
+  const [cx, cy] = MERKEZ, P = (a, r) => { const t = a * PI / 180; return [cx + Math.sin(t) * r, cy - Math.cos(t) * r]; }, G = (n, renk) => cizgi(c, n, 0.42, renk, true); c.lineJoin = 'round';
   const kol = (a, r = 21) => P(a, r);
   G([[4.4, 37.8], [29.4, 37.8], kol(-9), ...[-20, -35, -50, -65, -80, -97].map((a) => kol(a)), [4.4, 68.6]], b); G([[30.4, 37.8], [37.4, 37.8], kol(7.5), kol(0), kol(-7.5)], kr); G([[38.6, 37.8], [64.4, 37.8], kol(45), kol(35), kol(20), kol(9.5)], b);
   G([[64.8, 39.6], [64.8, 78.4], kol(116), ...[108, 95, 80, 65, 48].map((a) => kol(a))], ye); G([kol(119), [64.8, 80], [64.8, 84.4], [58.4, 87.4], [53.4, 87.4], [53.4, 82.8], kol(133), kol(126)], b); G([kol(136), [52, 83.6], [52, 89.4], [50, 91.2], kol(152.5), kol(144)], ye); G([kol(155), [48, 95.4], [40.4, 98.6], [36.4, 98.6], kol(169), kol(162)], kr);
@@ -23,9 +25,9 @@ function onYuz(c) {
   yaz(c, '1000', 24.6, 41.6, 2.9, { renk: b }); yaz(c, '750', 43.4, 41.6, 2.9, { renk: b }); yaz(c, '200', 50.2, 45.2, 2.8, { renk: b }); yaz(c, '200', 17.4, 45.4, 2.9, { renk: b }); yaz(c, '20', 12.4, 50.8, 2.9, { renk: b }); yaz(c, '2000', 7.8, 57.2, 2.7, { renk: b }); yaz(c, 'm', 7.8, 59.7, 2.3, { renk: b }); yaz(c, '200', 7.8, 63.8, 2.7, { renk: b }); yaz(c, 'm', 7.8, 66.3, 2.3, { renk: b });
   yaz(c, '2000µ', 60, 52.4, 2.8, { renk: b }); yaz(c, '20m', 61.2, 58.6, 2.8, { renk: b }); yaz(c, '200', 61, 64.6, 2.8, { renk: b }); yaz(c, 'm', 61, 67.2, 2.3, { renk: b }); yaz(c, '10A', 60.6, 71.8, 2.8, { renk: b }); yaz(c, 'hFE', 57.4, 81.2, 2.9, { renk: b });
   yaz(c, '2000k', 8.4, 72.4, 2.7, { renk: b }); yaz(c, '200k', 10.8, 77.6, 2.7, { renk: b }); yaz(c, '20k', 21.4, 85.4, 2.7, { renk: b, hiza: 'left', dar: 0.9 }); yaz(c, '2000', 26.2, 89.4, 2.7, { renk: b }); yaz(c, '200', 33.6, 90.8, 2.7, { renk: b }); yaz(c, 'Ω', 29.8, 92.6, 3, { renk: b });
-  c.fillStyle = b; c.beginPath(); c.moveTo(24, 91.4); c.lineTo(24, 94); c.lineTo(26.2, 92.7); c.fill(); cizgi(c, [[26.3, 91.4], [26.3, 94]], 0.35, b); cizgi(c, [[23, 92.7], [27.6, 92.7]], 0.3, b);
+  { const [q, r] = SIMGE.diyot; c.fillStyle = b; c.beginPath(); c.moveTo(q - 1.3, r - 1.3); c.lineTo(q - 1.3, r + 1.3); c.lineTo(q + 0.9, r); c.fill(); cizgi(c, [[q + 1, r - 1.3], [q + 1, r + 1.3]], 0.35, b); cizgi(c, [[q - 2.3, r], [q + 2.3, r]], 0.3, b); }
   cizgi(c, [[45.4, 86.6], [46.4, 86.6], [46.4, 84.4], [47.8, 84.4], [47.8, 86.6], [48.8, 86.6]], 0.42, b); // kare dalga
-  { const [q, r] = [40.2, 91.6]; daire(c, q - 1.2, r, 0.55, b); c.strokeStyle = b; c.lineWidth = 0.42; for (const k of [1.3, 2.4, 3.5]) { c.beginPath(); c.arc(q - 1.4, r, k, -0.85, 0.85); c.stroke(); } }
+  { const [q, r] = SIMGE.ses; daire(c, q - 1.2, r, 0.55, b); c.strokeStyle = b; c.lineWidth = 0.42; for (const k of [1.3, 2.4, 3.5]) { c.beginPath(); c.arc(q - 1.4, r, k, -0.85, 0.85); c.stroke(); } }
   // transistör soketi yazıları, CE, model
   for (const [s, x, z] of [['E', 8.4, 85], ['E', 14.4, 86], ['B', 5.8, 89.2], ['B', 16.8, 89.2], ['C', 5.8, 95.4], ['C', 16.8, 95.4], ['E', 8.4, 98.4], ['E', 14, 98.4], ['NPN', 8, 101.8], ['PNP', 14.8, 101.8]]) yaz(c, s, x, z, 2.2, { renk: b }); cizgi(c, [[11.4, 97.8], [11.4, 104]], 0.35, b);
   c.strokeStyle = b; c.lineWidth = 0.7; c.beginPath(); c.arc(26, 102.4, 2.1, 0.7, 5.6); c.stroke(); c.beginPath(); c.arc(31, 102.4, 2.1, 0.7, 5.6); c.stroke(); cizgi(c, [[29, 102.4], [31.6, 102.4]], 0.7, b);

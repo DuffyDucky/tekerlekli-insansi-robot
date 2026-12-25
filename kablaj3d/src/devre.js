@@ -14,6 +14,8 @@ export const BIP_ESIK = 50;                       // DT830 kılavuzu: ≈50 Ω a
 
 /** Dersin kendi devresi varsa: S.ders → devre kurucu (dersin devre dosyası yazar) */
 export const DEVRELER = {};
+/** Enerjili dersin ölçeri: S.ders → (S, p, q, kademe) => { volt | mv, bip, ekran, enerji } (kaliplar/enerji.js yazar). Yoksa aşağıdaki direnç ağı geçerli */
+export const ENERJI = {};
 const devre = (S) => (DEVRELER[S.ders] || devreKur)(S);
 /** Dirençler: [düğüm, düğüm, ohm]. S.ariza (yalnız sınama): { kopuk: ['kirmizi'], kisa: [['fis:kirmizi', 'fis:sari']], direncYok: true } */
 export function devreKur(S) {
@@ -39,6 +41,7 @@ export function esdeger(kollar, a, b) {
 export const dugum = (h) => h.replace(/^olc:/, '');
 /** Aletin göstereceği: { ohm, bip, ekran }. ekran '1' = ölçü dışı (açık devre), '' = kapalı. tek: öbür uç daha bir yere değmiyor. */
 export function olc(S, p, q, kademe = S.kadran) {
+  if (ENERJI[S.ders]) return ENERJI[S.ders](S, p, q, kademe);
   const bos = { ohm: Infinity, bip: false, ekran: kademe === 'ses' || /^ohm/.test(kademe) ? '1' : kademe === 'kapali' ? '' : '0' }; const degdi = /^olc:prob:/.test(p || '') || /^olc:prob:/.test(q || ''); if (!degdi && (!p || !q)) return { ...bos, tek: true }; if (bos.ekran !== '1') return bos;
   const ohm = (degdi ? 0 : esdeger(devre(S), dugum(p), dugum(q))) + OHM.prob;
   const tavan = { ses: 2000, ohm200: 200, ohm2000: 2000, ohm20k: 20000 }[kademe] ?? 2000, ekran = ohm >= tavan ? '1' : kademe === 'ohm200' ? ohm.toFixed(1) : kademe === 'ohm20k' ? (ohm / 1000).toFixed(2) : String(Math.round(ohm));
@@ -63,3 +66,5 @@ export function yanlisSoz(h, o, kademe, iste) {
   return o.ekran === '1' ? `Ekran 1’de kaldı: ${yer} buraya bağlı değil. ${iste}` : `Burada ${kademe === 'ohm20k' ? `${o.ekran} (${virgul(o.ekran)} kΩ)` : `${virgul(o.ekran)} Ω`} okunur${sargi ? ', çünkü arada motorun sargısı var' : ''}. ${iste}`;
 }
 export const omSoz = (o) => virgul(o.ekran);
+/** Enerjili ölçümün sözü: '0,34 V', '584 (0,58 V)', 'ekran 1: geçmiyor' */
+export const birimli = (o) => (o.soz ? o.soz : o.volt !== undefined ? `${virgul(o.ekran)} V` : o.ekran === '1' ? 'ekran 1: geçmiyor' : `${o.ekran} (${virgul((o.mv / 1000).toFixed(2))} V)`);

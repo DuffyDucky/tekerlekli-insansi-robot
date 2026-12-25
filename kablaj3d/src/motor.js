@@ -18,20 +18,24 @@ export class AdimMotoru {
   durum(no = this.no, biten = this.biten) {
     const s = structuredClone(this.ilk);
     const yaz = (y) => { for (const [p, d] of Object.entries(y || {})) { const l = p.split('/'); let o = s; while (l.length > 1) o = o[l.shift()] ??= {}; o[l[0]] = coz(typeof d === 'object' ? structuredClone(d) : d, s); } };
-    this.adimlar.forEach((a, i) => { if (i > no) return; yaz(a.basta); a.bekle.forEach((b, j) => { if (i < no || biten.includes(j)) { const x = this.secim[a.id + '/' + j]; yaz(x ? Object.fromEntries(Object.entries(b.sonuc).map(([p, d]) => [p, d === b.hedef ? x : d])) : b.sonuc); } }); if (i < no) yaz(a.sonuc); });
+    this.adimlar.forEach((a, i) => { if (i > no) return; yaz(a.basta); a.bekle.forEach((b, j) => { if (i < no || biten.includes(j)) { const x = this.secim[a.id + '/' + j]; yaz(x ? Object.fromEntries(Object.entries(b.sonuc).map(([p, d]) => [p, d === b.hedef ? x : d])) : b.sonuc); const q = b.aralik && this.secim[a.id + '/' + j + '#']; if (q !== undefined && b.aralik) yaz({ [b.degerYer]: q }); /* ayarlanan gerçek değer */ } }); if (i < no) yaz(a.sonuc); });
     return s;
   }
   /** İşlemeden sorar: doğru mu, değilse neden? */
   kontrol(e) { const b = this.acik.find((x) => x.tur === e.tur && x.nesne === e.nesne && (x.hedef === e.hedef || x.esdeger?.includes(e.hedef))); return b ? { dogru: true } : { dogru: false, mesaj: this.retSebebi(e) }; }
-  /** eylem: { tur, nesne, hedef } → { sonuc: 'oldu' | 'adim' | 'ret', mesaj } */
+  /** Döndürerek ayarlanan iş (is.aralik: [en az, en çok], is.degerYer: durumdaki yeri): bırakılan değer kabul bandında mı. e.deger verilmezse adımın kendi değeri geçerli.
+   *  eylem: { tur, nesne, hedef, deger? } → { sonuc: 'oldu' | 'adim' | 'ret', mesaj } */
   dene(e) {
     const a = this.adim; if (!a) return { sonuc: 'ret', mesaj: 'Alıştırma bitti.' };
     const b = this.acik.find((x) => x.tur === e.tur && x.nesne === e.nesne && (x.hedef === e.hedef || x.esdeger?.includes(e.hedef)));
     if (!b) return { sonuc: 'ret', mesaj: this.retSebebi(e) };
+    if (b.aralik) { const k = a.id + '/' + b.i + '#'; if (e.deger === undefined) delete this.secim[k]; else { const s = this.aralikDisi(b, e.deger); if (s) return { sonuc: 'ret', mesaj: s }; this.secim[k] = e.deger; } }
     this.biten.push(b.i); if (e.hedef !== b.hedef) this.secim[a.id + '/' + b.i] = e.hedef; else delete this.secim[a.id + '/' + b.i];
     if (this.biten.length === a.bekle.length) { this.no++; this.biten = []; this.dinle(); return { sonuc: 'adim', is: b, adim: a }; }
     this.dinle(); return { sonuc: 'oldu', is: b, adim: a };
   }
+  /** Değer kabul bandının dışındaysa söz (kural.deger yazar), içindeyse null */
+  aralikDisi(b, v) { return v >= b.aralik[0] - 1e-6 && v <= b.aralik[1] + 1e-6 ? null : this.ders.kural.deger?.(b, v) || (v > b.aralik[1] ? 'Hâlâ yüksek, geri çevir.' : 'Hâlâ düşük, çevirmeye devam et.'); }
   retSebebi(e) {
     const a = this.adim, [, k] = String(e.nesne).split(':'), { uc, sebep, dogruMu, siraDisi } = this.ders.kural;
     if (e.tur === 'bagla' && uc.test(e.hedef) && this.veri.teller.some((t) => t.kimlik === k)) {

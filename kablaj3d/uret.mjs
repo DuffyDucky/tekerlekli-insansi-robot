@@ -6,6 +6,8 @@ import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { ders3Kur, ders4Kur } from './uret-bloka.mjs';
+import { ders7Kur } from './uret-blokb.mjs';
+import { kartDenetle } from './uret-kart.mjs';
 
 const KOK = path.dirname(fileURLToPath(import.meta.url));
 const ROBOT = path.dirname(KOK);
@@ -70,9 +72,9 @@ export function veriKur({ kayit, yuz, yolMetni }) {
   const yolN02 = [[85, 112, 40], [85, 155, 40], [25, 155, zk], [25, 184, zk], [38, 184, 110], [38, 184, 90]];
   const dl = /motor_kablo_delik=\(\(\d+\.\d, \d+\.\d\), \((\d+\.\d), (\d+\.\d)\)\)/.exec(yolMetni.arayuz); sart(dl && +dl[1] === 80 && +dl[2] === 36, 'motor kablo deliği yeri değişmiş');
 
-  const d2 = ders2Kur({ kablo, parca, uclar, sart, kayit }), d3 = ders3Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar }), d4 = ders4Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar });
+  const d2 = ders2Kur({ kablo, parca, uclar, sart, kayit }), d3 = ders3Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar }), d4 = ders4Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar }), d7 = ders7Kur({ kablo, parca, sart, espUclar: uclar.filter((u) => u.parca === 'esp') });
 
-  return { kayit: { surum: kayit.surum, tarih: kayit.tarih }, teller, uclar, d2, d3, d4, yolM04, yolN02, delik: [80, 93, 36], kesik: kk.slice(1).map(Number),
+  return { kayit: { surum: kayit.surum, tarih: kayit.tarih }, teller, uclar, d2, d3, d4, d7, yolM04, yolN02, delik: [80, 93, 36], kesik: kk.slice(1).map(Number),
     makaron: { M04: M04.renk.makaron, N02: N02.renk.makaron, M04c: M04.renk.cizim, N02c: N02.renk.cizim },
     teyit: [...new Set([...M04.teyit, ...N02.teyit])] };
 }
@@ -223,6 +225,7 @@ async function uret() {
   const cad = cadKur();
   const harita = haritaVeri({ kayit: json(path.join(ROBOT, 'planlama/adim3/kablolar.json')), yollar: json(path.join(KOK, 'src/harita-yollar.json')), adlar: json(path.join(KOK, 'src/harita-adlar.json')), PLAN, DERSLER, imza: (f) => zlib.crc32(fs.readFileSync(path.join(ROBOT, f))) });
   const esbuild = createRequire(path.join(NPM, 'package.json'))('esbuild');
+  console.log(`kart devresi: ${await kartDenetle({ KOK, NPM, esbuild, sart })} uç gerçekler dosyasında, ölçüm modelinde ve 3B kartta aynı`);
   const paket = await esbuild.build({ entryPoints: [path.join(KOK, 'src/ana.js')], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', charset: 'utf8',
     nodePaths: [path.join(NPM, 'node_modules')], legalComments: 'none',
     plugins: [{ name: 'veri', setup(b) { b.onResolve({ filter: /^veri:/ }, (a) => ({ path: a.path, namespace: 'veri' }));

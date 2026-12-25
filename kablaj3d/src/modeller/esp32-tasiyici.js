@@ -1,4 +1,5 @@
 import { THREE, V, PI, bir, mal, M, doku, daire, zar, gKutu, gSil, gCek, sekil, dikDelik, gBoru, gPin, gLehim, gKart, gBaslik, Topla, dizi, direnc } from './ortak.js';
+import { levha, bantYazi } from './blokB-ortak.js';
 import { yap as espYap, SOL_B, SAG_B, pinYeri } from './esp32.js';
 
 export const bilgi = {
@@ -11,7 +12,7 @@ export const SAG = [...SOL_B].reverse(), SOL = [...SAG_B].reverse();
 const ALT = -7.5, T = 1.6, UST = ALT + T, BAS = 8.5, PZ = 20.32, KX = 0.5;                                  // KX: ESP32 CAD'de taşıyıcıya göre 0,5 mm kaçık
 const ADIM = 2.54;
 
-export function yap(_T, _y, { esp = true, direncli = true } = {}) {
+export function yap(_T, _y, { esp = true, direncli = true, gnd5 = false, usbYazi = false } = {}) {
   const grup = new THREE.Group(), uclar = {}, t = new Topla(), S = M.kalay(), L = M.lehim(), P = M.siyah();
   const px0 = pinYeri(0, true)[0] + KX, delX = []; for (let x = px0 - 25 * ADIM; x < 32.6; x += ADIM) if (x > -32.6) delX.push(x); const delZ = []; for (let j = -9; j <= 9; j++) delZ.push(j * ADIM);
   const kose = [-32.45, 32.45].flatMap((x) => [-22.45, 22.45].map((z) => [x, z, 1.6])), bos = (x, z) => kose.every(([a, b]) => Math.hypot(a - x, b - z) > 2.9);
@@ -36,6 +37,9 @@ export function yap(_T, _y, { esp = true, direncli = true } = {}) {
       }
     });
   }
+  // ders 7 ekleri (varsayılan kapalı). GND.5: ek pinlerin (GND.4, x 27,9) yanında, aynı görünüş ve köprü. usbYazi: ESP32'nin hangi yöne bakacağı
+  if (gnd5) { const x = 30.44, z = -PZ; t.e(gKutu(2.4, 2.5, 2.4, 0.2, 1), mal('#1b1c1f', { roughness: 0.55 }), x, UST + 1.25, z).e(gKutu(0.64, 6.2, 0.64), mal('#d9b45a', { metalness: 1, roughness: 0.3 }), x, UST + 2.5 + 1.1, z).e(gKutu(5.1, 0.5, 0.9), L, x - 1.3, ALT - 0.4, z).e(gLehim(0.95, 1), L, x, ALT, z, PI); uclar['GND.5'] = { konum: V(x, UST + 2.5, z), yon: V(0, -1, 0), tur: 'pin', yazi: 'GND' }; const e = levha('gnd5', 7, 3.2, (c) => bantYazi(c, 'GND', 3.5, 1.6, 7, 3.2, 2.4), 40); e.rotation.x = -PI / 2; e.position.set(30.9, UST + 0.03, z + 3.2); grup.add(e); }
+  if (usbYazi) { const e = levha('usbYazi', 13, 6, (c) => { bantYazi(c, '', 6.5, 3, 13, 6, 4); bantYazi(c, 'USB', 4.8, 3, 9, 5, 3.9); c.fillStyle = '#b3171c'; c.beginPath(); c.moveTo(9.4, 1.4); c.lineTo(12.2, 3); c.lineTo(9.4, 4.6); c.fill(); }, 40); e.rotation.x = -PI / 2; e.position.set(27.4, UST + 0.03, 0); grup.add(e); uclar['yazi:USB'] = { konum: V(27.4, UST, 0), yon: V(0, -1, 0), tur: 'bilgi', yazi: 'USB' }; }
   t.bitir(grup, 'tasiyici'); grup.add(dizi(gBaslik(), P, bas, 'pin-sirasi'), dizi(gPin(11.7), M.altin(), pin, 'pin'), dizi(gLehim(0.95, 1), L, leh, 'lehim'), dizi(gKutu(1, 0.5, 7.6, 0.2, 1), L, kop, 'kopru'));
   if (!esp) grup.add(dizi(gKutu(0.8, 0.1, 0.25), M.altin(), ic, 'kontak'));
   if (esp) { const e = espYap(); e.grup.position.set(KX, UST + BAS + 2.5, 0); grup.add(e.grup); uclar.usb = { konum: e.uclar.usb.konum.clone().add(e.grup.position), yon: V(-1, 0, 0), tur: 'soket' }; }

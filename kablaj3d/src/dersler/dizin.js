@@ -3,7 +3,10 @@ import { DERS as arkaSag } from './arka-sag.js';
 import { DERS as sagSurucu } from './sag-surucu.js';
 import { DERS as solSurucu } from './sol-surucu.js';
 import { DERS as donusturucu } from './donusturucu.js';
-export const DERSLER = [arkaSag, sagSurucu, solSurucu, donusturucu];
+import { DERS as tezgahAyari } from './tezgah-ayari.js';
+import { DERS as kartYapimi } from './kart-yapimi.js';
+import { DERS as elektronikKati } from './elektronik-kati.js';
+export const DERSLER = [arkaSag, sagSurucu, solSurucu, donusturucu, tezgahAyari, kartYapimi, elektronikKati];
 /** Bütün rehber: 73 kablonun her biri tam bir derste (uret.mjs denetler). Kablosu olmayan ders haritada çizgi yakmaz. */
 export const PLAN = [
   ['Arka sağ motor', 'M04 N02'], ['Sağ motor sürücüsü', 'M03 G13 B02'], ['Sol motor sürücüsü', 'M01 M02 N01 G12 B01'], ['Dönüştürücüler', 'G14 G15 SV1 SV2 G18 G19'], ['Tezgâh ayarı', ''], ['Kart yapımı', ''],

@@ -185,7 +185,6 @@ canvas{display:block}
 .biz em{font-style:normal;font-weight:700;color:var(--iyi)}
 .soruyor .biz{display:none}
 .mesaj.acik{translate:0 0;transition:opacity .18s,transform .18s,translate .18s}
-.mesaj.acik.soluk{opacity:.2}
 .son.yeni{width:min(520px,48vw);padding:16px 22px 14px;overflow:hidden}
 .son.yeni.acik{display:flex;flex-direction:column}
 .son.yeni h2{font-size:23px;margin:0 0 7px}

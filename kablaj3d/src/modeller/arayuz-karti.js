@@ -1,4 +1,5 @@
 import { THREE, V, PI, bir, mal, M, doku, yaz, daire, zar, gKutu, gSil, gTorna, gCek, gBoru, gPin, gLehim, gKart, gBaslik, sekil, Topla, dizi, basYildiz } from './ortak.js';
+import { arayuzYapim } from './arayuz-yapim.js';
 
 export const bilgi = {
   kimlik: 'arayuz-karti', ad: 'Arayüz kartı', gorev: 'Sinyalleri ESP32’ye uygun hâle getirir, 5 V ve toprağı dağıtır.', guven: 'tahmin',
@@ -18,17 +19,18 @@ export const UCLAR = [
 const say = UCLAR.reduce((o, [a]) => ((o[a] = (o[a] || 0) + 1), o), {});
 export const ucAdi = (a, grup) => (say[a] > 1 ? `${a}.${grup}` : a);
 const KALEM = '"Segoe Print", "Ink Free", "Comic Sans MS", cursive';
-function ust(c) {
+/** yazi(uç satırı): etiket metni (yapım sürümü VIN pinini kendi adıyla yazar) */
+export function ust(c, _w, _h, yazi = (u) => u[1]) {
   const r = zar(3); c.fillStyle = '#b05c26'; c.fillRect(0, 0, 70, 50); for (let i = 0; i < 1300; i++) { c.strokeStyle = r() > 0.5 ? 'rgba(255,200,150,.07)' : 'rgba(90,35,10,.07)'; c.lineWidth = 0.08 + r() * 0.15; const x = r() * 70, y = r() * 50, l = 1 + r() * 5, d = r() > 0.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x + (d ? l : 0), y + (d ? 0 : l)); c.stroke(); }
   for (let i = 0; i < 27; i++) for (let j = 0; j < 19; j++) { if ((i < 2 || i > 24) && (j < 2 || j > 16)) continue; daire(c, X(i) + 35, Z(j) + 25, 0.62, '#c97d45'); daire(c, X(i) + 35, Z(j) + 25, 0.5, '#2a1206'); }
   // kâğıt bant üstüne keçeli kalem
   const bant = (x, y, w, h) => { c.save(); c.translate(x + 35, y + 25); c.rotate((r() - 0.5) * 0.02); c.fillStyle = '#efe6c8'; c.fillRect(-w / 2, -h / 2, w, h); c.fillStyle = 'rgba(120,100,50,.10)'; for (let i = 0; i < w * 3; i++) c.fillRect(-w / 2 + r() * w, -h / 2, 0.1, h); c.restore(); }, k = (s, x, y, e, don = 0, renk = '#1a1c22') => yaz(c, s, x + 35 + (r() - 0.5) * 0.25, y + 25 + (r() - 0.5) * 0.25, e, { font: KALEM, kalin: 700, renk, don: don + (r() - 0.5) * 0.05 });
   for (const [g, i0, ad] of [['bts-sol', 8.5, 'SOL SÜR.'], ['bts-sağ', 16.5, 'SAĞ SÜR.']]) { bant(X(i0), Z(3.5), 13.4, 9.6); for (const [, y, i, , , q] of UCLAR) if (q === g) k(y, X(i), Z(2.8), 2.4, -PI / 2, y === '5V' ? '#b3171c' : undefined); k(ad, X(i0), Z(5.05), 2.3); }
-  bant(X(23.2), Z(9), 5.6, 29); for (const [, y, , j, , q] of UCLAR) if (q === 'x01') k(y, X(23.2), Z(j), 2.2, 0, y === '5V' ? '#b3171c' : undefined);
+  bant(X(23.2), Z(9), 5.6, 29); for (const u of UCLAR) if (u[5] === 'x01') k(yazi(u), X(23.2), Z(u[3]), 2.2, 0, u[1] === '5V' ? '#b3171c' : undefined);
   bant(X(4.55), Z(8.6), 6, 24); for (const [, y, , j, tur] of UCLAR) if (tur === 'vidali') k(y, X(4.55), Z(j), 2.4, 0, y === '+5V' ? '#b3171c' : undefined);
   bant(X(5) - 0.5, Z(15.2), 10.6, 3.4); k('AKÜ', X(4) - 0.7, Z(15.2), 2); k('GND', X(6) + 0.6, Z(15.2), 2); bant(X(14), Z(15.2), 30.4, 3.4); ['SAĞ', 'ORTA', 'SOL'].forEach((s, i) => k(s, X(10 + i * 4), Z(15.2), 2.3));
 }
-function alt(c) { c.fillStyle = '#b05c26'; c.fillRect(0, 0, 70, 50); for (let i = 0; i < 27; i++) for (let j = 0; j < 19; j++) { if ((i < 2 || i > 24) && (j < 2 || j > 16)) continue; daire(c, 35 - X(i), Z(j) + 25, 1, '#d9a08c'); daire(c, 35 - X(i), Z(j) + 25, 0.5, '#2a1206'); } }
+export function alt(c) { c.fillStyle = '#b05c26'; c.fillRect(0, 0, 70, 50); for (let i = 0; i < 27; i++) for (let j = 0; j < 19; j++) { if ((i < 2 || i > 24) && (j < 2 || j > 16)) continue; daire(c, 35 - X(i), Z(j) + 25, 1, '#d9a08c'); daire(c, 35 - X(i), Z(j) + 25, 0.5, '#2a1206'); } }
 /** Yatık küçük direnç: [i, j] → yön 'x' | 'z', 4 delik aralık */
 const BANT = { '18k': ['#6b3a1c', '#8a8d90', '#e07a1e'], '10k': ['#6b3a1c', '#141414', '#e07a1e'], '4k7': ['#e3c21b', '#6a3f9c', '#c02222'], '6k8': ['#2461b8', '#8a8d90', '#c02222'], '5k1': ['#2e9e4f', '#6b3a1c', '#c02222'], '270': ['#c02222', '#6a3f9c', '#6b3a1c'], '2k2': ['#c02222', '#c02222', '#c02222'] };
 function direncYat(t, x, z, yon, deger) {
@@ -37,7 +39,8 @@ function direncYat(t, x, z, yon, deger) {
   t.e(gBoru([[-5.08, -0.6, 0], [-5.08, 0.7, 0], [-4.6, 1.2, 0], [-3, 1.2, 0]], 0.28, 8, 6), M.kalay(), x, U, z, 0, ry); t.e(gBoru([[5.08, -0.6, 0], [5.08, 0.7, 0], [4.6, 1.2, 0], [3, 1.2, 0]], 0.28, 8, 6), M.kalay(), x, U, z, 0, ry);
 }
 // Orijin: CAD kutusunun merkezi (−90,5, 195,8, 80); kartın altı y = −8,3. Önden bakınca: klemensler solda (−X), ESP32 başlığı sağda (+X), BTS başlıkları arkada (−Z), sonar önde (+Z).
-export function yap() {
+export function yap(_T, _y, { yapim = false, ...o } = {}) {
+  if (yapim) return arayuzYapim(o);          // yapım aşamalı sürüm (blok B); varsayılan görüntü aşağıda, değişmedi
   const grup = new THREE.Group(), t = new Topla(), uclar = {}, S = M.kalay(), L = M.lehim(), P = M.siyah(), bas = [], pin = [], leh = [], kose = [-32.2, 32.2].flatMap((x) => [-22.2, 22.2].map((z) => [x, z, 1.6]));
   const k = gKart(70, 50, T, { r: 0.4, delik: kose }); t.e(k.ust, bir('arayuzUst', () => new THREE.MeshStandardMaterial({ roughness: 0.62, map: doku(70, 50, ust, 29) })), 0, ALT, 0); t.e(k.alt, bir('arayuzAlt', () => new THREE.MeshStandardMaterial({ roughness: 0.62, map: doku(70, 50, alt, 14) })), 0, ALT, 0); t.e(k.yan, mal('#e3b98a', { roughness: 0.85 }), 0, ALT, 0);
   for (const [a, yazi, i, j, tur, g] of UCLAR) {
