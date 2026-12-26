@@ -1,0 +1,12 @@
+bellek 3256 MB, başla
+  esle:0 ≈50 cm PANEL ALTINDA 9×20
+  esle:1 ≈35 cm PANEL ALTINDA 14×20
+  esle:1 ≈50 cm PANEL ALTINDA 9×20
+  esle:2 ≈35 cm PANEL ALTINDA 14×20
+  esle:2 ≈50 cm PANEL ALTINDA 9×20
+  esle:3 ≈35 cm PANEL ALTINDA 14×20
+  esle:3 ≈50 cm PANEL ALTINDA 9×20
+  esle:4 ≈35 cm PANEL ALTINDA 14×20
+  esle:4 ≈50 cm PANEL ALTINDA 9×20
+arka-sag 1280x720: bakılan etiket 177, KIRPIK 9, durduğu adım no 48
+sayfa hatası [] konsol hatası 0 []

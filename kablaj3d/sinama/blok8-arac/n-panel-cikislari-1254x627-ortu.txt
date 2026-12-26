@@ -1,0 +1,3 @@
+bellek 5072 MB, başla
+panel-cikislari 1254x627 52 iş, örtülü 0 durduğu adım no 37
+sayfa hatası [] konsol hatası 0 []

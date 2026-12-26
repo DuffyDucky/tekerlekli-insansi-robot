@@ -1,0 +1,4 @@
+bellek 3251 MB, başla
+role-acil-stop 1280x720: tutma bakılan 40, iğne bakılan 16, nesnesi grup değil 0, GÖRÜNMÜYOR 0, istisna 0, durduğu adım no 28
+sayfa hatası [] konsol hatası 0 []
+çıkış 0

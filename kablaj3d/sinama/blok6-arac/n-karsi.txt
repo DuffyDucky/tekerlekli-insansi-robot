@@ -1,0 +1,5 @@
+arka-sag: 9 etiket, canlıyla aynı
+sol-surucu: 1 etiket, canlıyla aynı
+donusturucu: 0 etiket, canlıyla aynı
+tezgah-ayari: 1 etiket, canlıyla aynı
+SON

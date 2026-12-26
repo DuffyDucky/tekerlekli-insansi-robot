@@ -1,0 +1,34 @@
+// Blok C derslerinin kayıt verisi: ders 8 (ana hat ve şarj: G01–G07), ders 9 (röle, ön şarj, acil stop: G08–G11, A01–A06). uret.mjs çağırır; kayıtla uyuşmazsa üretim durur.
+const R12 = 2.2, R16 = 1.5, R18 = 1.15, R22 = 0.7;
+/** Kayıttaki damar satırları: [kablo, sıra, a, b, a ucu, b ucu]. Metin aynen kayıttaki gibi */
+const BEKLE8 = [
+  ['G01', 0, 'Akü · + kutup (M5)', 'XT60 (akü tarafı) · +', 'pabuc', 'lehim'], ['G01', 1, 'Akü · − kutup (M5)', 'XT60 (akü tarafı) · −', 'pabuc', 'lehim'], ['G02', 0, 'XT60 (robot tarafı) · +', 'Ana sigorta yuvası · giriş', 'lehim', 'lehim'], ['G03', 0, 'Ana sigorta yuvası · çıkış', 'Ana anahtar · giriş', 'lehim', 'pabuc'],
+  ['G04', 0, 'Ana anahtar · çıkış', 'Sigorta kutusu · giriş', 'pabuc', 'sigorta-kutusu'], ['G05', 0, 'XT60 (robot tarafı) · −', 'Yıldız barası · GND', 'lehim', 'bara-pabuc'], ['G06', 0, 'Ana anahtar · giriş', 'XT60E-F şarj girişi · +', 'pabuc', 'lehim'], ['G06', 1, 'XT60E-F şarj girişi · −', 'Yıldız barası · GND', 'lehim', 'bara-pabuc'], ['G07', 0, 'Ana anahtar · çıkış', 'Arayüz kartı · akü bölücü orta noktası', 'pabuc', 'lehim'],
+];
+const BEKLE9 = [
+  ['G08', 0, 'Sigorta kutusu · F1 çıkışı', 'Röle K1 · 30', 'sigorta-kutusu', 'lehim'], ['G09', 0, 'Röle K1 · 87', 'Anahtarlı bara · +', 'lehim', 'bara-pabuc'], ['G10', 0, 'Sigorta kutusu · F1 çıkışı', 'Ön şarj kartı · giriş', 'sigorta-kutusu', 'lehim'], ['G11', 0, 'Ön şarj kartı · çıkış', 'Anahtarlı bara · +', 'lehim', 'bara-pabuc'],
+  ['A01', 0, 'Sigorta kutusu · F5 çıkışı', 'Acil stop mantarı · NC giriş', 'sigorta-kutusu', 'modul-vidali'], ['A02', 0, 'Acil stop mantarı · NC çıkış', 'Acil stop düğümü (mantar NC çıkışı) · +', 'modul-vidali', 'klemens-508'], ['A02', 1, 'Acil stop düğümü (mantar NC çıkışı) · +', 'Röle K1 · 86', 'klemens-508', 'lehim'], ['A03', 0, 'Röle K1 · 85', 'Arayüz kartı · BC337-40 #1 C', 'lehim', 'klemens-508'],
+  ['A04', 0, 'Acil stop düğümü (mantar NC çıkışı) · +', 'Ön şarj kartı · K2 bobini +', 'klemens-508', 'klemens-508'], ['A05', 0, 'Ön şarj kartı · K2 bobini −', 'Arayüz kartı · BC337-40 #2 C', 'klemens-508', 'klemens-508'], ['A06', 0, 'Acil stop düğümü (mantar NC çıkışı) · +', 'PC817 modülü · IN1 +', 'lehim', 'modul-vidali'], ['A06', 1, 'PC817 modülü · IN1 −', 'Arayüz kartı · GND', 'modul-vidali', 'lehim'],
+];
+const AWG = { G01: 12, G02: 12, G03: 12, G04: 12, G05: 12, G06: 16, G07: 22, G08: 12, G09: 12, G10: 12, G11: 12, A01: 18, A02: 18, A03: 18, A04: 18, A05: 18, A06: 22 };
+export const denetle = (l, kablo, sart, awg = AWG) => { for (const [k, i, a, b, ua, ub] of l) { const c = kablo(k), d = c.damarlar[i]; sart(d && d.a === a && d.b === b && d.uc_turu.a === ua && d.uc_turu.b === ub, `${k} damar ${i}: kayıt değişmiş (${d?.a} → ${d?.b})`); sart(c.damarlar.length === l.filter((x) => x[0] === k).length, `${k}: damar sayısı değişmiş`); sart(c.kesit.awg === awg[k], `${k}: kesit kayıtta ${c.kesit.awg}, derste ${awg[k]}`); } };
+export const uclu = () => { const uc = []; return { uc, y: (parca, tur, l, ek = {}) => { for (const [anahtar, yazi] of l) uc.push({ id: `${parca}:${anahtar}`, parca, anahtar, yazi, tur, ...ek }); } }; };
+export const tl = (kimlik, kablo, ad, renk, r, a, b, ek = {}) => ({ kimlik, kablo, ad, renk, r, a: [a], b: [b], hedefler: [a, b], ...ek });
+export function ders8Kur({ kablo, sart }) {
+  denetle(BEKLE8, kablo, sart); const { uc, y } = uclu(), PM = [['+', '+'], ['-', '−']];
+  y('xr', 'lehim', PM); y('xa', 'lehim', PM); y('sy', 'lehim', [['a', 'fiş yanı'], ['b', 'anahtar yanı']]); y('sw', 'saplama', [['GIRIS', 'GİRİŞ'], ['CIKIS', 'ÇIKIŞ']]); y('sk', 'yassi', [1, 2, 3, 4, 5, 6].flatMap((n) => [[`G.F${n}`, `F${n} giriş`], [`F${n}`, `F${n} çıkış`]])); y('yb', 'saplama', [1, 2, 3, 4, 5].map((n) => ['S' + n, String(n)])); y('pn', 'lehim', PM); y('cy', 'lehim', [['a', 'anahtar yanı'], ['b', 'panel yanı']]); y('aku', 'saplama', PM); y('sas', 'saplama', [['vida', 'şase']]);
+  return { uclar: uc, teller: [
+    tl('g01p', 'G01', 'Akünün kırmızı teli', 'kirmizi', R12, 'aku:+', 'xa:+'), tl('g01n', 'G01', 'Akünün siyah teli', 'siyah', R12, 'aku:-', 'xa:-'), tl('g02', 'G02', 'Fişten sigortaya giden tel', 'kirmizi', R12, 'xr:+', 'sy:a'), tl('g03', 'G03', 'Sigortadan anahtara giden tel', 'kirmizi', R12, 'sy:b', 'sw:GIRIS'), tl('g04', 'G04', 'Anahtardan kutuya giden tel', 'kirmizi', R12, 'sw:CIKIS', 'sk:G.F1'), tl('g05', 'G05', 'Fişin siyah teli', 'siyah', R12, 'xr:-', 'yb:S3'),
+    tl('g06u', 'G06', 'Şarj kolunun anahtar ucu', 'kirmizi', R16, 'sw:GIRIS', 'cy:a', { bekler: 'a' }), tl('g06p', 'G06', 'Şarj girişinin kırmızı teli', 'kirmizi', R16, 'cy:b', 'pn:+'), tl('g06n', 'G06', 'Şarj girişinin siyah teli', 'siyah', R16, 'pn:-', 'yb:S3'), tl('g07', 'G07', 'Akü ölçümünün ince teli', 'kirmizi', R22, 'sw:CIKIS', 'ak:AKU', { bekler: 'b' }),
+  ] };
+}
+export function ders9Kur({ kablo, sart }) {
+  denetle(BEKLE9, kablo, sart); const { uc, y } = uclu();
+  y('sk', 'yassi', [1, 2, 3, 4, 5, 6].map((n) => [`F${n}`, `F${n} çıkış`])); y('r1', 'lehim', ['30', '87', '87a', '85', '86'].map((n) => [n, n])); y('ab', 'saplama', [1, 2, 3, 4].map((n) => ['S' + n, String(n)])); y('yb', 'saplama', [1, 2, 3, 4, 5].map((n) => ['S' + n, String(n)])); y('ks', 'lehim', [['GIR', 'GİRİŞ'], ['CIK', 'ÇIKIŞ']]); y('ks', 'vidali', [['B+', 'bobin +'], ['B-', 'bobin −']]); y('mn', 'vidali', [['1', '1'], ['2', '2']]); y('dm', 'vidali', [1, 2, 3, 4].map((n) => [String(n), String(n)])); y('ak', 'vidali', [['K1-', 'K1−'], ['K2-', 'K2−']]); y('ak', 'lehim', [['GND', 'GND'], ['AKU', 'akü ölçümü']]); y('oc', 'vidali', [['IN1', 'IN1'], ['G.IN1', 'G'], ['IN2', 'IN2'], ['G.IN2', 'G'], ['V1', 'V1'], ['G.V1', 'G'], ['V2', 'V2'], ['G.V2', 'G']]); y('dy', 'bacak', [['A', 'çizgisiz'], ['K', 'çizgili']]);
+  return { uclar: uc, teller: [
+    tl('g08', 'G08', 'F1’den röleye giden kalın tel', 'kirmizi', R12, 'sk:F1', 'r1:30'), tl('g09', 'G09', 'Röleden baraya giden kalın tel', 'kirmizi', R12, 'r1:87', 'ab:S3'), tl('g10', 'G10', 'F1’den ön şarj kartına giden tel', 'kirmizi', R12, 'sk:F1', 'ks:GIR'), tl('g11', 'G11', 'Ön şarj kartından baraya giden tel', 'kirmizi', R12, 'ks:CIK', 'ab:S3'),
+    tl('a01', 'A01', 'F5’ten mantara giden tel', 'kirmizi', R18, 'sk:F5', 'mn:1', { esdegerB: ['mn:2'] }), tl('a02m', 'A02', 'Mantardan düğüm kartına giden tel', 'kirmizi', R18, 'mn:2', 'dm:1'), tl('a02r', 'A02', 'Düğüm kartından 86’ya giden tel', 'kirmizi', R18, 'dm:2', 'r1:86'), tl('a03', 'A03', '85’ten arayüz kartına giden tel', 'siyah', R18, 'r1:85', 'ak:K1-'),
+    tl('a04', 'A04', 'Ön şarj bobininin kırmızı teli', 'kirmizi', R18, 'dm:3', 'ks:B+'), tl('a05', 'A05', 'Ön şarj bobininin siyah teli', 'siyah', R18, 'ks:B-', 'ak:K2-'), tl('a06p', 'A06', 'Acil stop haber teli', 'kirmizi', R22, 'dm:4', 'oc:IN1'), tl('a06n', 'A06', 'PC817 girişinin siyah teli', 'siyah', R22, 'oc:G.IN1', 'ak:GND'),
+    tl('g07', 'G07', 'Akü ölçümünün ince teli', 'kirmizi', R22, 'sw:CIKIS', 'ak:AKU', { disarida: 'a' }),   // öbür ucu ders 8'de takıldı
+  ] };
+}

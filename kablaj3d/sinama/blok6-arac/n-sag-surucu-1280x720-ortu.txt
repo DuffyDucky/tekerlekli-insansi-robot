@@ -1,0 +1,3 @@
+bellek 3216 MB, başla
+sag-surucu 1280x720 126 iş, örtülü 0 durduğu adım no 57
+sayfa hatası [] konsol hatası 0 []

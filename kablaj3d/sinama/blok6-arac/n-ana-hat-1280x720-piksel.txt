@@ -1,0 +1,4 @@
+bellek 3300 MB, başla
+ana-hat 1280x720: tutma bakılan 48, iğne bakılan 15, nesnesi grup değil 0, GÖRÜNMÜYOR 0, istisna 0, durduğu adım no 33
+sayfa hatası [] konsol hatası 0 []
+çıkış 0

@@ -1,0 +1,3 @@
+bellek 3250 MB, başla
+elektronik-kati 1280x720: bakılan etiket 117, KIRPIK 0, durduğu adım no 30
+sayfa hatası [] konsol hatası 0 []

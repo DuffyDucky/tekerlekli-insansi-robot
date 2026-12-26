@@ -1,0 +1,3 @@
+bellek 6242 MB, başla
+sonarlar 1280x720: bakılan etiket 103, KIRPIK 0, durduğu adım no 19
+sayfa hatası [] konsol hatası 0 []

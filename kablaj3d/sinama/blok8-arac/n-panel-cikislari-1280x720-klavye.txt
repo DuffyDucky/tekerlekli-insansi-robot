@@ -1,0 +1,3 @@
+bellek 6310 MB, başla
+panel-cikislari|0|37|520 1280x720 KLAVYEYLE OLMAYAN 0 yapılan 52 {"bagla":12,"isitbakir":1,"lehim":1,"cevir":5,"olc":21,"ayarla":3,"kiskac":2,"bas":2,"boya":1,"koy":2,"sik":2} şimdi no 37 hata []
+sayfa hatası [] konsol hatası 0 []

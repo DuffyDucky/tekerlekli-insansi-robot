@@ -318,7 +318,7 @@ Dayanak: Ahmet 24.12.2026 "Beğendim, devam" (blok A). Gerçekler, devre listele
 7. **PCA9685'in sağ başlığı ile BNO055'in başlığı ders 6'nın son işi.**
 8. **Dağıtım kartının sinyal girişi tek pin** (mevcut model). V+ teli takılacak yer olmadığı söylenir.
 9. **18 kΩ** derste doğru değeriyle görünür; "sette yok, ayrıca al" bitiş kartında.
-10. Göğüs regülatörü ders 15'e, mantar ders 9'a, sigorta kutusu ders 8'e gider. **Ön şarj kartı ders 9'a gider** (röle pimleri orada öğretiliyor); ders 6'da yalnız adı geçer.
+10. Göğüs regülatörünün **ayarı ders 10'da** (tezgâhta, yüksüz), **yüklü ölçümü ders 15'te** (26.12.2026 kararı, § 15); mantar ders 9'a, sigorta kutusu ders 8'e gider. **Ön şarj kartı ders 9'a gider** (röle pimleri orada öğretiliyor); ders 6'da yalnız adı geçer.
 11. **Kart mengenesi** gösterilir: kart elde tutulmaz.
 
 ### 14.2 Ders 5: Tezgâh ayarı (hedef: el hareketi ≤ 32)
@@ -360,3 +360,29 @@ Yeni öğrettiği: **pin saymak** ve I2C zinciri. Kat tezgâhtadır, enerji yokt
 - İş bitince ekranda kalan sayı beklenene uyar; ölçü aletinin ekranı dört boyda örtülmez; "biz ölçtük" kutusunda kaydırma yok; 1280×720 ve 1254×627'de yazı üstüne düğme binmez.
 - Ekran metni acemiye: kısa cümle, ilk geçen terim açıklamalı, uzun çizgi yok. Tahmin olan "tahmin", öneri olan "öneri".
 - Kayıtlar (`kablolar.json`, `sira.json`…) değişmez; çelişki rapora yazılır.
+
+## 15. Blok D: "Panel çıkışları" (ders 10), "Sonarlar" (ders 11) (26.12.2026, Echo)
+
+Dayanak: Yönetim'in 26.12.2026 kararı "A ve a" (seçenekler: `sinama/blok8-elektrik-onerisi.md`). Gerçekler: `referans/blokD-gercekler.md`. Robot iki derste de enerjisizdir.
+
+### 15.1 Kararlar
+1. **Göğüs regülatörünün ayarı ders 10'un tezgâh kısmında** (karar A, K52 ile aynı). Robota bağlı olmayan kart, tezgâh kaynağıyla. Ders 10 iki parçadır: tezgâh kısmı montaj 6'dan sonra, kalanı robotun üstünde.
+2. **Sıra değişmez:** lehim → kaynak yokken kutup ölçümü → ölçü uçları → 12,8 V, 0,50 A (öneri) → kıskaçlar → çıkış → 12,0 V → boya → kaynak kapalı ve sökülü → çıkış pedleri örtülü. Bu sıra dışında kart kaynağa takılamaz (`dersDenetle`, `mantik-ders10.mjs`).
+3. Ayardan önce çıkış 25 V'a kadar çıkabilir: çıkışta yalnız ölçü aleti durur.
+4. **F6 sigortası ders 15'teki yüklü ölçüme kadar boş kalır**, çıkış pedleri yalıtılır, F6'ya "F6 BOŞ · DERS 15" etiketi konur.
+5. **Yeri sigorta kutusunun sağı** (karar a): öneri, kart gelince ölçülür. Boşluk 37 mm, kart 37 mm tahmin: pay yok. Sığmazsa zorlanmaz, delik açılmaz, yer yeniden seçilir. CAD'e ve kayda yazılmadı.
+6. Gerilim trimpotu kesinleşmedi: ders "sayıyı değiştireni bul" der, en soldaki tahmindir.
+7. G20 pedleri lehimli. **G22 − en son takılır:** önce takılırsa üst kattaki kopuk bir eksi teli gizler.
+8. Ders 11: önce kart uçları, sonra sonar takılmadan üç bölücünün ölçümü (14,70 kΩ ve çıkış pinlerinde 10,0 kΩ), sonra sonar. Arkadan bakınca pin sırası Gnd, Echo, Trig, Vcc. Echo yalnız bölücü girişine.
+9. Ders 11'in son ölçümü Vcc'yi kartın 5V pinine kadar izler. Yalnız Vcc ile Gnd arası ölçülseydi ters besleme yakalanmazdı (arıza sınaması buldu).
+10. A1–A3 ve Y1–Y4 köprülerle birlikte dörder pabuçla dolu (sınır 4). Yanlış saplama sözü bunu söyler; “çalışırdı” yalnız A4 ve Y5 için doğrudur.
+11. Ders 11'de el sokmadan önce arayüz kartının 5V'u da ölçülür: bu hat F4'ten, röleden önce gelir, bara 0 iken canlı olabilir.
+
+### 15.2 Ders 15 ve 17 için not
+- **Sıra: ders 17 (ilk enerji) ders 15'ten önce yapılır.** Ders 17 sigortaları takarken **F6'yı boş bırakır** ve bunu söyler; regülatörün çıkış pedleri o sırada yalıtılı olmalı.
+- Ders 15: tezgâh kaynağı 12,8 V, sınır 2 A, çıkışta 24 Ω / en az 10 W direnç; 11,4–12,6 V okunursa ekran bağlanır, sonra F6'ya 3 A takılır. O sırada regülatör panelde ve Y5'e bağlı: ölçümden önce akü fişi ayrılır, G20'nin iki teli F6'dan ve Y5'ten çıkarılır (öneri).
+- Acil stopta G20 (göğüs regülatörünün girişi) ve sonarların 5 V'u **enerjili kalır**; G16, SV3, G22 kesilir.
+- Ders 17'de bara haberi (G22) ile mantar haberi (A06) ayrı ayrı sınanır.
+
+### 15.3 Yeni ortak parçalar
+`dunya-panel.js` (kaynak + ince dişi uç + boş uca ölçü ve kıskaç), `panel-olcer.js` (iki dersin ağı), `uret-blokd.mjs` (kayıttan damarlar), `blokD-parca.js` (göğüs regülatörü, çıkış örtüsü, HC-SR04). `gucDenetle`'ye `HER` (her işte ek kural) ve `sahne.kaldirilan` (masadan kalkan parçanın telleri) eklendi.

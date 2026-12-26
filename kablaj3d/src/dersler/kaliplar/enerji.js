@@ -32,6 +32,9 @@ function kur(D, S, uGiris, kaynakI, opto) {
       const v = u(p), ayar = ar.ayarOlu?.[p] ?? S.ayar?.[p] ?? 0; l.push(['R', q('IN-'), q('OUT-'), EN.xlOrtak], ['R', q('IN+'), q('IN-'), v < -0.05 ? EN.xlTers : EN.xlBos], ['R', q('OUT+'), q('OUT-'), EN.xlCikis]);
       if (v > EN.xlEnAz) l.push(['E', q('OUT+'), q('OUT-'), Math.min(ayar, v - EN.xlFark), 0.03]); else if (S.artik?.[p] > 0.004) l.push(['E', q('OUT+'), q('OUT-'), S.artik[p], 1]);
     }
+    if (o.model === 'gogus-regulatoru') {      // yükselten + düşüren: çıkış girişten bağımsız. Eksiler ortak (VARSAYIM)
+      const v = u(p); l.push(['R', q('IN-'), q('OUT-'), EN.xlOrtak], ['R', q('IN+'), q('IN-'), v < -0.05 ? EN.xlTers : EN.xlBos], ['R', q('OUT+'), q('OUT-'), EN.xlCikis]); if (v > 4) l.push(['E', q('OUT+'), q('OUT-'), ar.ayarOlu?.[p] ?? S.ayar?.[p] ?? 0, 0.03]); else if (S.artik?.[p] > 0.004) l.push(['E', q('OUT+'), q('OUT-'), S.artik[p], 1]);
+    }
     if (o.model === 'pc817-modulu') for (const n of [1, 2]) { l.push(['D', q('IN' + n), q('G.IN' + n), EN.opto.vf, EN.opto.r], ['R', q('G.IN' + n), q('G.V' + n), 0.02]); if (opto[p + n]) l.push(['D', q('V' + n), q('G.V' + n), EN.opto.doyma, EN.opto.rc]); }
     if (o.model === 'pc817-modulu' && S.u33) { const e = S.u33Kanal || 1, v33 = { 'esp:3V3': EN.u33, 'esp:VIN': 5 }[S.u33] ?? 0; l.push(['E', p + ':u33', q('G.V' + e), v33, 0.2], ['R', p + ':u33', q('V' + e), ar.direnc33 || EN.r33]); }
     if (o.model === 'diyot') { const t = ar.diyotTers?.includes(p); l.push(ar.diyotKisa?.includes(p) ? ['R', q('A'), q('K'), 0.3] : ['D', q(t ? 'K' : 'A'), q(t ? 'A' : 'K'), EN.vf[ar.diyotTur?.[p] || o.tur], EN.rd]); }
@@ -43,7 +46,7 @@ function kur(D, S, uGiris, kaynakI, opto) {
 export function tezgahCoz(D, S, ek = []) {
   const K = S.kis || {}, bagli = !!(S.cikis && K.arti && K.eksi); let u = {}, opto = {}, akim = null, c = null, I = 0;
   for (let i = 0; i < 24; i++) {
-    c = coz([...kur(D, S, u, akim, opto), ...ek]); const y = {}, o = {}; for (const [p, x] of Object.entries(D.parcalar)) { if (/^xl4016/.test(x.model)) y[p] = c.v(p + ':IN+') - c.v(p + ':IN-'); if (x.model === 'pc817-modulu') for (const n of [1, 2]) o[p + n] = !(S.ariza?.ledYok === 1 || S.ariza?.ledYok?.includes?.(n)) && (c.v(`${p}:IN${n}`) - c.v(`${p}:G.IN${n}`) - EN.opto.vf) / EN.opto.r > EN.opto.iAc; }
+    c = coz([...kur(D, S, u, akim, opto), ...ek]); const y = {}, o = {}; for (const [p, x] of Object.entries(D.parcalar)) { if (/^xl4016|^gogus-reg/.test(x.model)) y[p] = c.v(p + ':IN+') - c.v(p + ':IN-'); if (x.model === 'pc817-modulu') for (const n of [1, 2]) o[p + n] = !(S.ariza?.ledYok === 1 || S.ariza?.ledYok?.includes?.(n)) && (c.v(`${p}:IN${n}`) - c.v(`${p}:G.IN${n}`) - EN.opto.vf) / EN.opto.r > EN.opto.iAc; }
     let a2 = akim; if (bagli && akim === null) { I = (S.kay.V - (c.v(K.arti) - c.v(K.eksi))) / EN.kablo; if (I > S.kay.A) a2 = S.kay.A; }
     const ayni = a2 === akim && Object.keys(y).every((k) => Math.abs(y[k] - (u[k] ?? 0)) < 1e-6) && Object.keys(o).every((k) => o[k] === !!opto[k]); u = y; opto = o; akim = a2; if (ayni) break;
   }

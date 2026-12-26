@@ -1,0 +1,3 @@
+bellek 5488 MB, başla
+sonarlar 1254x627: iş 27, bakılan kutup yazısı 0, tel 0, etiket 0, KALDI 0, durduğu adım no 19
+sayfa hatası [] konsol hatası 0 []

@@ -1,0 +1,6 @@
+  makaron-ek:0 karta giden tel TAŞIYOR 1167,392,1284,418
+  etiket-bos:3 A kartından TAŞIYOR -2993,5120,-2912,5140
+  etiket-bos:3 ÇEVRE’den TAŞIYOR -3131,4422,-3056,4442
+  etiket-bos:3 B kartından TAŞIYOR -3240,3894,-3160,3914
+donusturucu 1280x720: bakılan etiket 314, KIRPIK 4, durduğu adım no 33
+sayfa hatası [] konsol hatası 0 []

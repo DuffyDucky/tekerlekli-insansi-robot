@@ -1,0 +1,4 @@
+bellek 3214 MB, başla
+ana-hat|0|33|520 1280x720 {"is":46,"firlat":39,"oldu":34,"duran":5,"geri":34} sorun 0 şimdi no 33 hata []
+sayfa hatası [] konsol hatası 0 []
+çıkış 0

@@ -1,0 +1,9 @@
+faa012a0d06d4f00e443a61bb3310966 *sinama/blok8-aday/index.html
+bozma: tamam 407, SORUN 0
+arka-sag goster | arka-sag|0|48|520 gösterle iş 76 KALAN 0 durduğu yer 48/48 278 sn sayfa hatası [] konsol hatası 0 [] 
+arka-sag f | anahtar:0 2s, sarj:0 5s, usb:0 9s, guc:0 18s, tanis-bts:0 24s, tanis-esp:0 29s, tanis-motor:0 35s, (fiş çevrildi) fis:0 45s, ayir:0 48s, ayir:1 50s, ayir:2 52s, ayir:3 54s, ayir:4 56s, ayir:5 59s, makaron:0 63s, soy-ek:0 67s, esle-siyah:0 70s, lehim-siyah:0 74s, lehim-siyah:1 81s, dene-ek:0 84s, kaydir-siyah:0 87s, isit-siyah:0 91s, esle:0 94s, esle:1 96s, esle:2 98s, esle:3 99s, esle:4 102s, gecir-alt:0 108s, bag:
+sag-surucu goster | sag-surucu|0|57|520 gösterle iş 108 KALAN 0 durduğu yer 57/57 354 sn sayfa hatası [] konsol hatası 0 [] 
+sag-surucu f | aku-uzak:0 3s, kapak-siyah:0 9s, isit-kapak:0 13s, kapak-uc:0 16s, kapak-uc:1 18s, kapak-uc:2 21s, katla:0 23s, katla:1 25s, katla:2 27s, esle-on:0 30s, esle-on:1 33s, onfis-tak:0 37s, gecir-on:0 40s, gecir-on2:0 45s, gevset-mp:0 50s, cikar-kirmizi:0 53s, bur-kirmizi:0 58s, tak-cift-kirmizi:0 62s, sik-mp:0 66s, dene-mp:0 69s, dene-mp:1 71s, tak-cift-beyaz:0 75s, sik-mm:0 80s, dene-mm:0 83s, dene-mm:1 85s, soy-besleme
+sol-surucu goster | sol-surucu|0|37|520 gösterle iş 91 KALAN 0 durduğu yer 37/37 305 sn sayfa hatası [] konsol hatası 0 [] 
+sol-surucu f | sol-etiket:0 3s, yalit-on:0 8s, gecir-arka:0 13s, gecir-on:0 17s, gecir-guc:0 21s, tak-cift:0 24s, tak-cift:1 27s, sik-motor:0 32s, dene-motor:0 34s, dene-motor:1 36s, tak-g12:0 39s, tak-g12:1 43s, sik-g12:0 48s, dene-g12:0 50s, dene-g12:1 53s, gecir-g12:0 61s, bara-g12:0 64s, bara-g12:1 67s, somun-el:0 72s, olc-besleme:0 74s, olc-besleme:1 77s, olc-besleme:2 79s, olc-besleme:3 83s, olc-besleme:4 85s, olc-besleme:5 8
+donusturucu goster | donusturucu|0|33|520 gösterle iş 92 KALAN 0 durduğu yer 33/33 289 sn sayfa hatası [] konsol hatası 0 [] 

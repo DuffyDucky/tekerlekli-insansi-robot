@@ -1,0 +1,4 @@
+bellek 3240 MB, başla
+ana-hat 1254x627: iş 48, bakılan kutup yazısı 0, tel 0, etiket 1, KALDI 0, durduğu adım no 33
+sayfa hatası [] konsol hatası 0 []
+çıkış 0

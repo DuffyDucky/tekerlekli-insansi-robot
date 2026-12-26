@@ -1,0 +1,30 @@
+arka-sag|0|48|520 yarım iş 5 KUSUR 0 durduğu yer 48/48 171 sn
+  2 × alet:soyucu · Pense teli kavradı, bekliyor. Tut ve ok yönünde çek.
+  3 × alet:tornavida · Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et.
+sayfa hatası [] konsol hatası 0 []
+sag-surucu|0|57|520 yarım iş 7 KUSUR 0 durduğu yer 57/57 223 sn
+  5 × alet:tornavida · Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et.
+  1 × alet:soyucu · Pense teli kavradı, bekliyor. Tut ve ok yönünde çek.
+  1 × alet:anahtar8 · Somun anahtarı somunda bekliyor. Halkadan tut, ok yönünde çevirmeye devam et.
+sayfa hatası [] konsol hatası 0 []
+sol-surucu|0|37|520 yarım iş 2 KUSUR 0 durduğu yer 37/37 176 sn
+  2 × alet:tornavida · Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et.
+sayfa hatası [] konsol hatası 0 []
+donusturucu|0|33|520 yarım iş 9 KUSUR 0 durduğu yer 33/33 207 sn
+  6 × alet:tornavida · Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et.
+  3 × alet:anahtar8 · Somun anahtarı somunda bekliyor. Halkadan tut, ok yönünde çevirmeye devam et.
+sayfa hatası [] konsol hatası 0 []
+tezgah-ayari|0|26|520 yarım iş 0 KUSUR 0 durduğu yer 26/26 57 sn
+sayfa hatası [] konsol hatası 0 []
+kart-yapimi|0|28|520 yarım iş 0 KUSUR 0 durduğu yer 28/28 82 sn
+sayfa hatası [] konsol hatası 0 []
+elektronik-kati|0|30|520 yarım iş 1 KUSUR 0 durduğu yer 30/30 74 sn
+  1 × alet:tornavida · Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et.
+sayfa hatası [] konsol hatası 0 []
+ana-hat|0|33|520 yarım iş 3 KUSUR 0 durduğu yer 33/33 94 sn
+  3 × alet:anahtar · Somun anahtarı somunda bekliyor. Halkadan tut, ok yönünde çevirmeye devam et.
+sayfa hatası [] konsol hatası 0 []
+role-acil-stop|0|28|520 yarım iş 1 KUSUR 0 durduğu yer 28/28 68 sn
+  1 × alet:anahtar · Somun anahtarı somunda bekliyor. Halkadan tut, ok yönünde çevirmeye devam et.
+sayfa hatası [] konsol hatası 0 []
+SON

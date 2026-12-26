@@ -1,0 +1,3 @@
+bellek 6242 MB, başla
+sonarlar|0|19|520 gösterle iş 26 KALAN 0 durduğu yer 19/19 80 sn
+sayfa hatası [] konsol hatası 0 []

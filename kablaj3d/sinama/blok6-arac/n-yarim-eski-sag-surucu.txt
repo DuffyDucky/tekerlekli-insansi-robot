@@ -1,0 +1,1 @@
+KALDI {"is":"gevset-mp/0","tur":"gevset","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.47815195237090286,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}

@@ -1,0 +1,47 @@
+// Ders 10 ve 11'in parçaları: göğüs regülatörü, çıkış pedlerinin örtüsü, HC-SR04. Kaynak: referans/blokD-gercekler.md. Birim mm.
+// Regülatörün ölçüsü ve hangi trimpotun gerilim olduğu TAHMİN (satıcı fotoğrafı); HC-SR04'ün pin sırası yaygın baskı, gelince bakılır.
+import { THREE, V, PI, bir, mal, fiz, M, doku, yaz, gKutu, gSil, gTorna, gBoru, gLehim, vidaDuz, smd, Topla, ag } from './ortak.js';
+
+const l = [], ekle = (kimlik, ad, gorev, yap, guven, kaynaklar) => l.push({ bilgi: { kimlik, ad, gorev, guven, kaynaklar, notlar: [] }, yap });
+const yuz = (k, w, h, ciz, px = 24) => bir('blokD' + k, () => new THREE.MeshStandardMaterial({ roughness: 0.55, map: doku(w, h, ciz, px) }));
+export const RG = { w: 48, d: 37, burc: 6, t: 1.6, ped: { 'IN-': [-20, -8], 'IN+': [-20, 5], 'OUT+': [20, -8], 'OUT-': [20, 5] }, trim: [-12, 0, 12] };
+
+/** Göğüs regülatörü: üst kenar −Z. Sol kenarda üstten IN−, IN+; sağ kenarda OUT+, OUT−. ayarCevir(tur): en soldaki trimpot (gerilim; tahmin) */
+ekle('gogus-regulatoru', 'Göğüs regülatörü', 'Göğüs ekranına 12 V verir. Akü yükselse de düşse de çıkışı aynı kalır.', () => {
+  const { w, d, burc, t: T } = RG, grup = new THREE.Group(), t = new Topla(), U = burc + T, uclar = {}, oynar = {}, S = M.kalay(), kir = mal('#a3242a', { roughness: 0.5 }), bak = '#e9e3d6';
+  const ust = yuz('reg', w, d, (c) => { c.fillStyle = '#a3242a'; c.fillRect(0, 0, w, d); c.fillStyle = 'rgba(255,120,110,.16)'; c.fillRect(6, 9, 17, 22); c.fillRect(26, 14, 16, 18); for (const [ad, [x, z]] of Object.entries(RG.ped)) { const X = x + w / 2, Z = z + d / 2; c.fillStyle = '#d8d3c6'; c.fillRect(X - 2.9, Z - 2.9, 5.8, 5.8); c.fillStyle = '#3a1012'; for (const a of [-1.3, 1.3]) for (const b of [-1.3, 1.3]) { c.beginPath(); c.arc(X + a, Z + b, 0.6, 0, 7); c.fill(); } yaz(c, ad.replace('-', '−'), X, Z + 5, 3.1, { renk: bak, kalin: 700 }); } for (const [x, z] of [[4, 4], [24, 33.6]]) { c.fillStyle = '#d8d3c6'; c.beginPath(); c.arc(x, z, 2.6, 0, 7); c.fill(); c.fillStyle = '#2a1012'; c.beginPath(); c.arc(x, z, 1.6, 0, 7); c.fill(); } }, 26);
+  const k = new THREE.Mesh(new THREE.BoxGeometry(w, T, d), [kir, kir, ust, kir, kir, kir]); k.position.y = burc + T / 2; k.castShadow = k.receiveShadow = true; grup.add(k);
+  for (const [x, z] of [[4 - w / 2, 4 - d / 2], [0, 33.6 - d / 2], [w / 2 - 4, d / 2 - 4], [4 - w / 2, d / 2 - 4]]) t.e(gSil(2.4, 2.4, burc, 'y', 20), mal('#ecebe4', { roughness: 0.7 }), x, burc / 2, z);
+  // trimpotlar: üst kenarda, vidaları yukarı bakar
+  const mv = fiz('#2a6cc0', { roughness: 0.4 }), pr = mal('#d9ab4a', { metalness: 1, roughness: 0.34, vertexColors: true }), vz = -d / 2 + 4.6; RG.trim.forEach((x, i) => { t.e(gKutu(9.5, 9.8, 4.8, 0.3, 1), mv, x + 1.4, U + 4.9, vz); const v = vidaDuz(1.2, 1.5); v.position.set(x - 1.9, U + 10.9, vz); v.traverse((o) => { if (o.isMesh) o.material = pr; }); v.rotation.y = 0.5 + i * 0.7; grup.add(v); oynar['ayar' + (i + 1)] = v; uclar['ayar' + (i ? i + 1 : '')] = { konum: v.position.clone(), yon: V(0, -1, 0), tur: 'vida' }; });
+  // iki yonga, iki bobin, üç kondansatör
+  for (const [x, z, s] of [[-8, 1.5, 'LM2596S'], [9, 9, 'LM2577S']]) { t.e(gKutu(9, 4, 8, 0.3, 1), M.siyah(), x, U + 2, z); for (let i = -2; i <= 2; i++) t.e(gKutu(0.7, 0.4, 3, 0.1, 1), S, x + i * 1.5, U + 0.4, z + 5.2); const e = ag(new THREE.PlaneGeometry(8, 2.4).rotateX(-PI / 2), yuz('yonga' + s, 8, 2.4, (c) => { c.fillStyle = '#1b1c1e'; c.fillRect(0, 0, 8, 2.4); yaz(c, s, 4, 1.3, 1.7, { renk: '#c8ccd0' }); }, 40), x, U + 4.03, z); grup.add(e); }
+  for (const [x, z] of [[1.5, 1], [0, 11.4]]) { t.e(gKutu(8, 4.6, 8, 1.2, 2), mal('#2b2c30', { roughness: 0.6 }), x, U + 2.3, z); const e = ag(new THREE.PlaneGeometry(6, 3).rotateX(-PI / 2), yuz('bobin', 6, 3, (c) => { c.fillStyle = '#2b2c30'; c.fillRect(0, 0, 6, 3); yaz(c, '330', 3, 1.6, 2.4, { renk: '#e6e6e2' }); }, 40), x, U + 4.63, z); grup.add(e); }
+  for (const [x, z, r] of [[-13.4, 12.8, 4], [10.6, -2, 4], [-5.4, 13.4, 3.1]]) { t.e(gTorna([[0, 0], [r, 0], [r, 9.2], [r - 0.5, 9.8], [0, 9.8]], 'y', 28), mal('#c9ced2', { metalness: 0.75, roughness: 0.32 }), x, U, z); t.e(gKutu(r * 1.1, 0.06, 1.2, 0), M.siyah(), x - r * 0.35, U + 9.83, z); }
+  smd(t, 12, U, 4, 0, 1.6, 2.6, 0.8, M.siyah()); smd(t, -2, U, -7, 0, 1.6, 2.6, 0.8, M.siyah());
+  for (const [ad, [x, z]] of Object.entries(RG.ped)) { const s = x < 0 ? 1 : -1, y = V(0.55 * s, -0.84, 0).normalize(); uclar[ad] = { konum: V(x, U + 0.5, z), yon: y, tur: 'lehim', yazi: ad.replace('-', '−') }; uclar['ped:' + ad] = { konum: V(x - s * 0.9, U + 0.2, z), yon: V(0, -1, 0), tur: 'ped' }; }
+  uclar.cikis = { konum: V(20, U, -1.5), yon: V(0, -1, 0), tur: 'yer' };
+  const b = new THREE.Group(), q = new Topla(); q.e(gTorna([[0, 0], [1.7, 0.1], [1.5, 0.7], [0, 0.95]], 'y', 18), mal('#d7263d', { roughness: 0.3 })); q.bitir(b, 'boya'); b.position.set(RG.trim[0] - 1.9 + 0.9, U + 11.2, vz + 0.5); b.visible = false; grup.add(b); oynar.boya = b; t.bitir(grup, 'gogus-regulatoru');
+  return { grup, uclar, oynar, ayarCevir: (tur) => { oynar.ayar1.rotation.y = 0.5 - tur * 2 * PI; } };
+}, 'tahmin', ['https://www.robotistan.com/dc-dc-ayarli-voltaj-yukseltici-dusurucu-karti-lm2577lm2596', 'kablaj/kaynak/yuzler.json (Göğüs regülatörü)']);
+
+/** Çıkış pedlerini ve iki kısa teli örten bant. Orijin: pedlerin ortası, kartın üstü */
+ekle('cikis-ortusu', 'Yalıtım bandı', 'Çıkış pedlerini örter. Uçları ayrı ayrı sarılıdır, birbirine değmez.', () => {
+  const grup = new THREE.Group(), t = new Topla(), sari = mal('#c98a1b', { roughness: 0.4 }), bez = mal('#23262b', { roughness: 0.45 }); t.e(gKutu(9.6, 2.2, 22, 0.9, 3), sari, 0, 1.1, 0); for (const z of [-6.5, 6.5]) { t.e(gBoru([V(3, 1.6, z), V(9, 3.4, z), V(16, 1, z), V(22, -4, z)], 1.35, 20, 10), mal(z < 0 ? '#c8242b' : '#1a1a1a', { roughness: 0.5 })); t.e(gKutu(11, 4.2, 4.6, 1.4, 3), bez, 25, -4.6, z); }
+  t.bitir(grup, 'cikis-ortusu'); return { grup, oynar: {}, uclar: {} };
+}, 'öneri', ['sinama/blok8-elektrik-onerisi.md']);
+
+/** HC-SR04 masada yatar: pinler sana (+Z) bakar. ters: false gözler yukarı (baskı okunur, soldan Vcc Trig Echo Gnd); true yüzüstü, arkası yukarı (sıra aynalanır). etiket: arkaya bizim yazdığımız adlar (öneri) */
+export const SN = { w: 45, d: 20, t: 1.6, goz: 12.2, ad: ['VCC', 'Trig', 'Echo', 'GND'], baski: ['Vcc', 'Trig', 'Echo', 'Gnd'] };
+ekle('hc-sr04', 'Sonar (HC-SR04)', 'Sesle uzaklık ölçer: Trig ile sorar, Echo ile cevap verir.', (_T, _y, { ters = false, etiket = ters, ad = '' } = {}) => {
+  const { w, d, t: T, goz } = SN, grup = new THREE.Group(), g = new THREE.Group(), t = new Topla(), mavi = mal('#1d5fa8', { roughness: 0.55 }), al = mal('#c4c9ce', { metalness: 0.6, roughness: 0.4 }), uclar = {}, x = (i) => (i - 1.5) * 2.54, H = 12;
+  const on = yuz('snOn', w, d, (c) => { c.fillStyle = '#1d5fa8'; c.fillRect(0, 0, w, d); yaz(c, 'HC-SR04', w / 2, 3, 2.6, { renk: '#f2f6fa', kalin: 700 }); SN.baski.forEach((s, i) => yaz(c, s, w / 2 + (i - 1.5) * 2.7, d - 2.2, 1.55, { renk: '#fff', kalin: 700 })); for (const a of [2, w - 2]) for (const b of [2, d - 2]) { c.fillStyle = '#d9b45a'; c.beginPath(); c.arc(a, b, 1.3, 0, 7); c.fill(); c.fillStyle = '#10243c'; c.beginPath(); c.arc(a, b, 0.8, 0, 7); c.fill(); } }, 36);
+  const arka = yuz('snArka' + (etiket ? 1 : 0), w, d, (c) => { c.fillStyle = '#174d8a'; c.fillRect(0, 0, w, d); c.fillStyle = 'rgba(140,190,240,.25)'; for (let i = 0; i < 9; i++) c.fillRect(4 + i * 4.2, 5 + (i * 7 % 5), 3.2, 0.4); if (etiket) { c.fillStyle = '#fbfaf4'; c.fillRect(w / 2 - 11.5, d - 5.6, 23, 4); [...SN.baski].reverse().forEach((s, i) => yaz(c, s, w / 2 + (i - 1.5) * 5.6, d - 3.4, 2.5, { renk: '#1c1c1e', kalin: 700 })); } }, 36);
+  const k = new THREE.Mesh(new THREE.BoxGeometry(w, T, d), [mavi, mavi, ters ? arka : on, ters ? on : arka, mavi, mavi]); k.castShadow = k.receiveShadow = true; g.add(k); const Y = ters ? -1 : 1, izg = mal('#4c5259', { roughness: 0.85, metalness: 0.2 });
+  for (const s of [-1, 1]) { t.e(gTorna([[8, 0], [8, H - 0.4], [7.6, H], [6.8, H], [6.8, H - 1.2], [0, H - 1.2]], 'y', 40), al, s * goz, Y * T / 2, -1, Y < 0 ? PI : 0); t.e(gSil(6.7, 6.7, 0.3, 'y', 32), izg, s * goz, Y * (T / 2 + H - 1.1), -1); }
+  t.e(gKutu(3.6, 1.8, 7, 0.7, 2), al, 0, Y * (T / 2 + 0.9), -5); for (const [a, b] of [[-7, -3], [3, -2], [9, 1]]) t.e(gKutu(5, 1.2, 4, 0.2, 1), M.siyah(), a, -Y * (T / 2 + 0.6), b - 2); t.e(gKutu(10.4, 2.5, 2.5, 0.3, 1), M.siyah(), 0, -Y * (T / 2 + 1.25), d / 2 - 1.4);
+  const py = -Y * (T / 2 + 1.25); for (let i = 0; i < 4; i++) { t.e(gKutu(0.64, 0.64, 9, 0.1, 1), M.altin(), x(i), py, d / 2 + 3.4); t.e(gLehim(0.9, 1), M.lehim(), x(i), Y * T / 2, d / 2 - 1.4, Y < 0 ? PI : 0); const u = SN.ad[ters ? 3 - i : i]; uclar[u] = { konum: V(x(i), py, d / 2 + 1.2), yon: V(0, 0, -1), tur: 'pin', yazi: SN.baski[ters ? 3 - i : i] }; }
+  t.bitir(g, 'hc-sr04'); if (ad) { const e = ag(new THREE.PlaneGeometry(20, 5).rotateX(-PI / 2), yuz('snAd' + ad, 20, 5, (c) => { c.fillStyle = '#ffe27a'; c.fillRect(0, 0, 20, 5); yaz(c, ad, 10, 2.7, 3.7, { renk: '#1c1c1e', kalin: 700 }); }, 30), 0, T / 2 + 0.06, -6.6); g.add(e); }
+  g.position.y = ters ? H + T / 2 + 0.2 : T / 2 + 2.6; for (const u of Object.values(uclar)) u.konum.y += g.position.y; grup.add(g); return { grup, oynar: {}, uclar };
+}, 'yaygın düzen', ['https://www.direnc.net/arduino-ultrasonic-sensor-hc-sr04', 'kablaj/kaynak/yuzler.json (HC-SR04)']);
+export const MODUL = Object.fromEntries(l.map((m) => [m.bilgi.kimlik, m]));

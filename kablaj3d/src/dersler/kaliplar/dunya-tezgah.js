@@ -55,7 +55,7 @@ export class DunyaTezgah extends Dunya {
     // büyük parçalar ve kartlar
     for (const [k, o] of Object.entries(D.parcalar)) {
       const p = this.P[k]; p.hG = gor(o) && !(o.yalniz && S.is !== k) ? 1 : 0; p.hS = 0; const y = S.is === k && o.isYeri ? o.isYeri : S.bitti?.[k] && o.bitti ? o.bitti : o.bekle || o.yer; if (this.tasinan !== p) { p.tau = 0.2; const c = S.cevrik?.[k]; p.git(this.evirYer(y, c ? 1 : 0), c ? this.cevrikQ(1, o) : DON(o.don), hemen || p.u.gor.value < 0.05); }
-      if (/^xl/.test(o.model)) { p.oynar.boya.visible = !!S.boya?.[k]; p.oynar.etiket.visible = !!S.et?.[k]; p.oynar.ucEtiket.visible = !!S.okundu; p.guduk.visible = !!S.guduk && S.is === k; p.m.ayarCevir((S.ayar[k] || 0) / D.ayar.xl); }
+      if (/^xl/.test(o.model)) { p.oynar.boya.visible = !!S.boya?.[k]; p.oynar.etiket.visible = !!S.et?.[k]; p.oynar.ucEtiket.visible = !!S.okundu; if (p.guduk) p.guduk.visible = !!S.guduk && S.is === k; p.m.ayarCevir((S.ayar[k] || 0) / D.ayar.xl); }
     }
     if (this.P.kaynak) { this.P.kaynak.m.dugmeCevir('V', S.kay.V / D.ayar.V); this.P.kaynak.m.dugmeCevir('A', S.kay.A / D.ayar.A); }
     // kaynağın kıskaçları: ya bir kısa telde ya masada

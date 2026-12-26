@@ -1,0 +1,3 @@
+bellek 5740 MB, başla
+sag-surucu|0|57|520 gösterle iş 108 KALAN 0 durduğu yer 57/57 352 sn
+sayfa hatası [] konsol hatası 0 []

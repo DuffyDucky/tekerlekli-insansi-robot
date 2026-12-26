@@ -1,0 +1,4 @@
+bellek 3257 MB, başla
+role-acil-stop 1280x720 40 iş, örtülü 0 durduğu adım no 28
+sayfa hatası [] konsol hatası 0 []
+çıkış 0

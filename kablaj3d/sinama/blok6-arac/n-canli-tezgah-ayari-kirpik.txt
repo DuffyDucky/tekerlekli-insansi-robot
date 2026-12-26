@@ -1,0 +1,3 @@
+  cevir-kart:0 ÇEVRE PANEL ALTINDA 7×20
+tezgah-ayari 1280x720: bakılan etiket 59, KIRPIK 1, durduğu adım no 26
+sayfa hatası [] konsol hatası 0 []

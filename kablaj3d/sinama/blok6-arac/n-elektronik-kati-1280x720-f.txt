@@ -1,0 +1,4 @@
+bellek 3259 MB, başla
+usb:0 3s, vin-a:0 7s, kadran-diyot:0 10s, olc-diyot7:0 13s, olc-diyot7:1 17s, vin-b:0 20s, gnd-b:0 24s, sensor4:0 27s, en13:0 31s, role4:0 34s, role19:0 38s, is-etiket:0 42s, v1-a:0 45s, v1-vida:0 50s, v1-b:0 54s, v2-b:0 57s, og-b:0 61s, vcc:0 64s, sda:0 68s, scl:0 71s, bno:0 74s, bno:1 76s, bno:2 78s, bno:3 81s, sag-kol:0 84s, sol-kol:0 88s, kadran-ses7:0 91s, olc-33:0 94s, olc-33:1 101s, olc-sda:0 103s, olc-sda:1 110s, olc-v1:0 113s, olc-v1:1 116s, olc-v1:2 120s, olc-vp:0 123s, olc-vp:1 127s, olc-kose:0 130s, olc-kose:1 135s, esp-tak:0 138s, olc-son:0 142s, olc-son:1 146s, 
+elektronik-kati|0|30|520 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 41 {"koy":3,"bagla":20,"cevir":2,"olc":15,"sik":1} şimdi no 30 null 0
+sayfa hatası [] konsol hatası 0 []

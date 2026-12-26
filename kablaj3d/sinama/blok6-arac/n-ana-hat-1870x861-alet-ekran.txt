@@ -1,0 +1,4 @@
+bellek 3306 MB, başla
+ana-hat 1870x861: bakılan an 25, KALDI 0, durduğu adım no 33
+sayfa hatası [] konsol hatası 0 []
+çıkış 0

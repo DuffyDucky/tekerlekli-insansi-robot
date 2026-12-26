@@ -6,7 +6,7 @@ import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { ders3Kur, ders4Kur } from './uret-bloka.mjs';
-import { ders7Kur } from './uret-blokb.mjs';
+import { ders7Kur } from './uret-blokb.mjs'; import { ders8Kur, ders9Kur } from './uret-blokc.mjs'; import { ders10Kur, ders11Kur } from './uret-blokd.mjs';
 import { kartDenetle } from './uret-kart.mjs';
 
 const KOK = path.dirname(fileURLToPath(import.meta.url));
@@ -72,9 +72,9 @@ export function veriKur({ kayit, yuz, yolMetni }) {
   const yolN02 = [[85, 112, 40], [85, 155, 40], [25, 155, zk], [25, 184, zk], [38, 184, 110], [38, 184, 90]];
   const dl = /motor_kablo_delik=\(\(\d+\.\d, \d+\.\d\), \((\d+\.\d), (\d+\.\d)\)\)/.exec(yolMetni.arayuz); sart(dl && +dl[1] === 80 && +dl[2] === 36, 'motor kablo deliği yeri değişmiş');
 
-  const d2 = ders2Kur({ kablo, parca, uclar, sart, kayit }), d3 = ders3Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar }), d4 = ders4Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar }), d7 = ders7Kur({ kablo, parca, sart, espUclar: uclar.filter((u) => u.parca === 'esp') });
+  const d2 = ders2Kur({ kablo, parca, uclar, sart, kayit }), d3 = ders3Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar }), d4 = ders4Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar }), d7 = ders7Kur({ kablo, parca, sart, espUclar: uclar.filter((u) => u.parca === 'esp') }), d8 = ders8Kur({ kablo, sart }), d9 = ders9Kur({ kablo, sart }), d10 = ders10Kur({ kablo, sart, kayit }), d11 = ders11Kur({ kablo, sart });
 
-  return { kayit: { surum: kayit.surum, tarih: kayit.tarih }, teller, uclar, d2, d3, d4, d7, yolM04, yolN02, delik: [80, 93, 36], kesik: kk.slice(1).map(Number),
+  return { kayit: { surum: kayit.surum, tarih: kayit.tarih }, teller, uclar, d2, d3, d4, d7, d8, d9, d10, d11, yolM04, yolN02, delik: [80, 93, 36], kesik: kk.slice(1).map(Number),
     makaron: { M04: M04.renk.makaron, N02: N02.renk.makaron, M04c: M04.renk.cizim, N02c: N02.renk.cizim },
     teyit: [...new Set([...M04.teyit, ...N02.teyit])] };
 }
@@ -121,7 +121,7 @@ export function kaynaklariOku() {
 const YERINE = { motor: 'Motor JGB37-520 (arka sag)', bts: 'BTS7960 motor surucu sag', esp: 'ESP32 tasiyici kart (pertinaks)', esp32: 'ESP32 DevKit 30 pin', onMotor: 'Motor JGB37-520 (on sag)', salter: 'Ana anahtar ASW-A01 govdesi (tahmini zarf)' };
 // İkinci dersin kendi modelleriyle gösterdiği parçalar: bağlamda kalır (birinci ders onları CAD'den çizer), yalnız konumları veriye eklenir.
 const YER2 = { araKart: 'Arayuz karti (E2/E3)', xlA: 'XL4016 servo 6 V A (sag kol)', xlC: 'XL4016 cevre 5 V', sapA2: 'Bara civatasi M5x25 DIN 933 (anahtarli 2)', sapY2: 'Bara civatasi M5x25 DIN 933 (yildiz 2)', sase1: 'Civata M6x14 (plaka, uzun ray sag, z +235)', sase2: 'Civata M6x14 (plaka, uzun ray sag, z +90)',
-  btsL: 'BTS7960 motor surucu sol', motAS: 'Motor JGB37-520 (arka sol)', motOS: 'Motor JGB37-520 (on sol)', xlB: 'XL4016 servo 6 V B (sol kol)' /* ders 3 ve 4 */ };
+  btsL: 'BTS7960 motor surucu sol', motAS: 'Motor JGB37-520 (arka sol)', motOS: 'Motor JGB37-520 (on sol)', xlB: 'XL4016 servo 6 V B (sol kol)' /* ders 3 ve 4 */, sonar: 'Sonar HC-SR04 (orta)' /* ders 11 */ };
 function katman(q) {
   const [x0, y0, z0, x1, y1, z1] = q.bb;
   if (/[Ee]te[kg]|servis kapagi|Govde|govde|kabu[gk]/.test(q.ad + q.grup)) return q.ad === 'Govde diregi' ? 'sase' : null;

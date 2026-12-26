@@ -1,5 +1,5 @@
 // node kos.cjs <html#hash> <betik.cjs> [arg]  : kilit + bellek eşiği + başsız Edge (tek profil), betik({ev,cek,bekle,boyut,sayfa,arg})
-const fs=require('fs'),os=require('os'),{spawn}=require('child_process'),path=require('path');const [,,html,betik,arg]=process.argv,port=9417,KL=path.join(__dirname,'tarayici.kilit'),prof=path.join(__dirname,'profil-'+port);
+const fs=require('fs'),os=require('os'),{spawn}=require('child_process'),path=require('path');const [,,html,betik,arg]=process.argv,port=+(process.env.PORT||9417),KL=path.join(__dirname,'tarayici'+(port===9417?'':'-'+port)+'.kilit'),prof=path.join(__dirname,'profil-'+port);
 const bekle=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const mb=Math.round(os.freemem()/1048576);if(mb<2048){console.log('BELLEK '+mb+' MB < 2048: tarayıcı açılmadı');process.exit(2)}
  const t0=Date.now();for(;;){try{fs.mkdirSync(KL);break}catch{if(Date.now()-t0>+(process.env.BEKLE||80000)){console.log('KİLİT başkasında');process.exit(3)}await bekle(5000)}}

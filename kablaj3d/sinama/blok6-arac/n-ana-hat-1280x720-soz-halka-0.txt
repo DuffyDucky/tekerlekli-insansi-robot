@@ -1,0 +1,3 @@
+bellek 3290 MB, başla
+ana-hat 1280x720: bakılan söz 60, BİNEN 0, toplam 83
+sayfa hatası [] konsol hatası 0 []

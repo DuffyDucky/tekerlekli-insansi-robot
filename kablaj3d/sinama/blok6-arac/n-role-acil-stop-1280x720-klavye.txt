@@ -1,0 +1,4 @@
+bellek 3266 MB, başla
+role-acil-stop|0|28|520 1280x720 KLAVYEYLE OLMAYAN 0 yapılan 40 {"cevir":5,"olc":16,"koy":2,"bagla":13,"sik":1,"bas":2,"don":1} şimdi no 28 hata []
+sayfa hatası [] konsol hatası 0 []
+çıkış 0

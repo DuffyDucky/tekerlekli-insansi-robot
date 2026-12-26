@@ -1,0 +1,3 @@
+bellek 3246 MB, başla
+kart-yapimi 1280x720: bakılan etiket 103, KIRPIK 0, durduğu adım no 28
+sayfa hatası [] konsol hatası 0 []

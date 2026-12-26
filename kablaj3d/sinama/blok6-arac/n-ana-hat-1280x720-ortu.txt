@@ -1,0 +1,4 @@
+bellek 3242 MB, başla
+ana-hat 1280x720 48 iş, örtülü 0 durduğu adım no 33
+sayfa hatası [] konsol hatası 0 []
+çıkış 0

@@ -18,7 +18,7 @@
     /** sıradaki işi gerçek fare olaylarıyla yapar: tur başına ayrı hareket */
     async is() {
       await hazir(); await Z(350); { const g = this.tutGor(); if (g) { (window.GORUNMEZ ||= []).push(G.durum().id + ' ' + G.durum().biten.length + ': ' + g); return 'KALDI görünmüyor: ' + g; } } const i = I(), t = [i.tut.x, i.tut.y], h = i.nereye && [i.nereye.x, i.nereye.y], D = G.dunya, E = G.etk;
-      if (i.tur === 'don') { const d = D.donen(i.nesne), c = E.ekran(d.orta), a0 = Math.atan2(t[1] - c.y, t[0] - c.x), R = Math.max(50, Math.hypot(t[0] - c.x, t[1] - c.y)); await bas(...t); for (let q = 0; E.el && q < d.hedef + 0.5; q += 0.12) { F('pointermove', c.x + Math.cos(a0 + q) * R, c.y + Math.sin(a0 + q) * R); await Z(33); } if (E.el) F('pointerup', ...t); }
+      if (i.tur === 'don') { const d = D.donen(i.nesne), c = E.ekran(d.orta), a0 = Math.atan2(t[1] - c.y, t[0] - c.x), R = Math.max(50, Math.hypot(t[0] - c.x, t[1] - c.y)); await bas(...t); for (let q = 0; E.el && q < d.hedef + 0.5; q += 0.12) { F('pointermove', c.x + Math.cos(a0 + q * (d.yon || 1)) * R, c.y + Math.sin(a0 + q * (d.yon || 1)) * R); await Z(33); } if (E.el) F('pointerup', ...t); }
       else if (i.tur === 'cek') { const y = E.cekYon(i.nesne); await bas(...t); await Y(...t, t[0] + y.x * 135, t[1] + y.y * 135, 900); await Z(400); F('pointerup', t[0] + y.x * 135, t[1] + y.y * 135); }
       else if (i.tur === 'bul') { await bas(...t); let [x, y] = t; for (let k = 0; k < 90 && E.el && !E.el.buldu; k++) { const p = i.nesne === 'motor' ? D.motorP : D[i.nesne], kk = D.ekranda(0, 0), n = p.uc(G.motor.adim.incele.uc).yon.negate(), c = kk.f.clone().negate(), v = n.clone().cross(c); x += Math.max(-9, Math.min(9, v.dot(kk.t) * 40)); y += Math.max(-9, Math.min(9, v.dot(kk.r) * 40)); F('pointermove', x, y); await Z(33); } F('pointerup', x, y); }
       else if (i.tur === 'cevir') { const m = D.alet.multimetre, c = E.ekran(m.oynar.kadran.getWorldPosition(D.isik.position.clone())), f = ((m.m.kademe[i.hedef] - D.kadranHedef + 540) % 360 - 180) * Math.PI / 180, a0 = Math.atan2(t[1] - c.y, t[0] - c.x); await bas(...t); for (let k = 0; k <= 1.001 && E.el; k += 0.05) { F('pointermove', c.x + Math.cos(a0 + f * k) * 50, c.y + Math.sin(a0 + f * k) * 50); await Z(33); } await Z(700); F('pointerup', c.x, c.y); }
@@ -45,3 +45,33 @@ T.tasi = async (f = 0.5, dx = 0, dy = 0) => { await T.hazir(); await T.Z(400); c
 T.cek = async (px = 45) => { const G = __sinama; await T.hazir(); await T.Z(500); const i = T.I(), y = G.etk.cekYon(i.nesne); await T.bas(i.tut.x, i.tut.y); T.son = [i.tut.x + y.x * px, i.tut.y + y.y * px]; await T.Y(i.tut.x, i.tut.y, ...T.son, 500); await T.Z(700); return JSON.stringify([i.nesne, G.etk.el?.faz, G.etk.el?.k]); };
 T.birak = () => T.F('pointerup', ...T.son);
 T.gor = async (id, f, dx, dy) => { if (__sinama.etk.el) T.birak(); __sinama.git(id); return f === undefined ? (await T.hazir(), await T.Z(700), T.B()) : T.tasi(f, dx, dy); };
+/** Sıradaki işi yarıda keser. oran: ne kadarı yapılsın; bicim: 'birak' (tuşu bırak), 'blur' (pencere odağı gitti), 'elde' (bırakmadan). Dönen: [tur, faz, k] */
+T.yarim = async (oran = 0.45, bicim = 'birak', ters = false) => {
+  const G = __sinama, E = G.etk, D = G.dunya, { F, Z, Y, bas } = T; for (let k = 0; k < 200 && E.sanal; k++) await Z(20); /* önceki gösteri tam bitsin */ await T.hazir(); await Z(350); const i = T.I(), t = [i.tut.x, i.tut.y], h = i.nereye && [i.nereye.x, i.nereye.y]; let p = t, c, faz; const no = G.motor.no, b = G.motor.biten.length, bitti = () => G.motor.no !== no || G.motor.biten.length !== b, cember = async (c, a0, top, R, yon = 1) => { for (let q = 0; E.el && q < top; q += 0.14) { p = [c.x + Math.cos(a0 + q * yon) * R, c.y + Math.sin(a0 + q * yon) * R]; F('pointermove', ...p); await Z(33); } };
+  await bas(...t); faz = E.el?.faz;
+  if (faz === 'don') { const d = D.donen(i.nesne); c = E.ekran(d.orta); await cember(c, Math.atan2(t[1] - c.y, t[0] - c.x), d.hedef * oran, Math.max(50, Math.hypot(t[0] - c.x, t[1] - c.y)), d.yon || (ters ? -1 : 1)); }
+  else if (faz === 'cek') { const y = E.cekYon(i.nesne); p = [t[0] + y.x * 85 * oran, t[1] + y.y * 85 * oran]; await Y(...t, ...p, 500); }
+  else if (faz === 'incele') { const s = ters ? -1 : 1; p = [t[0] + 60 * s, t[1] + 10]; await Y(...t, ...p, 600); await Z(500); }
+  else if (faz === 'kadran') { const m = D.alet.multimetre; c = E.ekran(m.oynar.kadran.getWorldPosition(D.isik.position.clone())); const f = ((m.m.kademe[i.hedef] - D.kadranHedef + 540) % 360 - 180) * Math.PI / 180; await cember(c, Math.atan2(t[1] - c.y, t[0] - c.x), Math.abs(f) * oran, 50, Math.sign(f) * (ters ? -1 : 1)); }
+  else if (faz === 'kaydir') { const u = E.ekran(E.ekYeri); p = [t[0] + (u.x - t[0]) * oran, t[1] + (u.y - t[1]) * oran]; await Y(...t, ...p, 700); }
+  else if (faz === 'evir') { const y = D.evirYon?.(i.nesne) || { x: 1, y: 0 }; p = [t[0] + 150 * oran * y.x, t[1] + 150 * oran * y.y]; await Y(...t, ...p, 500); }
+  else if (faz === 'gez') await Z(2500);
+  else if (faz === 'tasi') {
+    const yerinde = ['gevset', 'sik', 'soy', 'lehim', 'isit', 'isitbakir', 'isaret', 'ayarla'].includes(i.tur);
+    if (!yerinde) { p = [t[0] + (h[0] - t[0]) * oran, t[1] + (h[1] - t[1]) * oran]; await Y(...t, ...p, 500); }
+    else { p = h; await Y(...t, ...h, 700); for (let k = 0; k < 40 && E.el && E.el.faz === 'tasi'; k++) await Z(33); }
+  }
+  faz = E.el?.faz || faz; const l = E.el; if (l) {
+    if (faz === 'cevir') { c = E.ekran(l.h.konum); await Y(...p, c.x + 78, c.y, 200); await cember(c, 0, 7.6 * oran, 78, i.tur === 'gevset' ? -1 : 1); }
+    else if (faz === 'soy') { const y = E.yonPx(l.h.konum, l.h.telYon); await Z(250); const q = [p[0] + y.x * 64 * oran, p[1] + y.y * 64 * oran]; await Y(...p, ...q, 400); p = q; }
+    else if (faz === 'tut') await Z((G.motor.adim.sure || 1500) * oran / G.etk.hiz);
+    else if (faz === 'ayar') { const son = D.ayarHedef(G.motor.acik[0]), bas0 = l.deger, kalan = (son - bas0) / D.ayarOran(l) * 2 * Math.PI; c = E.ekran(l.h.konum); await Y(...p, c.x + 78, c.y, 200); await cember(c, 0, Math.min(12, Math.abs(kalan) * oran), 78, Math.sign(kalan) || 1); }
+  }
+  const r = [i.tur, faz, +(l?.k || 0).toFixed(2), bitti()]; if (bicim === 'birak') F('pointerup', ...p); else if (bicim === 'blur') window.dispatchEvent(new Event('blur')); T.son = p; await Z(bicim === 'elde' ? 30 : ters ? 60 : 900); r[3] = bitti(); return r;
+};
+/** Yarıda bırakılan işi "Bana göster" (tus: G tuşu, değilse düğmenin kendisi) sonuna götürüyor mu? Dönen: { tur, faz, k, bicim, oldu, sn } */
+T.yarimGoster = async (oran, bicim, ters, tus, sinir = 14000) => {
+  const G = __sinama, no = G.motor.no, b = G.motor.biten.length, id = G.durum().id, oldu = () => G.motor.no !== no || G.motor.biten.length !== b, y = await T.yarim(oran, bicim, ters), s = { is: `${id}/${b}`, tur: y[0], faz: y[1], k: y[2], bicim, ters: !!ters, tus: !!tus, yarimdaBitti: y[3], oldu: y[3] }; if (y[3]) return s;
+  const t0 = performance.now(), l = G.etk.bekleyen || (bicim === 'elde' && ['cevir', 'soy', 'ayar'].includes(G.etk.el?.faz) ? G.etk.el : null); /* aleti yerinde bekleyen iş: baştan değil, kaldığı yerden bitmeli */ if (tus) window.dispatchEvent(new KeyboardEvent('keydown', { key: 'g', bubbles: true })); else [...document.querySelectorAll('button')].find((x) => /Bana göster/.test(x.textContent)).click();
+  let geri = 0; while (!oldu() && performance.now() - t0 < (y[1] === 'gez' ? 26000 : sinir)) { if (l && G.etk.el && G.etk.el !== l) geri = 1; await T.Z(30); } s.oldu = oldu(); s.sn = +((performance.now() - t0) / 1000).toFixed(1); s.bastan = geri; if (!s.oldu) { s.k2 = G.etk.bekleyen?.k ?? G.etk.el?.k ?? null; s.mesaj = G.durum().mesaj; } if (bicim === 'elde') T.F('pointerup', ...T.son); return s;
+};

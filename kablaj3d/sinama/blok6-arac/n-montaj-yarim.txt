@@ -1,0 +1,76 @@
+{"is":"dene0","dugme":"/Bana göster/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":2.7,"enk":0.99,"sonra":"dene0","geriAlindi":true}
+    {"is":"dene0","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":0.9,"enk":0.98,"sonra":"cek0","geriAlindi":false}
+hazirlik|3|200 yarım vida 1 KALAN 0 59 sn
+sayfa hatası [] konsol hatası 0 []
+{"is":"somun-dene","dugme":"/Bana göster/","yarim":0.49,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":0.8,"enk":0.95,"sonra":"somun-dene","geriAlindi":true}
+    {"is":"somun-dene","dugme":"/^Geç/","yarim":0.49,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":0.3,"enk":0.92,"sonra":"olc:arka","geriAlindi":false}
+{"is":"svida-ilk","dugme":"/Bana göster/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":2.2,"enk":1,"sonra":"svida-ilk","geriAlindi":true}
+    {"is":"svida-ilk","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":0.8,"enk":0.99,"sonra":"svida-kalan","geriAlindi":false}
+{"is":"svida-kalan","dugme":"/Bana göster/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":4,"enk":1,"sonra":"svida-kalan","geriAlindi":true}
+    {"is":"svida-kalan","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.4,"enk":0.99,"sonra":"kose:0","geriAlindi":false}
+iskelet|3|200 yarım vida 3 KALAN 0 56 sn
+sayfa hatası [] konsol hatası 0 []
+{"is":"dondur","dugme":"/Bana göster/","yarim":0.47,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":0.9,"enk":1,"sonra":"dondur","geriAlindi":true}
+    {"is":"dondur","dugme":"/^Geç/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":0.3,"enk":0.95,"sonra":"on-yaz","geriAlindi":false}
+{"is":"bvida","dugme":"/Bana göster/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":2.7,"enk":0.99,"sonra":"bvida","geriAlindi":true}
+    {"is":"bvida","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":0.9,"enk":0.98,"sonra":"burc:1","geriAlindi":false}
+{"is":"tv:0","dugme":"/Bana göster/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":2.8,"enk":0.99,"sonra":"tv:0","geriAlindi":true}
+    {"is":"tv:0","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":0.9,"enk":0.98,"sonra":"tv:1","geriAlindi":false}
+alt-plaka|3|200 yarım vida 3 KALAN 0 56 sn
+sayfa hatası [] konsol hatası 0 []
+{"is":"m4-somun:0","dugme":"/Bana göster/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":2.9,"enk":1,"sonra":"m4-somun:0","geriAlindi":true}
+    {"is":"m4-somun:0","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1,"enk":1,"sonra":"m4-koy:1","geriAlindi":false}
+{"is":"m4-somun:1","dugme":"/Bana göster/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.8,"enk":1,"sonra":"m4-somun:1","geriAlindi":true}
+    {"is":"m4-somun:1","dugme":"/^Geç/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":0.6,"enk":0.99,"sonra":"gor-m4","geriAlindi":false}
+{"is":"m4-sik:0","dugme":"/Bana göster/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":6.7,"enk":1,"sonra":"m4-sik:0","geriAlindi":true}
+    {"is":"m4-sik:0","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":2.3,"enk":1,"sonra":"m4-anahtar:1","geriAlindi":false}
+arka-sag|3|200 yarım vida 3 KALAN 0 95 sn
+sayfa hatası [] konsol hatası 0 []
+{"is":"uzun:0","dugme":"/Bana göster/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":3.3,"enk":1,"sonra":"uzun:0","geriAlindi":true}
+    {"is":"uzun:0","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.1,"enk":0.99,"sonra":"uzun:1","geriAlindi":false}
+{"is":"uzun:1","dugme":"/Bana göster/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":2.6,"enk":0.99,"sonra":"uzun:1","geriAlindi":true}
+    {"is":"uzun:1","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":0.9,"enk":0.98,"sonra":"uzunsik","geriAlindi":false}
+{"is":"uzunsik","dugme":"/Bana göster/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":3.5,"enk":1,"sonra":"uzunsik","geriAlindi":true}
+    {"is":"uzunsik","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.2,"enk":1,"sonra":"omni-iki","geriAlindi":false}
+obur-uc|3|200 yarım vida 3 KALAN 0 52 sn
+sayfa hatası [] konsol hatası 0 []
+{"is":"uzat:0","dugme":"/Bana göster/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":3.3,"enk":1,"sonra":"uzat:0","geriAlindi":true}
+    {"is":"uzat:0","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.2,"enk":0.98,"sonra":"uzat:kalan","geriAlindi":false}
+{"is":"uzat:kalan","dugme":"/Bana göster/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":3.3,"enk":1,"sonra":"uzat:kalan","geriAlindi":true}
+    {"is":"uzat:kalan","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.1,"enk":0.98,"sonra":"kart:sag","geriAlindi":false}
+{"is":"vida0:sag","dugme":"/Bana göster/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":3.3,"enk":1,"sonra":"vida0:sag","geriAlindi":true}
+    {"is":"vida0:sag","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.2,"enk":0.99,"sonra":"vida:sag","geriAlindi":false}
+alt-kat|3|200 yarım vida 3 KALAN 0 51 sn
+sayfa hatası [] konsol hatası 0 []
+{"is":"som:0","dugme":"/Bana göster/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":3.3,"enk":1,"sonra":"som:0","geriAlindi":true}
+    {"is":"som:0","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.1,"enk":0.99,"sonra":"som:kalan","geriAlindi":false}
+{"is":"som:kalan","dugme":"/Bana göster/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":3.8,"enk":1,"sonra":"som:kalan","geriAlindi":true}
+    {"is":"som:kalan","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.3,"enk":0.98,"sonra":"burc:0","geriAlindi":false}
+{"is":"bv:0","dugme":"/Bana göster/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":3.4,"enk":0.99,"sonra":"bv:0","geriAlindi":true}
+    {"is":"bv:0","dugme":"/^Geç/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.2,"enk":0.98,"sonra":"burc:kalan","geriAlindi":false}
+guc-kati|3|200 yarım vida 3 KALAN 0 56 sn
+sayfa hatası [] konsol hatası 0 []
+{"is":"bv:0","dugme":"/Bana göster/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":3.3,"enk":0.99,"sonra":"bv:0","geriAlindi":true}
+    {"is":"bv:0","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.2,"enk":0.97,"sonra":"burc:kalan","geriAlindi":false}
+{"is":"burc:kalan","dugme":"/Bana göster/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":4.1,"enk":0.99,"sonra":"burc:kalan","geriAlindi":true}
+    {"is":"burc:kalan","dugme":"/^Geç/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.5,"enk":0.95,"sonra":"pir:0","geriAlindi":false}
+{"is":"pv:0","dugme":"/Bana göster/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":3.4,"enk":0.99,"sonra":"pv:0","geriAlindi":true}
+    {"is":"pv:0","dugme":"/^Geç/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.3,"enk":0.99,"sonra":"pir:kalan","geriAlindi":false}
+elektronik-kati|3|200 yarım vida 3 KALAN 0 51 sn
+sayfa hatası [] konsol hatası 0 []
+{"is":"mand","dugme":"/Bana göster/","yarim":0.47,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":3.4,"enk":0.99,"sonra":"mand","geriAlindi":true}
+    {"is":"mand","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.2,"enk":0.96,"sonra":"sik","geriAlindi":false}
+{"is":"per:kalan","dugme":"/Bana göster/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":3.8,"enk":0.99,"sonra":"per:kalan","geriAlindi":true}
+    {"is":"per:kalan","dugme":"/^Geç/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.4,"enk":0.98,"sonra":"perdene","geriAlindi":false}
+{"is":"perdene","dugme":"/Bana göster/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":2.8,"enk":1,"sonra":"perdene","geriAlindi":true}
+    {"is":"perdene","dugme":"/^Geç/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.1,"enk":1,"sonra":"bhaz","geriAlindi":false}
+omuz|3|200 yarım vida 3 KALAN 0 55 sn
+sayfa hatası [] konsol hatası 0 []
+{"is":"pm3","dugme":"/Bana göster/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":3,"enk":0.99,"sonra":"pm3","geriAlindi":true}
+    {"is":"pm3","dugme":"/^Geç/","yarim":0.45,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1,"enk":0.98,"sonra":"aru","geriAlindi":false}
+{"is":"ry3","dugme":"/Bana göster/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":3.1,"enk":1,"sonra":"ry3","geriAlindi":true}
+    {"is":"ry3","dugme":"/^Geç/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.1,"enk":0.98,"sonra":"plk","geriAlindi":false}
+{"is":"bhaz","dugme":"/Bana göster/","yarim":0.46,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":3.2,"enk":0.99,"sonra":"bhaz","geriAlindi":true}
+    {"is":"bhaz","dugme":"/^Geç/","yarim":0.47,"bekliyordu":true,"surduguK":0,"ayniIs":false,"oldu":true,"sn":1.1,"enk":0.98,"sonra":"boy","geriAlindi":false}
+boyun|3|200 yarım vida 3 KALAN 0 62 sn
+sayfa hatası [] konsol hatası 0 []

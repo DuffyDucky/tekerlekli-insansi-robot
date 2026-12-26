@@ -1,0 +1,5 @@
+elektronik-kati|0|30|520 1280x720 iş 41 KALAN 0 durduğu yer 30/30 137 sn
+  tasi     yarıda bırakılan 38, gösterle biten 38, baştan başlayan 0, yarıda kendisi biten 0
+  kadran   yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  cevir    yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []

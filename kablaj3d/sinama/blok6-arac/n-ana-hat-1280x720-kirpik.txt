@@ -1,0 +1,4 @@
+bellek 3248 MB, başla
+ana-hat 1280x720: bakılan etiket 120, KIRPIK 0, durduğu adım no 33
+sayfa hatası [] konsol hatası 0 []
+çıkış 0

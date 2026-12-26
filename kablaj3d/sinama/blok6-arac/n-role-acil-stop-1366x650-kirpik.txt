@@ -1,0 +1,5 @@
+bellek 3237 MB, başla
+  g10-giris:0 ÇIKIŞ PANEL ALTINDA 53×7
+role-acil-stop 1366x650: bakılan etiket 87, KIRPIK 1, durduğu adım no 28
+sayfa hatası [] konsol hatası 0 []
+çıkış 0

@@ -1,0 +1,9 @@
+sol-surucu|0|37|520 1280x720 iş 93 KALAN 0 durduğu yer 37/37 316 sn
+  tasi     yarıda bırakılan 66, gösterle biten 66, baştan başlayan 0, yarıda kendisi biten 10
+  cevir    yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  cek      yarıda bırakılan 8, gösterle biten 8, baştan başlayan 0, yarıda kendisi biten 0
+  don      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  kadran   yarıda bırakılan 4, gösterle biten 4, baştan başlayan 0, yarıda kendisi biten 0
+  undefined yarıda bırakılan 0, gösterle biten 0, baştan başlayan 0, yarıda kendisi biten 1
+  gez      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []

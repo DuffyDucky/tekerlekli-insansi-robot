@@ -1,0 +1,4 @@
+bellek 3276 MB, başla
+role-acil-stop 1254x627: tek tek bakılan iş 40, KALDI 0, durduğu adım no 28
+sayfa hatası [] konsol hatası 0 []
+çıkış 0

@@ -1,0 +1,41 @@
+tamam  d8: kırmızı tel ince olabilir (kesit kayıttan farklı): sınama kaldı · HATA  dersin kendi denetimi: sahnedeki tel rengi ya da kalınlığı kayıtla uyuşmuyor
+tamam  d8: ana sigorta çıkarılmadan sürüyor: sınama kaldı · HATA  dersin kendi denetimi: makaron: ana sigorta takılı | g02-arti: ana sigorta takılı | g02-lehim: ana sigorta takılı | g02-lehi
+tamam  d8: köprü çıkışlara: sınama kaldı · HATA  kopru iş 1: p:kopru > yer:girisler genel sözle ya da hiç reddedilmiyor: Bu buraya uymuyor. Parlayan halkaya götür.
+tamam  d8: anahtar dersin sonunda ON: sınama kaldı · HATA  dersin kendi denetimi: olc-anahtar: beklenen {"bip":false}, model 0 | olc-anahtar: beklenen {"bip":false}, model 0 | olc-yol
+tamam  d8: kapak kapanmıyor: sınama kaldı · HATA  dersin kendi denetimi: anahtar kapaksız
+tamam  d8: eksi kutup artıdan önce: sınama kaldı · HATA  dersin kendi denetimi: aku-arti: a:g01p → aku:-, kayıtta aku:+ | aku-arti: a:g01p → aku:-, kayıtta aku:+ | aku-eksi: a:g01p 
+tamam  d8: canlı uçta kademe ses: sınama kaldı · HATA  dersin kendi denetimi: olc-aku: beklenen {"volt":[12,14.6]}, model 1
+tamam  d8: şarj ucu bantsız: sınama kaldı · HATA  dersin kendi denetimi: g06u: bekleyen uç bantsız
+tamam  d8: siyah tel şaseye serbest: sınama kaldı · HATA  g05-yildiz iş 1: b:g05 > sas:vida genel sözle ya da hiç reddedilmiyor: Fişin siyah teli için burası yanlış yer. Bağlasaydın 
+tamam  d8: akü fişi erkek: sınama kaldı · HATA  fiş cinsi: akü dişi, robot erkek
+tamam  d8: 150 mm kesin sayı olmuş: sınama kaldı · HATA  yakin.bilgi: “bizim önerimiz” yok: Bu sınır kuraldır: akünün artı kutbundan bu yuvaya kadar bütün boy. Kesmeden önce gerçek 
+tamam  d8: GİRİŞ OFF’ta ölü diyor: sınama kaldı · HATA  g03-giris.neden: “OFF’ta da olsa bu saplama gerilimlidir” yok: GİRİŞ akü tarafıdır. Kol OFF’tayken bu saplama ölüdür.
+tamam  d8: M5 pabuç anahtara: sınama kaldı · HATA  g03 b: pabuç deliği 5.3, saplama sw:GIRIS
+tamam  d8: ölçer anahtarı görmüyor: sınama kaldı · HATA  dersin kendi denetimi: olc-anahtar: beklenen {"bip":false}, model 0 | olc-anahtar: beklenen {"bip":false}, model 0 | olc-ana
+tamam  d8: ölçer sigortasız yuvayı iletiyor: sınama kaldı · HATA  OFF’ta xr:+ ile sy:b ötüyor
+tamam  d8: “ötmemeli” yerine “ötmeli”: sınama kaldı · HATA  olc-arti: “ötmeli” ama beklenen susma
+tamam  d8: iki tel aynı kutupta kısa devre sözü: sınama kaldı · HATA  a:g01n>aku:+: sebep sözü yok ya da değişmiş: Siyah teli artı kutba bağlardın. Orada kırmızı tel var: akü kısa devre olur, ek
+tamam  d8: şarj girişi erkek uyarısı silindi: sınama kaldı · HATA  panel-arti.bak: “gelen erkekse takma” yok: Girişin dışa bakan yanı dişi olmalı.
+tamam  d9: bara 87a’dan: sınama kaldı · HATA  dersin kendi denetimi: g09-87: a:g09 → r1:87a, kayıtta r1:87 | g09-87: a:g09 → r1:87a, kayıtta r1:87 | g09-bara: a:g09 → r1:
+tamam  d9: diyot ters duruşta doğru sayılıyor: sınama kaldı · HATA  dersin kendi denetimi: diyot takılmamış
+tamam  d9: bobinin artısı 85’e: sınama kaldı · HATA  dersin kendi denetimi: a02-86: b:a02r → r1:85, kayıtta r1:86 | a02-86: b:a02r → r1:85, kayıtta r1:86 | a03-k1: b:a02r → r1:8
+tamam  d9: mantar serbest bitiyor: sınama kaldı · HATA  dersin kendi denetimi: olc-acil: beklenen {"bip":false}, model 0 | olc-acil: beklenen {"bip":false}, model 0 | ders mantar s
+tamam  d9: ölçerde mantar NO: sınama kaldı · HATA  dersin kendi denetimi: olc-mantar: beklenen {"bip":true}, model 1 | olc-mantar: beklenen {"bip":false}, model 0 | olc-mantar
+tamam  d9: ölçerde 87 ile 87a yer değişmiş: sınama kaldı · HATA  dersin kendi denetimi: olc-kontak: beklenen {"bip":true}, model 1 | olc-kontak: beklenen {"bip":false}, model 0 | olc-kontak
+tamam  d9: 87a bantlanmıyor: sınama kaldı · HATA  bant-87a: konma yeri sahnede yok: yer:87a
+tamam  d9: mantar teli F1’den: sınama kaldı · HATA  dersin kendi denetimi: a01-f5: a:a01 → sk:F1, kayıtta sk:F5 | a01-f5: a:a01 → sk:F1, kayıtta sk:F5 | a02-86: a:a01 → sk:F1, 
+tamam  d9: F1 ile 86 ölçümü silindi: sınama kaldı · HATA  “biz ölçtük” satırı 11, listede 12
+tamam  d9: mantar gerilimsiz yapar diyor: sınama kaldı · HATA  uyarıda yok: /Mantara basmak robotu gerilimsiz yapmaz/
+tamam  d9: acil stop sınaması tık sesine kalmış: sınama kaldı · HATA  bitiş notlarında yok: /bara 0 V’a inmeli ve orada kalmalı\. Rölenin tık sesi yetmez/
+tamam  d9: iki bobin aynı anahtarda: sınama kaldı · HATA  dersin kendi denetimi: a05-k2: b:a05 → ak:K1-, kayıtta ak:K2- | a05-k2: b:a05 → ak:K1-, kayıtta ak:K2- | a05-k2: ak:K1- ucun
+tamam  d9: 12 V haber teli ESP32 yanına: sınama kaldı · HATA  dersin kendi denetimi: a06-in1: b:a06p → oc:V1, kayıtta oc:IN1 | a06-in1: b:a06p → oc:V1, kayıtta oc:IN1 | a06-gnd: b:a06p →
+tamam  d9: bobin direnci tahmin demiyor: sınama kaldı · HATA  olc-bobin.farkli: “tahmin” yok: Bobin tam 85 Ω olmalı. 1 ya da 0 yazıyorsa bobin bozuk ya da yanlış uçtasın.
+tamam  d9: akü ölçümü ucuna bobin sözü zararsız: sınama kaldı · HATA  b:a03>ak:AKU: sebep sözü yok ya da değişmiş: Burası akü ölçümünün ucu. Röle çekmezdi.
+tamam  d9: diyot terimi ters: sınama kaldı · HATA  terim “diyot”: Akımı tek yöne geçiren parça. Çizgili ucu eksi yandır.
+tamam  d9: akü direnci ölçülmüyor: sınama kaldı · HATA  g07-aku.bilgi: “200k bölümünde 100 kΩ dolayı” yok: Öbür ucu ana anahtarın ÇIKIŞ’ında.
+tamam  d8: ilk şarjda akü ayrılmıyor: sınama kaldı · HATA  bitiş notlarında yok: /Şarj kablosu takılı değilken akü fişini robottan ayır, anahtarı OFF’a çevir/
+tamam  d8: kutuplar örtülmüyor: sınama kaldı · HATA  aku-eksi.bilgi: “sen de eksiye dokunmadan önce ört” yok: Eksi bağlanınca akü fişinin içi canlanır.
+tamam  d8: artı kutup başlıksız: sınama kaldı · HATA  dersin kendi denetimi: akü kutbu örtülmeden bitiyor | eksi bağlanırken artı kutup çıplak
+tamam  d8: köprü sözü eski (tek kalın sigorta): sınama kaldı · HATA  p:kopru>yer:cikislar: sebep sözü yok ya da değişmiş: Çıkışları birleştirirdin. Altı sigorta tek kalın sigorta gibi çalışır, 
+tamam  d9: bant adımı bobinlerden sonra: sınama kaldı · HATA  dersin kendi denetimi: 87a açıkta
+40 bozma + 0 temiz kopya, 0 sorun, 117 sn

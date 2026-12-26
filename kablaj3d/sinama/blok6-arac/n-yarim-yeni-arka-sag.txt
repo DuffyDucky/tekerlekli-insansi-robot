@@ -1,0 +1,12 @@
+arka-sag|0|48|520 1280x720 iş 77 KALAN 0 durduğu yer 48/48 278 sn
+  don      yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  cek      yarıda bırakılan 10, gösterle biten 10, baştan başlayan 0, yarıda kendisi biten 0
+  incele   yarıda bırakılan 3, gösterle biten 3, baştan başlayan 0, yarıda kendisi biten 0
+  tasi     yarıda bırakılan 37, gösterle biten 37, baştan başlayan 0, yarıda kendisi biten 7
+  soy      yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  tut      yarıda bırakılan 8, gösterle biten 8, baştan başlayan 0, yarıda kendisi biten 0
+  kaydir   yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  cevir    yarıda bırakılan 3, gösterle biten 3, baştan başlayan 0, yarıda kendisi biten 0
+  kadran   yarıda bırakılan 3, gösterle biten 3, baştan başlayan 0, yarıda kendisi biten 0
+  gez      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []

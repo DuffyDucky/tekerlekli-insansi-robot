@@ -1,0 +1,5 @@
+bellek 3326 MB, başla
+  olc-giris:0 Kırmızı ölçü ucu PANEL ALTINDA 11×20
+ana-hat 1366x650: bakılan etiket 120, KIRPIK 1, durduğu adım no 33
+sayfa hatası [] konsol hatası 0 []
+çıkış 0

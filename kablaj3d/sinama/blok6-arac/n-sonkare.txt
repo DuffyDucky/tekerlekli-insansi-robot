@@ -1,0 +1,12 @@
+bellek 3346 MB, başla
+ana-hat 1280x720 neden kartı 33 sonuç kartı 6 sorun 0
+sayfa hatası [] konsol hatası 0 []
+bellek 3315 MB, başla
+role-acil-stop 1280x720 neden kartı 28 sonuç kartı 7 sorun 0
+sayfa hatası [] konsol hatası 0 []
+bellek 3336 MB, başla
+ana-hat 1254x627 neden kartı 33 sonuç kartı 6 sorun 0
+sayfa hatası [] konsol hatası 0 []
+bellek 3352 MB, başla
+role-acil-stop 1254x627 neden kartı 28 sonuç kartı 7 sorun 0
+sayfa hatası [] konsol hatası 0 []

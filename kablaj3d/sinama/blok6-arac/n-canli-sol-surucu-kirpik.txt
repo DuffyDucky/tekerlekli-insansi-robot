@@ -1,0 +1,3 @@
+  sol-etiket:0 ÖN PANEL ALTINDA 33×20
+sol-surucu 1280x720: bakılan etiket 257, KIRPIK 1, durduğu adım no 37
+sayfa hatası [] konsol hatası 0 []

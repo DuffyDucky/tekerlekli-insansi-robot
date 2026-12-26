@@ -1,0 +1,11 @@
+sag-surucu|0|57|520 1280x720 iş 110 KALAN 0 durduğu yer 57/57 368 sn
+  cek      yarıda bırakılan 17, gösterle biten 17, baştan başlayan 0, yarıda kendisi biten 0
+  tasi     yarıda bırakılan 69, gösterle biten 69, baştan başlayan 0, yarıda kendisi biten 11
+  tut      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  cevir    yarıda bırakılan 6, gösterle biten 6, baştan başlayan 0, yarıda kendisi biten 0
+  don      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  soy      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  kadran   yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  undefined yarıda bırakılan 0, gösterle biten 0, baştan başlayan 0, yarıda kendisi biten 1
+  gez      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []

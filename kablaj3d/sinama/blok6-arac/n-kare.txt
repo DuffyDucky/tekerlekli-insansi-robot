@@ -1,0 +1,14 @@
+bellek 3406 MB, başla
+ana-hat 1280x720: yapılan 46, OLMAYAN 0, kare 46
+a8-00-yuva-0 a8-01-sigorta-cikar-0 a8-02-makaron-0 a8-03-g02-arti-0 a8-04-g02-lehim-0 a8-04-g02-lehim-1 a8-05-g02-yuva-0 a8-06-yakin-0 a8-07-kutu-0 a8-08-kadran-ses8-0 a8-09-olc-anahtar-0 a8-09-olc-anahtar-1 a8-09-olc-anahtar-2 a8-09-olc-anahtar-3 a8-10-pabuc-sec-0 a8-11-g03-giris-0 a8-12-g04-cikis-0 a8-13-g07-cikis-0 a8-14-sw-somun-0 a8-14-sw-somun-1 a8-15-kapak-0 a8-16-olc-giris-0 a8-16-olc-giris-1 a8-17-kopru-0 a8-18-g04-kutu-0 a8-19-g05-yildiz-0 a8-20-panel-arti-0 a8-21-g06-yildiz-0 a8-22-yb-somun-0 a8-23-ilk-sarj-0 a8-24-olc-arti-0 a8-24-olc-arti-1 a8-25-olc-eksi-0 a8-25-olc-eksi-1 a8-25-olc-eksi-2 a8-26-olc-yol-0 a8-26-olc-yol-1 a8-26-olc-yol-2 a8-26-olc-yol-3 a8-27-aku-fis-0 a8-28-aku-arti-0 a8-29-aku-eksi-0 a8-30-kadran-dcv8-0 a8-31-olc-aku-0 a8-31-olc-aku-1 a8-32-kapakla-0
+sayfa hatası [] konsol hatası 0 []
+bellek 3154 MB, başla
+role-acil-stop 1280x720: yapılan 39, OLMAYAN 0, kare 39
+a9-00-kadran-dcv9-0 a9-01-olc-sifir-0 a9-01-olc-sifir-1 a9-02-kadran-ohm9-0 a9-03-olc-bobin-0 a9-03-olc-bobin-1 a9-04-kadran-ses9-0 a9-05-olc-kontak-0 a9-05-olc-kontak-1 a9-06-kadran-diyot9-0 a9-07-olc-diyot9-0 a9-07-olc-diyot9-1 a9-08-diyot-yon-0 a9-09-g08-30-0 a9-10-g09-87-0 a9-11-g09-bara-0 a9-12-bant-87a-0 a9-13-g10-giris-0 a9-14-g11-bara-0 a9-15-ab-somun-0 a9-16-kadran-mantar-0 a9-17-olc-mantar-0 a9-17-olc-mantar-1 a9-17-olc-mantar-2 a9-18-a01-f5-0 a9-19-a02-86-0 a9-20-a03-k1-0 a9-21-a04-k2-0 a9-22-a05-k2-0 a9-23-a06-in1-0 a9-24-a06-gnd-0 a9-25-g07-aku-0 a9-26-olc-acil-0 a9-26-olc-acil-1 a9-26-olc-acil-2 a9-26-olc-acil-3 a9-27-olc-bara-0 a9-27-olc-bara-1 a9-27-olc-bara-2
+sayfa hatası [] konsol hatası 0 []
+bellek 3404 MB, başla
+ana-hat 1280x720 sonuç kartı 33 sorun 0
+sayfa hatası [] konsol hatası 0 []
+bellek 3352 MB, başla
+role-acil-stop 1280x720 sonuç kartı 28 sorun 0
+sayfa hatası [] konsol hatası 0 []

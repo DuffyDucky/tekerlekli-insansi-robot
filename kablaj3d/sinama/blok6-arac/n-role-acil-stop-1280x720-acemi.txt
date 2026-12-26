@@ -1,0 +1,4 @@
+bellek 3305 MB, başla
+role-acil-stop|0|28|520 1280x720 {"is":39,"firlat":31,"oldu":30,"duran":1,"geri":30} sorun 0 şimdi no 28 hata []
+sayfa hatası [] konsol hatası 0 []
+çıkış 0

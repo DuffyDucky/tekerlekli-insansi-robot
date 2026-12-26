@@ -24,8 +24,8 @@ export class DunyaKat extends DunyaTezgah {
     for (const [k, l] of Object.entries(D.uclar)) for (const [u, m] of Object.entries(l)) { if (!this.P[k].uclar[m]) throw new Error(`${k}: model ucu yok: ${m}`); this.P[k].uclar[u] = this.P[k].uclar[m]; }
     this.T7 = {}; const gizli = (p) => { p.hG = 0; p.u.gor.value = 0; p.grup.visible = false; return p; };
     for (const [k, o] of Object.entries(D.teller3)) {
-      const t = veri.teller.find((x) => x.kimlik === k), u = { solgun: { value: 0 }, gor: { value: 1 } }, uc = {}; for (const y of ['a', 'b']) { uc[y] = gizli(new Parca(this, o.uc?.[y] === 'ciplak' ? 'ciplak-uc' : 'jumper-ucu', { renk: o.renk }, { ad: t.ad, gorev: o.gorev || 'Bir ucu bir karta, öbür ucu ESP32’ye gider.' })); EK_AD[`${y}:${k}`] = o.tutAd || t.ad[0].toLocaleLowerCase('tr') + t.ad.slice(1); }
-      const tup = this.telEkle(new Tel({ kimlik: 'kat', renk: TEL_RENK[o.renk], r: 0.65, malzeme: yama(new THREE.MeshStandardMaterial({ color: TEL_RENK[o.renk], roughness: 0.42 }), u) })); tup.sabit = tup.engelsiz = true; tup.grup.visible = false; tup.grup.userData.ad = [t.ad, o.gorev || 'Sinyal ya da besleme taşır.']; this.T7[k] = { o, t, u, uc, tup, w: 0, hw: 0, bant: gizli(new Parca(this, 'bantli-uc', { r: 1.75 }, { ad: 'Bantlı uç', gorev: 'Boşta duran metal bir yere değmesin.' })) };
+      const t = veri.teller.find((x) => x.kimlik === k), u = { solgun: { value: 0 }, gor: { value: 1 } }, uc = {}; for (const y of ['a', 'b']) { uc[y] = gizli(new Parca(this, ...(this.ucModel?.(o, y) || [o.uc?.[y] === 'ciplak' ? 'ciplak-uc' : 'jumper-ucu', { renk: o.renk }]), { ad: t.ad, gorev: o.gorev || 'Bir ucu bir karta, öbür ucu ESP32’ye gider.' })); EK_AD[`${y}:${k}`] = o.tutAd || t.ad[0].toLocaleLowerCase('tr') + t.ad.slice(1); }
+      const tup = this.telEkle(new Tel({ kimlik: 'kat', renk: TEL_RENK[o.renk], r: o.r || 0.65, malzeme: yama(new THREE.MeshStandardMaterial({ color: TEL_RENK[o.renk], roughness: 0.42 }), u) })); tup.sabit = tup.engelsiz = true; tup.grup.visible = false; tup.grup.userData.ad = [t.ad, o.gorev || 'Sinyal ya da besleme taşır.']; this.T7[k] = { o, t, u, uc, tup, w: 0, hw: 0, bant: gizli(new Parca(this, 'bantli-uc', { r: o.bantR || 1.75 }, { ad: 'Bantlı uç', gorev: 'Boşta duran metal bir yere değmesin.' })) };
     }
     for (const [k, l] of Object.entries(D.demet)) for (const y of ['a', 'b']) EK_AD[`${y}:${k}`] = D.demetAd[k];
   }
@@ -47,11 +47,11 @@ export class DunyaKat extends DunyaTezgah {
     super.kur(S, hemen); S = this.S; const a = this.adimTut || this.motor.gorunum, el = new Set((a?.canliTel || []).concat(...(a?.bekle || []).map((b) => (/^[ab]:/.test(b.nesne) ? this.D.demet[b.nesne.slice(2)] || [b.nesne.slice(2)] : []))));
     for (const [k, T] of Object.entries(this.T7)) {
       const g = S.gor?.[k] ? 1 : 0, sol = a && a.canliTel !== 'hepsi' && !el.has(k) ? SOLGUN : 0; T.tup.grup.visible = !!g; T.hS = sol; T.hw = S.a?.[k] && S.b?.[k] ? 1 : 0; if (hemen) { T.w = T.hw; T.u.solgun.value = sol; }
-      for (const y of ['a', 'b']) { const p = T.uc[y], yeni = p.u.gor.value < 0.05; p.hG = g; p.hS = sol; if (!g || this.tasinan === p || this.eldeUc?.includes(p)) continue; const q = this.takili(k, y), d = this.ucDurus(p, q.konum, q.yon); p.tau = 0.13; p.git(d.p, d.q, hemen || yeni); }
+      for (const y of ['a', 'b']) { const p = T.uc[y], yeni = p.u.gor.value < 0.05; p.hG = g; p.hS = sol; if (!g || this.tasinan === p || this.eldeUc?.includes(p)) continue; const q = this.takili(k, y), d = this.ucDurus(p, q.konum, q.yon, q.kuy); p.tau = 0.13; p.git(d.p, d.q, hemen || yeni); }
       const b = T.bant; b.hG = g && S.bant?.[k] ? 1 : 0; b.hS = sol; b.git(T.uc.b.hp.clone(), T.uc.b.hq.clone(), hemen || b.u.gor.value < 0.05);
     }
     for (const [k, h] of Object.entries(S.p || {})) if (this.D.yerler[h]?.tel && this.tasinan !== this.tas[k]) { const d = this.tasYer(k, h); this.tas[k].git(d.p, d.q, hemen); }   // telin üstündeki etiket, teller yerine geçtikten sonra konur
-    for (const u of ['V1', 'V2', 'G.V1', 'G.V2']) this.vidaKoy('opt', u, S.v?.['opt:' + u] ?? 0);
+    if (this.P.opt) for (const u of ['V1', 'V2', 'G.V1', 'G.V2']) this.vidaKoy('opt', u, S.v?.['opt:' + u] ?? 0);
     if (hemen) { this.telCiz(0.05); for (const T of Object.values(this.T7)) for (const p of [T.uc.a, T.uc.b, T.bant]) { p.u.gor.value = p.hG; p.u.solgun.value = p.hS; p.grup.visible = p.hG > 0; } }
     if (this.alet.multimetre.hG) { for (const [r, p] of this.probSira()) if (p.hG && S.prob?.[r] && this.tasinan !== p) this.probKoy(r, S.prob[r], hemen); this.ekranYaz(); }   // iğneler telin ucuna, uçlar yerine oturduktan sonra konur
   }
@@ -62,7 +62,7 @@ export class DunyaKat extends DunyaTezgah {
     for (const T of Object.values(this.T7)) {
       if (!T.tup.grup.visible) continue; T.u.solgun.value += (T.hS - T.u.solgun.value) * yumusa(dt, 0.16); T.w += (T.hw - T.w) * yumusa(dt, 0.22); if (Math.abs(T.hw - T.w) < 0.002) T.w = T.hw; for (const y of ['a', 'b']) T.uc[y].grup.updateMatrixWorld(true);
       const A = T.uc.a.uc('tel'), B = T.uc.b.uc('tel'), iz = [A.konum, B.konum, A.yon, B.yon].map((v) => `${v.x.toFixed(2)},${v.y.toFixed(2)},${v.z.toFixed(2)}`).join() + T.w.toFixed(3); if (iz === T.iz) continue; T.iz = iz;
-      const a1 = A.konum.clone().addScaledVector(A.yon, 6), b1 = B.konum.clone().addScaledVector(B.yon, 6), L = a1.distanceTo(b1), k = Math.min(46, L * 0.34), z = new THREE.CubicBezierCurve3(a1, a1.clone().addScaledVector(A.yon, k), b1.clone().addScaledVector(B.yon, k), b1), alt = MASA + KAT + 0.8, orta = [0.25, 0.5, 0.75].map((t, i) => { const p = z.getPoint(t); p.y = Math.max(alt, p.y); if (T.w > 0 && T.o.yol) { const [x, y, q] = T.o.yol[i]; p.lerp(V(x, MASA + y, q), T.w); } return p; });
+      const a1 = A.konum.clone().addScaledVector(A.yon, T.o.duz || 6), b1 = B.konum.clone().addScaledVector(B.yon, T.o.duz || 6), L = a1.distanceTo(b1), k = Math.min(46, L * 0.34), z = new THREE.CubicBezierCurve3(a1, a1.clone().addScaledVector(A.yon, k), b1.clone().addScaledVector(B.yon, k), b1), alt = MASA + KAT + 0.15 + (T.o.r || 0.65), orta = [0.25, 0.5, 0.75].map((t, i) => { const p = z.getPoint(t); p.y = Math.max(alt, p.y); if (T.w > 0 && T.o.yol) { const [x, y, q] = T.o.yol[i]; p.lerp(V(x, MASA + y, q), T.w); } return p; });
       const e = new THREE.CatmullRomCurve3([A.konum, a1, ...orta, b1, B.konum], false, 'centripetal'), n = T.tup.x.length; e.arcLengthDivisions = 60; for (let i = 0; i < n; i++) { e.getPointAt(i / (n - 1), T.tup.x[i]); T.tup.o[i].copy(T.tup.x[i]); } T.tup.kirli = true; T.tup.uyku = 0; T.tup.ciz();
     }
   }

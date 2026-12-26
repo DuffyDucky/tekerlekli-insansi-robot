@@ -1,0 +1,3 @@
+bellek 3258 MB, başla
+role-acil-stop 1280x720: bakılan söz 25, BİNEN 0, toplam 85
+sayfa hatası [] konsol hatası 0 []

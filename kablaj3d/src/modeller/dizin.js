@@ -17,3 +17,7 @@ import * as tezgahKaynagi from './tezgah-kaynagi.js'; import * as kiskac from '.
 import * as plaket from './plaket.js'; import * as baslik from './baslik.js'; import * as kond2200 from './kondansator-2200.js'; import * as baraTel from './bara-tel.js'; import * as lehimNoktasi from './lehim-noktasi.js'; import * as kartMengenesi from './kart-mengenesi.js'; import * as yanKeski from './yan-keski.js';
 import * as kafaGiris from './kafa-giris-karti.js'; import * as acilStop from './acil-stop-dugumu.js'; import * as onSarj from './on-sarj-karti.js'; import * as dagitimC from './dagitim-c-karti.js'; import * as pca9685 from './pca9685.js'; import * as bno055 from './bno055.js'; import * as katPlakasi from './kat-plakasi.js';
 for (const m of [tezgahKaynagi, kiskac, pc817, diyot, bc337, direncM, boyaM, parcaKutusu, plaket, baslik, kond2200, baraTel, lehimNoktasi, kartMengenesi, yanKeski, kafaGiris, acilStop, onSarj, dagitimC, pca9685, bno055, katPlakasi]) MODELLER[m.bilgi.kimlik] = m;
+// blok C (ana hat, şarj, röle, acil stop): referans/blokC-gercekler.md
+import { MODUL as gucParca } from './guc-parca.js'; Object.assign(MODELLER, gucParca);
+// blok D (panel çıkışları, sonarlar): referans/blokD-gercekler.md
+import { MODUL as blokDParca } from './blokD-parca.js'; Object.assign(MODELLER, blokDParca);

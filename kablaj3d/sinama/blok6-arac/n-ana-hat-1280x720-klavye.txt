@@ -1,0 +1,4 @@
+bellek 3248 MB, başla
+ana-hat|0|33|520 1280x720 KLAVYEYLE OLMAYAN 0 yapılan 48 {"koy":10,"cek":1,"bagla":11,"isitbakir":1,"lehim":1,"cevir":2,"olc":15,"don":4,"sik":3} şimdi no 33 hata []
+sayfa hatası [] konsol hatası 0 []
+çıkış 0

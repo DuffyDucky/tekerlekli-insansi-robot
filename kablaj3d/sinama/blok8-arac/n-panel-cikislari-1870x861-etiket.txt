@@ -1,0 +1,3 @@
+bellek 5256 MB, başla
+panel-cikislari 1870x861: iş 52, bakılan kutup yazısı 34, tel 0, etiket 1, KALDI 0, durduğu adım no 37
+sayfa hatası [] konsol hatası 0 []
