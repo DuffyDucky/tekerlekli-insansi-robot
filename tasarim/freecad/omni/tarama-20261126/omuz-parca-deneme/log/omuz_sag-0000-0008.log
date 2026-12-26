@@ -1,0 +1,5 @@
+
+==== deneme 2026-11-27T01:09:52 omuz_sag-0000-0008 komut ['<ev>\\AppData\\Local\\Programs\\FreeCAD 1.1\\bin\\freecadcmd.exe', '<ev>\\.robot-cad\\run_fc.py']
+OMUZ_PARCA 2026-11-27 01:09:53 BASLADI omuz_sag [0, 8) kosu 20261126-165510 pid 14292 cikti <ev>\<bulut>\Masa\xfcst\xfc\Robot\tasarim\freecad\omni\tarama-20261126\omuz-parca-deneme\omuz_sag-0000-0008.json
+OMUZ_PARCA 2026-11-27 01:09:53 KAYNAK DOGRULANDI b_omuz md5 55b745801464d86e1a438aa25eeaba91 | omuz_parca.py kopya md5 6ee5c6fce79d1cb8fb13a34a7ca0fc52 surum 2
+bolum: omuz  | moduller: iskelet,omuz_sag,omuz_sol,kabuk,taban

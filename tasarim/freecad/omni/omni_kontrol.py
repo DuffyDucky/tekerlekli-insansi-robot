@@ -387,8 +387,8 @@ if os.path.exists(gy):
 out = dict(
     asama="1 (tasarim ajani; resmi carpisma taramasi, taban_montaj / ana montaj regresyonu 2. asamada)",
     olcu=OLC, olcu_not="taban_lib.omni_olcu(): analitik zincir (mm, sag on kose; sol ayna)",
-    merkez=dict(omni_x=A.OMNI_X, lastik_x=A._X_WH, iceri_mm=A.OMNI_ICERI, on_iz=A.ON_IZ, arka_iz=A.ARKA_IZ, beklenti_iceri=14.5, beklenti_daralma=29.0,
-                fark_iceri=round(A.OMNI_ICERI - 14.5, 6), fark_daralma=round((A.ARKA_IZ - A.ON_IZ) - 29.0, 6),
+    merkez=dict(omni_x=A.OMNI_X, lastik_x=A._X_WH, iceri_mm=A.OMNI_ICERI, on_iz=A.ON_IZ, arka_iz=A.ARKA_IZ, beklenti_iceri=8.75, beklenti_daralma=17.5,
+                fark_iceri=round(A.OMNI_ICERI - 8.75, 6), fark_daralma=round((A.ARKA_IZ - A.ON_IZ) - 17.5, 6),
                 cad_teker_merkez_x=round(P[oi["teker"]]["shape"].BoundBox.Center.x, 4),
                 cad_teker_ic_yuz_x=round(P[oi["teker"]]["shape"].BoundBox.XMin, 4), cad_teker_dis_yuz_x=round(P[oi["teker"]]["shape"].BoundBox.XMax, 4),
                 cad_kaplin_ucu_x=round(P[oi["kaplin"]]["shape"].BoundBox.XMax, 4), cad_mil_ucu_x=round(TP.X_BR + L.JGB["sh_l"], 4),

@@ -1,0 +1,116 @@
+{
+ "kosu": "20261126-165510",
+ "surucu_baslangic": "2026-11-26T16:55:10",
+ "bolumler": {
+  "omuz": {
+   "durum": "kosuyor",
+   "baslangic": "2026-11-26T16:55:10",
+   "gunluk": "log\\carpisma-omuz.log"
+  },
+  "statik": {
+   "durum": "tamam",
+   "baslangic": "2026-11-26T16:56:40",
+   "gunluk": "log\\carpisma-statik.log",
+   "bitis": "2026-11-26T16:57:56",
+   "rc": 0,
+   "duvar_s": 76,
+   "tepe_bellek_mb": 733
+  },
+  "kol_sag": {
+   "durum": "tamam",
+   "baslangic": "2026-11-26T16:57:56",
+   "gunluk": "log\\carpisma-kol_sag.log",
+   "bitis": "2026-11-26T17:02:53",
+   "rc": 0,
+   "duvar_s": 297,
+   "tepe_bellek_mb": 738
+  },
+  "kol_sol": {
+   "durum": "tamam",
+   "baslangic": "2026-11-26T17:02:53",
+   "gunluk": "log\\carpisma-kol_sol.log",
+   "bitis": "2026-11-26T17:07:44",
+   "rc": 0,
+   "duvar_s": 291,
+   "tepe_bellek_mb": 664
+  },
+  "kolkol": {
+   "durum": "tamam",
+   "baslangic": "2026-11-26T17:07:44",
+   "gunluk": "log\\carpisma-kolkol.log",
+   "bitis": "2026-11-26T17:08:54",
+   "rc": 0,
+   "duvar_s": 70,
+   "tepe_bellek_mb": 196
+  },
+  "kafa_sabit": {
+   "durum": "tamam",
+   "baslangic": "2026-11-26T17:08:54",
+   "gunluk": "log\\carpisma-kafa_sabit.log",
+   "bitis": "2026-11-26T17:12:16",
+   "rc": 0,
+   "duvar_s": 202,
+   "tepe_bellek_mb": 714
+  },
+  "kafa_sag": {
+   "durum": "tamam",
+   "baslangic": "2026-11-26T17:12:16",
+   "gunluk": "log\\carpisma-kafa_sag.log",
+   "bitis": "2026-11-26T17:21:13",
+   "rc": 0,
+   "duvar_s": 537,
+   "tepe_bellek_mb": 624
+  },
+  "kafa_sol": {
+   "durum": "tamam",
+   "baslangic": "2026-11-26T17:21:13",
+   "gunluk": "log\\carpisma-kafa_sol.log",
+   "bitis": "2026-11-26T17:30:02",
+   "rc": 0,
+   "duvar_s": 529,
+   "tepe_bellek_mb": 626
+  },
+  "taban": {
+   "durum": "tamam",
+   "baslangic": "2026-11-26T17:30:02",
+   "gunluk": "log\\carpisma-taban.log",
+   "bitis": "2026-11-26T17:32:00",
+   "rc": 0,
+   "duvar_s": 118,
+   "tepe_bellek_mb": 814
+  }
+ },
+ "tepe_toplam_cpu": 90.0,
+ "tepe_surec_cpu": {
+  "omuz": 47.9,
+  "statik": 28.0,
+  "kol_sag": 56.0,
+  "kol_sol": 43.4,
+  "kolkol": 30.7,
+  "kafa_sabit": 42.5,
+  "kafa_sag": 43.5,
+  "kafa_sol": 42.6,
+  "taban": 27.7
+ },
+ "tepe_ws_mb": {
+  "omuz": 458,
+  "statik": 491,
+  "kol_sag": 536,
+  "kol_sol": 520,
+  "kolkol": 182,
+  "kafa_sabit": 542,
+  "kafa_sag": 624,
+  "kafa_sol": 626,
+  "taban": 728
+ },
+ "bitti": false,
+ "son_olcum": {
+  "zaman": "2026-11-26T17:55:32",
+  "toplam_cpu": 35.4,
+  "surecler": [
+   "omuz:30.9:202"
+  ],
+  "bos_ram_mb": 8173,
+  "bos_commit_mb": 18442
+ }
+}

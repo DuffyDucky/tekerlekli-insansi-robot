@@ -1,0 +1,1067 @@
+{
+ "bolum": "kafa_sol",
+ "kosu": "20261121-023529",
+ "baslangic": "2026-11-21T06:21:57",
+ "bitis": "2026-11-21T06:28:43",
+ "sure_s": 405.6,
+ "yukleme_s": 12.0,
+ "tepe_bellek_mb": 621,
+ "tepe_sayfa_mb": 2640,
+ "ayni_surec": [
+  "kafa_sol"
+ ],
+ "pid": 12464,
+ "moduller": [
+  "omuz_sol",
+  "dirsek_sol",
+  "kafa"
+ ],
+ "kaynak": {
+  "carpisma.py": "c688d738c3",
+  "arayuz.py": "288cc20c6e",
+  "ortak_lib.py": "a668036c1b",
+  "sigma_profil.py": "7db14eb8d5",
+  "iskelet/iskelet_parcalar.py": "da1de9d063",
+  "omuz/omuz_parcalar.py": "2093a4ebd4",
+  "kabuk/kabuk_parcalar.py": "cb2d75a334",
+  "dirsek/dirsek_parcalar.py": "7182c29899",
+  "kafa/kafa_parcalar.py": "2421681738",
+  "taban/taban_parcalar.py": "5f6f3d9e81",
+  "kafa/kafa-analiz.json": "682d561278",
+  "dirsek/dirsek_lib.py": "51238e19bd",
+  "kabuk/kabuk_lib.py": "ec1c00a7bd",
+  "kafa/kafa10_lib.py": "32479026d5",
+  "kafa/kafa_lib.py": "a0240ebf6f",
+  "omuz/omuz_lib.py": "b5c14c4ed2",
+  "taban/taban_lib.py": "638881cefc"
+ },
+ "sonuc": {
+  "aralik": {
+   "pan": [
+    -90.0,
+    90.0
+   ],
+   "tilt": [
+    -13.0,
+    13.0
+   ]
+  },
+  "serbest": {
+   "pan": [
+    -180.0,
+    180.0
+   ],
+   "tilt": [
+    -15.0,
+    15.0
+   ]
+  },
+  "kaba": {
+   "pan": [
+    -180,
+    -165,
+    -150,
+    -135,
+    -120,
+    -105,
+    -90,
+    -75,
+    -60,
+    -45,
+    -30,
+    -15,
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165
+   ],
+   "tilt": [
+    -25,
+    -10,
+    0,
+    10,
+    20,
+    30,
+    40
+   ]
+  },
+  "ince_adim": [
+   [
+    -10,
+    -5,
+    0,
+    5,
+    10
+   ],
+   [
+    -10,
+    -5,
+    0,
+    5,
+    10
+   ]
+  ],
+  "sinir_adim": {
+   "kafa": 5,
+   "omuz": 5,
+   "yana": 5,
+   "dirsek": 5,
+   "bilek": 15
+  },
+  "sinir_tur_siniri": 40,
+  "lim_mm": 100.0,
+  "yakin_mm": 5.0,
+  "kisimlar": [
+   "sol"
+  ],
+  "jest": [
+   {
+    "ad": "ev",
+    "poz": [
+     0,
+     5.0,
+     0,
+     0
+    ]
+   },
+   {
+    "ad": "selam (montaj gorseli)",
+    "poz": [
+     20,
+     100,
+     95,
+     -60
+    ]
+   },
+   {
+    "ad": "selam, kol yukarida",
+    "poz": [
+     0,
+     120,
+     105,
+     0
+    ]
+   },
+   {
+    "ad": "selam, yan",
+    "poz": [
+     30,
+     90,
+     105,
+     90
+    ]
+   },
+   {
+    "ad": "kafa kasima",
+    "poz": [
+     135,
+     30,
+     105,
+     0
+    ]
+   },
+   {
+    "ad": "kafa kasima, bilek 90",
+    "poz": [
+     135,
+     45,
+     105,
+     90
+    ]
+   },
+   {
+    "ad": "kafa kasima, yana 60",
+    "poz": [
+     120,
+     60,
+     105,
+     -90
+    ]
+   },
+   {
+    "ad": "kafa kasima, yana 15",
+    "poz": [
+     135,
+     15,
+     105,
+     0
+    ]
+   },
+   {
+    "ad": "el yuze",
+    "poz": [
+     120,
+     5.0,
+     105,
+     0
+    ]
+   },
+   {
+    "ad": "el yuze, bilek 90",
+    "poz": [
+     135,
+     5.0,
+     105,
+     90
+    ]
+   },
+   {
+    "ad": "el agiza",
+    "poz": [
+     105,
+     5.0,
+     105,
+     0
+    ]
+   },
+   {
+    "ad": "kol tepede",
+    "poz": [
+     135,
+     120,
+     0,
+     0
+    ]
+   },
+   {
+    "ad": "kol tepede bukuk",
+    "poz": [
+     135,
+     120,
+     105,
+     0
+    ]
+   },
+   {
+    "ad": "kol yana yukari bukuk",
+    "poz": [
+     45,
+     120,
+     105,
+     0
+    ]
+   },
+   {
+    "ad": "eller basta",
+    "poz": [
+     120,
+     90,
+     105,
+     0
+    ]
+   }
+  ],
+  "sabit": null,
+  "kol": {
+   "sol": {
+    "kol_alt_oge": 40050,
+    "zarfa_yakin_alt_oge": 5580,
+    "kafa_oge": 15633,
+    "aday": 889537,
+    "ince_aday": 0,
+    "ince_tur": 0,
+    "ince_isaretli": 0,
+    "sinir_tur": 0,
+    "sinir_aday": 0,
+    "sinir_yakinsadi": true,
+    "yasak_kural": [],
+    "tam_olcum": 4034,
+    "kafaya_yakin_tam_kol_pozu": 323,
+    "kol_pozu": 1770,
+    "kafa_pozu": 168,
+    "cakisan_cift_aralikta": 0,
+    "cakisan_cift_aralik_disi": 3,
+    "cakismalar_aralikta": [],
+    "cakismalar_aralik_disi": [
+     {
+      "kol_grup": "El",
+      "kol_poz": [
+       135.0,
+       5.0,
+       90.0,
+       -90.0
+      ],
+      "parca": "El",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       -30.0,
+       40.0
+      ],
+      "kafa_parca": "Yuz kabugu (on) sol",
+      "kategori": "el",
+      "bosluk_mm": 0.0,
+      "hacim_mm3": 31.7,
+      "aralikta": false
+     },
+     {
+      "kol_grup": "El",
+      "kol_poz": [
+       135.0,
+       5.0,
+       105.0,
+       -90.0
+      ],
+      "parca": "El",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       -45.0,
+       40.0
+      ],
+      "kafa_parca": "Yuz kabugu (on) sol",
+      "kategori": "el",
+      "bosluk_mm": 0.0,
+      "hacim_mm3": 1.8,
+      "aralikta": false
+     },
+     {
+      "kol_grup": "El",
+      "kol_poz": [
+       135.0,
+       5.0,
+       105.0,
+       90.0
+      ],
+      "parca": "El",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       -45.0,
+       40.0
+      ],
+      "kafa_parca": "Yuz kabugu (on) sol",
+      "kategori": "el",
+      "bosluk_mm": 0.0,
+      "hacim_mm3": 1.8,
+      "aralikta": false
+     }
+    ],
+    "en_kucuk_aralikta": {
+     "omuz": {
+      "kol_grup": "Kol",
+      "kol_poz": [
+       135.0,
+       5.0
+      ],
+      "parca": "Ust kol tupu",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       -15.0,
+       -10.0
+      ],
+      "kafa_parca": "Yuz kabugu (on) sol",
+      "kategori": "omuz",
+      "bosluk_mm": 36.58,
+      "hacim_mm3": 0.0,
+      "aralikta": true
+     },
+     "el": {
+      "kol_grup": "El",
+      "kol_poz": [
+       135.0,
+       5.0,
+       105.0,
+       -90.0
+      ],
+      "parca": "El",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       -30.0,
+       10.0
+      ],
+      "kafa_parca": "Yuz kabugu (on) sol",
+      "kategori": "el",
+      "bosluk_mm": 12.55,
+      "hacim_mm3": 0.0,
+      "aralikta": true
+     },
+     "dirsek catali": {
+      "kol_grup": "UstKol",
+      "kol_poz": [
+       135.0,
+       5.0
+      ],
+      "parca": "Dirsek catali",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       0.0,
+       -10.0
+      ],
+      "kafa_parca": "Yuz kabugu (on) sol",
+      "kategori": "dirsek catali",
+      "bosluk_mm": 37.57,
+      "hacim_mm3": 0.0,
+      "aralikta": true
+     },
+     "on kol": {
+      "kol_grup": "OnKol",
+      "kol_poz": [
+       135.0,
+       5.0,
+       105.0
+      ],
+      "parca": "On kol govdesi",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       -15.0,
+       -10.0
+      ],
+      "kafa_parca": "Yuz kabugu (on) sol",
+      "kategori": "on kol",
+      "bosluk_mm": 28.98,
+      "hacim_mm3": 0.0,
+      "aralikta": true
+     }
+    },
+    "en_kucuk_aralik_disi": {
+     "omuz": {
+      "kol_grup": "Kol",
+      "kol_poz": [
+       135.0,
+       5.0
+      ],
+      "parca": "Ust kol tupu",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       -15.0,
+       -25.0
+      ],
+      "kafa_parca": "Yuz kabugu (on) sol",
+      "kategori": "omuz",
+      "bosluk_mm": 32.47,
+      "hacim_mm3": 0.0,
+      "aralikta": false
+     },
+     "dirsek catali": {
+      "kol_grup": "UstKol",
+      "kol_poz": [
+       135.0,
+       5.0
+      ],
+      "parca": "Dirsek catali",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       -15.0,
+       -25.0
+      ],
+      "kafa_parca": "Yuz kabugu (on) sol",
+      "kategori": "dirsek catali",
+      "bosluk_mm": 29.88,
+      "hacim_mm3": 0.0,
+      "aralikta": false
+     },
+     "el": {
+      "kol_grup": "El",
+      "kol_poz": [
+       135.0,
+       5.0,
+       90.0,
+       -90.0
+      ],
+      "parca": "El",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       -30.0,
+       40.0
+      ],
+      "kafa_parca": "Yuz kabugu (on) sol",
+      "kategori": "el",
+      "bosluk_mm": 0.0,
+      "hacim_mm3": 31.7,
+      "aralikta": false
+     },
+     "on kol": {
+      "kol_grup": "OnKol",
+      "kol_poz": [
+       135.0,
+       5.0,
+       105.0
+      ],
+      "parca": "On kol govdesi",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       150.0,
+       40.0
+      ],
+      "kafa_parca": "Arka kafa kabugu sag",
+      "kategori": "on kol",
+      "bosluk_mm": 14.23,
+      "hacim_mm3": 0.0,
+      "aralikta": false
+     }
+    },
+    "en_kucuk_ciftler_aralikta": [
+     {
+      "kol_grup": "El",
+      "kol_poz": [
+       135.0,
+       5.0,
+       105.0,
+       -90.0
+      ],
+      "parca": "El",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       -30.0,
+       10.0
+      ],
+      "kafa_parca": "Yuz kabugu (on) sol",
+      "kategori": "el",
+      "bosluk_mm": 12.55,
+      "hacim_mm3": 0.0,
+      "aralikta": true
+     },
+     {
+      "kol_grup": "El",
+      "kol_poz": [
+       135.0,
+       5.0,
+       105.0,
+       -90.0
+      ],
+      "parca": "El",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       30.0,
+       -10.0
+      ],
+      "kafa_parca": "Arka kafa kabugu sol",
+      "kategori": "el",
+      "bosluk_mm": 16.49,
+      "hacim_mm3": 0.0,
+      "aralikta": true
+     },
+     {
+      "kol_grup": "OnKol",
+      "kol_poz": [
+       135.0,
+       5.0,
+       105.0
+      ],
+      "parca": "On kol govdesi",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       -15.0,
+       -10.0
+      ],
+      "kafa_parca": "Yuz kabugu (on) sol",
+      "kategori": "on kol",
+      "bosluk_mm": 28.98,
+      "hacim_mm3": 0.0,
+      "aralikta": true
+     },
+     {
+      "kol_grup": "OnKol",
+      "kol_poz": [
+       135.0,
+       5.0,
+       105.0
+      ],
+      "parca": "On kol govdesi",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       45.0,
+       10.0
+      ],
+      "kafa_parca": "Arka kafa kabugu sol",
+      "kategori": "on kol",
+      "bosluk_mm": 34.28,
+      "hacim_mm3": 0.0,
+      "aralikta": true
+     },
+     {
+      "kol_grup": "Kol",
+      "kol_poz": [
+       135.0,
+       5.0
+      ],
+      "parca": "Ust kol tupu",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       -15.0,
+       -10.0
+      ],
+      "kafa_parca": "Yuz kabugu (on) sol",
+      "kategori": "omuz",
+      "bosluk_mm": 36.58,
+      "hacim_mm3": 0.0,
+      "aralikta": true
+     },
+     {
+      "kol_grup": "UstKol",
+      "kol_poz": [
+       135.0,
+       5.0
+      ],
+      "parca": "Dirsek catali",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       0.0,
+       -10.0
+      ],
+      "kafa_parca": "Yuz kabugu (on) sol",
+      "kategori": "dirsek catali",
+      "bosluk_mm": 37.57,
+      "hacim_mm3": 0.0,
+      "aralikta": true
+     },
+     {
+      "kol_grup": "UstKol",
+      "kol_poz": [
+       135.0,
+       5.0
+      ],
+      "parca": "Dirsek catali",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       60.0,
+       10.0
+      ],
+      "kafa_parca": "Arka kafa kabugu sol",
+      "kategori": "dirsek catali",
+      "bosluk_mm": 41.88,
+      "hacim_mm3": 0.0,
+      "aralikta": true
+     },
+     {
+      "kol_grup": "Kol",
+      "kol_poz": [
+       135.0,
+       5.0
+      ],
+      "parca": "Ust kol tupu",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       45.0,
+       0.0
+      ],
+      "kafa_parca": "Arka kafa kabugu sol",
+      "kategori": "omuz",
+      "bosluk_mm": 42.2,
+      "hacim_mm3": 0.0,
+      "aralikta": true
+     },
+     {
+      "kol_grup": "OnKol",
+      "kol_poz": [
+       135.0,
+       5.0,
+       105.0
+      ],
+      "parca": "Bilek servosu kulak civatasi M4x16",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       30.0,
+       10.0
+      ],
+      "kafa_parca": "Arka kafa kabugu sol",
+      "kategori": "on kol",
+      "bosluk_mm": 46.31,
+      "hacim_mm3": 0.0,
+      "aralikta": true
+     },
+     {
+      "kol_grup": "Gobek",
+      "kol_poz": [
+       -30.0
+      ],
+      "parca": "Omuz gobegi",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       15.0,
+       -10.0
+      ],
+      "kafa_parca": "Arka kafa kabugu sol",
+      "kategori": "omuz",
+      "bosluk_mm": 46.9,
+      "hacim_mm3": 0.0,
+      "aralikta": true
+     },
+     {
+      "kol_grup": "OnKol",
+      "kol_poz": [
+       135.0,
+       5.0,
+       105.0
+      ],
+      "parca": "Bilek servosu MG996R",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       30.0,
+       10.0
+      ],
+      "kafa_parca": "Arka kafa kabugu sol",
+      "kategori": "on kol",
+      "bosluk_mm": 47.98,
+      "hacim_mm3": 0.0,
+      "aralikta": true
+     },
+     {
+      "kol_grup": "Kol",
+      "kol_poz": [
+       135.0,
+       5.0
+      ],
+      "parca": "Kol catali",
+      "kafa_grup": "Kafa",
+      "kafa_poz": [
+       30.0,
+       -10.0
+      ],
+      "kafa_parca": "Arka kafa kabugu sol",
+      "kategori": "omuz",
+      "bosluk_mm": 51.06,
+      "hacim_mm3": 0.0,
+      "aralikta": true
+     }
+    ],
+    "yasak": [],
+    "yasak_sayi": 0,
+    "yasak_ozet": {},
+    "jest": [
+     {
+      "ad": "ev",
+      "poz": [
+       0.0,
+       5.0,
+       0.0,
+       0.0
+      ],
+      "en_kucuk": null,
+      "yakin": false,
+      "cakisan_kafa_poz": []
+     },
+     {
+      "ad": "selam (montaj gorseli)",
+      "poz": [
+       20.0,
+       100.0,
+       95.0,
+       -60.0
+      ],
+      "en_kucuk": {
+       "kol_grup": "Gobek",
+       "kol_poz": [
+        20.0
+       ],
+       "parca": "Omuz gobegi",
+       "kafa_grup": "Kafa",
+       "kafa_poz": [
+        15.0,
+        -10.0
+       ],
+       "kafa_parca": "Arka kafa kabugu sol",
+       "kategori": "omuz",
+       "bosluk_mm": 50.5,
+       "hacim_mm3": 0.0,
+       "aralikta": true
+      },
+      "yakin": false,
+      "cakisan_kafa_poz": []
+     },
+     {
+      "ad": "selam, kol yukarida",
+      "poz": [
+       0.0,
+       120.0,
+       105.0,
+       0.0
+      ],
+      "en_kucuk": null,
+      "yakin": false,
+      "cakisan_kafa_poz": []
+     },
+     {
+      "ad": "selam, yan",
+      "poz": [
+       30.0,
+       90.0,
+       105.0,
+       90.0
+      ],
+      "en_kucuk": {
+       "kol_grup": "Gobek",
+       "kol_poz": [
+        30.0
+       ],
+       "parca": "Omuz gobegi",
+       "kafa_grup": "Kafa",
+       "kafa_poz": [
+        15.0,
+        -10.0
+       ],
+       "kafa_parca": "Arka kafa kabugu sol",
+       "kategori": "omuz",
+       "bosluk_mm": 48.59,
+       "hacim_mm3": 0.0,
+       "aralikta": true
+      },
+      "yakin": false,
+      "cakisan_kafa_poz": []
+     },
+     {
+      "ad": "kafa kasima",
+      "poz": [
+       135.0,
+       30.0,
+       105.0,
+       0.0
+      ],
+      "en_kucuk": {
+       "kol_grup": "Kol",
+       "kol_poz": [
+        135.0,
+        30.0
+       ],
+       "parca": "Kol catali",
+       "kafa_grup": "Kafa",
+       "kafa_poz": [
+        15.0,
+        -10.0
+       ],
+       "kafa_parca": "Arka kafa kabugu sol",
+       "kategori": "omuz",
+       "bosluk_mm": 63.08,
+       "hacim_mm3": 0.0,
+       "aralikta": true
+      },
+      "yakin": true,
+      "cakisan_kafa_poz": []
+     },
+     {
+      "ad": "kafa kasima, bilek 90",
+      "poz": [
+       135.0,
+       45.0,
+       105.0,
+       90.0
+      ],
+      "en_kucuk": {
+       "kol_grup": "Kol",
+       "kol_poz": [
+        135.0,
+        45.0
+       ],
+       "parca": "Ust kol tupu",
+       "kafa_grup": "Kafa",
+       "kafa_poz": [
+        -30.0,
+        -10.0
+       ],
+       "kafa_parca": "Yuz kabugu (on) sol",
+       "kategori": "omuz",
+       "bosluk_mm": 79.69,
+       "hacim_mm3": 0.0,
+       "aralikta": true
+      },
+      "yakin": true,
+      "cakisan_kafa_poz": []
+     },
+     {
+      "ad": "kafa kasima, yana 60",
+      "poz": [
+       120.0,
+       60.0,
+       105.0,
+       -90.0
+      ],
+      "en_kucuk": null,
+      "yakin": false,
+      "cakisan_kafa_poz": []
+     },
+     {
+      "ad": "kafa kasima, yana 15",
+      "poz": [
+       135.0,
+       15.0,
+       105.0,
+       0.0
+      ],
+      "en_kucuk": {
+       "kol_grup": "Kol",
+       "kol_poz": [
+        135.0,
+        15.0
+       ],
+       "parca": "Ust kol tupu",
+       "kafa_grup": "Kafa",
+       "kafa_poz": [
+        -15.0,
+        -10.0
+       ],
+       "kafa_parca": "Yuz kabugu (on) sol",
+       "kategori": "omuz",
+       "bosluk_mm": 51.15,
+       "hacim_mm3": 0.0,
+       "aralikta": true
+      },
+      "yakin": true,
+      "cakisan_kafa_poz": []
+     },
+     {
+      "ad": "el yuze",
+      "poz": [
+       120.0,
+       5.0,
+       105.0,
+       0.0
+      ],
+      "en_kucuk": {
+       "kol_grup": "OnKol",
+       "kol_poz": [
+        120.0,
+        5.0,
+        105.0
+       ],
+       "parca": "On kol govdesi",
+       "kafa_grup": "Kafa",
+       "kafa_poz": [
+        -15.0,
+        -10.0
+       ],
+       "kafa_parca": "Yuz kabugu (on) sol",
+       "kategori": "on kol",
+       "bosluk_mm": 54.18,
+       "hacim_mm3": 0.0,
+       "aralikta": true
+      },
+      "yakin": true,
+      "cakisan_kafa_poz": []
+     },
+     {
+      "ad": "el yuze, bilek 90",
+      "poz": [
+       135.0,
+       5.0,
+       105.0,
+       90.0
+      ],
+      "en_kucuk": {
+       "kol_grup": "OnKol",
+       "kol_poz": [
+        135.0,
+        5.0,
+        105.0
+       ],
+       "parca": "On kol govdesi",
+       "kafa_grup": "Kafa",
+       "kafa_poz": [
+        -15.0,
+        -10.0
+       ],
+       "kafa_parca": "Yuz kabugu (on) sol",
+       "kategori": "on kol",
+       "bosluk_mm": 28.98,
+       "hacim_mm3": 0.0,
+       "aralikta": true
+      },
+      "yakin": true,
+      "cakisan_kafa_poz": []
+     },
+     {
+      "ad": "el agiza",
+      "poz": [
+       105.0,
+       5.0,
+       105.0,
+       0.0
+      ],
+      "en_kucuk": {
+       "kol_grup": "Kol",
+       "kol_poz": [
+        105.0,
+        5.0
+       ],
+       "parca": "Ust kol tupu",
+       "kafa_grup": "Kafa",
+       "kafa_poz": [
+        30.0,
+        -10.0
+       ],
+       "kafa_parca": "Arka kafa kabugu sol",
+       "kategori": "omuz",
+       "bosluk_mm": 68.77,
+       "hacim_mm3": 0.0,
+       "aralikta": true
+      },
+      "yakin": true,
+      "cakisan_kafa_poz": []
+     },
+     {
+      "ad": "kol tepede",
+      "poz": [
+       135.0,
+       120.0,
+       0.0,
+       0.0
+      ],
+      "en_kucuk": null,
+      "yakin": false,
+      "cakisan_kafa_poz": []
+     },
+     {
+      "ad": "kol tepede bukuk",
+      "poz": [
+       135.0,
+       120.0,
+       105.0,
+       0.0
+      ],
+      "en_kucuk": null,
+      "yakin": false,
+      "cakisan_kafa_poz": []
+     },
+     {
+      "ad": "kol yana yukari bukuk",
+      "poz": [
+       45.0,
+       120.0,
+       105.0,
+       0.0
+      ],
+      "en_kucuk": {
+       "kol_grup": "Gobek",
+       "kol_poz": [
+        45.0
+       ],
+       "parca": "Omuz gobegi",
+       "kafa_grup": "Kafa",
+       "kafa_poz": [
+        15.0,
+        -10.0
+       ],
+       "kafa_parca": "Arka kafa kabugu sol",
+       "kategori": "omuz",
+       "bosluk_mm": 50.22,
+       "hacim_mm3": 0.0,
+       "aralikta": true
+      },
+      "yakin": false,
+      "cakisan_kafa_poz": []
+     },
+     {
+      "ad": "eller basta",
+      "poz": [
+       120.0,
+       90.0,
+       105.0,
+       0.0
+      ],
+      "en_kucuk": null,
+      "yakin": false,
+      "cakisan_kafa_poz": []
+     }
+    ],
+    "sure_s": 405.3
+   }
+  },
+  "not_": "kafa pozu = (pan, tilt); kol pozu = (one-arka, yana, dirsek, bilek); alt poz: kafa Govde (), Pan (pan), Kafa (pan, tilt); kol Gobek (one-arka), Kol/UstKol (one-arka, yana), OnKol (+dirsek), El (+bilek). Eklem araligi: kafa pan +-90, tilt -25...30 ve kol araligi; aralik disi = kafa pan +-90 disi ya da tilt 40 (serbest -25...40) ya da kol ince komsulugu disi. Olculmeyen ciftlerin boslugu >= 100 mm (sinir kutusu).",
+  "sure_s": 405.6
+ }
+}

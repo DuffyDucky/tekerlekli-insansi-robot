@@ -1,0 +1,32 @@
+bolum: omuz  | moduller: iskelet,omuz_sag,omuz_sol,kabuk,taban
+modul iskelet parca 59 haric 0 0.6s
+modul omuz_sag parca 75 haric 2 1.9s
+modul omuz_sol parca 75 haric 2 1.9s
+govde zarf: kabuk hacmi 2463 cm3 2.9s
+govde parcalari: {'alt sag': 1, 'alt sol': 1, 'uzatma1 sag': 1, 'uzatma1 sol': 1, 'uzatma2 sag': 1, 'uzatma2 sol': 1, 'orta sag': 1, 'orta sol': 1, 'gogus sag': 1, 'gogus sol': 1, 'omuz sag': 1, 'omuz sol': 1, 'kapak ': 1, 'kapak2 ': 1} 9.7s
+etek zarf: kabuk hacmi 1747 cm3 10.4s
+etek parcalari: {'arka sag': 1, 'arka sol': 1, 'orta sag': 1, 'orta sol': 1, 'on sag': 1, 'on sol': 1} {'dolgu arka': 1, 'dolgu on': 1} 11.9s
+S1 kaseti: psi 190.0...303.2 (U ucu 324.3, u_pay 6.5, pim 331.8, pim2 300.0), govde 7.9 cm3, kapak 6.0 cm3, kati 1/1 22.1s
+S1 kaseti: dikme somunlari [('Omuz bandi sag', 200.0), ('Omuz bandi sag', 226.0), ('Omuz bandi sol', 200.0), ('Omuz bandi sol', 226.0)] 22.3s
+bindirme civatasi: 84 yer, 0 atlandi [] 28.0s
+gogus cercevesi civatalari: [('sag', 'Gogus bandi sag'), ('sag', 'Gogus bandi sag'), ('sag', 'Gogus bandi sag'), ('sag', 'Gogus bandi sag'), ('sol', 'Gogus bandi sol'), ('sol', 'Gogus bandi sol'), ('sol', 'Gogus bandi sol'), ('sol', 'Gogus bandi sol')] 28.1s
+etek kapak civatalari: [('igorta kutusu)', 'Etek arka sol'), ('igorta kutusu)', 'Etek arka sol'), ('igorta kutusu)', 'Etek arka sag'), ('igorta kutusu)', 'Etek arka sag'), (' (ana sigorta)', 'Etek arka sag'), (' (ana sigorta)', 'Etek arka sag'), (' (ana sigorta)', 'Etek arka sag'), (' (ana sigorta)', 'Etek arka sag')] 28.4s
+boss ve delikler islendi; ayri kalan delik tapasi: [] 41.9s
+kabuk parca sayisi 357 (baski 34), kutle 7170 g 45.0s
+modul kabuk parca 357 haric 0 47.3s
+alt plaka 52 kesim 0.1s
+plakalar + burclar 0.5s
+tahrik 1.3s
+aku 1.3s
+guc 2.4s
+elektronik kati 2.9s
+sensor 3.1s
+kablo yolu 3.9s
+parca 453 toplam 9026 g 4.4s
+modul taban parca 453 haric 13 52.8s
+kafa (1,58 m): 161 parca (Govde/Pan 61, adaptor 13, Bas 87), 2081.4 g  5.0s
+==== bolum omuz basladi (bellek 420 MB)
+zarf omuz_sag x 101...357 y 1098...1442 z -162...172
+zarf omuz_sol x -357...-101 y 1098...1442 z -162...172
+  omuz_sag 125/875 poz, 893s
+  omuz_sag 250/875 poz, 2409s

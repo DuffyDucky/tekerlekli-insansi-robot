@@ -330,19 +330,22 @@
    "aktif": true,
    "konum": "on",
    "cap": 127.0,
-   "en": 29.0,
+   "en": 39.5,
+   "govde_en": 27.5,
    "makara_d": 19.0,
    "makara": 22,
-   "makara_boy": 22.0,
+   "makara_boy": 18.5,
    "kutle_g": 480.0,
    "yuk_kg": 30.0,
-   "urun": "Nexus Robot 14073, 127 mm cift sira aluminyum omni, rulmanli makara (14075 'Basic' ayni dis olcu, pirinc boru yatak)",
-   "kaynak": "urun sayfasi (ozrobotics.com 14073 / 14075, 23.11.2026 okundu): O127, eksenel 29 mm, 2 sira x 11 = 22 kaucuk makara O19, 480 g, 30 kg. Makara boyu sayfada yok (22, TAHMIN; kod/fizik/omni_teker.json ile ayni)",
+   "urun": "Nexus Robot 14075 'Basic', 127 mm cift sira aluminyum omni, pirinc boru yatakli makara (Ahmet, 21.12.2026; 14073 rulmanli, ayni olcu)",
+   "kaynak": "uretici cizimi vstone.co.jp nexus_14075.pdf / nexus_14073.pdf (21.12.2026 okundu, ikisi ayni): O127, toplam en 39,5 (satici sayfasi 29 yaziyor), plaka dis yuzleri arasi 27,5, 2 sira x 11 = 22 kaucuk makara O19 x 18,5, 480 g, 30 kg",
    "kaplin_ucu_x": 204.5,
-   "kavrama": 17.5,
+   "kavrama": 11.0,
    "adaptor": {
     "flans_d": 56.0,
-    "flans_t": 8.0,
+    "flans_t": 14.5,
+    "cep_d": 10.0,
+    "cep_t": 5.0,
     "pilot_bosluk": 0.4,
     "altigen_pay": 0.1,
     "gogus": 6.0,
@@ -354,30 +357,32 @@
     ],
     "malzeme": "PETG",
     "yon": "flansin motor tarafi yuzu tablada (pilot yukari)",
-    "not_": "pilot teker gobek deligine girer (merkezleme), tork altigenden, teker 4x M3 ile flanstaki isil gomme somunlara"
+    "not_": "pilot teker gobek deligine girer (merkezleme), tork altigenden, teker 3x M3 ile flanstaki isil gomme somunlara; aradaki 3 cep tekerin kendi civata bas / somunlari icin (uretici ciziminde 3 delik civatali)"
    },
    "tahmin": {
-    "gobek_delik_d": 22.4,
-    "pcd": 44.0,
-    "civata_n": 4,
+    "gobek_delik_d": 30.0,
+    "pcd": 47.5,
+    "civata_n": 3,
+    "delik_n": 6,
+    "delik_d": 5.0,
     "civata_d": 3,
     "civata_aci0": 45.0,
-    "gobek_t": 29.0,
+    "gobek_t": 27.5,
     "govde_r": 45.5,
-    "makara_boy": 22.0,
-    "sira_ofset": 5.0
+    "makara_boy": 18.5,
+    "sira_ofset": 10.25
    },
    "olculecek": [
-    "teker merkez (gobek) deligi capi ve derinligi: pilot O22 buna gore (22,4 - 0,4)",
-    "gobek civata deseni: PCD, civata adedi, dis capi, delik gecme mi disli mi (Nexus gobek 18007 ile ayni desen)",
-    "civatanin gectigi gobek kalinligi (M3 boyu buna bagli; 29 kabul -> M3x35)",
-    "teker ic yuzunden flansa kadar duzluk: flans O56 tekere tam oturuyor mu (ic yuzde cikinti / civata basi var mi)",
+    "teker merkez (gobek) deligi capi ve derinligi: pilot O29,6 buna gore (30 - 0,4)",
+    "gobek civata deseni: PCD 47,5, 6 delik, delik capi (5,0), delik gecme mi disli mi",
+    "civatanin gectigi gobek kalinligi (M3 boyu buna bagli; 27,5 -> M3x35) ve iki plaka arasinin gobekte dolu olup olmadigi",
+    "teker ic yuzu: O57 basamak girinti mi cikinti mi, flans O56 tam oturuyor mu, civata basi / somun cikintisi 5 mm cebe sigiyor mu",
     "JGB37 mil boyu ve D duzlugu (CAD 15 mm, tahmini): kaplin set vidasi duzluge oturuyor mu (degismedi, lastik tekerle ortak)",
     "makara boyu ve govde yaricapi (yalniz gorsel / bosluk; etek payini etkilemez)"
    ]
   }
  },
- "parca_sayisi": 440,
+ "parca_sayisi": 434,
  "referans_sayisi": 13,
  "baski_sayisi": 7,
  "lazer_sayisi": 3,
@@ -2994,23 +2999,23 @@
   },
   {
    "i": 90,
-   "ad": "Omni teker 127 x 29 (on sol)",
+   "ad": "Omni teker 127 x 39.5 (on sol)",
    "grup": "Tahrik",
    "tur": "Satin",
    "malzeme": "Al + kaucuk",
-   "kod": "Nexus 14073 omni teker O127 x 29, 22 makara (14075 ayni dis olcu)",
+   "kod": "Nexus 14075 omni teker O127 x 39,5, 22 makara (14073 ayni olcu, rulmanli)",
    "kutle_g": 480.0,
-   "hacim_mm3": 271458.0,
+   "hacim_mm3": 246492.9,
    "merkez": [
-    -201.5,
+    -207.25,
     62.5,
     185.0
    ],
    "bb": [
-    -216.0,
-    -187.0,
-    -0.99,
-    125.99,
+    -227.0,
+    -187.5,
+    -1.0,
+    126.0,
     121.5,
     248.5
    ],
@@ -3019,7 +3024,7 @@
     -40,
     40
    ],
-   "not_": "on teker (K75, Ahmet 23.11.2026); urun sayfasi (ozrobotics.com 14073 / 14075, 23.11.2026 okundu): O127, eksenel 29 mm, 2 sira x 11 = 22 kaucuk makara O19, 480 g, 30 kg. Makara boyu sayfada yok (22, TAHMIN; kod/fizik/omni_teker.json ile ayni)"
+   "not_": "on teker (K75, Ahmet 23.11.2026; model 21.12.2026); uretici cizimi vstone.co.jp nexus_14075.pdf / nexus_14073.pdf (21.12.2026 okundu, ikisi ayni): O127, toplam en 39,5 (satici sayfasi 29 yaziyor), plaka dis yuzleri arasi 27,5, 2 sira x 11 = 22 kaucuk makara O19 x 18,5, 480 g, 30 kg"
   },
   {
    "i": 91,
@@ -3028,10 +3033,10 @@
    "tur": "Baski",
    "malzeme": "PETG",
    "kod": "Omni gobek adaptoru: 12 mm altigen kaplin -> omni gobegi, PETG baski",
-   "kutle_g": 25.4,
-   "hacim_mm3": 24996.8,
+   "kutle_g": 43.32,
+   "hacim_mm3": 42639.8,
    "merkez": [
-    -187.392,
+    -189.957,
     62.5,
     185.0
    ],
@@ -3048,7 +3053,7 @@
     -40,
     40
    ],
-   "not_": "gobek deseni TAHMIN (arayuz.TABAN['omni']['tahmin']); pilot teker gobek deligine girer (merkezleme), tork altigenden, teker 4x M3 ile flanstaki isil gomme somunlara"
+   "not_": "gobek deseni uretici ciziminden, parca elde olculmedi (arayuz.TABAN['omni']['tahmin']); pilot teker gobek deligine girer (merkezleme), tork altigenden, teker 3x M3 ile flanstaki isil gomme somunlara; aradaki 3 cep tekerin kendi civata bas / somunlari icin (uretici ciziminde 3 delik civatali)"
   },
   {
    "i": 92,
@@ -3408,17 +3413,17 @@
    "kutle_g": 0.27,
    "hacim_mm3": 31.3,
    "merkez": [
-    -184.15,
-    78.056,
-    200.556
+    -190.65,
+    79.294,
+    201.794
    ],
    "bb": [
-    -187.0,
-    -181.3,
-    76.06,
-    80.06,
-    198.56,
-    202.56
+    -193.5,
+    -187.8,
+    77.29,
+    81.29,
+    199.79,
+    203.79
    ],
    "patlat": [
     -160,
@@ -3437,17 +3442,17 @@
    "kutle_g": 0.12,
    "hacim_mm3": 15.2,
    "merkez": [
-    -216.25,
-    78.056,
-    200.556
+    -221.25,
+    79.294,
+    201.794
    ],
    "bb": [
-    -216.5,
-    -216.0,
-    74.56,
-    81.56,
-    197.06,
-    204.06
+    -221.5,
+    -221.0,
+    75.79,
+    82.79,
+    198.29,
+    205.29
    ],
    "patlat": [
     -260,
@@ -3466,17 +3471,17 @@
    "kutle_g": 2.43,
    "hacim_mm3": 308.9,
    "merkez": [
-    -202.765,
-    78.056,
-    200.556
+    -207.765,
+    79.294,
+    201.794
    ],
    "bb": [
-    -219.5,
-    -181.5,
-    75.31,
-    80.81,
-    197.81,
-    203.31
+    -224.5,
+    -186.5,
+    76.54,
+    82.04,
+    199.04,
+    204.54
    ],
    "patlat": [
     -300,
@@ -3495,17 +3500,17 @@
    "kutle_g": 0.27,
    "hacim_mm3": 31.3,
    "merkez": [
-    -184.15,
-    78.056,
-    169.444
+    -190.65,
+    68.647,
+    162.059
    ],
    "bb": [
-    -187.0,
-    -181.3,
-    76.06,
-    80.06,
-    167.44,
-    171.44
+    -193.5,
+    -187.8,
+    66.65,
+    70.65,
+    160.06,
+    164.06
    ],
    "patlat": [
     -160,
@@ -3524,17 +3529,17 @@
    "kutle_g": 0.12,
    "hacim_mm3": 15.2,
    "merkez": [
-    -216.25,
-    78.056,
-    169.444
+    -221.25,
+    68.647,
+    162.059
    ],
    "bb": [
-    -216.5,
-    -216.0,
-    74.56,
-    81.56,
-    165.94,
-    172.94
+    -221.5,
+    -221.0,
+    65.15,
+    72.15,
+    158.56,
+    165.56
    ],
    "patlat": [
     -260,
@@ -3553,17 +3558,17 @@
    "kutle_g": 2.43,
    "hacim_mm3": 308.9,
    "merkez": [
-    -202.765,
-    78.056,
-    169.444
+    -207.765,
+    68.647,
+    162.059
    ],
    "bb": [
-    -219.5,
-    -181.5,
-    75.31,
-    80.81,
-    166.69,
-    172.19
+    -224.5,
+    -186.5,
+    65.9,
+    71.4,
+    159.31,
+    164.81
    ],
    "patlat": [
     -300,
@@ -3582,17 +3587,17 @@
    "kutle_g": 0.27,
    "hacim_mm3": 31.3,
    "merkez": [
-    -184.15,
-    46.944,
-    169.444
+    -190.65,
+    39.559,
+    191.147
    ],
    "bb": [
-    -187.0,
-    -181.3,
-    44.94,
-    48.94,
-    167.44,
-    171.44
+    -193.5,
+    -187.8,
+    37.56,
+    41.56,
+    189.15,
+    193.15
    ],
    "patlat": [
     -160,
@@ -3611,17 +3616,17 @@
    "kutle_g": 0.12,
    "hacim_mm3": 15.2,
    "merkez": [
-    -216.25,
-    46.944,
-    169.444
+    -221.25,
+    39.559,
+    191.147
    ],
    "bb": [
-    -216.5,
-    -216.0,
-    43.44,
-    50.44,
-    165.94,
-    172.94
+    -221.5,
+    -221.0,
+    36.06,
+    43.06,
+    187.65,
+    194.65
    ],
    "patlat": [
     -260,
@@ -3640,17 +3645,17 @@
    "kutle_g": 2.43,
    "hacim_mm3": 308.9,
    "merkez": [
-    -202.765,
-    46.944,
-    169.444
+    -207.765,
+    39.559,
+    191.147
    ],
    "bb": [
-    -219.5,
-    -181.5,
-    44.19,
-    49.69,
-    166.69,
-    172.19
+    -224.5,
+    -186.5,
+    36.81,
+    42.31,
+    188.4,
+    193.9
    ],
    "patlat": [
     -300,
@@ -3661,93 +3666,6 @@
   },
   {
    "i": 113,
-   "ad": "Isil gomme somun M3 (omni on sol 4)",
-   "grup": "Tahrik",
-   "tur": "Baglanti",
-   "malzeme": "Pirinc",
-   "kod": "M3 isil gomme somun",
-   "kutle_g": 0.27,
-   "hacim_mm3": 31.3,
-   "merkez": [
-    -184.15,
-    46.944,
-    200.556
-   ],
-   "bb": [
-    -187.0,
-    -181.3,
-    44.94,
-    48.94,
-    198.56,
-    202.56
-   ],
-   "patlat": [
-    -160,
-    -40,
-    40
-   ],
-   "not_": ""
-  },
-  {
-   "i": 114,
-   "ad": "Pul M3 (omni on sol 4)",
-   "grup": "Tahrik",
-   "tur": "Baglanti",
-   "malzeme": "Celik",
-   "kod": "M3 DIN 125 pul",
-   "kutle_g": 0.12,
-   "hacim_mm3": 15.2,
-   "merkez": [
-    -216.25,
-    46.944,
-    200.556
-   ],
-   "bb": [
-    -216.5,
-    -216.0,
-    43.44,
-    50.44,
-    197.06,
-    204.06
-   ],
-   "patlat": [
-    -260,
-    -40,
-    40
-   ],
-   "not_": ""
-  },
-  {
-   "i": 115,
-   "ad": "Civata M3x35 (omni on sol 4)",
-   "grup": "Tahrik",
-   "tur": "Baglanti",
-   "malzeme": "Celik 8.8",
-   "kod": "M3x35 DIN 912",
-   "kutle_g": 2.43,
-   "hacim_mm3": 308.9,
-   "merkez": [
-    -202.765,
-    46.944,
-    200.556
-   ],
-   "bb": [
-    -219.5,
-    -181.5,
-    44.19,
-    49.69,
-    197.81,
-    203.31
-   ],
-   "patlat": [
-    -300,
-    -40,
-    40
-   ],
-   "not_": ""
-  },
-  {
-   "i": 116,
    "ad": "Motor JGB37-520 (arka sag)",
    "grup": "Tahrik",
    "tur": "Satin",
@@ -3776,7 +3694,7 @@
    "not_": ""
   },
   {
-   "i": 117,
+   "i": 114,
    "ad": "Motor braketi L 37 mm (arka sag)",
    "grup": "Tahrik",
    "tur": "Satin",
@@ -3805,7 +3723,7 @@
    "not_": ""
   },
   {
-   "i": 118,
+   "i": 115,
    "ad": "Kaplin 12 mm altigen (arka sag)",
    "grup": "Tahrik",
    "tur": "Satin",
@@ -3834,7 +3752,7 @@
    "not_": ""
   },
   {
-   "i": 119,
+   "i": 116,
    "ad": "Teker 125 x 58 (arka sag)",
    "grup": "Tahrik",
    "tur": "Satin",
@@ -3863,7 +3781,7 @@
    "not_": ""
   },
   {
-   "i": 120,
+   "i": 117,
    "ad": "Pul M4 (braket arka sag -1)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -3892,7 +3810,7 @@
    "not_": ""
   },
   {
-   "i": 121,
+   "i": 118,
    "ad": "Civata M4x16 (braket arka sag -1)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -3921,7 +3839,7 @@
    "not_": ""
   },
   {
-   "i": 122,
+   "i": 119,
    "ad": "Somun M4 DIN 985 (braket arka sag -1)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -3950,7 +3868,7 @@
    "not_": ""
   },
   {
-   "i": 123,
+   "i": 120,
    "ad": "Pul M4 (braket arka sag +1)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -3979,7 +3897,7 @@
    "not_": ""
   },
   {
-   "i": 124,
+   "i": 121,
    "ad": "Civata M4x16 (braket arka sag +1)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4008,7 +3926,7 @@
    "not_": ""
   },
   {
-   "i": 125,
+   "i": 122,
    "ad": "Somun M4 DIN 985 (braket arka sag +1)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4037,7 +3955,7 @@
    "not_": ""
   },
   {
-   "i": 126,
+   "i": 123,
    "ad": "Civata M3x6 (motor arka sag 0)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4066,7 +3984,7 @@
    "not_": ""
   },
   {
-   "i": 127,
+   "i": 124,
    "ad": "Civata M3x6 (motor arka sag 2)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4095,7 +4013,7 @@
    "not_": ""
   },
   {
-   "i": 128,
+   "i": 125,
    "ad": "Civata M3x6 (motor arka sag 3)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4124,7 +4042,7 @@
    "not_": ""
   },
   {
-   "i": 129,
+   "i": 126,
    "ad": "Civata M3x6 (motor arka sag 5)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4153,7 +4071,7 @@
    "not_": ""
   },
   {
-   "i": 130,
+   "i": 127,
    "ad": "Pul M4 (teker arka sag)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4182,7 +4100,7 @@
    "not_": ""
   },
   {
-   "i": 131,
+   "i": 128,
    "ad": "Civata M4x16 (teker arka sag)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4211,7 +4129,7 @@
    "not_": ""
   },
   {
-   "i": 132,
+   "i": 129,
    "ad": "Motor JGB37-520 (on sag)",
    "grup": "Tahrik",
    "tur": "Satin",
@@ -4240,7 +4158,7 @@
    "not_": ""
   },
   {
-   "i": 133,
+   "i": 130,
    "ad": "Motor braketi L 37 mm (on sag)",
    "grup": "Tahrik",
    "tur": "Satin",
@@ -4269,7 +4187,7 @@
    "not_": ""
   },
   {
-   "i": 134,
+   "i": 131,
    "ad": "Kaplin 12 mm altigen (on sag)",
    "grup": "Tahrik",
    "tur": "Satin",
@@ -4298,24 +4216,24 @@
    "not_": ""
   },
   {
-   "i": 135,
-   "ad": "Omni teker 127 x 29 (on sag)",
+   "i": 132,
+   "ad": "Omni teker 127 x 39.5 (on sag)",
    "grup": "Tahrik",
    "tur": "Satin",
    "malzeme": "Al + kaucuk",
-   "kod": "Nexus 14073 omni teker O127 x 29, 22 makara (14075 ayni dis olcu)",
+   "kod": "Nexus 14075 omni teker O127 x 39,5, 22 makara (14073 ayni olcu, rulmanli)",
    "kutle_g": 480.0,
-   "hacim_mm3": 271458.0,
+   "hacim_mm3": 246492.9,
    "merkez": [
-    201.5,
+    207.25,
     62.5,
     185.0
    ],
    "bb": [
-    187.0,
-    216.0,
-    -0.99,
-    125.99,
+    187.5,
+    227.0,
+    -1.0,
+    126.0,
     121.5,
     248.5
    ],
@@ -4324,19 +4242,19 @@
     -40,
     40
    ],
-   "not_": "on teker (K75, Ahmet 23.11.2026); urun sayfasi (ozrobotics.com 14073 / 14075, 23.11.2026 okundu): O127, eksenel 29 mm, 2 sira x 11 = 22 kaucuk makara O19, 480 g, 30 kg. Makara boyu sayfada yok (22, TAHMIN; kod/fizik/omni_teker.json ile ayni)"
+   "not_": "on teker (K75, Ahmet 23.11.2026; model 21.12.2026); uretici cizimi vstone.co.jp nexus_14075.pdf / nexus_14073.pdf (21.12.2026 okundu, ikisi ayni): O127, toplam en 39,5 (satici sayfasi 29 yaziyor), plaka dis yuzleri arasi 27,5, 2 sira x 11 = 22 kaucuk makara O19 x 18,5, 480 g, 30 kg"
   },
   {
-   "i": 136,
+   "i": 133,
    "ad": "Omni gobek adaptoru (on sag)",
    "grup": "Tahrik",
    "tur": "Baski",
    "malzeme": "PETG",
    "kod": "Omni gobek adaptoru: 12 mm altigen kaplin -> omni gobegi, PETG baski",
-   "kutle_g": 25.4,
-   "hacim_mm3": 24996.8,
+   "kutle_g": 43.32,
+   "hacim_mm3": 42639.8,
    "merkez": [
-    187.392,
+    189.957,
     62.5,
     185.0
    ],
@@ -4353,10 +4271,10 @@
     -40,
     40
    ],
-   "not_": "gobek deseni TAHMIN (arayuz.TABAN['omni']['tahmin']); pilot teker gobek deligine girer (merkezleme), tork altigenden, teker 4x M3 ile flanstaki isil gomme somunlara"
+   "not_": "gobek deseni uretici ciziminden, parca elde olculmedi (arayuz.TABAN['omni']['tahmin']); pilot teker gobek deligine girer (merkezleme), tork altigenden, teker 3x M3 ile flanstaki isil gomme somunlara; aradaki 3 cep tekerin kendi civata bas / somunlari icin (uretici ciziminde 3 delik civatali)"
   },
   {
-   "i": 137,
+   "i": 134,
    "ad": "Pul M4 (braket on sag -1)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4385,7 +4303,7 @@
    "not_": ""
   },
   {
-   "i": 138,
+   "i": 135,
    "ad": "Civata M4x16 (braket on sag -1)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4414,7 +4332,7 @@
    "not_": ""
   },
   {
-   "i": 139,
+   "i": 136,
    "ad": "Somun M4 DIN 985 (braket on sag -1)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4443,7 +4361,7 @@
    "not_": ""
   },
   {
-   "i": 140,
+   "i": 137,
    "ad": "Pul M4 (braket on sag +1)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4472,7 +4390,7 @@
    "not_": ""
   },
   {
-   "i": 141,
+   "i": 138,
    "ad": "Civata M4x16 (braket on sag +1)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4501,7 +4419,7 @@
    "not_": ""
   },
   {
-   "i": 142,
+   "i": 139,
    "ad": "Somun M4 DIN 985 (braket on sag +1)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4530,7 +4448,7 @@
    "not_": ""
   },
   {
-   "i": 143,
+   "i": 140,
    "ad": "Civata M3x6 (motor on sag 0)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4559,7 +4477,7 @@
    "not_": ""
   },
   {
-   "i": 144,
+   "i": 141,
    "ad": "Civata M3x6 (motor on sag 2)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4588,7 +4506,7 @@
    "not_": ""
   },
   {
-   "i": 145,
+   "i": 142,
    "ad": "Civata M3x6 (motor on sag 3)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4617,7 +4535,7 @@
    "not_": ""
   },
   {
-   "i": 146,
+   "i": 143,
    "ad": "Civata M3x6 (motor on sag 5)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4646,7 +4564,7 @@
    "not_": ""
   },
   {
-   "i": 147,
+   "i": 144,
    "ad": "Pul M4 (teker on sag)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4675,7 +4593,7 @@
    "not_": ""
   },
   {
-   "i": 148,
+   "i": 145,
    "ad": "Civata M4x16 (teker on sag)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4704,7 +4622,7 @@
    "not_": ""
   },
   {
-   "i": 149,
+   "i": 146,
    "ad": "Isil gomme somun M3 (omni on sag 1)",
    "grup": "Tahrik",
    "tur": "Baglanti",
@@ -4713,17 +4631,104 @@
    "kutle_g": 0.27,
    "hacim_mm3": 31.3,
    "merkez": [
-    184.15,
-    78.056,
-    200.556
+    190.65,
+    79.294,
+    201.794
    ],
    "bb": [
-    181.3,
-    187.0,
-    76.06,
-    80.06,
-    198.56,
-    202.56
+    187.8,
+    193.5,
+    77.29,
+    81.29,
+    199.79,
+    203.79
+   ],
+   "patlat": [
+    160,
+    -40,
+    40
+   ],
+   "not_": ""
+  },
+  {
+   "i": 147,
+   "ad": "Pul M3 (omni on sag 1)",
+   "grup": "Tahrik",
+   "tur": "Baglanti",
+   "malzeme": "Celik",
+   "kod": "M3 DIN 125 pul",
+   "kutle_g": 0.12,
+   "hacim_mm3": 15.2,
+   "merkez": [
+    221.25,
+    79.294,
+    201.794
+   ],
+   "bb": [
+    221.0,
+    221.5,
+    75.79,
+    82.79,
+    198.29,
+    205.29
+   ],
+   "patlat": [
+    260,
+    -40,
+    40
+   ],
+   "not_": ""
+  },
+  {
+   "i": 148,
+   "ad": "Civata M3x35 (omni on sag 1)",
+   "grup": "Tahrik",
+   "tur": "Baglanti",
+   "malzeme": "Celik 8.8",
+   "kod": "M3x35 DIN 912",
+   "kutle_g": 2.43,
+   "hacim_mm3": 308.9,
+   "merkez": [
+    207.765,
+    79.294,
+    201.794
+   ],
+   "bb": [
+    186.5,
+    224.5,
+    76.54,
+    82.04,
+    199.04,
+    204.54
+   ],
+   "patlat": [
+    300,
+    -40,
+    40
+   ],
+   "not_": ""
+  },
+  {
+   "i": 149,
+   "ad": "Isil gomme somun M3 (omni on sag 2)",
+   "grup": "Tahrik",
+   "tur": "Baglanti",
+   "malzeme": "Pirinc",
+   "kod": "M3 isil gomme somun",
+   "kutle_g": 0.27,
+   "hacim_mm3": 31.3,
+   "merkez": [
+    190.65,
+    68.647,
+    162.059
+   ],
+   "bb": [
+    187.8,
+    193.5,
+    66.65,
+    70.65,
+    160.06,
+    164.06
    ],
    "patlat": [
     160,
@@ -4734,7 +4739,7 @@
   },
   {
    "i": 150,
-   "ad": "Pul M3 (omni on sag 1)",
+   "ad": "Pul M3 (omni on sag 2)",
    "grup": "Tahrik",
    "tur": "Baglanti",
    "malzeme": "Celik",
@@ -4742,17 +4747,17 @@
    "kutle_g": 0.12,
    "hacim_mm3": 15.2,
    "merkez": [
-    216.25,
-    78.056,
-    200.556
+    221.25,
+    68.647,
+    162.059
    ],
    "bb": [
-    216.0,
-    216.5,
-    74.56,
-    81.56,
-    197.06,
-    204.06
+    221.0,
+    221.5,
+    65.15,
+    72.15,
+    158.56,
+    165.56
    ],
    "patlat": [
     260,
@@ -4763,7 +4768,7 @@
   },
   {
    "i": 151,
-   "ad": "Civata M3x35 (omni on sag 1)",
+   "ad": "Civata M3x35 (omni on sag 2)",
    "grup": "Tahrik",
    "tur": "Baglanti",
    "malzeme": "Celik 8.8",
@@ -4771,17 +4776,17 @@
    "kutle_g": 2.43,
    "hacim_mm3": 308.9,
    "merkez": [
-    202.765,
-    78.056,
-    200.556
+    207.765,
+    68.647,
+    162.059
    ],
    "bb": [
-    181.5,
-    219.5,
-    75.31,
-    80.81,
-    197.81,
-    203.31
+    186.5,
+    224.5,
+    65.9,
+    71.4,
+    159.31,
+    164.81
    ],
    "patlat": [
     300,
@@ -4792,7 +4797,7 @@
   },
   {
    "i": 152,
-   "ad": "Isil gomme somun M3 (omni on sag 2)",
+   "ad": "Isil gomme somun M3 (omni on sag 3)",
    "grup": "Tahrik",
    "tur": "Baglanti",
    "malzeme": "Pirinc",
@@ -4800,17 +4805,17 @@
    "kutle_g": 0.27,
    "hacim_mm3": 31.3,
    "merkez": [
-    184.15,
-    78.056,
-    169.444
+    190.65,
+    39.559,
+    191.147
    ],
    "bb": [
-    181.3,
-    187.0,
-    76.06,
-    80.06,
-    167.44,
-    171.44
+    187.8,
+    193.5,
+    37.56,
+    41.56,
+    189.15,
+    193.15
    ],
    "patlat": [
     160,
@@ -4821,7 +4826,7 @@
   },
   {
    "i": 153,
-   "ad": "Pul M3 (omni on sag 2)",
+   "ad": "Pul M3 (omni on sag 3)",
    "grup": "Tahrik",
    "tur": "Baglanti",
    "malzeme": "Celik",
@@ -4829,17 +4834,17 @@
    "kutle_g": 0.12,
    "hacim_mm3": 15.2,
    "merkez": [
-    216.25,
-    78.056,
-    169.444
+    221.25,
+    39.559,
+    191.147
    ],
    "bb": [
-    216.0,
-    216.5,
-    74.56,
-    81.56,
-    165.94,
-    172.94
+    221.0,
+    221.5,
+    36.06,
+    43.06,
+    187.65,
+    194.65
    ],
    "patlat": [
     260,
@@ -4850,7 +4855,7 @@
   },
   {
    "i": 154,
-   "ad": "Civata M3x35 (omni on sag 2)",
+   "ad": "Civata M3x35 (omni on sag 3)",
    "grup": "Tahrik",
    "tur": "Baglanti",
    "malzeme": "Celik 8.8",
@@ -4858,17 +4863,17 @@
    "kutle_g": 2.43,
    "hacim_mm3": 308.9,
    "merkez": [
-    202.765,
-    78.056,
-    169.444
+    207.765,
+    39.559,
+    191.147
    ],
    "bb": [
-    181.5,
-    219.5,
-    75.31,
-    80.81,
-    166.69,
-    172.19
+    186.5,
+    224.5,
+    36.81,
+    42.31,
+    188.4,
+    193.9
    ],
    "patlat": [
     300,
@@ -4879,180 +4884,6 @@
   },
   {
    "i": 155,
-   "ad": "Isil gomme somun M3 (omni on sag 3)",
-   "grup": "Tahrik",
-   "tur": "Baglanti",
-   "malzeme": "Pirinc",
-   "kod": "M3 isil gomme somun",
-   "kutle_g": 0.27,
-   "hacim_mm3": 31.3,
-   "merkez": [
-    184.15,
-    46.944,
-    169.444
-   ],
-   "bb": [
-    181.3,
-    187.0,
-    44.94,
-    48.94,
-    167.44,
-    171.44
-   ],
-   "patlat": [
-    160,
-    -40,
-    40
-   ],
-   "not_": ""
-  },
-  {
-   "i": 156,
-   "ad": "Pul M3 (omni on sag 3)",
-   "grup": "Tahrik",
-   "tur": "Baglanti",
-   "malzeme": "Celik",
-   "kod": "M3 DIN 125 pul",
-   "kutle_g": 0.12,
-   "hacim_mm3": 15.2,
-   "merkez": [
-    216.25,
-    46.944,
-    169.444
-   ],
-   "bb": [
-    216.0,
-    216.5,
-    43.44,
-    50.44,
-    165.94,
-    172.94
-   ],
-   "patlat": [
-    260,
-    -40,
-    40
-   ],
-   "not_": ""
-  },
-  {
-   "i": 157,
-   "ad": "Civata M3x35 (omni on sag 3)",
-   "grup": "Tahrik",
-   "tur": "Baglanti",
-   "malzeme": "Celik 8.8",
-   "kod": "M3x35 DIN 912",
-   "kutle_g": 2.43,
-   "hacim_mm3": 308.9,
-   "merkez": [
-    202.765,
-    46.944,
-    169.444
-   ],
-   "bb": [
-    181.5,
-    219.5,
-    44.19,
-    49.69,
-    166.69,
-    172.19
-   ],
-   "patlat": [
-    300,
-    -40,
-    40
-   ],
-   "not_": ""
-  },
-  {
-   "i": 158,
-   "ad": "Isil gomme somun M3 (omni on sag 4)",
-   "grup": "Tahrik",
-   "tur": "Baglanti",
-   "malzeme": "Pirinc",
-   "kod": "M3 isil gomme somun",
-   "kutle_g": 0.27,
-   "hacim_mm3": 31.3,
-   "merkez": [
-    184.15,
-    46.944,
-    200.556
-   ],
-   "bb": [
-    181.3,
-    187.0,
-    44.94,
-    48.94,
-    198.56,
-    202.56
-   ],
-   "patlat": [
-    160,
-    -40,
-    40
-   ],
-   "not_": ""
-  },
-  {
-   "i": 159,
-   "ad": "Pul M3 (omni on sag 4)",
-   "grup": "Tahrik",
-   "tur": "Baglanti",
-   "malzeme": "Celik",
-   "kod": "M3 DIN 125 pul",
-   "kutle_g": 0.12,
-   "hacim_mm3": 15.2,
-   "merkez": [
-    216.25,
-    46.944,
-    200.556
-   ],
-   "bb": [
-    216.0,
-    216.5,
-    43.44,
-    50.44,
-    197.06,
-    204.06
-   ],
-   "patlat": [
-    260,
-    -40,
-    40
-   ],
-   "not_": ""
-  },
-  {
-   "i": 160,
-   "ad": "Civata M3x35 (omni on sag 4)",
-   "grup": "Tahrik",
-   "tur": "Baglanti",
-   "malzeme": "Celik 8.8",
-   "kod": "M3x35 DIN 912",
-   "kutle_g": 2.43,
-   "hacim_mm3": 308.9,
-   "merkez": [
-    202.765,
-    46.944,
-    200.556
-   ],
-   "bb": [
-    181.5,
-    219.5,
-    44.19,
-    49.69,
-    197.81,
-    203.31
-   ],
-   "patlat": [
-    300,
-    -40,
-    40
-   ],
-   "not_": ""
-  },
-  {
-   "i": 161,
    "ad": "Aku LiFePO4 12,8 V (yatik)",
    "grup": "Guc",
    "tur": "Satin",
@@ -5081,7 +4912,7 @@
    "not_": "rc:46-47 Landport LFP12-20 olcusu; alinacak Victron SuperPack 12,8 V 20 Ah (K3, malzeme listesi v4) 181 x 77 x 167 ayni. Kutle 3,0 kg (Victron datasheet; planlama/maliyet.json aku satiri; P1.1 08.11.2026, onceki 2,8 kg Landport)"
   },
   {
-   "i": 162,
+   "i": 156,
    "ad": "Aku kayisi 25 mm (z -140)",
    "grup": "Guc",
    "tur": "Satin",
@@ -5110,7 +4941,7 @@
    "not_": "plakadaki yariklardan gecip plaka altindan doner"
   },
   {
-   "i": 163,
+   "i": 157,
    "ad": "Aku kayisi 25 mm (z -80)",
    "grup": "Guc",
    "tur": "Satin",
@@ -5139,7 +4970,7 @@
    "not_": "plakadaki yariklardan gecip plaka altindan doner"
   },
   {
-   "i": 164,
+   "i": 158,
    "ad": "Aku on takozu",
    "grup": "Guc",
    "tur": "Baski",
@@ -5168,7 +4999,7 @@
    "not_": "aku ile orta ara ray arasindaki 18 mm bosluk; kutuplar takozun ustunde serbest"
   },
   {
-   "i": 165,
+   "i": 159,
    "ad": "Isil gomme somun M3 (takoz x -60)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5197,7 +5028,7 @@
    "not_": ""
   },
   {
-   "i": 166,
+   "i": 160,
    "ad": "Civata M3x8 (takoz x -60)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5226,7 +5057,7 @@
    "not_": ""
   },
   {
-   "i": 167,
+   "i": 161,
    "ad": "Isil gomme somun M3 (takoz x +60)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5255,7 +5086,7 @@
    "not_": ""
   },
   {
-   "i": 168,
+   "i": 162,
    "ad": "Civata M3x8 (takoz x +60)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5284,7 +5115,7 @@
    "not_": ""
   },
   {
-   "i": 169,
+   "i": 163,
    "ad": "BTS7960 motor surucu sol",
    "grup": "Guc",
    "tur": "Satin",
@@ -5313,7 +5144,7 @@
    "not_": "sol motor cifti (on + arka paralel)"
   },
   {
-   "i": 170,
+   "i": 164,
    "ad": "Burc M3x8 naylon burc (BTS7960 motor surucu sol 0)",
    "grup": "Guc",
    "tur": "Satin",
@@ -5342,7 +5173,7 @@
    "not_": ""
   },
   {
-   "i": 171,
+   "i": 165,
    "ad": "Vida M3x6 (BTS7960 motor surucu sol 0 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5371,7 +5202,7 @@
    "not_": ""
   },
   {
-   "i": 172,
+   "i": 166,
    "ad": "Vida M3x6 (BTS7960 motor surucu sol 0 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5400,7 +5231,7 @@
    "not_": ""
   },
   {
-   "i": 173,
+   "i": 167,
    "ad": "Burc M3x8 naylon burc (BTS7960 motor surucu sol 1)",
    "grup": "Guc",
    "tur": "Satin",
@@ -5429,7 +5260,7 @@
    "not_": ""
   },
   {
-   "i": 174,
+   "i": 168,
    "ad": "Vida M3x6 (BTS7960 motor surucu sol 1 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5458,7 +5289,7 @@
    "not_": ""
   },
   {
-   "i": 175,
+   "i": 169,
    "ad": "Vida M3x6 (BTS7960 motor surucu sol 1 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5487,7 +5318,7 @@
    "not_": ""
   },
   {
-   "i": 176,
+   "i": 170,
    "ad": "Burc M3x8 naylon burc (BTS7960 motor surucu sol 2)",
    "grup": "Guc",
    "tur": "Satin",
@@ -5516,7 +5347,7 @@
    "not_": ""
   },
   {
-   "i": 177,
+   "i": 171,
    "ad": "Vida M3x6 (BTS7960 motor surucu sol 2 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5545,7 +5376,7 @@
    "not_": ""
   },
   {
-   "i": 178,
+   "i": 172,
    "ad": "Vida M3x6 (BTS7960 motor surucu sol 2 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5574,7 +5405,7 @@
    "not_": ""
   },
   {
-   "i": 179,
+   "i": 173,
    "ad": "Burc M3x8 naylon burc (BTS7960 motor surucu sol 3)",
    "grup": "Guc",
    "tur": "Satin",
@@ -5603,7 +5434,7 @@
    "not_": ""
   },
   {
-   "i": 180,
+   "i": 174,
    "ad": "Vida M3x6 (BTS7960 motor surucu sol 3 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5632,7 +5463,7 @@
    "not_": ""
   },
   {
-   "i": 181,
+   "i": 175,
    "ad": "Vida M3x6 (BTS7960 motor surucu sol 3 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5661,7 +5492,7 @@
    "not_": ""
   },
   {
-   "i": 182,
+   "i": 176,
    "ad": "BTS7960 motor surucu sag",
    "grup": "Guc",
    "tur": "Satin",
@@ -5690,7 +5521,7 @@
    "not_": "sag motor cifti (on + arka paralel)"
   },
   {
-   "i": 183,
+   "i": 177,
    "ad": "Burc M3x8 naylon burc (BTS7960 motor surucu sag 0)",
    "grup": "Guc",
    "tur": "Satin",
@@ -5719,7 +5550,7 @@
    "not_": ""
   },
   {
-   "i": 184,
+   "i": 178,
    "ad": "Vida M3x6 (BTS7960 motor surucu sag 0 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5748,7 +5579,7 @@
    "not_": ""
   },
   {
-   "i": 185,
+   "i": 179,
    "ad": "Vida M3x6 (BTS7960 motor surucu sag 0 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5777,7 +5608,7 @@
    "not_": ""
   },
   {
-   "i": 186,
+   "i": 180,
    "ad": "Burc M3x8 naylon burc (BTS7960 motor surucu sag 1)",
    "grup": "Guc",
    "tur": "Satin",
@@ -5806,7 +5637,7 @@
    "not_": ""
   },
   {
-   "i": 187,
+   "i": 181,
    "ad": "Vida M3x6 (BTS7960 motor surucu sag 1 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5835,7 +5666,7 @@
    "not_": ""
   },
   {
-   "i": 188,
+   "i": 182,
    "ad": "Vida M3x6 (BTS7960 motor surucu sag 1 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5864,7 +5695,7 @@
    "not_": ""
   },
   {
-   "i": 189,
+   "i": 183,
    "ad": "Burc M3x8 naylon burc (BTS7960 motor surucu sag 2)",
    "grup": "Guc",
    "tur": "Satin",
@@ -5893,7 +5724,7 @@
    "not_": ""
   },
   {
-   "i": 190,
+   "i": 184,
    "ad": "Vida M3x6 (BTS7960 motor surucu sag 2 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5922,7 +5753,7 @@
    "not_": ""
   },
   {
-   "i": 191,
+   "i": 185,
    "ad": "Vida M3x6 (BTS7960 motor surucu sag 2 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -5951,7 +5782,7 @@
    "not_": ""
   },
   {
-   "i": 192,
+   "i": 186,
    "ad": "Burc M3x8 naylon burc (BTS7960 motor surucu sag 3)",
    "grup": "Guc",
    "tur": "Satin",
@@ -5980,7 +5811,7 @@
    "not_": ""
   },
   {
-   "i": 193,
+   "i": 187,
    "ad": "Vida M3x6 (BTS7960 motor surucu sag 3 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6009,7 +5840,7 @@
    "not_": ""
   },
   {
-   "i": 194,
+   "i": 188,
    "ad": "Vida M3x6 (BTS7960 motor surucu sag 3 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6038,7 +5869,7 @@
    "not_": ""
   },
   {
-   "i": 195,
+   "i": 189,
    "ad": "XL4016 servo 6 V B (sol kol)",
    "grup": "Guc",
    "tur": "Satin",
@@ -6067,7 +5898,7 @@
    "not_": "servo 6 V B (sol kol)"
   },
   {
-   "i": 196,
+   "i": 190,
    "ad": "Burc M3x8 naylon burc (XL4016 servo 6 V B (sol kol) 0)",
    "grup": "Guc",
    "tur": "Satin",
@@ -6096,7 +5927,7 @@
    "not_": ""
   },
   {
-   "i": 197,
+   "i": 191,
    "ad": "Vida M3x6 (XL4016 servo 6 V B (sol kol) 0 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6125,7 +5956,7 @@
    "not_": ""
   },
   {
-   "i": 198,
+   "i": 192,
    "ad": "Vida M3x6 (XL4016 servo 6 V B (sol kol) 0 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6154,7 +5985,7 @@
    "not_": ""
   },
   {
-   "i": 199,
+   "i": 193,
    "ad": "Burc M3x8 naylon burc (XL4016 servo 6 V B (sol kol) 1)",
    "grup": "Guc",
    "tur": "Satin",
@@ -6183,7 +6014,7 @@
    "not_": ""
   },
   {
-   "i": 200,
+   "i": 194,
    "ad": "Vida M3x6 (XL4016 servo 6 V B (sol kol) 1 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6212,7 +6043,7 @@
    "not_": ""
   },
   {
-   "i": 201,
+   "i": 195,
    "ad": "Vida M3x6 (XL4016 servo 6 V B (sol kol) 1 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6241,7 +6072,7 @@
    "not_": ""
   },
   {
-   "i": 202,
+   "i": 196,
    "ad": "Burc M3x8 naylon burc (XL4016 servo 6 V B (sol kol) 2)",
    "grup": "Guc",
    "tur": "Satin",
@@ -6270,7 +6101,7 @@
    "not_": ""
   },
   {
-   "i": 203,
+   "i": 197,
    "ad": "Vida M3x6 (XL4016 servo 6 V B (sol kol) 2 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6299,7 +6130,7 @@
    "not_": ""
   },
   {
-   "i": 204,
+   "i": 198,
    "ad": "Vida M3x6 (XL4016 servo 6 V B (sol kol) 2 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6328,7 +6159,7 @@
    "not_": ""
   },
   {
-   "i": 205,
+   "i": 199,
    "ad": "Burc M3x8 naylon burc (XL4016 servo 6 V B (sol kol) 3)",
    "grup": "Guc",
    "tur": "Satin",
@@ -6357,7 +6188,7 @@
    "not_": ""
   },
   {
-   "i": 206,
+   "i": 200,
    "ad": "Vida M3x6 (XL4016 servo 6 V B (sol kol) 3 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6386,7 +6217,7 @@
    "not_": ""
   },
   {
-   "i": 207,
+   "i": 201,
    "ad": "Vida M3x6 (XL4016 servo 6 V B (sol kol) 3 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6415,7 +6246,7 @@
    "not_": ""
   },
   {
-   "i": 208,
+   "i": 202,
    "ad": "XL4016 cevre 5 V",
    "grup": "Guc",
    "tur": "Satin",
@@ -6444,7 +6275,7 @@
    "not_": "cevre 5 V"
   },
   {
-   "i": 209,
+   "i": 203,
    "ad": "Burc M3x8 naylon burc (XL4016 cevre 5 V 0)",
    "grup": "Guc",
    "tur": "Satin",
@@ -6473,7 +6304,7 @@
    "not_": ""
   },
   {
-   "i": 210,
+   "i": 204,
    "ad": "Vida M3x6 (XL4016 cevre 5 V 0 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6502,7 +6333,7 @@
    "not_": ""
   },
   {
-   "i": 211,
+   "i": 205,
    "ad": "Vida M3x6 (XL4016 cevre 5 V 0 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6531,7 +6362,7 @@
    "not_": ""
   },
   {
-   "i": 212,
+   "i": 206,
    "ad": "Burc M3x8 naylon burc (XL4016 cevre 5 V 1)",
    "grup": "Guc",
    "tur": "Satin",
@@ -6560,7 +6391,7 @@
    "not_": ""
   },
   {
-   "i": 213,
+   "i": 207,
    "ad": "Vida M3x6 (XL4016 cevre 5 V 1 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6589,7 +6420,7 @@
    "not_": ""
   },
   {
-   "i": 214,
+   "i": 208,
    "ad": "Vida M3x6 (XL4016 cevre 5 V 1 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6618,7 +6449,7 @@
    "not_": ""
   },
   {
-   "i": 215,
+   "i": 209,
    "ad": "Burc M3x8 naylon burc (XL4016 cevre 5 V 2)",
    "grup": "Guc",
    "tur": "Satin",
@@ -6647,7 +6478,7 @@
    "not_": ""
   },
   {
-   "i": 216,
+   "i": 210,
    "ad": "Vida M3x6 (XL4016 cevre 5 V 2 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6676,7 +6507,7 @@
    "not_": ""
   },
   {
-   "i": 217,
+   "i": 211,
    "ad": "Vida M3x6 (XL4016 cevre 5 V 2 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6705,7 +6536,7 @@
    "not_": ""
   },
   {
-   "i": 218,
+   "i": 212,
    "ad": "Burc M3x8 naylon burc (XL4016 cevre 5 V 3)",
    "grup": "Guc",
    "tur": "Satin",
@@ -6734,7 +6565,7 @@
    "not_": ""
   },
   {
-   "i": 219,
+   "i": 213,
    "ad": "Vida M3x6 (XL4016 cevre 5 V 3 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6763,7 +6594,7 @@
    "not_": ""
   },
   {
-   "i": 220,
+   "i": 214,
    "ad": "Vida M3x6 (XL4016 cevre 5 V 3 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6792,7 +6623,7 @@
    "not_": ""
   },
   {
-   "i": 221,
+   "i": 215,
    "ad": "XL4016 servo 6 V A (sag kol)",
    "grup": "Guc",
    "tur": "Satin",
@@ -6821,7 +6652,7 @@
    "not_": "servo 6 V A (sag kol)"
   },
   {
-   "i": 222,
+   "i": 216,
    "ad": "Burc M3x8 naylon burc (XL4016 servo 6 V A (sag kol) 0)",
    "grup": "Guc",
    "tur": "Satin",
@@ -6850,7 +6681,7 @@
    "not_": ""
   },
   {
-   "i": 223,
+   "i": 217,
    "ad": "Vida M3x6 (XL4016 servo 6 V A (sag kol) 0 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6879,7 +6710,7 @@
    "not_": ""
   },
   {
-   "i": 224,
+   "i": 218,
    "ad": "Vida M3x6 (XL4016 servo 6 V A (sag kol) 0 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6908,7 +6739,7 @@
    "not_": ""
   },
   {
-   "i": 225,
+   "i": 219,
    "ad": "Burc M3x8 naylon burc (XL4016 servo 6 V A (sag kol) 1)",
    "grup": "Guc",
    "tur": "Satin",
@@ -6937,7 +6768,7 @@
    "not_": ""
   },
   {
-   "i": 226,
+   "i": 220,
    "ad": "Vida M3x6 (XL4016 servo 6 V A (sag kol) 1 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6966,7 +6797,7 @@
    "not_": ""
   },
   {
-   "i": 227,
+   "i": 221,
    "ad": "Vida M3x6 (XL4016 servo 6 V A (sag kol) 1 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -6995,7 +6826,7 @@
    "not_": ""
   },
   {
-   "i": 228,
+   "i": 222,
    "ad": "Burc M3x8 naylon burc (XL4016 servo 6 V A (sag kol) 2)",
    "grup": "Guc",
    "tur": "Satin",
@@ -7024,7 +6855,7 @@
    "not_": ""
   },
   {
-   "i": 229,
+   "i": 223,
    "ad": "Vida M3x6 (XL4016 servo 6 V A (sag kol) 2 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7053,7 +6884,7 @@
    "not_": ""
   },
   {
-   "i": 230,
+   "i": 224,
    "ad": "Vida M3x6 (XL4016 servo 6 V A (sag kol) 2 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7082,7 +6913,7 @@
    "not_": ""
   },
   {
-   "i": 231,
+   "i": 225,
    "ad": "Burc M3x8 naylon burc (XL4016 servo 6 V A (sag kol) 3)",
    "grup": "Guc",
    "tur": "Satin",
@@ -7111,7 +6942,7 @@
    "not_": ""
   },
   {
-   "i": 232,
+   "i": 226,
    "ad": "Vida M3x6 (XL4016 servo 6 V A (sag kol) 3 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7140,7 +6971,7 @@
    "not_": ""
   },
   {
-   "i": 233,
+   "i": 227,
    "ad": "Vida M3x6 (XL4016 servo 6 V A (sag kol) 3 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7169,7 +7000,7 @@
    "not_": ""
   },
   {
-   "i": 234,
+   "i": 228,
    "ad": "XL4016 servo 6 V C (kafa pan + tilt)",
    "grup": "Guc",
    "tur": "Satin",
@@ -7198,7 +7029,7 @@
    "not_": "karar 29.10: kafa servo hatti C (5 A mini hat sigortasi); guc panelinde, akunun onunde (Y3)"
   },
   {
-   "i": 235,
+   "i": 229,
    "ad": "Burc M3x8 naylon burc (XL4016 servo 6 V C (kafa pan + tilt) 0)",
    "grup": "Guc",
    "tur": "Satin",
@@ -7227,7 +7058,7 @@
    "not_": ""
   },
   {
-   "i": 236,
+   "i": 230,
    "ad": "Vida M3x6 (XL4016 servo 6 V C (kafa pan + tilt) 0 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7256,7 +7087,7 @@
    "not_": ""
   },
   {
-   "i": 237,
+   "i": 231,
    "ad": "Vida M3x8 (XL4016 servo 6 V C (kafa pan + tilt) 0 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7285,7 +7116,7 @@
    "not_": ""
   },
   {
-   "i": 238,
+   "i": 232,
    "ad": "Burc M3x8 naylon burc (XL4016 servo 6 V C (kafa pan + tilt) 1)",
    "grup": "Guc",
    "tur": "Satin",
@@ -7314,7 +7145,7 @@
    "not_": ""
   },
   {
-   "i": 239,
+   "i": 233,
    "ad": "Vida M3x6 (XL4016 servo 6 V C (kafa pan + tilt) 1 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7343,7 +7174,7 @@
    "not_": ""
   },
   {
-   "i": 240,
+   "i": 234,
    "ad": "Vida M3x8 (XL4016 servo 6 V C (kafa pan + tilt) 1 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7372,7 +7203,7 @@
    "not_": ""
   },
   {
-   "i": 241,
+   "i": 235,
    "ad": "Burc M3x8 naylon burc (XL4016 servo 6 V C (kafa pan + tilt) 2)",
    "grup": "Guc",
    "tur": "Satin",
@@ -7401,7 +7232,7 @@
    "not_": ""
   },
   {
-   "i": 242,
+   "i": 236,
    "ad": "Vida M3x6 (XL4016 servo 6 V C (kafa pan + tilt) 2 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7430,7 +7261,7 @@
    "not_": ""
   },
   {
-   "i": 243,
+   "i": 237,
    "ad": "Vida M3x8 (XL4016 servo 6 V C (kafa pan + tilt) 2 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7459,7 +7290,7 @@
    "not_": ""
   },
   {
-   "i": 244,
+   "i": 238,
    "ad": "Burc M3x8 naylon burc (XL4016 servo 6 V C (kafa pan + tilt) 3)",
    "grup": "Guc",
    "tur": "Satin",
@@ -7488,7 +7319,7 @@
    "not_": ""
   },
   {
-   "i": 245,
+   "i": 239,
    "ad": "Vida M3x6 (XL4016 servo 6 V C (kafa pan + tilt) 3 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7517,7 +7348,7 @@
    "not_": ""
   },
   {
-   "i": 246,
+   "i": 240,
    "ad": "Vida M3x8 (XL4016 servo 6 V C (kafa pan + tilt) 3 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7546,7 +7377,7 @@
    "not_": ""
   },
   {
-   "i": 247,
+   "i": 241,
    "ad": "On sarj karti (E9: K2 + 5,6 ohm)",
    "grup": "Guc",
    "tur": "Satin",
@@ -7575,7 +7406,7 @@
    "not_": "E9 on sarj: K2 kontagi + 5,6 ohm K1 kontagina paralel (planlama/adim3/elektrik.md); Y3'te CAD'e girdi"
   },
   {
-   "i": 248,
+   "i": 242,
    "ad": "Burc M3x8 naylon burc (On sarj karti (E9: K2 + 5,6 ohm) 0)",
    "grup": "Guc",
    "tur": "Satin",
@@ -7604,7 +7435,7 @@
    "not_": ""
   },
   {
-   "i": 249,
+   "i": 243,
    "ad": "Vida M3x6 (On sarj karti (E9: K2 + 5,6 ohm) 0 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7633,7 +7464,7 @@
    "not_": ""
   },
   {
-   "i": 250,
+   "i": 244,
    "ad": "Vida M3x8 (On sarj karti (E9: K2 + 5,6 ohm) 0 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7662,7 +7493,7 @@
    "not_": ""
   },
   {
-   "i": 251,
+   "i": 245,
    "ad": "Burc M3x8 naylon burc (On sarj karti (E9: K2 + 5,6 ohm) 1)",
    "grup": "Guc",
    "tur": "Satin",
@@ -7691,7 +7522,7 @@
    "not_": ""
   },
   {
-   "i": 252,
+   "i": 246,
    "ad": "Vida M3x6 (On sarj karti (E9: K2 + 5,6 ohm) 1 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7720,7 +7551,7 @@
    "not_": ""
   },
   {
-   "i": 253,
+   "i": 247,
    "ad": "Vida M3x8 (On sarj karti (E9: K2 + 5,6 ohm) 1 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7749,7 +7580,7 @@
    "not_": ""
   },
   {
-   "i": 254,
+   "i": 248,
    "ad": "Burc M3x8 naylon burc (On sarj karti (E9: K2 + 5,6 ohm) 2)",
    "grup": "Guc",
    "tur": "Satin",
@@ -7778,7 +7609,7 @@
    "not_": ""
   },
   {
-   "i": 255,
+   "i": 249,
    "ad": "Vida M3x6 (On sarj karti (E9: K2 + 5,6 ohm) 2 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7807,7 +7638,7 @@
    "not_": ""
   },
   {
-   "i": 256,
+   "i": 250,
    "ad": "Vida M3x8 (On sarj karti (E9: K2 + 5,6 ohm) 2 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7836,7 +7667,7 @@
    "not_": ""
   },
   {
-   "i": 257,
+   "i": 251,
    "ad": "Burc M3x8 naylon burc (On sarj karti (E9: K2 + 5,6 ohm) 3)",
    "grup": "Guc",
    "tur": "Satin",
@@ -7865,7 +7696,7 @@
    "not_": ""
   },
   {
-   "i": 258,
+   "i": 252,
    "ad": "Vida M3x6 (On sarj karti (E9: K2 + 5,6 ohm) 3 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7894,7 +7725,7 @@
    "not_": ""
   },
   {
-   "i": 259,
+   "i": 253,
    "ad": "Vida M3x8 (On sarj karti (E9: K2 + 5,6 ohm) 3 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -7923,7 +7754,7 @@
    "not_": ""
   },
   {
-   "i": 260,
+   "i": 254,
    "ad": "Acil stop dugum karti (pertinaks, nominal zarf TAHMIN)",
    "grup": "Guc",
    "tur": "Satin",
@@ -7952,7 +7783,7 @@
    "not_": "mantar (NC) cikisi -> role K1 bobini, K2 bobini (on sarj karti), PC817 (arayuz karti); kablolar.json A02 sonlandirmasi. Zarf ve kutle tahmini (kart yapilinca olculecek)"
   },
   {
-   "i": 261,
+   "i": 255,
    "ad": "Burc M3x8 naylon burc (Acil stop dugum karti (pertinaks, nominal zarf TAHMIN) 0)",
    "grup": "Guc",
    "tur": "Satin",
@@ -7981,7 +7812,7 @@
    "not_": ""
   },
   {
-   "i": 262,
+   "i": 256,
    "ad": "Vida M3x6 (Acil stop dugum karti (pertinaks, nominal zarf TAHMIN) 0 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8010,7 +7841,7 @@
    "not_": ""
   },
   {
-   "i": 263,
+   "i": 257,
    "ad": "Vida M3x8 (Acil stop dugum karti (pertinaks, nominal zarf TAHMIN) 0 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8039,7 +7870,7 @@
    "not_": ""
   },
   {
-   "i": 264,
+   "i": 258,
    "ad": "Burc M3x8 naylon burc (Acil stop dugum karti (pertinaks, nominal zarf TAHMIN) 1)",
    "grup": "Guc",
    "tur": "Satin",
@@ -8068,7 +7899,7 @@
    "not_": ""
   },
   {
-   "i": 265,
+   "i": 259,
    "ad": "Vida M3x6 (Acil stop dugum karti (pertinaks, nominal zarf TAHMIN) 1 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8097,7 +7928,7 @@
    "not_": ""
   },
   {
-   "i": 266,
+   "i": 260,
    "ad": "Vida M3x8 (Acil stop dugum karti (pertinaks, nominal zarf TAHMIN) 1 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8126,7 +7957,7 @@
    "not_": ""
   },
   {
-   "i": 267,
+   "i": 261,
    "ad": "Burc M3x8 naylon burc (Acil stop dugum karti (pertinaks, nominal zarf TAHMIN) 2)",
    "grup": "Guc",
    "tur": "Satin",
@@ -8155,7 +7986,7 @@
    "not_": ""
   },
   {
-   "i": 268,
+   "i": 262,
    "ad": "Vida M3x6 (Acil stop dugum karti (pertinaks, nominal zarf TAHMIN) 2 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8184,7 +8015,7 @@
    "not_": ""
   },
   {
-   "i": 269,
+   "i": 263,
    "ad": "Vida M3x8 (Acil stop dugum karti (pertinaks, nominal zarf TAHMIN) 2 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8213,7 +8044,7 @@
    "not_": ""
   },
   {
-   "i": 270,
+   "i": 264,
    "ad": "Burc M3x8 naylon burc (Acil stop dugum karti (pertinaks, nominal zarf TAHMIN) 3)",
    "grup": "Guc",
    "tur": "Satin",
@@ -8242,7 +8073,7 @@
    "not_": ""
   },
   {
-   "i": 271,
+   "i": 265,
    "ad": "Vida M3x6 (Acil stop dugum karti (pertinaks, nominal zarf TAHMIN) 3 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8271,7 +8102,7 @@
    "not_": ""
   },
   {
-   "i": 272,
+   "i": 266,
    "ad": "Vida M3x8 (Acil stop dugum karti (pertinaks, nominal zarf TAHMIN) 3 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8300,7 +8131,7 @@
    "not_": ""
   },
   {
-   "i": 273,
+   "i": 267,
    "ad": "Dagitim karti C (kafa pan + tilt; pertinaks, nominal zarf TAHMIN)",
    "grup": "Guc",
    "tur": "Satin",
@@ -8329,7 +8160,7 @@
    "not_": "XL4016 C'nin yaninda (karar P7b2a-6); SV3 semasinin ucu (100; 192; -60) kartin +z kenarinda. Zarf ve kutle tahmini"
   },
   {
-   "i": 274,
+   "i": 268,
    "ad": "Burc M3x8 naylon burc (Dagitim karti C (kafa pan + tilt; pertinaks, nominal zarf TAHMIN) 0)",
    "grup": "Guc",
    "tur": "Satin",
@@ -8358,7 +8189,7 @@
    "not_": ""
   },
   {
-   "i": 275,
+   "i": 269,
    "ad": "Vida M3x6 (Dagitim karti C (kafa pan + tilt; pertinaks, nominal zarf TAHMIN) 0 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8387,7 +8218,7 @@
    "not_": ""
   },
   {
-   "i": 276,
+   "i": 270,
    "ad": "Vida M3x8 (Dagitim karti C (kafa pan + tilt; pertinaks, nominal zarf TAHMIN) 0 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8416,7 +8247,7 @@
    "not_": ""
   },
   {
-   "i": 277,
+   "i": 271,
    "ad": "Burc M3x8 naylon burc (Dagitim karti C (kafa pan + tilt; pertinaks, nominal zarf TAHMIN) 1)",
    "grup": "Guc",
    "tur": "Satin",
@@ -8445,7 +8276,7 @@
    "not_": ""
   },
   {
-   "i": 278,
+   "i": 272,
    "ad": "Vida M3x6 (Dagitim karti C (kafa pan + tilt; pertinaks, nominal zarf TAHMIN) 1 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8474,7 +8305,7 @@
    "not_": ""
   },
   {
-   "i": 279,
+   "i": 273,
    "ad": "Vida M3x8 (Dagitim karti C (kafa pan + tilt; pertinaks, nominal zarf TAHMIN) 1 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8503,7 +8334,7 @@
    "not_": ""
   },
   {
-   "i": 280,
+   "i": 274,
    "ad": "Burc M3x8 naylon burc (Dagitim karti C (kafa pan + tilt; pertinaks, nominal zarf TAHMIN) 2)",
    "grup": "Guc",
    "tur": "Satin",
@@ -8532,7 +8363,7 @@
    "not_": ""
   },
   {
-   "i": 281,
+   "i": 275,
    "ad": "Vida M3x6 (Dagitim karti C (kafa pan + tilt; pertinaks, nominal zarf TAHMIN) 2 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8561,7 +8392,7 @@
    "not_": ""
   },
   {
-   "i": 282,
+   "i": 276,
    "ad": "Vida M3x8 (Dagitim karti C (kafa pan + tilt; pertinaks, nominal zarf TAHMIN) 2 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8590,7 +8421,7 @@
    "not_": ""
   },
   {
-   "i": 283,
+   "i": 277,
    "ad": "Burc M3x8 naylon burc (Dagitim karti C (kafa pan + tilt; pertinaks, nominal zarf TAHMIN) 3)",
    "grup": "Guc",
    "tur": "Satin",
@@ -8619,7 +8450,7 @@
    "not_": ""
   },
   {
-   "i": 284,
+   "i": 278,
    "ad": "Vida M3x6 (Dagitim karti C (kafa pan + tilt; pertinaks, nominal zarf TAHMIN) 3 ust)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8648,7 +8479,7 @@
    "not_": ""
   },
   {
-   "i": 285,
+   "i": 279,
    "ad": "Vida M3x8 (Dagitim karti C (kafa pan + tilt; pertinaks, nominal zarf TAHMIN) 3 alt)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8677,7 +8508,7 @@
    "not_": ""
   },
   {
-   "i": 286,
+   "i": 280,
    "ad": "Sigorta kutusu 6 yollu (tahmini zarf)",
    "grup": "Guc",
    "tur": "Satin",
@@ -8706,7 +8537,7 @@
    "not_": "olcu bilinmiyor: zarf 105 x 60 x 35 tahmini, kumpasla olculecek"
   },
   {
-   "i": 287,
+   "i": 281,
    "ad": "Pul M4 (sigorta kutusu sol)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8735,7 +8566,7 @@
    "not_": ""
   },
   {
-   "i": 288,
+   "i": 282,
    "ad": "Civata M4x16 (sigorta kutusu sol)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8764,7 +8595,7 @@
    "not_": ""
   },
   {
-   "i": 289,
+   "i": 283,
    "ad": "Somun M4 (sigorta kutusu sol)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8793,7 +8624,7 @@
    "not_": ""
   },
   {
-   "i": 290,
+   "i": 284,
    "ad": "Pul M4 (sigorta kutusu sag)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8822,7 +8653,7 @@
    "not_": ""
   },
   {
-   "i": 291,
+   "i": 285,
    "ad": "Civata M4x16 (sigorta kutusu sag)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8851,7 +8682,7 @@
    "not_": ""
   },
   {
-   "i": 292,
+   "i": 286,
    "ad": "Somun M4 (sigorta kutusu sag)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8880,7 +8711,7 @@
    "not_": ""
   },
   {
-   "i": 293,
+   "i": 287,
    "ad": "Role 12 V 40 A + soket (tahmini zarf)",
    "grup": "Guc",
    "tur": "Satin",
@@ -8909,7 +8740,7 @@
    "not_": "acil stop NC kontagi bobini keser -> motor + servo gucu duser (Pi acik kalir)"
   },
   {
-   "i": 294,
+   "i": 288,
    "ad": "Pul M4 (role)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8938,7 +8769,7 @@
    "not_": ""
   },
   {
-   "i": 295,
+   "i": 289,
    "ad": "Civata M4x16 (role)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8967,7 +8798,7 @@
    "not_": ""
   },
   {
-   "i": 296,
+   "i": 290,
    "ad": "Somun M4 (role)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -8996,7 +8827,7 @@
    "not_": ""
   },
   {
-   "i": 297,
+   "i": 291,
    "ad": "Ana sigorta yuvasi 30 A (tahmini zarf)",
    "grup": "Guc",
    "tur": "Satin",
@@ -9025,7 +8856,7 @@
    "not_": "kablo uzerinde; panele 2 kablo bagi ile (cizilmedi)"
   },
   {
-   "i": 298,
+   "i": 292,
    "ad": "Ana anahtar ASW-A01 govdesi (tahmini zarf)",
    "grup": "Guc",
    "tur": "Satin",
@@ -9054,7 +8885,7 @@
    "not_": "oneri: etek ust plakasinin altinda, acil stobun aynasi; kabukta delik yok (2. asama). Olcu bilinmiyor (zarf)"
   },
   {
-   "i": 299,
+   "i": 293,
    "ad": "Ana anahtar dugmesi (gosterim, kabuk deligi gerekir)",
    "grup": "Referans",
    "tur": "Referans",
@@ -9083,7 +8914,7 @@
    "not_": ""
   },
   {
-   "i": 300,
+   "i": 294,
    "ad": "Bara tutucusu yildiz barasi (GND) (5 saplama)",
    "grup": "Guc",
    "tur": "Baski",
@@ -9112,7 +8943,7 @@
    "not_": "5 M5 saplama, 12 AWG siyah koprulerle zincir (kablolar.json bara-pabuc); K64 a"
   },
   {
-   "i": 301,
+   "i": 295,
    "ad": "Bara civatasi M5x25 DIN 933 (yildiz 1)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9141,7 +8972,7 @@
    "not_": ""
   },
   {
-   "i": 302,
+   "i": 296,
    "ad": "Pul M5 (yildiz 1)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9170,7 +9001,7 @@
    "not_": ""
   },
   {
-   "i": 303,
+   "i": 297,
    "ad": "Yayli pul M5 (yildiz 1)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9199,7 +9030,7 @@
    "not_": ""
   },
   {
-   "i": 304,
+   "i": 298,
    "ad": "Somun M5 (yildiz 1)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9228,7 +9059,7 @@
    "not_": ""
   },
   {
-   "i": 305,
+   "i": 299,
    "ad": "Bara civatasi M5x25 DIN 933 (yildiz 2)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9257,7 +9088,7 @@
    "not_": ""
   },
   {
-   "i": 306,
+   "i": 300,
    "ad": "Pul M5 (yildiz 2)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9286,7 +9117,7 @@
    "not_": ""
   },
   {
-   "i": 307,
+   "i": 301,
    "ad": "Yayli pul M5 (yildiz 2)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9315,7 +9146,7 @@
    "not_": ""
   },
   {
-   "i": 308,
+   "i": 302,
    "ad": "Somun M5 (yildiz 2)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9344,7 +9175,7 @@
    "not_": ""
   },
   {
-   "i": 309,
+   "i": 303,
    "ad": "Bara civatasi M5x25 DIN 933 (yildiz 3)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9373,7 +9204,7 @@
    "not_": ""
   },
   {
-   "i": 310,
+   "i": 304,
    "ad": "Pul M5 (yildiz 3)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9402,7 +9233,7 @@
    "not_": ""
   },
   {
-   "i": 311,
+   "i": 305,
    "ad": "Yayli pul M5 (yildiz 3)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9431,7 +9262,7 @@
    "not_": ""
   },
   {
-   "i": 312,
+   "i": 306,
    "ad": "Somun M5 (yildiz 3)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9460,7 +9291,7 @@
    "not_": ""
   },
   {
-   "i": 313,
+   "i": 307,
    "ad": "Bara civatasi M5x25 DIN 933 (yildiz 4)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9489,7 +9320,7 @@
    "not_": ""
   },
   {
-   "i": 314,
+   "i": 308,
    "ad": "Pul M5 (yildiz 4)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9518,7 +9349,7 @@
    "not_": ""
   },
   {
-   "i": 315,
+   "i": 309,
    "ad": "Yayli pul M5 (yildiz 4)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9547,7 +9378,7 @@
    "not_": ""
   },
   {
-   "i": 316,
+   "i": 310,
    "ad": "Somun M5 (yildiz 4)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9576,7 +9407,7 @@
    "not_": ""
   },
   {
-   "i": 317,
+   "i": 311,
    "ad": "Bara civatasi M5x25 DIN 933 (yildiz 5)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9605,7 +9436,7 @@
    "not_": ""
   },
   {
-   "i": 318,
+   "i": 312,
    "ad": "Pul M5 (yildiz 5)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9634,7 +9465,7 @@
    "not_": ""
   },
   {
-   "i": 319,
+   "i": 313,
    "ad": "Yayli pul M5 (yildiz 5)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9663,7 +9494,7 @@
    "not_": ""
   },
   {
-   "i": 320,
+   "i": 314,
    "ad": "Somun M5 (yildiz 5)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9692,7 +9523,7 @@
    "not_": ""
   },
   {
-   "i": 321,
+   "i": 315,
    "ad": "Isil gomme somun M3 (bara tutucusu yildiz x -60.0)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9721,7 +9552,7 @@
    "not_": ""
   },
   {
-   "i": 322,
+   "i": 316,
    "ad": "Civata M3x10 ISO 7380 (bara tutucusu yildiz x -60.0)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9750,7 +9581,7 @@
    "not_": ""
   },
   {
-   "i": 323,
+   "i": 317,
    "ad": "Isil gomme somun M3 (bara tutucusu yildiz x +60.0)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9779,7 +9610,7 @@
    "not_": ""
   },
   {
-   "i": 324,
+   "i": 318,
    "ad": "Civata M3x10 ISO 7380 (bara tutucusu yildiz x +60.0)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9808,7 +9639,7 @@
    "not_": ""
   },
   {
-   "i": 325,
+   "i": 319,
    "ad": "Bara tutucusu anahtarli bara (+) (4 saplama)",
    "grup": "Guc",
    "tur": "Baski",
@@ -9837,7 +9668,7 @@
    "not_": "4 M5 saplama, 12 AWG kirmizi koprulerle zincir; besleme 3. saplama; K64 a"
   },
   {
-   "i": 326,
+   "i": 320,
    "ad": "Bara civatasi M5x25 DIN 933 (anahtarli 1)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9866,7 +9697,7 @@
    "not_": ""
   },
   {
-   "i": 327,
+   "i": 321,
    "ad": "Pul M5 (anahtarli 1)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9895,7 +9726,7 @@
    "not_": ""
   },
   {
-   "i": 328,
+   "i": 322,
    "ad": "Yayli pul M5 (anahtarli 1)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9924,7 +9755,7 @@
    "not_": ""
   },
   {
-   "i": 329,
+   "i": 323,
    "ad": "Somun M5 (anahtarli 1)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9953,7 +9784,7 @@
    "not_": ""
   },
   {
-   "i": 330,
+   "i": 324,
    "ad": "Bara civatasi M5x25 DIN 933 (anahtarli 2)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -9982,7 +9813,7 @@
    "not_": ""
   },
   {
-   "i": 331,
+   "i": 325,
    "ad": "Pul M5 (anahtarli 2)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -10011,7 +9842,7 @@
    "not_": ""
   },
   {
-   "i": 332,
+   "i": 326,
    "ad": "Yayli pul M5 (anahtarli 2)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -10040,7 +9871,7 @@
    "not_": ""
   },
   {
-   "i": 333,
+   "i": 327,
    "ad": "Somun M5 (anahtarli 2)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -10069,7 +9900,7 @@
    "not_": ""
   },
   {
-   "i": 334,
+   "i": 328,
    "ad": "Bara civatasi M5x25 DIN 933 (anahtarli 3)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -10098,7 +9929,7 @@
    "not_": ""
   },
   {
-   "i": 335,
+   "i": 329,
    "ad": "Pul M5 (anahtarli 3)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -10127,7 +9958,7 @@
    "not_": ""
   },
   {
-   "i": 336,
+   "i": 330,
    "ad": "Yayli pul M5 (anahtarli 3)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -10156,7 +9987,7 @@
    "not_": ""
   },
   {
-   "i": 337,
+   "i": 331,
    "ad": "Somun M5 (anahtarli 3)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -10185,7 +10016,7 @@
    "not_": ""
   },
   {
-   "i": 338,
+   "i": 332,
    "ad": "Bara civatasi M5x25 DIN 933 (anahtarli 4)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -10214,7 +10045,7 @@
    "not_": ""
   },
   {
-   "i": 339,
+   "i": 333,
    "ad": "Pul M5 (anahtarli 4)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -10243,7 +10074,7 @@
    "not_": ""
   },
   {
-   "i": 340,
+   "i": 334,
    "ad": "Yayli pul M5 (anahtarli 4)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -10272,7 +10103,7 @@
    "not_": ""
   },
   {
-   "i": 341,
+   "i": 335,
    "ad": "Somun M5 (anahtarli 4)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -10301,7 +10132,7 @@
    "not_": ""
   },
   {
-   "i": 342,
+   "i": 336,
    "ad": "Isil gomme somun M3 (bara tutucusu anahtarli x -47.5)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -10330,7 +10161,7 @@
    "not_": ""
   },
   {
-   "i": 343,
+   "i": 337,
    "ad": "Civata M3x10 ISO 7380 (bara tutucusu anahtarli x -47.5)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -10359,7 +10190,7 @@
    "not_": ""
   },
   {
-   "i": 344,
+   "i": 338,
    "ad": "Isil gomme somun M3 (bara tutucusu anahtarli x +47.5)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -10388,7 +10219,7 @@
    "not_": ""
   },
   {
-   "i": 345,
+   "i": 339,
    "ad": "Civata M3x10 ISO 7380 (bara tutucusu anahtarli x +47.5)",
    "grup": "Guc",
    "tur": "Baglanti",
@@ -10417,7 +10248,7 @@
    "not_": ""
   },
   {
-   "i": 346,
+   "i": 340,
    "ad": "Arayuz karti (E2/E3)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -10446,7 +10277,7 @@
    "not_": "E2/E3 pertinaks: sonar bolucu x3, aku ADC bolucu, PC817 x2 (acil stop durumu, anahtarli 12 V), role surucu MOSFET + diyot"
   },
   {
-   "i": 347,
+   "i": 341,
    "ad": "Burc M3x8 naylon burc (Arayuz karti (E2/E3) 0)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -10475,7 +10306,7 @@
    "not_": ""
   },
   {
-   "i": 348,
+   "i": 342,
    "ad": "Vida M3x6 (Arayuz karti (E2/E3) 0 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -10504,7 +10335,7 @@
    "not_": ""
   },
   {
-   "i": 349,
+   "i": 343,
    "ad": "Vida M3x8 (Arayuz karti (E2/E3) 0 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -10533,7 +10364,7 @@
    "not_": ""
   },
   {
-   "i": 350,
+   "i": 344,
    "ad": "Burc M3x8 naylon burc (Arayuz karti (E2/E3) 1)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -10562,7 +10393,7 @@
    "not_": ""
   },
   {
-   "i": 351,
+   "i": 345,
    "ad": "Vida M3x6 (Arayuz karti (E2/E3) 1 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -10591,7 +10422,7 @@
    "not_": ""
   },
   {
-   "i": 352,
+   "i": 346,
    "ad": "Vida M3x8 (Arayuz karti (E2/E3) 1 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -10620,7 +10451,7 @@
    "not_": ""
   },
   {
-   "i": 353,
+   "i": 347,
    "ad": "Burc M3x8 naylon burc (Arayuz karti (E2/E3) 2)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -10649,7 +10480,7 @@
    "not_": ""
   },
   {
-   "i": 354,
+   "i": 348,
    "ad": "Vida M3x6 (Arayuz karti (E2/E3) 2 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -10678,7 +10509,7 @@
    "not_": ""
   },
   {
-   "i": 355,
+   "i": 349,
    "ad": "Vida M3x8 (Arayuz karti (E2/E3) 2 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -10707,7 +10538,7 @@
    "not_": ""
   },
   {
-   "i": 356,
+   "i": 350,
    "ad": "Burc M3x8 naylon burc (Arayuz karti (E2/E3) 3)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -10736,7 +10567,7 @@
    "not_": ""
   },
   {
-   "i": 357,
+   "i": 351,
    "ad": "Vida M3x6 (Arayuz karti (E2/E3) 3 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -10765,7 +10596,7 @@
    "not_": ""
   },
   {
-   "i": 358,
+   "i": 352,
    "ad": "Vida M3x8 (Arayuz karti (E2/E3) 3 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -10794,7 +10625,7 @@
    "not_": ""
   },
   {
-   "i": 359,
+   "i": 353,
    "ad": "Servo dagitim karti A (sag kol)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -10823,7 +10654,7 @@
    "not_": "E1: 16 AWG giris + 2200 uF + 3 pinli cikislar; sinyal PCA9685'ten kisa kopruyle, V+ PCA uzerinden GECMEZ"
   },
   {
-   "i": 360,
+   "i": 354,
    "ad": "Burc M3x8 naylon burc (Servo dagitim karti A (sag kol) 0)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -10852,7 +10683,7 @@
    "not_": ""
   },
   {
-   "i": 361,
+   "i": 355,
    "ad": "Vida M3x6 (Servo dagitim karti A (sag kol) 0 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -10881,7 +10712,7 @@
    "not_": ""
   },
   {
-   "i": 362,
+   "i": 356,
    "ad": "Vida M3x8 (Servo dagitim karti A (sag kol) 0 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -10910,7 +10741,7 @@
    "not_": ""
   },
   {
-   "i": 363,
+   "i": 357,
    "ad": "Burc M3x8 naylon burc (Servo dagitim karti A (sag kol) 1)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -10939,7 +10770,7 @@
    "not_": ""
   },
   {
-   "i": 364,
+   "i": 358,
    "ad": "Vida M3x6 (Servo dagitim karti A (sag kol) 1 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -10968,7 +10799,7 @@
    "not_": ""
   },
   {
-   "i": 365,
+   "i": 359,
    "ad": "Vida M3x8 (Servo dagitim karti A (sag kol) 1 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -10997,7 +10828,7 @@
    "not_": ""
   },
   {
-   "i": 366,
+   "i": 360,
    "ad": "Burc M3x8 naylon burc (Servo dagitim karti A (sag kol) 2)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -11026,7 +10857,7 @@
    "not_": ""
   },
   {
-   "i": 367,
+   "i": 361,
    "ad": "Vida M3x6 (Servo dagitim karti A (sag kol) 2 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11055,7 +10886,7 @@
    "not_": ""
   },
   {
-   "i": 368,
+   "i": 362,
    "ad": "Vida M3x8 (Servo dagitim karti A (sag kol) 2 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11084,7 +10915,7 @@
    "not_": ""
   },
   {
-   "i": 369,
+   "i": 363,
    "ad": "Burc M3x8 naylon burc (Servo dagitim karti A (sag kol) 3)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -11113,7 +10944,7 @@
    "not_": ""
   },
   {
-   "i": 370,
+   "i": 364,
    "ad": "Vida M3x6 (Servo dagitim karti A (sag kol) 3 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11142,7 +10973,7 @@
    "not_": ""
   },
   {
-   "i": 371,
+   "i": 365,
    "ad": "Vida M3x8 (Servo dagitim karti A (sag kol) 3 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11171,7 +11002,7 @@
    "not_": ""
   },
   {
-   "i": 372,
+   "i": 366,
    "ad": "Servo dagitim karti B (sol kol)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -11200,7 +11031,7 @@
    "not_": "E1: 16 AWG giris + 2200 uF + 3 pinli cikislar; sinyal PCA9685'ten kisa kopruyle, V+ PCA uzerinden GECMEZ"
   },
   {
-   "i": 373,
+   "i": 367,
    "ad": "Burc M3x8 naylon burc (Servo dagitim karti B (sol kol) 0)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -11229,7 +11060,7 @@
    "not_": ""
   },
   {
-   "i": 374,
+   "i": 368,
    "ad": "Vida M3x6 (Servo dagitim karti B (sol kol) 0 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11258,7 +11089,7 @@
    "not_": ""
   },
   {
-   "i": 375,
+   "i": 369,
    "ad": "Vida M3x8 (Servo dagitim karti B (sol kol) 0 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11287,7 +11118,7 @@
    "not_": ""
   },
   {
-   "i": 376,
+   "i": 370,
    "ad": "Burc M3x8 naylon burc (Servo dagitim karti B (sol kol) 1)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -11316,7 +11147,7 @@
    "not_": ""
   },
   {
-   "i": 377,
+   "i": 371,
    "ad": "Vida M3x6 (Servo dagitim karti B (sol kol) 1 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11345,7 +11176,7 @@
    "not_": ""
   },
   {
-   "i": 378,
+   "i": 372,
    "ad": "Vida M3x8 (Servo dagitim karti B (sol kol) 1 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11374,7 +11205,7 @@
    "not_": ""
   },
   {
-   "i": 379,
+   "i": 373,
    "ad": "Burc M3x8 naylon burc (Servo dagitim karti B (sol kol) 2)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -11403,7 +11234,7 @@
    "not_": ""
   },
   {
-   "i": 380,
+   "i": 374,
    "ad": "Vida M3x6 (Servo dagitim karti B (sol kol) 2 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11432,7 +11263,7 @@
    "not_": ""
   },
   {
-   "i": 381,
+   "i": 375,
    "ad": "Vida M3x8 (Servo dagitim karti B (sol kol) 2 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11461,7 +11292,7 @@
    "not_": ""
   },
   {
-   "i": 382,
+   "i": 376,
    "ad": "Burc M3x8 naylon burc (Servo dagitim karti B (sol kol) 3)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -11490,7 +11321,7 @@
    "not_": ""
   },
   {
-   "i": 383,
+   "i": 377,
    "ad": "Vida M3x6 (Servo dagitim karti B (sol kol) 3 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11519,7 +11350,7 @@
    "not_": ""
   },
   {
-   "i": 384,
+   "i": 378,
    "ad": "Vida M3x8 (Servo dagitim karti B (sol kol) 3 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11548,7 +11379,7 @@
    "not_": ""
   },
   {
-   "i": 385,
+   "i": 379,
    "ad": "PCA9685 servo surucu",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -11577,7 +11408,7 @@
    "not_": ""
   },
   {
-   "i": 386,
+   "i": 380,
    "ad": "Burc M2,5x8 pirinc burc (PCA9685 servo surucu 0)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -11606,7 +11437,7 @@
    "not_": ""
   },
   {
-   "i": 387,
+   "i": 381,
    "ad": "Vida M2,5x5 (PCA9685 servo surucu 0 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11635,7 +11466,7 @@
    "not_": ""
   },
   {
-   "i": 388,
+   "i": 382,
    "ad": "Vida M2,5x8 (PCA9685 servo surucu 0 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11664,7 +11495,7 @@
    "not_": ""
   },
   {
-   "i": 389,
+   "i": 383,
    "ad": "Burc M2,5x8 pirinc burc (PCA9685 servo surucu 1)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -11693,7 +11524,7 @@
    "not_": ""
   },
   {
-   "i": 390,
+   "i": 384,
    "ad": "Vida M2,5x5 (PCA9685 servo surucu 1 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11722,7 +11553,7 @@
    "not_": ""
   },
   {
-   "i": 391,
+   "i": 385,
    "ad": "Vida M2,5x8 (PCA9685 servo surucu 1 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11751,7 +11582,7 @@
    "not_": ""
   },
   {
-   "i": 392,
+   "i": 386,
    "ad": "Burc M2,5x8 pirinc burc (PCA9685 servo surucu 2)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -11780,7 +11611,7 @@
    "not_": ""
   },
   {
-   "i": 393,
+   "i": 387,
    "ad": "Vida M2,5x5 (PCA9685 servo surucu 2 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11809,7 +11640,7 @@
    "not_": ""
   },
   {
-   "i": 394,
+   "i": 388,
    "ad": "Vida M2,5x8 (PCA9685 servo surucu 2 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11838,7 +11669,7 @@
    "not_": ""
   },
   {
-   "i": 395,
+   "i": 389,
    "ad": "Burc M2,5x8 pirinc burc (PCA9685 servo surucu 3)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -11867,7 +11698,7 @@
    "not_": ""
   },
   {
-   "i": 396,
+   "i": 390,
    "ad": "Vida M2,5x5 (PCA9685 servo surucu 3 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11896,7 +11727,7 @@
    "not_": ""
   },
   {
-   "i": 397,
+   "i": 391,
    "ad": "Vida M2,5x8 (PCA9685 servo surucu 3 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -11925,7 +11756,7 @@
    "not_": ""
   },
   {
-   "i": 398,
+   "i": 392,
    "ad": "BNO055 IMU",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -11954,7 +11785,7 @@
    "not_": ""
   },
   {
-   "i": 399,
+   "i": 393,
    "ad": "Burc M2,5x8 pirinc burc (BNO055 IMU 0)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -11983,7 +11814,7 @@
    "not_": ""
   },
   {
-   "i": 400,
+   "i": 394,
    "ad": "Vida M2,5x5 (BNO055 IMU 0 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -12012,7 +11843,7 @@
    "not_": ""
   },
   {
-   "i": 401,
+   "i": 395,
    "ad": "Vida M2,5x8 (BNO055 IMU 0 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -12041,7 +11872,7 @@
    "not_": ""
   },
   {
-   "i": 402,
+   "i": 396,
    "ad": "Burc M2,5x8 pirinc burc (BNO055 IMU 1)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -12070,7 +11901,7 @@
    "not_": ""
   },
   {
-   "i": 403,
+   "i": 397,
    "ad": "Vida M2,5x5 (BNO055 IMU 1 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -12099,7 +11930,7 @@
    "not_": ""
   },
   {
-   "i": 404,
+   "i": 398,
    "ad": "Vida M2,5x8 (BNO055 IMU 1 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -12128,7 +11959,7 @@
    "not_": ""
   },
   {
-   "i": 405,
+   "i": 399,
    "ad": "Burc M2,5x8 pirinc burc (BNO055 IMU 2)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -12157,7 +11988,7 @@
    "not_": ""
   },
   {
-   "i": 406,
+   "i": 400,
    "ad": "Vida M2,5x5 (BNO055 IMU 2 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -12186,7 +12017,7 @@
    "not_": ""
   },
   {
-   "i": 407,
+   "i": 401,
    "ad": "Vida M2,5x8 (BNO055 IMU 2 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -12215,7 +12046,7 @@
    "not_": ""
   },
   {
-   "i": 408,
+   "i": 402,
    "ad": "Burc M2,5x8 pirinc burc (BNO055 IMU 3)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -12244,7 +12075,7 @@
    "not_": ""
   },
   {
-   "i": 409,
+   "i": 403,
    "ad": "Vida M2,5x5 (BNO055 IMU 3 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -12273,7 +12104,7 @@
    "not_": ""
   },
   {
-   "i": 410,
+   "i": 404,
    "ad": "Vida M2,5x8 (BNO055 IMU 3 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -12302,7 +12133,7 @@
    "not_": ""
   },
   {
-   "i": 411,
+   "i": 405,
    "ad": "ESP32 tasiyici kart (pertinaks)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -12331,7 +12162,7 @@
    "not_": ""
   },
   {
-   "i": 412,
+   "i": 406,
    "ad": "Burc M3x8 naylon burc (ESP32 tasiyici kart (pertinaks) 0)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -12360,7 +12191,7 @@
    "not_": ""
   },
   {
-   "i": 413,
+   "i": 407,
    "ad": "Vida M3x6 (ESP32 tasiyici kart (pertinaks) 0 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -12389,7 +12220,7 @@
    "not_": ""
   },
   {
-   "i": 414,
+   "i": 408,
    "ad": "Vida M3x8 (ESP32 tasiyici kart (pertinaks) 0 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -12418,7 +12249,7 @@
    "not_": ""
   },
   {
-   "i": 415,
+   "i": 409,
    "ad": "Burc M3x8 naylon burc (ESP32 tasiyici kart (pertinaks) 1)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -12447,7 +12278,7 @@
    "not_": ""
   },
   {
-   "i": 416,
+   "i": 410,
    "ad": "Vida M3x6 (ESP32 tasiyici kart (pertinaks) 1 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -12476,7 +12307,7 @@
    "not_": ""
   },
   {
-   "i": 417,
+   "i": 411,
    "ad": "Vida M3x8 (ESP32 tasiyici kart (pertinaks) 1 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -12505,7 +12336,7 @@
    "not_": ""
   },
   {
-   "i": 418,
+   "i": 412,
    "ad": "Burc M3x8 naylon burc (ESP32 tasiyici kart (pertinaks) 2)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -12534,7 +12365,7 @@
    "not_": ""
   },
   {
-   "i": 419,
+   "i": 413,
    "ad": "Vida M3x6 (ESP32 tasiyici kart (pertinaks) 2 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -12563,7 +12394,7 @@
    "not_": ""
   },
   {
-   "i": 420,
+   "i": 414,
    "ad": "Vida M3x8 (ESP32 tasiyici kart (pertinaks) 2 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -12592,7 +12423,7 @@
    "not_": ""
   },
   {
-   "i": 421,
+   "i": 415,
    "ad": "Burc M3x8 naylon burc (ESP32 tasiyici kart (pertinaks) 3)",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -12621,7 +12452,7 @@
    "not_": ""
   },
   {
-   "i": 422,
+   "i": 416,
    "ad": "Vida M3x6 (ESP32 tasiyici kart (pertinaks) 3 ust)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -12650,7 +12481,7 @@
    "not_": ""
   },
   {
-   "i": 423,
+   "i": 417,
    "ad": "Vida M3x8 (ESP32 tasiyici kart (pertinaks) 3 alt)",
    "grup": "Elektronik",
    "tur": "Baglanti",
@@ -12679,7 +12510,7 @@
    "not_": ""
   },
   {
-   "i": 424,
+   "i": 418,
    "ad": "ESP32 DevKit 30 pin",
    "grup": "Elektronik",
    "tur": "Satin",
@@ -12708,7 +12539,7 @@
    "not_": "disi header'a takili (pin 6 mm)"
   },
   {
-   "i": 425,
+   "i": 419,
    "ad": "Sonar HC-SR04 (sol)",
    "grup": "Sensor",
    "tur": "Satin",
@@ -12737,7 +12568,7 @@
    "not_": "transduserler etek deliklerinden (O17)"
   },
   {
-   "i": 426,
+   "i": 420,
    "ad": "Sonar tutucu sol",
    "grup": "Sensor",
    "tur": "Baski",
@@ -12766,7 +12597,7 @@
    "not_": "PCB yandan raylara surulur; on ara rayin on kanalina M6"
   },
   {
-   "i": 427,
+   "i": 421,
    "ad": "Civata M6x14 ISO 7380 (sonar sol x -48)",
    "grup": "Sensor",
    "tur": "Baglanti",
@@ -12795,7 +12626,7 @@
    "not_": ""
   },
   {
-   "i": 428,
+   "i": 422,
    "ad": "Cekic somun M6 (sonar sol x -48)",
    "grup": "Sensor",
    "tur": "Baglanti",
@@ -12824,7 +12655,7 @@
    "not_": ""
   },
   {
-   "i": 429,
+   "i": 423,
    "ad": "Sonar HC-SR04 (orta)",
    "grup": "Sensor",
    "tur": "Satin",
@@ -12853,7 +12684,7 @@
    "not_": "transduserler etek deliklerinden (O17)"
   },
   {
-   "i": 430,
+   "i": 424,
    "ad": "Sonar tutucu orta",
    "grup": "Sensor",
    "tur": "Baski",
@@ -12882,7 +12713,7 @@
    "not_": "PCB yandan raylara surulur; on ara rayin on kanalina M6"
   },
   {
-   "i": 431,
+   "i": 425,
    "ad": "Civata M6x14 ISO 7380 (sonar orta x -31)",
    "grup": "Sensor",
    "tur": "Baglanti",
@@ -12911,7 +12742,7 @@
    "not_": ""
   },
   {
-   "i": 432,
+   "i": 426,
    "ad": "Cekic somun M6 (sonar orta x -31)",
    "grup": "Sensor",
    "tur": "Baglanti",
@@ -12940,7 +12771,7 @@
    "not_": ""
   },
   {
-   "i": 433,
+   "i": 427,
    "ad": "Civata M6x14 ISO 7380 (sonar orta x +31)",
    "grup": "Sensor",
    "tur": "Baglanti",
@@ -12969,7 +12800,7 @@
    "not_": ""
   },
   {
-   "i": 434,
+   "i": 428,
    "ad": "Cekic somun M6 (sonar orta x +31)",
    "grup": "Sensor",
    "tur": "Baglanti",
@@ -12998,7 +12829,7 @@
    "not_": ""
   },
   {
-   "i": 435,
+   "i": 429,
    "ad": "Sonar HC-SR04 (sag)",
    "grup": "Sensor",
    "tur": "Satin",
@@ -13027,7 +12858,7 @@
    "not_": "transduserler etek deliklerinden (O17)"
   },
   {
-   "i": 436,
+   "i": 430,
    "ad": "Sonar tutucu sag",
    "grup": "Sensor",
    "tur": "Baski",
@@ -13056,7 +12887,7 @@
    "not_": "PCB yandan raylara surulur; on ara rayin on kanalina M6"
   },
   {
-   "i": 437,
+   "i": 431,
    "ad": "Civata M6x14 ISO 7380 (sonar sag x +48)",
    "grup": "Sensor",
    "tur": "Baglanti",
@@ -13085,7 +12916,7 @@
    "not_": ""
   },
   {
-   "i": 438,
+   "i": 432,
    "ad": "Cekic somun M6 (sonar sag x +48)",
    "grup": "Sensor",
    "tur": "Baglanti",
@@ -13114,7 +12945,7 @@
    "not_": ""
   },
   {
-   "i": 439,
+   "i": 433,
    "ad": "Acil stop mantari + bilezik",
    "grup": "Sensor",
    "tur": "Satin",
@@ -13143,7 +12974,7 @@
    "not_": "Emas B200E60 (rc:357-365; 04). Elde B200E-E (40 mm mantar): O60 zarf buyuk tarafta kalir"
   },
   {
-   "i": 440,
+   "i": 434,
    "ad": "Acil stop kontak govdesi (1NC)",
    "grup": "Sensor",
    "tur": "Satin",
@@ -13172,7 +13003,7 @@
    "not_": "etek ust plakasinin O22,4 deliginde; bilezik plaka ustune oturur"
   },
   {
-   "i": 441,
+   "i": 435,
    "ad": "Kablo yolu 1: 12 V ana hat: aku + -> XT60 -> ana sigorta 30 A -> ana anahtar -> sigorta kutusu",
    "grup": "Referans",
    "tur": "Referans",
@@ -13201,7 +13032,7 @@
    "not_": ""
   },
   {
-   "i": 442,
+   "i": 436,
    "ad": "Kablo yolu 2: Toprak: aku - -> yildiz barasi 3. saplama (guc paneli) -> tum donusturuculer",
    "grup": "Referans",
    "tur": "Referans",
@@ -13230,7 +13061,7 @@
    "not_": ""
   },
   {
-   "i": 443,
+   "i": 437,
    "ad": "Kablo yolu 3: Motor 12 V: F1 20 A -> role K1 -> anahtarli bara 3. saplama (kopru) 1. saplama -> BTS7960 sol -> on sol motor",
    "grup": "Referans",
    "tur": "Referans",
@@ -13259,7 +13090,7 @@
    "not_": ""
   },
   {
-   "i": 444,
+   "i": 438,
    "ad": "Kablo yolu 4: Motor 12 V sag kol + arka motorlar: anahtarli bara / yildiz 2. saplama -> BTS7960 sag (plaka altindan z 36 deliginden)",
    "grup": "Referans",
    "tur": "Referans",
@@ -13288,7 +13119,7 @@
    "not_": ""
   },
   {
-   "i": 445,
+   "i": 439,
    "ad": "Kablo yolu 5: Servo 6 V A (E1): anahtarli bara / yildiz 1. saplama -> 7,5 A hat sigortasi -> XL4016 A (0; 170) -> 16 AWG -> dagitim A (72; 205) -> uzatmalar: sag kol",
    "grup": "Referans",
    "tur": "Referans",
@@ -13317,7 +13148,7 @@
    "not_": ""
   },
   {
-   "i": 446,
+   "i": 440,
    "ad": "Kablo yolu 6: Servo uzatmalari kafaya: pan + tilt (hat C, XL4016 C guc panelinde; direk ustu, R62 halkasindan)",
    "grup": "Referans",
    "tur": "Referans",
@@ -13346,7 +13177,7 @@
    "not_": ""
   },
   {
-   "i": 447,
+   "i": 441,
    "ad": "Kablo yolu 7: Servo 6 V B (E1): anahtarli bara / yildiz 1. saplama -> 7,5 A hat sigortasi -> XL4016 B (-49; 75) -> 16 AWG -> dagitim B (-72; 205) -> sol kol",
    "grup": "Referans",
    "tur": "Referans",
@@ -13375,7 +13206,7 @@
    "not_": ""
   },
   {
-   "i": 448,
+   "i": 442,
    "ad": "Kablo yolu 8: Kafa 12 V (K4/E4): F3 5 A + yildiz 4. saplama -> 18 AWG cift -> direk on yuzu -> R62 -> kafada 5 V/5,5 A cevirici (Pi 5, LCD)",
    "grup": "Referans",
    "tur": "Referans",
@@ -13404,7 +13235,7 @@
    "not_": ""
   },
   {
-   "i": 449,
+   "i": 443,
    "ad": "Kablo yolu 9: Cevre 5 V: F4 5 A + yildiz 4. saplama -> XL4016 cevre -> ESP32 / sensorler / PCA ve BNO 3V3 (ESP32 regulatorunden)",
    "grup": "Referans",
    "tur": "Referans",
@@ -13433,7 +13264,7 @@
    "not_": ""
   },
   {
-   "i": 450,
+   "i": 444,
    "ad": "Kablo yolu 10: Acil stop (E3): F5 -> mantar (NC) -> role bobini -> MOSFET (arayuz karti, ESP32 'devreye al') ; PC817 mantar sonrasi gerilimi okur",
    "grup": "Referans",
    "tur": "Referans",
@@ -13462,7 +13293,7 @@
    "not_": ""
   },
   {
-   "i": 451,
+   "i": 445,
    "ad": "Kablo yolu 11: Sinyal: sonar x3 -> arayuz karti bolucu (4,7k/10k) -> ESP32 (on ara ray ustunden)",
    "grup": "Referans",
    "tur": "Referans",
@@ -13491,7 +13322,7 @@
    "not_": ""
   },
   {
-   "i": 452,
+   "i": 446,
    "ad": "Kablo yolu 12: Sinyal: enkoder + BTS PWM/EN/IS -> ESP32; ESP32 -> kafa USB (VBUS hattinda seri 1N5819)",
    "grup": "Referans",
    "tur": "Referans",
@@ -13620,7 +13451,7 @@
     "Motor JGB37-520 (on sol)",
     "Motor braketi L 37 mm (on sol)",
     "Kaplin 12 mm altigen (on sol)",
-    "Omni teker 127 x 29 (on sol)",
+    "Omni teker 127 x 39.5 (on sol)",
     "Omni gobek adaptoru (on sol)",
     "Pul M4 (braket on sol -1)",
     "Civata M4x16 (braket on sol -1)",
@@ -13643,9 +13474,6 @@
     "Isil gomme somun M3 (omni on sol 3)",
     "Pul M3 (omni on sol 3)",
     "Civata M3x35 (omni on sol 3)",
-    "Isil gomme somun M3 (omni on sol 4)",
-    "Pul M3 (omni on sol 4)",
-    "Civata M3x35 (omni on sol 4)",
     "Motor JGB37-520 (arka sag)",
     "Motor braketi L 37 mm (arka sag)",
     "Kaplin 12 mm altigen (arka sag)",
@@ -13665,7 +13493,7 @@
     "Motor JGB37-520 (on sag)",
     "Motor braketi L 37 mm (on sag)",
     "Kaplin 12 mm altigen (on sag)",
-    "Omni teker 127 x 29 (on sag)",
+    "Omni teker 127 x 39.5 (on sag)",
     "Omni gobek adaptoru (on sag)",
     "Pul M4 (braket on sag -1)",
     "Civata M4x16 (braket on sag -1)",
@@ -13687,12 +13515,9 @@
     "Civata M3x35 (omni on sag 2)",
     "Isil gomme somun M3 (omni on sag 3)",
     "Pul M3 (omni on sag 3)",
-    "Civata M3x35 (omni on sag 3)",
-    "Isil gomme somun M3 (omni on sag 4)",
-    "Pul M3 (omni on sag 4)",
-    "Civata M3x35 (omni on sag 4)"
+    "Civata M3x35 (omni on sag 3)"
    ],
-   "kutle_g": 2431.1
+   "kutle_g": 2461.3
   },
   "Guc": {
    "hareket": "sabit (sase / iskelete sabit)",
@@ -14026,7 +13851,7 @@
  "gecersiz": [],
  "coklu_kati": [],
  "ic_cakisma": [],
- "cift_sayisi": 782,
+ "cift_sayisi": 760,
  "tolerans_mm3": 0.5,
  "baglanti_kontrol": [
   {
@@ -14976,7 +14801,7 @@
    "tip": "insert",
    "olcu": {
     "d": 3,
-    "kavrama": 5.5,
+    "kavrama": 7.0,
     "insert_boy": 5.7
    },
    "hata": [],
@@ -14996,7 +14821,7 @@
    "tip": "insert",
    "olcu": {
     "d": 3,
-    "kavrama": 5.5,
+    "kavrama": 7.0,
     "insert_boy": 5.7
    },
    "hata": [],
@@ -15016,27 +14841,7 @@
    "tip": "insert",
    "olcu": {
     "d": 3,
-    "kavrama": 5.5,
-    "insert_boy": 5.7
-   },
-   "hata": [],
-   "temas_mm": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "eksen_mm": [
-    0.0,
-    0.0
-   ],
-   "tamam": true
-  },
-  {
-   "ad": "Omni teker - adaptor (on sol 4)",
-   "tip": "insert",
-   "olcu": {
-    "d": 3,
-    "kavrama": 5.5,
+    "kavrama": 7.0,
     "insert_boy": 5.7
    },
    "hata": [],
@@ -15362,7 +15167,7 @@
    "tip": "insert",
    "olcu": {
     "d": 3,
-    "kavrama": 5.5,
+    "kavrama": 7.0,
     "insert_boy": 5.7
    },
    "hata": [],
@@ -15382,7 +15187,7 @@
    "tip": "insert",
    "olcu": {
     "d": 3,
-    "kavrama": 5.5,
+    "kavrama": 7.0,
     "insert_boy": 5.7
    },
    "hata": [],
@@ -15402,27 +15207,7 @@
    "tip": "insert",
    "olcu": {
     "d": 3,
-    "kavrama": 5.5,
-    "insert_boy": 5.7
-   },
-   "hata": [],
-   "temas_mm": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "eksen_mm": [
-    0.0,
-    0.0
-   ],
-   "tamam": true
-  },
-  {
-   "ad": "Omni teker - adaptor (on sag 4)",
-   "tip": "insert",
-   "olcu": {
-    "d": 3,
-    "kavrama": 5.5,
+    "kavrama": 7.0,
     "insert_boy": 5.7
    },
    "hata": [],
@@ -17396,7 +17181,7 @@
   "temas": 36
  },
  "kabuk": {
-  "cift": 533,
+  "cift": 527,
   "cakisma": [],
   "temas": 1
  },
@@ -17417,16 +17202,16 @@
    ]
   },
   {
-   "teker": "Omni teker 127 x 29 (on sol)",
+   "teker": "Omni teker 127 x 39.5 (on sol)",
    "bosluk_mm": 11.0,
    "parca": "Etek on sol",
    "teker_nokta": [
-    -196.5,
+    -197.0,
     62.5,
     248.5
    ],
    "etek_nokta": [
-    -196.5,
+    -197.0,
     62.5,
     259.5
    ]
@@ -17447,16 +17232,16 @@
    ]
   },
   {
-   "teker": "Omni teker 127 x 29 (on sag)",
+   "teker": "Omni teker 127 x 39.5 (on sag)",
    "bosluk_mm": 11.0,
    "parca": "Etek on sag",
    "teker_nokta": [
-    196.5,
+    197.0,
     62.5,
     248.5
    ],
    "etek_nokta": [
-    196.5,
+    197.0,
     62.5,
     259.5
    ]
@@ -17530,12 +17315,12 @@
    "bosluk_mm": 3.2
   },
   {
-   "parca": "Omni teker 127 x 29 (on sol)",
+   "parca": "Omni teker 127 x 39.5 (on sol)",
    "kabuk_parca": "Etek on sol",
    "bosluk_mm": 11.0
   },
   {
-   "parca": "Omni teker 127 x 29 (on sag)",
+   "parca": "Omni teker 127 x 39.5 (on sag)",
    "kabuk_parca": "Etek on sag",
    "bosluk_mm": 11.0
   },
@@ -17577,20 +17362,31 @@
     56.0,
     31.5
    ],
-   "tabla_aci": 45,
+   "tabla_aci": 4,
    "sigar": true,
    "sigar_cift": true,
-   "cikinti_orani": 0.0118,
+   "cikinti_orani": 0.0103,
    "cikinti_alan_cm2": 1.11,
-   "yuzey_cm2": 93.8,
-   "destek_sorun": [],
-   "destek_sorun_sayi": 0,
-   "desteksiz": true,
+   "yuzey_cm2": 107.7,
+   "destek_sorun": [
+    {
+     "z": 14.5,
+     "alan": 688.1,
+     "boy": 29.6
+    },
+    {
+     "z": 15.5,
+     "alan": 516.3,
+     "boy": 29.6
+    }
+   ],
+   "destek_sorun_sayi": 2,
+   "desteksiz": false,
    "kesit_kaydirma": [],
-   "hacim_cm3": 25.0,
-   "kutle_g": 25.4,
-   "filament_g": 26.7,
-   "sure_saat": 0.56,
+   "hacim_cm3": 42.6,
+   "kutle_g": 43.3,
+   "filament_g": 45.5,
+   "sure_saat": 0.95,
    "katman": 31,
    "yon": "flansin motor tarafi yuzu tablada (pilot yukari) (2 adet; sol ayni parca)",
    "adet": 1
@@ -17842,7 +17638,7 @@
    "kutle_g": 239.7
   }
  ],
- "kutle_g": 9025.8,
+ "kutle_g": 9056.0,
  "kablo_payi": {
   "kutle_g": 400.0,
   "merkez": [
@@ -17852,29 +17648,29 @@
   ],
   "not_": "kablo payi (tahmini): 12 AWG ~4 m, 18 AWG ~10 m, servo uzatma ~8 m, Dupont, XT60, WAGO; parca listesine girmez"
  },
- "kutle_payli_g": 9425.8,
+ "kutle_payli_g": 9456.0,
  "agirlik_merkezi": [
-  -0.586,
-  116.699,
-  -26.833
+  -0.584,
+  116.518,
+  -26.126
  ],
  "agirlik_merkezi_payli": [
-  -0.561,
-  118.112,
-  -28.241
+  -0.559,
+  117.935,
+  -27.559
  ],
  "kutle_grup": {
   "Plaka": 2150.5,
-  "Tahrik": 2431.1,
+  "Tahrik": 2461.3,
   "Guc": 4109.3,
   "Elektronik": 166.1,
   "Sensor": 168.8
  },
  "kutle_tur": {
   "Lazer": 1799.0,
-  "Baglanti": 559.3,
+  "Baglanti": 553.7,
   "Satin": 6481.1,
-  "Baski": 186.4
+  "Baski": 222.3
  },
  "en_agir": [
   [
@@ -17886,11 +17682,11 @@
    1363.7
   ],
   [
-   "Omni teker 127 x 29 (on sol)",
+   "Omni teker 127 x 39.5 (on sol)",
    480.0
   ],
   [
-   "Omni teker 127 x 29 (on sag)",
+   "Omni teker 127 x 39.5 (on sag)",
    480.0
   ],
   [
@@ -17928,10 +17724,10 @@
  ],
  "robot": {
   "kaynak": "montaj/montaj-analiz.json (tabansiz 837 parca, ev pozu; montajdaki taban cikarildi) + taban (kablo payi dahil); kol gruplari omuz_parcalar / dirsek_parcalar'dan (Gobek, Kol, UstKol, OnKol, El)",
-  "tabansiz_kutle_g": 17603.63,
+  "tabansiz_kutle_g": 17603.64,
   "tabansiz_am": [
-   0.35,
-   716.293,
+   0.352,
+   716.292,
    7.401
   ],
   "tabansiz_parca": 837,
@@ -17977,12 +17773,12 @@
     ]
    }
   },
-  "temas": "teker merkez duzlemleri: on x +-201.5, arka x +-216.0, z +-185 (520 taban; on omni ise yamuk destek, yan kenar dik uzaklikla); fren ivmesi 1,5 m/s2 (acil stop, tahmini)",
+  "temas": "teker merkez duzlemleri: on x +-207.2, arka x +-216.0, z +-185 (520 taban; on omni ise yamuk destek, yan kenar dik uzaklikla); fren ivmesi 1,5 m/s2 (acil stop, tahmini)",
   "destek": {
-   "on_x_mm": 201.5,
+   "on_x_mm": 207.25,
    "arka_x_mm": 216.0,
    "z_mm": 185.0,
-   "on_iz_mm": 403.0,
+   "on_iz_mm": 414.5,
    "arka_iz_mm": 432.0,
    "omni": true
   },
@@ -18006,42 +17802,42 @@
      0
     ],
     "yuk": false,
-    "kutle_g": 27029.4,
+    "kutle_g": 27059.7,
     "am": [
      0.0,
-     507.7,
-     -5.0
+     507.2,
+     -4.8
     ],
     "duz": {
      "ileri": 3.67,
-     "geri": 3.45,
-     "yan": 4.03,
+     "geri": 3.46,
+     "yan": 4.09,
      "pay_ileri": 2.45,
-     "pay_geri": 2.3,
-     "pay_yan": 2.69,
+     "pay_geri": 2.31,
+     "pay_yan": 2.73,
      "statik_egim_ileri": 20.5,
      "statik_egim_geri": 19.4,
-     "statik_egim_yan": 22.4,
-     "dF": 190.0,
-     "dR": 180.0,
-     "dS": 208.8,
-     "h": 507.7,
+     "statik_egim_yan": 22.7,
+     "dF": 189.8,
+     "dR": 180.2,
+     "dS": 211.6,
+     "h": 507.2,
      "durus_egimi_derece": 0.155
     },
     "rampa5": {
      "ileri": 2.8,
-     "geri": 2.58,
-     "yan": 3.16,
+     "geri": 2.59,
+     "yan": 3.22,
      "pay_ileri": 1.87,
-     "pay_geri": 1.72,
-     "pay_yan": 2.11,
+     "pay_geri": 1.73,
+     "pay_yan": 2.15,
      "statik_egim_ileri": 20.5,
      "statik_egim_geri": 19.4,
-     "statik_egim_yan": 22.4,
-     "dF": 190.0,
-     "dR": 180.0,
-     "dS": 208.8,
-     "h": 507.7,
+     "statik_egim_yan": 22.7,
+     "dF": 189.8,
+     "dR": 180.2,
+     "dS": 211.6,
+     "h": 507.2,
      "durus_egimi_derece": 0.155
     }
    },
@@ -18059,42 +17855,42 @@
      0
     ],
     "yuk": false,
-    "kutle_g": 27029.4,
+    "kutle_g": 27059.7,
     "am": [
      0.0,
-     515.8,
-     3.2
+     515.3,
+     3.4
     ],
     "duz": {
      "ileri": 3.46,
-     "geri": 3.55,
-     "yan": 3.96,
-     "pay_ileri": 2.31,
+     "geri": 3.56,
+     "yan": 4.03,
+     "pay_ileri": 2.3,
      "pay_geri": 2.37,
-     "pay_yan": 2.64,
+     "pay_yan": 2.68,
      "statik_egim_ileri": 19.4,
      "statik_egim_geri": 19.9,
-     "statik_egim_yan": 22.0,
-     "dF": 181.8,
-     "dR": 188.2,
-     "dS": 208.4,
-     "h": 515.8,
+     "statik_egim_yan": 22.3,
+     "dF": 181.6,
+     "dR": 188.4,
+     "dS": 211.5,
+     "h": 515.3,
      "durus_egimi_derece": 0.155
     },
     "rampa5": {
      "ileri": 2.59,
-     "geri": 2.68,
-     "yan": 3.09,
+     "geri": 2.69,
+     "yan": 3.16,
      "pay_ileri": 1.73,
      "pay_geri": 1.79,
-     "pay_yan": 2.06,
+     "pay_yan": 2.1,
      "statik_egim_ileri": 19.4,
      "statik_egim_geri": 19.9,
-     "statik_egim_yan": 22.0,
-     "dF": 181.8,
-     "dR": 188.2,
-     "dS": 208.4,
-     "h": 515.8,
+     "statik_egim_yan": 22.3,
+     "dF": 181.6,
+     "dR": 188.4,
+     "dS": 211.5,
+     "h": 515.3,
      "durus_egimi_derece": 0.155
     }
    },
@@ -18112,42 +17908,42 @@
      0
     ],
     "yuk": true,
-    "kutle_g": 28029.4,
+    "kutle_g": 28059.7,
     "am": [
      0.0,
-     542.6,
-     17.6
+     542.1,
+     17.8
     ],
     "duz": {
      "ileri": 3.03,
      "geri": 3.64,
-     "yan": 3.76,
+     "yan": 3.82,
      "pay_ileri": 2.02,
-     "pay_geri": 2.42,
-     "pay_yan": 2.51,
+     "pay_geri": 2.43,
+     "pay_yan": 2.55,
      "statik_egim_ileri": 17.1,
-     "statik_egim_geri": 20.3,
-     "statik_egim_yan": 21.0,
-     "dF": 167.4,
-     "dR": 202.6,
-     "dS": 207.9,
-     "h": 542.6,
+     "statik_egim_geri": 20.4,
+     "statik_egim_yan": 21.3,
+     "dF": 167.2,
+     "dR": 202.8,
+     "dS": 211.1,
+     "h": 542.1,
      "durus_egimi_derece": 0.155
     },
     "rampa5": {
      "ileri": 2.16,
      "geri": 2.77,
-     "yan": 2.89,
+     "yan": 2.95,
      "pay_ileri": 1.44,
-     "pay_geri": 1.84,
-     "pay_yan": 1.93,
+     "pay_geri": 1.85,
+     "pay_yan": 1.97,
      "statik_egim_ileri": 17.1,
-     "statik_egim_geri": 20.3,
-     "statik_egim_yan": 21.0,
-     "dF": 167.4,
-     "dR": 202.6,
-     "dS": 207.9,
-     "h": 542.6,
+     "statik_egim_geri": 20.4,
+     "statik_egim_yan": 21.3,
+     "dF": 167.2,
+     "dR": 202.8,
+     "dS": 211.1,
+     "h": 542.1,
      "durus_egimi_derece": 0.155
     }
    },
@@ -18165,42 +17961,42 @@
      0
     ],
     "yuk": false,
-    "kutle_g": 27029.4,
+    "kutle_g": 27059.7,
     "am": [
      0.0,
-     521.6,
-     0.9
+     521.1,
+     1.1
     ],
     "duz": {
      "ileri": 3.46,
-     "geri": 3.47,
-     "yan": 3.92,
+     "geri": 3.48,
+     "yan": 3.98,
      "pay_ileri": 2.31,
-     "pay_geri": 2.31,
-     "pay_yan": 2.61,
+     "pay_geri": 2.32,
+     "pay_yan": 2.65,
      "statik_egim_ileri": 19.4,
      "statik_egim_geri": 19.5,
-     "statik_egim_yan": 21.8,
-     "dF": 184.1,
-     "dR": 185.9,
-     "dS": 208.5,
-     "h": 521.6,
+     "statik_egim_yan": 22.1,
+     "dF": 183.9,
+     "dR": 186.1,
+     "dS": 211.5,
+     "h": 521.1,
      "durus_egimi_derece": 0.155
     },
     "rampa5": {
-     "ileri": 2.6,
-     "geri": 2.6,
-     "yan": 3.05,
+     "ileri": 2.59,
+     "geri": 2.61,
+     "yan": 3.11,
      "pay_ileri": 1.73,
-     "pay_geri": 1.73,
-     "pay_yan": 2.03,
+     "pay_geri": 1.74,
+     "pay_yan": 2.07,
      "statik_egim_ileri": 19.4,
      "statik_egim_geri": 19.5,
-     "statik_egim_yan": 21.8,
-     "dF": 184.1,
-     "dR": 185.9,
-     "dS": 208.5,
-     "h": 521.6,
+     "statik_egim_yan": 22.1,
+     "dF": 183.9,
+     "dR": 186.1,
+     "dS": 211.5,
+     "h": 521.1,
      "durus_egimi_derece": 0.155
     }
    },
@@ -18218,42 +18014,42 @@
      0
     ],
     "yuk": false,
-    "kutle_g": 27029.4,
+    "kutle_g": 27059.7,
     "am": [
      0.0,
-     510.1,
-     -10.8
+     509.6,
+     -10.6
     ],
     "duz": {
      "ileri": 3.76,
-     "geri": 3.32,
-     "yan": 4.02,
+     "geri": 3.33,
+     "yan": 4.08,
      "pay_ileri": 2.51,
      "pay_geri": 2.22,
-     "pay_yan": 2.68,
+     "pay_yan": 2.72,
      "statik_egim_ileri": 21.0,
      "statik_egim_geri": 18.7,
-     "statik_egim_yan": 22.3,
-     "dF": 195.8,
-     "dR": 174.2,
-     "dS": 209.0,
-     "h": 510.1,
+     "statik_egim_yan": 22.6,
+     "dF": 195.6,
+     "dR": 174.4,
+     "dS": 211.8,
+     "h": 509.6,
      "durus_egimi_derece": 0.155
     },
     "rampa5": {
-     "ileri": 2.9,
+     "ileri": 2.89,
      "geri": 2.46,
-     "yan": 3.15,
+     "yan": 3.21,
      "pay_ileri": 1.93,
      "pay_geri": 1.64,
-     "pay_yan": 2.1,
+     "pay_yan": 2.14,
      "statik_egim_ileri": 21.0,
      "statik_egim_geri": 18.7,
-     "statik_egim_yan": 22.3,
-     "dF": 195.8,
-     "dR": 174.2,
-     "dS": 209.0,
-     "h": 510.1,
+     "statik_egim_yan": 22.6,
+     "dF": 195.6,
+     "dR": 174.4,
+     "dS": 211.8,
+     "h": 509.6,
      "durus_egimi_derece": 0.155
     }
    },
@@ -18271,42 +18067,42 @@
      0
     ],
     "yuk": false,
-    "kutle_g": 27029.4,
+    "kutle_g": 27059.7,
     "am": [
      4.1,
-     511.9,
-     -5.0
+     511.4,
+     -4.8
     ],
     "duz": {
      "ileri": 3.64,
-     "geri": 3.42,
-     "yan": 3.92,
+     "geri": 3.43,
+     "yan": 3.98,
      "pay_ileri": 2.43,
-     "pay_geri": 2.28,
-     "pay_yan": 2.62,
+     "pay_geri": 2.29,
+     "pay_yan": 2.65,
      "statik_egim_ileri": 20.4,
-     "statik_egim_geri": 19.2,
-     "statik_egim_yan": 21.8,
-     "dF": 190.0,
-     "dR": 180.0,
-     "dS": 204.7,
-     "h": 511.9,
+     "statik_egim_geri": 19.3,
+     "statik_egim_yan": 22.1,
+     "dF": 189.8,
+     "dR": 180.2,
+     "dS": 207.6,
+     "h": 511.4,
      "durus_egimi_derece": 0.155
     },
     "rampa5": {
      "ileri": 2.77,
-     "geri": 2.55,
-     "yan": 3.05,
+     "geri": 2.56,
+     "yan": 3.11,
      "pay_ileri": 1.85,
-     "pay_geri": 1.7,
-     "pay_yan": 2.04,
+     "pay_geri": 1.71,
+     "pay_yan": 2.07,
      "statik_egim_ileri": 20.4,
-     "statik_egim_geri": 19.2,
-     "statik_egim_yan": 21.8,
-     "dF": 190.0,
-     "dR": 180.0,
-     "dS": 204.7,
-     "h": 511.9,
+     "statik_egim_geri": 19.3,
+     "statik_egim_yan": 22.1,
+     "dF": 189.8,
+     "dR": 180.2,
+     "dS": 207.6,
+     "h": 511.4,
      "durus_egimi_derece": 0.155
     }
    }
@@ -18318,35 +18114,35 @@
    "a": 0.5,
    "F_N": 21.5,
    "T_kgcm": 3.42,
-   "oran": 0.543
+   "oran": 0.544
   },
   "rampa5": {
    "rampa": 5.0,
    "a": 0.5,
-   "F_N": 44.5,
-   "T_kgcm": 7.1,
-   "oran": 1.127
+   "F_N": 44.6,
+   "T_kgcm": 7.11,
+   "oran": 1.128
   },
   "rampa5_yavas": {
    "rampa": 5.0,
    "a": 0.25,
    "F_N": 37.8,
-   "T_kgcm": 6.02,
-   "oran": 0.956
+   "T_kgcm": 6.03,
+   "oran": 0.957
   },
   "rampa5_durus": {
    "rampa": 5.0,
    "a": 0.0,
-   "F_N": 31.0,
-   "T_kgcm": 4.94,
-   "oran": 0.785
+   "F_N": 31.1,
+   "T_kgcm": 4.95,
+   "oran": 0.786
   },
   "rampa5_yuk2": {
    "rampa": 5.0,
    "a": 0.5,
-   "F_N": 47.8,
-   "T_kgcm": 7.62,
-   "oran": 1.21
+   "F_N": 47.9,
+   "T_kgcm": 7.63,
+   "oran": 1.211
   },
   "surekli_kgcm": 6.3,
   "stall_kgcm": 21.0,
@@ -18359,9 +18155,9 @@
   }
  },
  "aks": {
-  "on_N": 129.0,
+  "on_N": 129.3,
   "arka_N": 136.2,
-  "mu_gereken_rampa5": 0.168
+  "mu_gereken_rampa5": 0.169
  },
  "aku": {
   "wh": 256.0,
@@ -18466,11 +18262,11 @@
    "kaynak_stall": "Direnc.net sayfasi (21 kg, durma)",
    "kaynak_akim": "tahmini (06-aku-secimi.md 2,4-2,8 A)"
   },
-  "kutle_kg": 27.029,
+  "kutle_kg": 27.06,
   "am_mm": [
    0.0,
-   507.7,
-   -5.0
+   507.2,
+   -4.8
   ],
   "teker_x_mm": 216.0,
   "aks_z_mm": 185.0,
@@ -18500,33 +18296,33 @@
     "k": -1.0,
     "omni": false,
     "yaricap_mm": 0.0,
-    "ani_merkez_z_mm": -11.3,
+    "ani_merkez_z_mm": -10.8,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 11.36,
+      "N": 64.6,
+      "T_kgcm": 11.41,
       "rol": "surus",
-      "oran_surekli": 1.8,
+      "oran_surekli": 1.81,
       "oran_stall": 0.54,
-      "akim_A": 1.57
+      "akim_A": 1.58
      },
      {
       "teker": "on sol",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 11.36,
+      "N": 64.6,
+      "T_kgcm": 11.41,
       "rol": "surus",
-      "oran_surekli": 1.8,
+      "oran_surekli": 1.81,
       "oran_stall": 0.54,
-      "akim_A": 1.57
+      "akim_A": 1.58
      },
      {
       "teker": "arka sag",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 12.75,
+      "T_kgcm": 12.74,
       "rol": "surus",
       "oran_surekli": 2.02,
       "oran_stall": 0.61,
@@ -18536,14 +18332,14 @@
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 12.75,
+      "T_kgcm": 12.74,
       "rol": "surus",
       "oran_surekli": 2.02,
       "oran_stall": 0.61,
       "akim_A": 1.75
      }
     ],
-    "en_cok_kgcm": 12.75,
+    "en_cok_kgcm": 12.74,
     "en_cok_teker": "arka sag",
     "en_cok_oran_surekli": 2.02,
     "en_cok_oran_stall": 0.61,
@@ -18560,54 +18356,54 @@
     "k": -1.0,
     "omni": false,
     "yaricap_mm": 0.0,
-    "ani_merkez_z_mm": -11.5,
+    "ani_merkez_z_mm": -11.0,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 13.97,
+      "N": 64.6,
+      "T_kgcm": 14.02,
       "rol": "surus",
-      "oran_surekli": 2.22,
+      "oran_surekli": 2.23,
       "oran_stall": 0.67,
-      "akim_A": 1.9
+      "akim_A": 1.91
      },
      {
       "teker": "on sol",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 13.97,
+      "N": 64.6,
+      "T_kgcm": 14.02,
       "rol": "surus",
-      "oran_surekli": 2.22,
+      "oran_surekli": 2.23,
       "oran_stall": 0.67,
-      "akim_A": 1.9
+      "akim_A": 1.91
      },
      {
       "teker": "arka sag",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 15.72,
+      "T_kgcm": 15.7,
       "rol": "surus",
       "oran_surekli": 2.49,
       "oran_stall": 0.75,
-      "akim_A": 2.13
+      "akim_A": 2.12
      },
      {
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 15.72,
+      "T_kgcm": 15.7,
       "rol": "surus",
       "oran_surekli": 2.49,
       "oran_stall": 0.75,
-      "akim_A": 2.13
+      "akim_A": 2.12
      }
     ],
-    "en_cok_kgcm": 15.72,
+    "en_cok_kgcm": 15.7,
     "en_cok_teker": "arka sag",
     "en_cok_oran_surekli": 2.49,
     "en_cok_oran_stall": 0.75,
-    "en_cok_akim_A": 2.13,
+    "en_cok_akim_A": 2.12,
     "ivme_payi_kgcm": 0.79,
     "yakinsama": {
      "artik_N": 0.0,
@@ -18620,33 +18416,33 @@
     "k": -1.0,
     "omni": false,
     "yaricap_mm": 0.0,
-    "ani_merkez_z_mm": -11.6,
+    "ani_merkez_z_mm": -11.1,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 16.56,
+      "N": 64.6,
+      "T_kgcm": 16.62,
       "rol": "surus",
-      "oran_surekli": 2.63,
+      "oran_surekli": 2.64,
       "oran_stall": 0.79,
-      "akim_A": 2.23
+      "akim_A": 2.24
      },
      {
       "teker": "on sol",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 16.56,
+      "N": 64.6,
+      "T_kgcm": 16.62,
       "rol": "surus",
-      "oran_surekli": 2.63,
+      "oran_surekli": 2.64,
       "oran_stall": 0.79,
-      "akim_A": 2.23
+      "akim_A": 2.24
      },
      {
       "teker": "arka sag",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 18.67,
+      "T_kgcm": 18.65,
       "rol": "surus",
       "oran_surekli": 2.96,
       "oran_stall": 0.89,
@@ -18656,14 +18452,14 @@
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 18.67,
+      "T_kgcm": 18.65,
       "rol": "surus",
       "oran_surekli": 2.96,
       "oran_stall": 0.89,
       "akim_A": 2.5
      }
     ],
-    "en_cok_kgcm": 18.67,
+    "en_cok_kgcm": 18.65,
     "en_cok_teker": "arka sag",
     "en_cok_oran_surekli": 2.96,
     "en_cok_oran_stall": 0.89,
@@ -18682,54 +18478,54 @@
     "k": -1.0,
     "omni": true,
     "yaricap_mm": 0.0,
-    "ani_merkez_z_mm": -182.4,
+    "ani_merkez_z_mm": -182.3,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": true,
-      "N": 64.5,
-      "T_kgcm": 5.99,
+      "N": 64.6,
+      "T_kgcm": 4.82,
       "rol": "surus",
-      "oran_surekli": 0.95,
-      "oran_stall": 0.29,
-      "akim_A": 0.88
+      "oran_surekli": 0.76,
+      "oran_stall": 0.23,
+      "akim_A": 0.73
      },
      {
       "teker": "on sol",
       "omni": true,
-      "N": 64.5,
-      "T_kgcm": 5.99,
+      "N": 64.6,
+      "T_kgcm": 4.82,
       "rol": "surus",
-      "oran_surekli": 0.95,
-      "oran_stall": 0.29,
-      "akim_A": 0.88
+      "oran_surekli": 0.76,
+      "oran_stall": 0.23,
+      "akim_A": 0.73
      },
      {
       "teker": "arka sag",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 0.13,
-      "rol": "fren",
-      "oran_surekli": 0.02,
-      "oran_stall": 0.01,
-      "akim_A": 0.14
+      "T_kgcm": 0.91,
+      "rol": "surus",
+      "oran_surekli": 0.14,
+      "oran_stall": 0.04,
+      "akim_A": 0.24
      },
      {
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 0.13,
-      "rol": "fren",
-      "oran_surekli": 0.02,
-      "oran_stall": 0.01,
-      "akim_A": 0.14
+      "T_kgcm": 0.91,
+      "rol": "surus",
+      "oran_surekli": 0.14,
+      "oran_stall": 0.04,
+      "akim_A": 0.24
      }
     ],
-    "en_cok_kgcm": 5.99,
+    "en_cok_kgcm": 4.82,
     "en_cok_teker": "on sag",
-    "en_cok_oran_surekli": 0.95,
-    "en_cok_oran_stall": 0.29,
-    "en_cok_akim_A": 0.88,
+    "en_cok_oran_surekli": 0.76,
+    "en_cok_oran_stall": 0.23,
+    "en_cok_akim_A": 0.73,
     "ivme_payi_kgcm": 0.79,
     "yakinsama": {
      "artik_N": 0.0,
@@ -18747,49 +18543,49 @@
      {
       "teker": "on sag",
       "omni": true,
-      "N": 64.5,
-      "T_kgcm": 8.03,
+      "N": 64.6,
+      "T_kgcm": 6.24,
       "rol": "surus",
-      "oran_surekli": 1.27,
-      "oran_stall": 0.38,
-      "akim_A": 1.14
+      "oran_surekli": 0.99,
+      "oran_stall": 0.3,
+      "akim_A": 0.92
      },
      {
       "teker": "on sol",
       "omni": true,
-      "N": 64.5,
-      "T_kgcm": 8.03,
+      "N": 64.6,
+      "T_kgcm": 6.24,
       "rol": "surus",
-      "oran_surekli": 1.27,
-      "oran_stall": 0.38,
-      "akim_A": 1.14
+      "oran_surekli": 0.99,
+      "oran_stall": 0.3,
+      "akim_A": 0.92
      },
      {
       "teker": "arka sag",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 2.03,
+      "T_kgcm": 0.44,
       "rol": "fren",
-      "oran_surekli": 0.32,
-      "oran_stall": 0.1,
-      "akim_A": 0.38
+      "oran_surekli": 0.07,
+      "oran_stall": 0.02,
+      "akim_A": 0.18
      },
      {
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 2.03,
+      "T_kgcm": 0.44,
       "rol": "fren",
-      "oran_surekli": 0.32,
-      "oran_stall": 0.1,
-      "akim_A": 0.38
+      "oran_surekli": 0.07,
+      "oran_stall": 0.02,
+      "akim_A": 0.18
      }
     ],
-    "en_cok_kgcm": 8.03,
+    "en_cok_kgcm": 6.24,
     "en_cok_teker": "on sag",
-    "en_cok_oran_surekli": 1.27,
-    "en_cok_oran_stall": 0.38,
-    "en_cok_akim_A": 1.14,
+    "en_cok_oran_surekli": 0.99,
+    "en_cok_oran_stall": 0.3,
+    "en_cok_akim_A": 0.92,
     "ivme_payi_kgcm": 0.79,
     "yakinsama": {
      "artik_N": 0.0,
@@ -18807,49 +18603,49 @@
      {
       "teker": "on sag",
       "omni": true,
-      "N": 64.5,
-      "T_kgcm": 10.45,
+      "N": 64.6,
+      "T_kgcm": 7.95,
       "rol": "surus",
-      "oran_surekli": 1.66,
-      "oran_stall": 0.5,
-      "akim_A": 1.45
+      "oran_surekli": 1.26,
+      "oran_stall": 0.38,
+      "akim_A": 1.14
      },
      {
       "teker": "on sol",
       "omni": true,
-      "N": 64.5,
-      "T_kgcm": 10.45,
+      "N": 64.6,
+      "T_kgcm": 7.95,
       "rol": "surus",
-      "oran_surekli": 1.66,
-      "oran_stall": 0.5,
-      "akim_A": 1.45
+      "oran_surekli": 1.26,
+      "oran_stall": 0.38,
+      "akim_A": 1.14
      },
      {
       "teker": "arka sag",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 4.3,
+      "T_kgcm": 2.08,
       "rol": "fren",
-      "oran_surekli": 0.68,
-      "oran_stall": 0.2,
-      "akim_A": 0.67
+      "oran_surekli": 0.33,
+      "oran_stall": 0.1,
+      "akim_A": 0.39
      },
      {
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 4.3,
+      "T_kgcm": 2.08,
       "rol": "fren",
-      "oran_surekli": 0.68,
-      "oran_stall": 0.2,
-      "akim_A": 0.67
+      "oran_surekli": 0.33,
+      "oran_stall": 0.1,
+      "akim_A": 0.39
      }
     ],
-    "en_cok_kgcm": 10.45,
+    "en_cok_kgcm": 7.95,
     "en_cok_teker": "on sag",
-    "en_cok_oran_surekli": 1.66,
-    "en_cok_oran_stall": 0.5,
-    "en_cok_akim_A": 1.45,
+    "en_cok_oran_surekli": 1.26,
+    "en_cok_oran_stall": 0.38,
+    "en_cok_akim_A": 1.14,
     "ivme_payi_kgcm": 0.79,
     "yakinsama": {
      "artik_N": 0.0,
@@ -18864,13 +18660,13 @@
     "k": -0.5,
     "omni": false,
     "yaricap_mm": 125.0,
-    "ani_merkez_z_mm": -10.9,
+    "ani_merkez_z_mm": -10.5,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 11.25,
+      "N": 64.6,
+      "T_kgcm": 11.29,
       "rol": "surus",
       "oran_surekli": 1.79,
       "oran_stall": 0.54,
@@ -18879,8 +18675,8 @@
      {
       "teker": "on sol",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 11.25,
+      "N": 64.6,
+      "T_kgcm": 11.29,
       "rol": "surus",
       "oran_surekli": 1.79,
       "oran_stall": 0.54,
@@ -18890,9 +18686,9 @@
       "teker": "arka sag",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 12.57,
+      "T_kgcm": 12.56,
       "rol": "surus",
-      "oran_surekli": 2.0,
+      "oran_surekli": 1.99,
       "oran_stall": 0.6,
       "akim_A": 1.72
      },
@@ -18900,16 +18696,16 @@
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 12.57,
+      "T_kgcm": 12.56,
       "rol": "surus",
-      "oran_surekli": 2.0,
+      "oran_surekli": 1.99,
       "oran_stall": 0.6,
       "akim_A": 1.72
      }
     ],
-    "en_cok_kgcm": 12.57,
+    "en_cok_kgcm": 12.56,
     "en_cok_teker": "arka sag",
-    "en_cok_oran_surekli": 2.0,
+    "en_cok_oran_surekli": 1.99,
     "en_cok_oran_stall": 0.6,
     "en_cok_akim_A": 1.72,
     "ivme_payi_kgcm": 0.79,
@@ -18923,23 +18719,23 @@
     "k": 0.0,
     "omni": false,
     "yaricap_mm": 374.0,
-    "ani_merkez_z_mm": -10.1,
+    "ani_merkez_z_mm": -9.7,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 10.93,
+      "N": 64.6,
+      "T_kgcm": 10.97,
       "rol": "surus",
       "oran_surekli": 1.74,
       "oran_stall": 0.52,
-      "akim_A": 1.51
+      "akim_A": 1.52
      },
      {
       "teker": "on sol",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 9.7,
+      "N": 64.6,
+      "T_kgcm": 9.73,
       "rol": "tutma",
       "oran_surekli": 1.54,
       "oran_stall": 0.46,
@@ -18949,28 +18745,28 @@
       "teker": "arka sag",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 12.11,
+      "T_kgcm": 12.1,
       "rol": "surus",
       "oran_surekli": 1.92,
       "oran_stall": 0.58,
-      "akim_A": 1.67
+      "akim_A": 1.66
      },
      {
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 10.81,
+      "T_kgcm": 10.8,
       "rol": "tutma",
-      "oran_surekli": 1.72,
+      "oran_surekli": 1.71,
       "oran_stall": 0.51,
       "akim_A": 1.5
      }
     ],
-    "en_cok_kgcm": 12.11,
+    "en_cok_kgcm": 12.1,
     "en_cok_teker": "arka sag",
     "en_cok_oran_surekli": 1.92,
     "en_cok_oran_stall": 0.58,
-    "en_cok_akim_A": 1.67,
+    "en_cok_akim_A": 1.66,
     "ivme_payi_kgcm": 0.79,
     "yakinsama": {
      "artik_N": 0.0,
@@ -18981,24 +18777,24 @@
     "mu": 0.4,
     "k": 0.5,
     "omni": false,
-    "yaricap_mm": 1122.0,
-    "ani_merkez_z_mm": -7.8,
+    "yaricap_mm": 1123.0,
+    "ani_merkez_z_mm": -7.5,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 9.57,
+      "N": 64.6,
+      "T_kgcm": 9.6,
       "rol": "surus",
       "oran_surekli": 1.52,
       "oran_stall": 0.46,
-      "akim_A": 1.34
+      "akim_A": 1.35
      },
      {
       "teker": "on sol",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 7.11,
+      "N": 64.6,
+      "T_kgcm": 7.13,
       "rol": "fren",
       "oran_surekli": 1.13,
       "oran_stall": 0.34,
@@ -19018,7 +18814,7 @@
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 7.78,
+      "T_kgcm": 7.77,
       "rol": "fren",
       "oran_surekli": 1.23,
       "oran_stall": 0.37,
@@ -19041,33 +18837,33 @@
     "k": -0.5,
     "omni": false,
     "yaricap_mm": 125.0,
-    "ani_merkez_z_mm": -11.2,
+    "ani_merkez_z_mm": -10.8,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 13.87,
+      "N": 64.6,
+      "T_kgcm": 13.92,
       "rol": "surus",
-      "oran_surekli": 2.2,
+      "oran_surekli": 2.21,
       "oran_stall": 0.66,
-      "akim_A": 1.89
+      "akim_A": 1.9
      },
      {
       "teker": "on sol",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 13.87,
+      "N": 64.6,
+      "T_kgcm": 13.92,
       "rol": "surus",
-      "oran_surekli": 2.2,
+      "oran_surekli": 2.21,
       "oran_stall": 0.66,
-      "akim_A": 1.89
+      "akim_A": 1.9
      },
      {
       "teker": "arka sag",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 15.57,
+      "T_kgcm": 15.55,
       "rol": "surus",
       "oran_surekli": 2.47,
       "oran_stall": 0.74,
@@ -19077,14 +18873,14 @@
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 15.57,
+      "T_kgcm": 15.55,
       "rol": "surus",
       "oran_surekli": 2.47,
       "oran_stall": 0.74,
       "akim_A": 2.11
      }
     ],
-    "en_cok_kgcm": 15.57,
+    "en_cok_kgcm": 15.55,
     "en_cok_teker": "arka sag",
     "en_cok_oran_surekli": 2.47,
     "en_cok_oran_stall": 0.74,
@@ -19100,33 +18896,33 @@
     "k": 0.0,
     "omni": false,
     "yaricap_mm": 374.0,
-    "ani_merkez_z_mm": -10.6,
+    "ani_merkez_z_mm": -10.2,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 13.61,
+      "N": 64.6,
+      "T_kgcm": 13.66,
       "rol": "surus",
-      "oran_surekli": 2.16,
+      "oran_surekli": 2.17,
       "oran_stall": 0.65,
       "akim_A": 1.86
      },
      {
       "teker": "on sol",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 12.38,
+      "N": 64.6,
+      "T_kgcm": 12.42,
       "rol": "tutma",
-      "oran_surekli": 1.96,
+      "oran_surekli": 1.97,
       "oran_stall": 0.59,
-      "akim_A": 1.7
+      "akim_A": 1.71
      },
      {
       "teker": "arka sag",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 15.18,
+      "T_kgcm": 15.16,
       "rol": "surus",
       "oran_surekli": 2.41,
       "oran_stall": 0.72,
@@ -19136,14 +18932,14 @@
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 13.88,
+      "T_kgcm": 13.86,
       "rol": "tutma",
       "oran_surekli": 2.2,
       "oran_stall": 0.66,
       "akim_A": 1.89
      }
     ],
-    "en_cok_kgcm": 15.18,
+    "en_cok_kgcm": 15.16,
     "en_cok_teker": "arka sag",
     "en_cok_oran_surekli": 2.41,
     "en_cok_oran_stall": 0.72,
@@ -19159,25 +18955,25 @@
     "k": 0.5,
     "omni": false,
     "yaricap_mm": 1122.0,
-    "ani_merkez_z_mm": -8.6,
+    "ani_merkez_z_mm": -8.3,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 12.39,
+      "N": 64.6,
+      "T_kgcm": 12.42,
       "rol": "surus",
       "oran_surekli": 1.97,
       "oran_stall": 0.59,
-      "akim_A": 1.7
+      "akim_A": 1.71
      },
      {
       "teker": "on sol",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 9.92,
+      "N": 64.6,
+      "T_kgcm": 9.95,
       "rol": "fren",
-      "oran_surekli": 1.57,
+      "oran_surekli": 1.58,
       "oran_stall": 0.47,
       "akim_A": 1.39
      },
@@ -19195,7 +18991,7 @@
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 10.94,
+      "T_kgcm": 10.93,
       "rol": "fren",
       "oran_surekli": 1.74,
       "oran_stall": 0.52,
@@ -19218,54 +19014,54 @@
     "k": -0.5,
     "omni": false,
     "yaricap_mm": 125.0,
-    "ani_merkez_z_mm": -11.4,
+    "ani_merkez_z_mm": -10.9,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 16.48,
+      "N": 64.6,
+      "T_kgcm": 16.54,
       "rol": "surus",
-      "oran_surekli": 2.62,
-      "oran_stall": 0.78,
-      "akim_A": 2.22
+      "oran_surekli": 2.63,
+      "oran_stall": 0.79,
+      "akim_A": 2.23
      },
      {
       "teker": "on sol",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 16.48,
+      "N": 64.6,
+      "T_kgcm": 16.54,
       "rol": "surus",
-      "oran_surekli": 2.62,
-      "oran_stall": 0.78,
-      "akim_A": 2.22
+      "oran_surekli": 2.63,
+      "oran_stall": 0.79,
+      "akim_A": 2.23
      },
      {
       "teker": "arka sag",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 18.55,
+      "T_kgcm": 18.53,
       "rol": "surus",
       "oran_surekli": 2.94,
       "oran_stall": 0.88,
-      "akim_A": 2.49
+      "akim_A": 2.48
      },
      {
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 18.55,
+      "T_kgcm": 18.53,
       "rol": "surus",
       "oran_surekli": 2.94,
       "oran_stall": 0.88,
-      "akim_A": 2.49
+      "akim_A": 2.48
      }
     ],
-    "en_cok_kgcm": 18.55,
+    "en_cok_kgcm": 18.53,
     "en_cok_teker": "arka sag",
     "en_cok_oran_surekli": 2.94,
     "en_cok_oran_stall": 0.88,
-    "en_cok_akim_A": 2.49,
+    "en_cok_akim_A": 2.48,
     "ivme_payi_kgcm": 0.79,
     "yakinsama": {
      "artik_N": 0.0,
@@ -19277,25 +19073,25 @@
     "k": 0.0,
     "omni": false,
     "yaricap_mm": 374.0,
-    "ani_merkez_z_mm": -10.9,
+    "ani_merkez_z_mm": -10.5,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 16.26,
+      "N": 64.6,
+      "T_kgcm": 16.31,
       "rol": "surus",
-      "oran_surekli": 2.58,
-      "oran_stall": 0.77,
-      "akim_A": 2.19
+      "oran_surekli": 2.59,
+      "oran_stall": 0.78,
+      "akim_A": 2.2
      },
      {
       "teker": "on sol",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 15.02,
+      "N": 64.6,
+      "T_kgcm": 15.08,
       "rol": "tutma",
-      "oran_surekli": 2.38,
+      "oran_surekli": 2.39,
       "oran_stall": 0.72,
       "akim_A": 2.04
      },
@@ -19303,7 +19099,7 @@
       "teker": "arka sag",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 18.21,
+      "T_kgcm": 18.19,
       "rol": "surus",
       "oran_surekli": 2.89,
       "oran_stall": 0.87,
@@ -19313,14 +19109,14 @@
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 16.91,
+      "T_kgcm": 16.89,
       "rol": "tutma",
       "oran_surekli": 2.68,
-      "oran_stall": 0.81,
+      "oran_stall": 0.8,
       "akim_A": 2.28
      }
     ],
-    "en_cok_kgcm": 18.21,
+    "en_cok_kgcm": 18.19,
     "en_cok_teker": "arka sag",
     "en_cok_oran_surekli": 2.89,
     "en_cok_oran_stall": 0.87,
@@ -19336,53 +19132,53 @@
     "k": 0.5,
     "omni": false,
     "yaricap_mm": 1122.0,
-    "ani_merkez_z_mm": -9.2,
+    "ani_merkez_z_mm": -8.8,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 15.17,
+      "N": 64.6,
+      "T_kgcm": 15.22,
       "rol": "surus",
-      "oran_surekli": 2.41,
+      "oran_surekli": 2.42,
       "oran_stall": 0.72,
       "akim_A": 2.06
      },
      {
       "teker": "on sol",
       "omni": false,
-      "N": 64.5,
-      "T_kgcm": 12.7,
+      "N": 64.6,
+      "T_kgcm": 12.75,
       "rol": "fren",
       "oran_surekli": 2.02,
-      "oran_stall": 0.6,
-      "akim_A": 1.74
+      "oran_stall": 0.61,
+      "akim_A": 1.75
      },
      {
       "teker": "arka sag",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 16.7,
+      "T_kgcm": 16.69,
       "rol": "surus",
       "oran_surekli": 2.65,
-      "oran_stall": 0.8,
+      "oran_stall": 0.79,
       "akim_A": 2.25
      },
      {
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 14.09,
+      "T_kgcm": 14.08,
       "rol": "fren",
       "oran_surekli": 2.24,
       "oran_stall": 0.67,
       "akim_A": 1.92
      }
     ],
-    "en_cok_kgcm": 16.7,
+    "en_cok_kgcm": 16.69,
     "en_cok_teker": "arka sag",
     "en_cok_oran_surekli": 2.65,
-    "en_cok_oran_stall": 0.8,
+    "en_cok_oran_stall": 0.79,
     "en_cok_akim_A": 2.25,
     "ivme_payi_kgcm": 0.79,
     "yakinsama": {
@@ -19396,7 +19192,7 @@
     "mu": 0.4,
     "R_mm": 0,
     "mu_t": 0.432,
-    "M_Nm": 21.21,
+    "M_Nm": 21.24,
     "en_cok_kgcm": 17.37,
     "teker": "arka sol",
     "oran_surekli": 2.76,
@@ -19407,7 +19203,7 @@
     "mu": 0.4,
     "R_mm": 500,
     "mu_t": 0.364,
-    "M_Nm": 17.86,
+    "M_Nm": 17.88,
     "en_cok_kgcm": 14.83,
     "teker": "arka sol",
     "oran_surekli": 2.35,
@@ -19418,7 +19214,7 @@
     "mu": 0.4,
     "R_mm": 1000,
     "mu_t": 0.314,
-    "M_Nm": 15.42,
+    "M_Nm": 15.44,
     "en_cok_kgcm": 12.99,
     "teker": "arka sol",
     "oran_surekli": 2.06,
@@ -19429,7 +19225,7 @@
     "mu": 0.4,
     "R_mm": 2000,
     "mu_t": 0.247,
-    "M_Nm": 12.12,
+    "M_Nm": 12.13,
     "en_cok_kgcm": 10.48,
     "teker": "arka sol",
     "oran_surekli": 1.66,
@@ -19440,7 +19236,7 @@
     "mu": 0.5,
     "R_mm": 0,
     "mu_t": 0.541,
-    "M_Nm": 26.52,
+    "M_Nm": 26.55,
     "en_cok_kgcm": 21.39,
     "teker": "arka sol",
     "oran_surekli": 3.4,
@@ -19451,8 +19247,8 @@
     "mu": 0.5,
     "R_mm": 500,
     "mu_t": 0.455,
-    "M_Nm": 22.33,
-    "en_cok_kgcm": 18.21,
+    "M_Nm": 22.35,
+    "en_cok_kgcm": 18.22,
     "teker": "arka sol",
     "oran_surekli": 2.89,
     "oran_stall": 0.87,
@@ -19462,10 +19258,10 @@
     "mu": 0.5,
     "R_mm": 1000,
     "mu_t": 0.393,
-    "M_Nm": 19.28,
+    "M_Nm": 19.3,
     "en_cok_kgcm": 15.91,
     "teker": "arka sol",
-    "oran_surekli": 2.52,
+    "oran_surekli": 2.53,
     "oran_stall": 0.76,
     "akim_A": 2.15
    },
@@ -19473,7 +19269,7 @@
     "mu": 0.5,
     "R_mm": 2000,
     "mu_t": 0.309,
-    "M_Nm": 15.15,
+    "M_Nm": 15.16,
     "en_cok_kgcm": 12.78,
     "teker": "arka sol",
     "oran_surekli": 2.03,
@@ -19484,7 +19280,7 @@
     "mu": 0.6,
     "R_mm": 0,
     "mu_t": 0.649,
-    "M_Nm": 31.82,
+    "M_Nm": 31.85,
     "en_cok_kgcm": 25.41,
     "teker": "arka sol",
     "oran_surekli": 4.03,
@@ -19495,7 +19291,7 @@
     "mu": 0.6,
     "R_mm": 500,
     "mu_t": 0.546,
-    "M_Nm": 26.79,
+    "M_Nm": 26.82,
     "en_cok_kgcm": 21.6,
     "teker": "arka sol",
     "oran_surekli": 3.43,
@@ -19506,7 +19302,7 @@
     "mu": 0.6,
     "R_mm": 1000,
     "mu_t": 0.472,
-    "M_Nm": 23.13,
+    "M_Nm": 23.16,
     "en_cok_kgcm": 18.83,
     "teker": "arka sol",
     "oran_surekli": 2.99,
@@ -19517,7 +19313,7 @@
     "mu": 0.6,
     "R_mm": 2000,
     "mu_t": 0.37,
-    "M_Nm": 18.17,
+    "M_Nm": 18.19,
     "en_cok_kgcm": 15.07,
     "teker": "arka sol",
     "oran_surekli": 2.39,
@@ -19536,49 +19332,49 @@
      {
       "teker": "on sag",
       "omni": true,
-      "N": 64.5,
-      "T_kgcm": 5.22,
+      "N": 64.6,
+      "T_kgcm": 4.05,
       "rol": "surus",
-      "oran_surekli": 0.83,
-      "oran_stall": 0.25,
-      "akim_A": 0.79
+      "oran_surekli": 0.64,
+      "oran_stall": 0.19,
+      "akim_A": 0.64
      },
      {
       "teker": "on sol",
       "omni": true,
-      "N": 64.5,
-      "T_kgcm": 5.22,
+      "N": 64.6,
+      "T_kgcm": 4.05,
       "rol": "surus",
-      "oran_surekli": 0.83,
-      "oran_stall": 0.25,
-      "akim_A": 0.79
+      "oran_surekli": 0.64,
+      "oran_stall": 0.19,
+      "akim_A": 0.64
      },
      {
       "teker": "arka sag",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 0.53,
+      "T_kgcm": 1.6,
       "rol": "surus",
-      "oran_surekli": 0.08,
-      "oran_stall": 0.03,
-      "akim_A": 0.19
+      "oran_surekli": 0.25,
+      "oran_stall": 0.08,
+      "akim_A": 0.32
      },
      {
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 0.53,
+      "T_kgcm": 1.6,
       "rol": "surus",
-      "oran_surekli": 0.08,
-      "oran_stall": 0.03,
-      "akim_A": 0.19
+      "oran_surekli": 0.25,
+      "oran_stall": 0.08,
+      "akim_A": 0.32
      }
     ],
-    "en_cok_kgcm": 5.22,
+    "en_cok_kgcm": 4.05,
     "en_cok_teker": "on sag",
-    "en_cok_oran_surekli": 0.83,
-    "en_cok_oran_stall": 0.25,
-    "en_cok_akim_A": 0.79,
+    "en_cok_oran_surekli": 0.64,
+    "en_cok_oran_stall": 0.19,
+    "en_cok_akim_A": 0.64,
     "ivme_payi_kgcm": 0.79,
     "yakinsama": {
      "artik_N": 0.0,
@@ -19596,53 +19392,53 @@
      {
       "teker": "on sag",
       "omni": true,
-      "N": 64.5,
-      "T_kgcm": 6.88,
+      "N": 64.6,
+      "T_kgcm": 5.07,
       "rol": "surus",
-      "oran_surekli": 1.09,
-      "oran_stall": 0.33,
-      "akim_A": 1.0
+      "oran_surekli": 0.8,
+      "oran_stall": 0.24,
+      "akim_A": 0.77
      },
      {
       "teker": "on sol",
       "omni": true,
-      "N": 64.5,
-      "T_kgcm": 6.88,
+      "N": 64.6,
+      "T_kgcm": 5.07,
       "rol": "surus",
-      "oran_surekli": 1.09,
-      "oran_stall": 0.33,
-      "akim_A": 1.0
+      "oran_surekli": 0.8,
+      "oran_stall": 0.24,
+      "akim_A": 0.77
      },
      {
       "teker": "arka sag",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 1.04,
-      "rol": "fren",
-      "oran_surekli": 0.17,
-      "oran_stall": 0.05,
-      "akim_A": 0.25
+      "T_kgcm": 0.62,
+      "rol": "surus",
+      "oran_surekli": 0.1,
+      "oran_stall": 0.03,
+      "akim_A": 0.2
      },
      {
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 1.04,
-      "rol": "fren",
-      "oran_surekli": 0.17,
-      "oran_stall": 0.05,
-      "akim_A": 0.25
+      "T_kgcm": 0.62,
+      "rol": "surus",
+      "oran_surekli": 0.1,
+      "oran_stall": 0.03,
+      "akim_A": 0.2
      }
     ],
-    "en_cok_kgcm": 6.88,
+    "en_cok_kgcm": 5.07,
     "en_cok_teker": "on sag",
-    "en_cok_oran_surekli": 1.09,
-    "en_cok_oran_stall": 0.33,
-    "en_cok_akim_A": 1.0,
+    "en_cok_oran_surekli": 0.8,
+    "en_cok_oran_stall": 0.24,
+    "en_cok_akim_A": 0.77,
     "ivme_payi_kgcm": 0.79,
     "yakinsama": {
      "artik_N": 0.0,
-     "iterasyon": 5
+     "iterasyon": 6
     },
     "etiket": "senaryo"
    },
@@ -19656,53 +19452,53 @@
      {
       "teker": "on sag",
       "omni": true,
-      "N": 64.5,
-      "T_kgcm": 8.88,
+      "N": 64.6,
+      "T_kgcm": 6.31,
       "rol": "surus",
-      "oran_surekli": 1.41,
-      "oran_stall": 0.42,
-      "akim_A": 1.25
+      "oran_surekli": 1.0,
+      "oran_stall": 0.3,
+      "akim_A": 0.92
      },
      {
       "teker": "on sol",
       "omni": true,
-      "N": 64.5,
-      "T_kgcm": 8.88,
+      "N": 64.6,
+      "T_kgcm": 6.31,
       "rol": "surus",
-      "oran_surekli": 1.41,
-      "oran_stall": 0.42,
-      "akim_A": 1.25
+      "oran_surekli": 1.0,
+      "oran_stall": 0.3,
+      "akim_A": 0.92
      },
      {
       "teker": "arka sag",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 2.93,
+      "T_kgcm": 0.58,
       "rol": "fren",
-      "oran_surekli": 0.47,
-      "oran_stall": 0.14,
-      "akim_A": 0.49
+      "oran_surekli": 0.09,
+      "oran_stall": 0.03,
+      "akim_A": 0.19
      },
      {
       "teker": "arka sol",
       "omni": false,
       "N": 68.1,
-      "T_kgcm": 2.93,
+      "T_kgcm": 0.58,
       "rol": "fren",
-      "oran_surekli": 0.47,
-      "oran_stall": 0.14,
-      "akim_A": 0.49
+      "oran_surekli": 0.09,
+      "oran_stall": 0.03,
+      "akim_A": 0.19
      }
     ],
-    "en_cok_kgcm": 8.88,
+    "en_cok_kgcm": 6.31,
     "en_cok_teker": "on sag",
-    "en_cok_oran_surekli": 1.41,
-    "en_cok_oran_stall": 0.42,
-    "en_cok_akim_A": 1.25,
+    "en_cok_oran_surekli": 1.0,
+    "en_cok_oran_stall": 0.3,
+    "en_cok_akim_A": 0.92,
     "ivme_payi_kgcm": 0.79,
     "yakinsama": {
      "artik_N": 0.0,
-     "iterasyon": 6
+     "iterasyon": 8
     },
     "etiket": "senaryo"
    }
@@ -19711,65 +19507,65 @@
    {
     "model": "C (motor egrisi)",
     "mu": 0.4,
-    "d": 0.6394225256459869,
+    "d": 0.6443236855643228,
     "k": -1.0,
     "omni": true,
-    "x_omni_mm": 201.5,
+    "x_omni_mm": 207.2,
     "w_rad_s": 0.9,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": true,
-      "x_mm": 201.5,
-      "N": 64.5,
-      "T_kgcm": 3.58,
+      "x_mm": 207.2,
+      "N": 64.6,
+      "T_kgcm": 3.44,
       "rol": "surus",
-      "cevre_hizi_m_s": 0.187,
-      "oran_surekli": 0.57,
-      "oran_stall": 0.17,
-      "akim_A": 0.58
+      "cevre_hizi_m_s": 0.1917,
+      "oran_surekli": 0.55,
+      "oran_stall": 0.16,
+      "akim_A": 0.56
      },
      {
       "teker": "on sol",
       "omni": true,
-      "x_mm": -201.5,
-      "N": 64.5,
-      "T_kgcm": 3.58,
+      "x_mm": -207.2,
+      "N": 64.6,
+      "T_kgcm": 3.44,
       "rol": "surus",
-      "cevre_hizi_m_s": -0.187,
-      "oran_surekli": 0.57,
-      "oran_stall": 0.17,
-      "akim_A": 0.58
+      "cevre_hizi_m_s": -0.1917,
+      "oran_surekli": 0.55,
+      "oran_stall": 0.16,
+      "akim_A": 0.56
      },
      {
       "teker": "arka sag",
       "omni": false,
       "x_mm": 216.0,
       "N": 68.1,
-      "T_kgcm": 2.92,
+      "T_kgcm": 3.02,
       "rol": "surus",
-      "cevre_hizi_m_s": 0.1964,
-      "oran_surekli": 0.46,
+      "cevre_hizi_m_s": 0.1966,
+      "oran_surekli": 0.48,
       "oran_stall": 0.14,
-      "akim_A": 0.49
+      "akim_A": 0.51
      },
      {
       "teker": "arka sol",
       "omni": false,
       "x_mm": -216.0,
       "N": 68.1,
-      "T_kgcm": 2.92,
+      "T_kgcm": 3.02,
       "rol": "surus",
-      "cevre_hizi_m_s": -0.1964,
-      "oran_surekli": 0.46,
+      "cevre_hizi_m_s": -0.1966,
+      "oran_surekli": 0.48,
       "oran_stall": 0.14,
-      "akim_A": 0.49
+      "akim_A": 0.51
      }
     ],
-    "en_cok_kgcm": 3.58,
+    "en_cok_kgcm": 3.44,
     "en_cok_teker": "on sag",
-    "en_cok_oran_surekli": 0.57,
-    "en_cok_oran_stall": 0.17,
+    "en_cok_oran_surekli": 0.55,
+    "en_cok_oran_stall": 0.16,
     "yakinsama": {
      "artik": 0.0,
      "iterasyon": 5
@@ -19780,64 +19576,64 @@
    {
     "model": "C (motor egrisi)",
     "mu": 0.5,
-    "d": 0.6363800863224423,
+    "d": 0.641340349878319,
     "k": -1.0,
     "omni": true,
-    "x_omni_mm": 201.5,
+    "x_omni_mm": 207.2,
     "w_rad_s": 0.9,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": true,
-      "x_mm": 201.5,
-      "N": 64.5,
-      "T_kgcm": 3.62,
+      "x_mm": 207.2,
+      "N": 64.6,
+      "T_kgcm": 3.47,
       "rol": "surus",
-      "cevre_hizi_m_s": 0.1851,
-      "oran_surekli": 0.58,
+      "cevre_hizi_m_s": 0.1899,
+      "oran_surekli": 0.55,
       "oran_stall": 0.17,
-      "akim_A": 0.58
+      "akim_A": 0.56
      },
      {
       "teker": "on sol",
       "omni": true,
-      "x_mm": -201.5,
-      "N": 64.5,
-      "T_kgcm": 3.62,
+      "x_mm": -207.2,
+      "N": 64.6,
+      "T_kgcm": 3.47,
       "rol": "surus",
-      "cevre_hizi_m_s": -0.1851,
-      "oran_surekli": 0.58,
+      "cevre_hizi_m_s": -0.1899,
+      "oran_surekli": 0.55,
       "oran_stall": 0.17,
-      "akim_A": 0.58
+      "akim_A": 0.56
      },
      {
       "teker": "arka sag",
       "omni": false,
       "x_mm": 216.0,
       "N": 68.1,
-      "T_kgcm": 2.9,
+      "T_kgcm": 3.0,
       "rol": "surus",
-      "cevre_hizi_m_s": 0.1956,
-      "oran_surekli": 0.46,
+      "cevre_hizi_m_s": 0.1958,
+      "oran_surekli": 0.48,
       "oran_stall": 0.14,
-      "akim_A": 0.49
+      "akim_A": 0.5
      },
      {
       "teker": "arka sol",
       "omni": false,
       "x_mm": -216.0,
       "N": 68.1,
-      "T_kgcm": 2.9,
+      "T_kgcm": 3.0,
       "rol": "surus",
-      "cevre_hizi_m_s": -0.1956,
-      "oran_surekli": 0.46,
+      "cevre_hizi_m_s": -0.1958,
+      "oran_surekli": 0.48,
       "oran_stall": 0.14,
-      "akim_A": 0.49
+      "akim_A": 0.5
      }
     ],
-    "en_cok_kgcm": 3.62,
+    "en_cok_kgcm": 3.47,
     "en_cok_teker": "on sag",
-    "en_cok_oran_surekli": 0.58,
+    "en_cok_oran_surekli": 0.55,
     "en_cok_oran_stall": 0.17,
     "yakinsama": {
      "artik": 0.0,
@@ -19849,64 +19645,64 @@
    {
     "model": "C (motor egrisi)",
     "mu": 0.6,
-    "d": 0.6347145126952274,
+    "d": 0.6397086898526689,
     "k": -1.0,
     "omni": true,
-    "x_omni_mm": 201.5,
+    "x_omni_mm": 207.2,
     "w_rad_s": 0.9,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": true,
-      "x_mm": 201.5,
-      "N": 64.5,
-      "T_kgcm": 3.65,
+      "x_mm": 207.2,
+      "N": 64.6,
+      "T_kgcm": 3.49,
       "rol": "surus",
-      "cevre_hizi_m_s": 0.1839,
-      "oran_surekli": 0.58,
+      "cevre_hizi_m_s": 0.1889,
+      "oran_surekli": 0.55,
       "oran_stall": 0.17,
-      "akim_A": 0.59
+      "akim_A": 0.57
      },
      {
       "teker": "on sol",
       "omni": true,
-      "x_mm": -201.5,
-      "N": 64.5,
-      "T_kgcm": 3.65,
+      "x_mm": -207.2,
+      "N": 64.6,
+      "T_kgcm": 3.49,
       "rol": "surus",
-      "cevre_hizi_m_s": -0.1839,
-      "oran_surekli": 0.58,
+      "cevre_hizi_m_s": -0.1889,
+      "oran_surekli": 0.55,
       "oran_stall": 0.17,
-      "akim_A": 0.59
+      "akim_A": 0.57
      },
      {
       "teker": "arka sag",
       "omni": false,
       "x_mm": 216.0,
       "N": 68.1,
-      "T_kgcm": 2.89,
+      "T_kgcm": 2.99,
       "rol": "surus",
       "cevre_hizi_m_s": 0.1953,
-      "oran_surekli": 0.46,
+      "oran_surekli": 0.47,
       "oran_stall": 0.14,
-      "akim_A": 0.49
+      "akim_A": 0.5
      },
      {
       "teker": "arka sol",
       "omni": false,
       "x_mm": -216.0,
       "N": 68.1,
-      "T_kgcm": 2.89,
+      "T_kgcm": 2.99,
       "rol": "surus",
       "cevre_hizi_m_s": -0.1953,
-      "oran_surekli": 0.46,
+      "oran_surekli": 0.47,
       "oran_stall": 0.14,
-      "akim_A": 0.49
+      "akim_A": 0.5
      }
     ],
-    "en_cok_kgcm": 3.65,
+    "en_cok_kgcm": 3.49,
     "en_cok_teker": "on sag",
-    "en_cok_oran_surekli": 0.58,
+    "en_cok_oran_surekli": 0.55,
     "en_cok_oran_stall": 0.17,
     "yakinsama": {
      "artik": 0.0,
@@ -19920,7 +19716,7 @@
    {
     "model": "C (motor egrisi)",
     "mu": 0.4,
-    "d": 0.6516237381795691,
+    "d": 0.6518379566195838,
     "k": -1.0,
     "omni": true,
     "x_omni_mm": 216.0,
@@ -19930,8 +19726,8 @@
       "teker": "on sag",
       "omni": true,
       "x_mm": 216.0,
-      "N": 64.5,
-      "T_kgcm": 3.21,
+      "N": 64.6,
+      "T_kgcm": 3.22,
       "rol": "surus",
       "cevre_hizi_m_s": 0.1989,
       "oran_surekli": 0.51,
@@ -19942,8 +19738,8 @@
       "teker": "on sol",
       "omni": true,
       "x_mm": -216.0,
-      "N": 64.5,
-      "T_kgcm": 3.21,
+      "N": 64.6,
+      "T_kgcm": 3.22,
       "rol": "surus",
       "cevre_hizi_m_s": -0.1989,
       "oran_surekli": 0.51,
@@ -19975,7 +19771,7 @@
       "akim_A": 0.52
      }
     ],
-    "en_cok_kgcm": 3.21,
+    "en_cok_kgcm": 3.22,
     "en_cok_teker": "on sag",
     "en_cok_oran_surekli": 0.51,
     "en_cok_oran_stall": 0.15,
@@ -19989,7 +19785,7 @@
    {
     "model": "C (motor egrisi)",
     "mu": 0.5,
-    "d": 0.6487362758226665,
+    "d": 0.6489489509487976,
     "k": -1.0,
     "omni": true,
     "x_omni_mm": 216.0,
@@ -19999,7 +19795,7 @@
       "teker": "on sag",
       "omni": true,
       "x_mm": 216.0,
-      "N": 64.5,
+      "N": 64.6,
       "T_kgcm": 3.24,
       "rol": "surus",
       "cevre_hizi_m_s": 0.1973,
@@ -20011,7 +19807,7 @@
       "teker": "on sol",
       "omni": true,
       "x_mm": -216.0,
-      "N": 64.5,
+      "N": 64.6,
       "T_kgcm": 3.24,
       "rol": "surus",
       "cevre_hizi_m_s": -0.1973,
@@ -20024,7 +19820,7 @@
       "omni": false,
       "x_mm": 216.0,
       "N": 68.1,
-      "T_kgcm": 3.14,
+      "T_kgcm": 3.15,
       "rol": "surus",
       "cevre_hizi_m_s": 0.196,
       "oran_surekli": 0.5,
@@ -20036,7 +19832,7 @@
       "omni": false,
       "x_mm": -216.0,
       "N": 68.1,
-      "T_kgcm": 3.14,
+      "T_kgcm": 3.15,
       "rol": "surus",
       "cevre_hizi_m_s": -0.196,
       "oran_surekli": 0.5,
@@ -20058,7 +19854,7 @@
    {
     "model": "C (motor egrisi)",
     "mu": 0.6,
-    "d": 0.6471596569046778,
+    "d": 0.6473715743949833,
     "k": -1.0,
     "omni": true,
     "x_omni_mm": 216.0,
@@ -20068,25 +19864,25 @@
       "teker": "on sag",
       "omni": true,
       "x_mm": 216.0,
-      "N": 64.5,
+      "N": 64.6,
       "T_kgcm": 3.25,
       "rol": "surus",
       "cevre_hizi_m_s": 0.1965,
       "oran_surekli": 0.52,
       "oran_stall": 0.15,
-      "akim_A": 0.53
+      "akim_A": 0.54
      },
      {
       "teker": "on sol",
       "omni": true,
       "x_mm": -216.0,
-      "N": 64.5,
+      "N": 64.6,
       "T_kgcm": 3.25,
       "rol": "surus",
       "cevre_hizi_m_s": -0.1965,
       "oran_surekli": 0.52,
       "oran_stall": 0.15,
-      "akim_A": 0.53
+      "akim_A": 0.54
      },
      {
       "teker": "arka sag",
@@ -20136,7 +19932,7 @@
      {
       "teker": "on sag",
       "omni": true,
-      "N": 64.5,
+      "N": 64.6,
       "T_kgcm": 2.35,
       "rol": "surus",
       "oran_surekli": 0.37,
@@ -20146,7 +19942,7 @@
      {
       "teker": "on sol",
       "omni": true,
-      "N": 64.5,
+      "N": 64.6,
       "T_kgcm": 2.35,
       "rol": "surus",
       "oran_surekli": 0.37,
@@ -20196,8 +19992,8 @@
      {
       "teker": "on sag",
       "omni": true,
-      "N": 64.5,
-      "T_kgcm": 2.96,
+      "N": 64.6,
+      "T_kgcm": 2.97,
       "rol": "surus",
       "oran_surekli": 0.47,
       "oran_stall": 0.14,
@@ -20206,8 +20002,8 @@
      {
       "teker": "on sol",
       "omni": true,
-      "N": 64.5,
-      "T_kgcm": 2.96,
+      "N": 64.6,
+      "T_kgcm": 2.97,
       "rol": "surus",
       "oran_surekli": 0.47,
       "oran_stall": 0.14,
@@ -20234,7 +20030,7 @@
       "akim_A": 0.17
      }
     ],
-    "en_cok_kgcm": 2.96,
+    "en_cok_kgcm": 2.97,
     "en_cok_teker": "on sag",
     "en_cok_oran_surekli": 0.47,
     "en_cok_oran_stall": 0.14,
@@ -20256,8 +20052,8 @@
      {
       "teker": "on sag",
       "omni": true,
-      "N": 64.5,
-      "T_kgcm": 3.71,
+      "N": 64.6,
+      "T_kgcm": 3.72,
       "rol": "surus",
       "oran_surekli": 0.59,
       "oran_stall": 0.18,
@@ -20266,8 +20062,8 @@
      {
       "teker": "on sol",
       "omni": true,
-      "N": 64.5,
-      "T_kgcm": 3.71,
+      "N": 64.6,
+      "T_kgcm": 3.72,
       "rol": "surus",
       "oran_surekli": 0.59,
       "oran_stall": 0.18,
@@ -20294,7 +20090,7 @@
       "akim_A": 0.26
      }
     ],
-    "en_cok_kgcm": 3.71,
+    "en_cok_kgcm": 3.72,
     "en_cok_teker": "on sag",
     "en_cok_oran_surekli": 0.59,
     "en_cok_oran_stall": 0.18,
@@ -20311,65 +20107,65 @@
    {
     "model": "C (motor egrisi)",
     "mu": 0.4,
-    "d": 0.828588067772525,
+    "d": 0.8326421522272722,
     "k": -1.0,
     "omni": true,
-    "x_omni_mm": 201.5,
+    "x_omni_mm": 207.2,
     "w_rad_s": 0.9,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": true,
-      "x_mm": 201.5,
-      "N": 64.5,
-      "T_kgcm": 3.25,
+      "x_mm": 207.2,
+      "N": 64.6,
+      "T_kgcm": 3.18,
       "rol": "surus",
-      "cevre_hizi_m_s": 0.1865,
-      "oran_surekli": 1.2,
-      "oran_stall": 0.36,
-      "akim_A": 1.09
+      "cevre_hizi_m_s": 0.1914,
+      "oran_surekli": 1.18,
+      "oran_stall": 0.35,
+      "akim_A": 1.07
      },
      {
       "teker": "on sol",
       "omni": true,
-      "x_mm": -201.5,
-      "N": 64.5,
-      "T_kgcm": 3.25,
+      "x_mm": -207.2,
+      "N": 64.6,
+      "T_kgcm": 3.18,
       "rol": "surus",
-      "cevre_hizi_m_s": -0.1865,
-      "oran_surekli": 1.2,
-      "oran_stall": 0.36,
-      "akim_A": 1.09
+      "cevre_hizi_m_s": -0.1914,
+      "oran_surekli": 1.18,
+      "oran_stall": 0.35,
+      "akim_A": 1.07
      },
      {
       "teker": "arka sag",
       "omni": false,
       "x_mm": 216.0,
       "N": 68.1,
-      "T_kgcm": 2.94,
+      "T_kgcm": 2.98,
       "rol": "surus",
       "cevre_hizi_m_s": 0.1971,
-      "oran_surekli": 1.09,
+      "oran_surekli": 1.1,
       "oran_stall": 0.33,
-      "akim_A": 1.0
+      "akim_A": 1.01
      },
      {
       "teker": "arka sol",
       "omni": false,
       "x_mm": -216.0,
       "N": 68.1,
-      "T_kgcm": 2.94,
+      "T_kgcm": 2.98,
       "rol": "surus",
       "cevre_hizi_m_s": -0.1971,
-      "oran_surekli": 1.09,
+      "oran_surekli": 1.1,
       "oran_stall": 0.33,
-      "akim_A": 1.0
+      "akim_A": 1.01
      }
     ],
-    "en_cok_kgcm": 3.25,
+    "en_cok_kgcm": 3.18,
     "en_cok_teker": "on sag",
-    "en_cok_oran_surekli": 1.2,
-    "en_cok_oran_stall": 0.36,
+    "en_cok_oran_surekli": 1.18,
+    "en_cok_oran_stall": 0.35,
     "yakinsama": {
      "artik": 0.0,
      "iterasyon": 5
@@ -20380,68 +20176,68 @@
    {
     "model": "C (motor egrisi)",
     "mu": 0.5,
-    "d": 0.8258084924809008,
+    "d": 0.8298892693211383,
     "k": -1.0,
     "omni": true,
-    "x_omni_mm": 201.5,
+    "x_omni_mm": 207.2,
     "w_rad_s": 0.9,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": true,
-      "x_mm": 201.5,
-      "N": 64.5,
-      "T_kgcm": 3.27,
+      "x_mm": 207.2,
+      "N": 64.6,
+      "T_kgcm": 3.19,
       "rol": "surus",
-      "cevre_hizi_m_s": 0.1847,
-      "oran_surekli": 1.21,
-      "oran_stall": 0.36,
-      "akim_A": 1.09
+      "cevre_hizi_m_s": 0.1897,
+      "oran_surekli": 1.18,
+      "oran_stall": 0.35,
+      "akim_A": 1.07
      },
      {
       "teker": "on sol",
       "omni": true,
-      "x_mm": -201.5,
-      "N": 64.5,
-      "T_kgcm": 3.27,
+      "x_mm": -207.2,
+      "N": 64.6,
+      "T_kgcm": 3.19,
       "rol": "surus",
-      "cevre_hizi_m_s": -0.1847,
-      "oran_surekli": 1.21,
-      "oran_stall": 0.36,
-      "akim_A": 1.09
+      "cevre_hizi_m_s": -0.1897,
+      "oran_surekli": 1.18,
+      "oran_stall": 0.35,
+      "akim_A": 1.07
      },
      {
       "teker": "arka sag",
       "omni": false,
       "x_mm": 216.0,
       "N": 68.1,
-      "T_kgcm": 2.94,
+      "T_kgcm": 2.97,
       "rol": "surus",
       "cevre_hizi_m_s": 0.1961,
-      "oran_surekli": 1.09,
+      "oran_surekli": 1.1,
       "oran_stall": 0.33,
-      "akim_A": 1.0
+      "akim_A": 1.01
      },
      {
       "teker": "arka sol",
       "omni": false,
       "x_mm": -216.0,
       "N": 68.1,
-      "T_kgcm": 2.94,
+      "T_kgcm": 2.97,
       "rol": "surus",
       "cevre_hizi_m_s": -0.1961,
-      "oran_surekli": 1.09,
+      "oran_surekli": 1.1,
       "oran_stall": 0.33,
-      "akim_A": 1.0
+      "akim_A": 1.01
      }
     ],
-    "en_cok_kgcm": 3.27,
+    "en_cok_kgcm": 3.19,
     "en_cok_teker": "on sag",
-    "en_cok_oran_surekli": 1.21,
-    "en_cok_oran_stall": 0.36,
+    "en_cok_oran_surekli": 1.18,
+    "en_cok_oran_stall": 0.35,
     "yakinsama": {
      "artik": 0.0,
-     "iterasyon": 6
+     "iterasyon": 7
     },
     "doyum": false,
     "etiket": "senaryo"
@@ -20449,64 +20245,64 @@
    {
     "model": "C (motor egrisi)",
     "mu": 0.6,
-    "d": 0.8242924571381081,
+    "d": 0.828387869096332,
     "k": -1.0,
     "omni": true,
-    "x_omni_mm": 201.5,
+    "x_omni_mm": 207.2,
     "w_rad_s": 0.9,
     "tekerler": [
      {
       "teker": "on sag",
       "omni": true,
-      "x_mm": 201.5,
-      "N": 64.5,
-      "T_kgcm": 3.28,
+      "x_mm": 207.2,
+      "N": 64.6,
+      "T_kgcm": 3.2,
       "rol": "surus",
-      "cevre_hizi_m_s": 0.1837,
-      "oran_surekli": 1.21,
+      "cevre_hizi_m_s": 0.1887,
+      "oran_surekli": 1.18,
       "oran_stall": 0.36,
-      "akim_A": 1.1
+      "akim_A": 1.07
      },
      {
       "teker": "on sol",
       "omni": true,
-      "x_mm": -201.5,
-      "N": 64.5,
-      "T_kgcm": 3.28,
+      "x_mm": -207.2,
+      "N": 64.6,
+      "T_kgcm": 3.2,
       "rol": "surus",
-      "cevre_hizi_m_s": -0.1837,
-      "oran_surekli": 1.21,
+      "cevre_hizi_m_s": -0.1887,
+      "oran_surekli": 1.18,
       "oran_stall": 0.36,
-      "akim_A": 1.1
+      "akim_A": 1.07
      },
      {
       "teker": "arka sag",
       "omni": false,
       "x_mm": 216.0,
       "N": 68.1,
-      "T_kgcm": 2.94,
+      "T_kgcm": 2.97,
       "rol": "surus",
       "cevre_hizi_m_s": 0.1956,
-      "oran_surekli": 1.09,
+      "oran_surekli": 1.1,
       "oran_stall": 0.33,
-      "akim_A": 0.99
+      "akim_A": 1.01
      },
      {
       "teker": "arka sol",
       "omni": false,
       "x_mm": -216.0,
       "N": 68.1,
-      "T_kgcm": 2.94,
+      "T_kgcm": 2.97,
       "rol": "surus",
       "cevre_hizi_m_s": -0.1956,
-      "oran_surekli": 1.09,
+      "oran_surekli": 1.1,
       "oran_stall": 0.33,
-      "akim_A": 0.99
+      "akim_A": 1.01
      }
     ],
-    "en_cok_kgcm": 3.28,
+    "en_cok_kgcm": 3.2,
     "en_cok_teker": "on sag",
-    "en_cok_oran_surekli": 1.21,
+    "en_cok_oran_surekli": 1.18,
     "en_cok_oran_stall": 0.36,
     "yakinsama": {
      "artik": 0.0,
@@ -20516,27 +20312,27 @@
     "etiket": "senaryo"
    }
   ],
-  "model_notu": "yerinde_omni (Model A) = UST SINIR: ayni yandaki on ve arka tekere ayni cevre hizi dayatir (sonsuz sert motor); on x 201.5 / arka x 216.0 farki ve cap orani on motoru arkaya karsi calistirir (arka fren). yerinde_omni_motor (Model C) = motor hiz-tork egrisi, yan basina ayni PWM, w 0.90 rad/s'yi veren PWM'de (fizik modeli ONERI-ADAY 0,89-0,93 rad/s ile ayni isletme noktasi); yari statik, gerilim olceklemesi ve dinamik yok -> alt taraf. yerinde_omni_motor_216: ayni model, omni lastikle ayni x'te (ara parca secenegi).",
+  "model_notu": "yerinde_omni (Model A) = UST SINIR: ayni yandaki on ve arka tekere ayni cevre hizi dayatir (sonsuz sert motor); on x 207.2 / arka x 216.0 farki ve cap orani on motoru arkaya karsi calistirir (arka fren). yerinde_omni_motor (Model C) = motor hiz-tork egrisi, yan basina ayni PWM, w 0.90 rad/s'yi veren PWM'de (fizik modeli ONERI-ADAY 0,89-0,93 rad/s ile ayni isletme noktasi); yari statik, gerilim olceklemesi ve dinamik yok -> alt taraf. yerinde_omni_motor_216: ayni model, omni lastikle ayni x'te (ara parca secenegi).",
   "karar": {
    "mu": 0.5,
    "dayanak": "orta senaryo (mu 0,5; olcum yok)",
-   "yerinde_kgcm": 15.72,
+   "yerinde_kgcm": 15.7,
    "yerinde_oran_surekli": 2.49,
    "yerinde_oran_stall": 0.75,
    "ust_sinir_kgcm": 21.39,
    "ust_sinir_oran_stall": 1.02,
-   "omni_kgcm": 8.03,
-   "omni_oran_surekli": 1.27,
+   "omni_kgcm": 6.24,
+   "omni_oran_surekli": 0.99,
    "omni_kgcm_etiket": "Model A, sert hiz UST SINIRI",
-   "omni_motor_kgcm": 3.62,
-   "omni_motor_oran_surekli": 0.58,
+   "omni_motor_kgcm": 3.47,
+   "omni_motor_oran_surekli": 0.55,
    "omni_motor_teker": "on sag",
-   "omni_motor_pwm": 0.636,
-   "sonuc": "KOTU: yerinde donus surekli degerin 249%'i (ust sinir durmanin 102%'i). K1 (a) on iki teker omni onerilir; omniyle 127% (sert hiz ust siniri, on motor), motor egrisiyle 58% (on sag)."
+   "omni_motor_pwm": 0.641,
+   "sonuc": "KOTU: yerinde donus surekli degerin 249%'i (ust sinir durmanin 102%'i). K1 (a) on iki teker omni onerilir; omniyle 99% (sert hiz ust siniri, on motor), motor egrisiyle 55% (on sag)."
   },
   "omni_cad": {
    "aktif": true,
-   "on_x_mm": 201.5,
+   "on_x_mm": 207.25,
    "arka_x_mm": 216.0,
    "bayrak": "arayuz.OMNI_AKTIF (arayuz.TABAN['omni']['aktif']; TABAN_OMNI=0 lastik on teker, TABAN_OMNI=1 omni)"
   }
@@ -20559,14 +20355,14 @@
   [
    "Baglanti",
    "M3 DIN 125 pul",
-   8,
-   1.0
+   6,
+   0.7
   ],
   [
    "Baglanti",
    "M3 isil gomme somun",
-   14,
-   3.7
+   12,
+   3.2
   ],
   [
    "Baglanti",
@@ -20577,8 +20373,8 @@
   [
    "Baglanti",
    "M3x35 DIN 912",
-   8,
-   19.4
+   6,
+   14.6
   ],
   [
    "Baglanti",
@@ -20692,13 +20488,13 @@
    "Baski",
    "Omni gobek adaptoru (on sag)",
    1,
-   25.4
+   43.3
   ],
   [
    "Baski",
    "Omni gobek adaptoru (on sol)",
    1,
-   25.4
+   43.3
   ],
   [
    "Baski",
@@ -20888,7 +20684,7 @@
   ],
   [
    "Satin",
-   "Nexus 14073 omni teker O127 x 29, 22 makara (14075 ayni dis olcu)",
+   "Nexus 14075 omni teker O127 x 39,5, 22 makara (14073 ayni olcu, rulmanli)",
    2,
    960.0
   ],
@@ -20905,7 +20701,7 @@
    240.0
   ]
  ],
- "step_kati": 440,
+ "step_kati": 434,
  "joints_ok": true,
  "kablo_yolu": [
   {
@@ -21796,5 +21592,5 @@
    ]
   }
  ],
- "sure_s": 145.7
+ "sure_s": 126.8
 }

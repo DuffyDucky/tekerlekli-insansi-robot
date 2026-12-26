@@ -69,7 +69,7 @@ if TP.OMNI:
     IDX = {p["ad"]: k for k, p in enumerate(P)}
     k = "on sag"
     bb = lambda ad: P[IDX[ad]]["shape"].BoundBox
-    om, ad_, kap, mot, br = (bb("Omni teker 127 x 29 (%s)" % k), bb("Omni gobek adaptoru (%s)" % k), bb("Kaplin 12 mm altigen (%s)" % k),
+    om, ad_, kap, mot, br = (bb("Omni teker %g x %g (%s)" % (A.TABAN["omni"]["cap"], A.TABAN["omni"]["en"], k)), bb("Omni gobek adaptoru (%s)" % k), bb("Kaplin 12 mm altigen (%s)" % k),
                              bb("Motor JGB37-520 (%s)" % k), bb("Motor braketi L 37 mm (%s)" % k))
     arka = bb("Teker 125 x 58 (arka sag)")
     out["x_zinciri"] = dict(braket_x=[round(br.XMin, 3), round(br.XMax, 3)], kaplin_x=[round(kap.XMin, 3), round(kap.XMax, 3)],

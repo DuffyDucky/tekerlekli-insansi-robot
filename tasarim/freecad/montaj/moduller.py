@@ -219,7 +219,7 @@ def teker_grup(k):
 
 
 def teker_merkez_x(TP, sz):
-    """Kosenin teker merkez duzlemi (mutlak x): on koseler omniyse arayuz.OMNI_X (201,5), aksi halde X_WH (216). Eksen +X oldugu icin
+    """Kosenin teker merkez duzlemi (mutlak x): on koseler omniyse arayuz.OMNI_X (207,25), aksi halde X_WH (216). Eksen +X oldugu icin
     donusu etkilemez; eklem noktasi ve beklenen poz teker merkezinde dursun diye."""
     return TP.X_OMNI if (TP.OMNI and sz > 0) else TP.X_WH
 

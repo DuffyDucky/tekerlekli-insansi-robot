@@ -1,16 +1,16 @@
 {
  "bolum": "statik",
- "kosu": "20261121-023529",
- "baslangic": "2026-11-21T02:36:38",
- "bitis": "2026-11-21T02:36:52",
+ "kosu": "20261126-165510",
+ "baslangic": "2026-11-26T16:57:42",
+ "bitis": "2026-11-26T16:57:56",
  "sure_s": 13.7,
- "yukleme_s": 65.6,
- "tepe_bellek_mb": 751,
- "tepe_sayfa_mb": 2660,
+ "yukleme_s": 61.6,
+ "tepe_bellek_mb": 733,
+ "tepe_sayfa_mb": 2642,
  "ayni_surec": [
   "statik"
  ],
- "pid": 3288,
+ "pid": 2808,
  "moduller": [
   "iskelet",
   "omuz_sag",
@@ -23,7 +23,7 @@
  ],
  "kaynak": {
   "carpisma.py": "c688d738c3",
-  "arayuz.py": "288cc20c6e",
+  "arayuz.py": "4c18a74396",
   "ortak_lib.py": "a668036c1b",
   "sigma_profil.py": "7db14eb8d5",
   "iskelet/iskelet_parcalar.py": "da1de9d063",
@@ -31,14 +31,14 @@
   "kabuk/kabuk_parcalar.py": "cb2d75a334",
   "dirsek/dirsek_parcalar.py": "7182c29899",
   "kafa/kafa_parcalar.py": "2421681738",
-  "taban/taban_parcalar.py": "5f6f3d9e81",
+  "taban/taban_parcalar.py": "4ff64627ab",
   "kafa/kafa-analiz.json": "682d561278",
   "dirsek/dirsek_lib.py": "51238e19bd",
   "kabuk/kabuk_lib.py": "ec1c00a7bd",
   "kafa/kafa10_lib.py": "32479026d5",
   "kafa/kafa_lib.py": "a0240ebf6f",
   "omuz/omuz_lib.py": "b5c14c4ed2",
-  "taban/taban_lib.py": "638881cefc"
+  "taban/taban_lib.py": "854ebf914e"
  },
  "sonuc": {
   "moduller": [
@@ -154,7 +154,7 @@
      0.0
     ],
     "ayna": false,
-    "parca": 427,
+    "parca": 453,
     "haric": [
      "Ana anahtar dugmesi (gosterim, kabuk deligi gerekir)",
      "Kablo yolu 1: 12 V ana hat: aku + -> XT60 -> ana sigorta 30 A -> ana anahtar -> sigorta kutusu",
@@ -198,7 +198,7 @@
    }
   ],
   "ev_pozu_cakisma": [],
-  "ev_pozu_kesisen_cift": 904,
+  "ev_pozu_kesisen_cift": 930,
   "ev_pozu_poz": {
    "one_arka": 0.0,
    "yana": 5.0,
@@ -242,13 +242,13 @@
    "dirsek_sag": 400.5,
    "dirsek_sol": 400.5,
    "kafa": 2081.4,
-   "taban": 8272.5
+   "taban": 9025.8
   },
-  "kutle_toplam_g": 25876.1,
+  "kutle_toplam_g": 26629.4,
   "agirlik_merkezi": [
    0.03,
-   526.18,
-   -9.71
+   513.07,
+   -4.2
   ]
  }
 }

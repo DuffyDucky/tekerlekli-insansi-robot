@@ -1,0 +1,44 @@
+bolum: kol_sol  | moduller: iskelet,omuz_sag,omuz_sol,kabuk,dirsek_sol,taban
+modul iskelet parca 59 haric 0 1.0s
+modul omuz_sag parca 75 haric 2 2.5s
+modul omuz_sol parca 75 haric 2 2.6s
+govde zarf: kabuk hacmi 2463 cm3 3.6s
+govde parcalari: {'alt sag': 1, 'alt sol': 1, 'uzatma1 sag': 1, 'uzatma1 sol': 1, 'uzatma2 sag': 1, 'uzatma2 sol': 1, 'orta sag': 1, 'orta sol': 1, 'gogus sag': 1, 'gogus sol': 1, 'omuz sag': 1, 'omuz sol': 1, 'kapak ': 1, 'kapak2 ': 1} 13.6s
+etek zarf: kabuk hacmi 1747 cm3 14.6s
+etek parcalari: {'arka sag': 1, 'arka sol': 1, 'orta sag': 1, 'orta sol': 1, 'on sag': 1, 'on sol': 1} {'dolgu arka': 1, 'dolgu on': 1} 17.0s
+S1 kaseti: psi 190.0...303.2 (U ucu 324.3, u_pay 6.5, pim 331.8, pim2 300.0), govde 7.9 cm3, kapak 6.0 cm3, kati 1/1 23.7s
+S1 kaseti: dikme somunlari [('Omuz bandi sag', 200.0), ('Omuz bandi sag', 226.0), ('Omuz bandi sol', 200.0), ('Omuz bandi sol', 226.0)] 24.1s
+bindirme civatasi: 84 yer, 0 atlandi [] 31.9s
+gogus cercevesi civatalari: [('sag', 'Gogus bandi sag'), ('sag', 'Gogus bandi sag'), ('sag', 'Gogus bandi sag'), ('sag', 'Gogus bandi sag'), ('sol', 'Gogus bandi sol'), ('sol', 'Gogus bandi sol'), ('sol', 'Gogus bandi sol'), ('sol', 'Gogus bandi sol')] 32.0s
+etek kapak civatalari: [('igorta kutusu)', 'Etek arka sol'), ('igorta kutusu)', 'Etek arka sol'), ('igorta kutusu)', 'Etek arka sag'), ('igorta kutusu)', 'Etek arka sag'), (' (ana sigorta)', 'Etek arka sag'), (' (ana sigorta)', 'Etek arka sag'), (' (ana sigorta)', 'Etek arka sag'), (' (ana sigorta)', 'Etek arka sag')] 32.3s
+boss ve delikler islendi; ayri kalan delik tapasi: [] 51.3s
+kabuk parca sayisi 357 (baski 34), kutle 7170 g 56.1s
+modul kabuk parca 357 haric 0 59.1s
+modul dirsek_sol parca 57 haric 0 60.8s
+alt plaka 52 kesim 0.1s
+plakalar + burclar 0.9s
+tahrik 2.2s
+aku 2.2s
+guc 3.6s
+elektronik kati 4.2s
+sensor 4.5s
+kablo yolu 5.6s
+parca 453 toplam 9026 g 6.4s
+modul taban parca 453 haric 13 68.5s
+kafa (1,58 m): 161 parca (Govde/Pan 61, adaptor 13, Bas 87), 2081.4 g  6.6s
+==== bolum kol_sol basladi (bellek 414 MB)
+    sol: 1500 tam olcum, 122s
+    sol: 2000 tam olcum, 180s
+    sol: 2500 tam olcum, 207s
+kol sol: kaba 1755 + disi 279 tam poz, 2860 alt poz, 186570 aday, 2845 tam olcum 210s
+kol sol: isaretli alt poz 0 ({'UstKol': 0, 'OnKol': 0, 'El': 0}), ince aday alt poz 0
+kol sol: ince 0 alt poz, 0 aday, 0 tam olcum 210s
+  sol -> omuz_sol gobek         en kucuk bosluk 103.71 mm [-45.0, 5.0] Dirsek catali / S1 kablo tamburu
+  sol -> omuz_sol govde         en kucuk bosluk 104.24 mm [-30.0, 5.0] Dirsek catali / Omuz yuvasi
+kol sol: aralikta cakisan tam poz 0 / 1755, aralik disi 63 / 279, 210s
+==== bolum kol_sol bitti: 210 s, tepe bellek 664 MB
+bitti 289.8s
+FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+

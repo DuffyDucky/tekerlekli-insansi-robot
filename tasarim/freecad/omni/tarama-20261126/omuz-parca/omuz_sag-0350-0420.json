@@ -1,0 +1,965 @@
+{
+ "tur": "omuz_parca",
+ "surum": 2,
+ "kopya_md5": "ca2a0c24870933c73eb6e7fc7d0e4274",
+ "bolum": "omuz",
+ "kosu": "20261126-165510",
+ "kaynak": {
+  "carpisma.py": "c688d738c3",
+  "arayuz.py": "4c18a74396",
+  "ortak_lib.py": "a668036c1b",
+  "sigma_profil.py": "7db14eb8d5",
+  "iskelet/iskelet_parcalar.py": "da1de9d063",
+  "omuz/omuz_parcalar.py": "2093a4ebd4",
+  "kabuk/kabuk_parcalar.py": "cb2d75a334",
+  "dirsek/dirsek_parcalar.py": "7182c29899",
+  "kafa/kafa_parcalar.py": "2421681738",
+  "taban/taban_parcalar.py": "4ff64627ab",
+  "kafa/kafa-analiz.json": "682d561278",
+  "dirsek/dirsek_lib.py": "51238e19bd",
+  "kabuk/kabuk_lib.py": "ec1c00a7bd",
+  "kafa/kafa10_lib.py": "32479026d5",
+  "kafa/kafa_lib.py": "a0240ebf6f",
+  "omuz/omuz_lib.py": "b5c14c4ed2",
+  "taban/taban_lib.py": "854ebf914e"
+ },
+ "modul": "omuz_sag",
+ "bas": 350,
+ "son": 420,
+ "baslangic": "2026-11-27T03:45:15",
+ "bitis": "2026-11-27T04:00:49",
+ "yukleme_s": 73.06921124458313,
+ "zarf_s": 36.715495347976685,
+ "tarama_s": 897.0759615898132,
+ "sure_s": 933.7914569377899,
+ "tepe_bellek_mb": 656,
+ "tepe_sayfa_mb": 2561,
+ "pid": 11504,
+ "ayni_surec": [
+  "omuz"
+ ],
+ "moduller": [
+  "iskelet",
+  "omuz_sag",
+  "omuz_sol",
+  "kabuk",
+  "taban"
+ ],
+ "hareketli_moduller": [
+  "omuz_sag",
+  "omuz_sol"
+ ],
+ "adlar": [
+  "iskelet",
+  "omuz_sag",
+  "omuz_sol",
+  "kabuk",
+  "taban",
+  "ayrilmis_bolgeler"
+ ],
+ "tol": 0.5,
+ "b_omuz_md5": "55b745801464d86e1a438aa25eeaba91",
+ "bosluk_notu": "kabuk icin en kucuk bosluk yalniz eklem araligindaki pozlarda olculdu (cakisma tum pozlarda)",
+ "phis": [
+  -60,
+  -50,
+  -40,
+  -30,
+  -20,
+  -10,
+  0,
+  10,
+  20,
+  30,
+  40,
+  50,
+  60,
+  70,
+  80,
+  90,
+  100,
+  110,
+  120,
+  130,
+  140,
+  150,
+  160,
+  170,
+  180
+ ],
+ "ths": [
+  -20,
+  -15,
+  -10,
+  -5,
+  0,
+  5,
+  10,
+  15,
+  20,
+  25,
+  30,
+  35,
+  40,
+  45,
+  50,
+  55,
+  60,
+  65,
+  70,
+  75,
+  80,
+  85,
+  90,
+  95,
+  100,
+  105,
+  110,
+  115,
+  120,
+  125,
+  130,
+  135,
+  140,
+  145,
+  150
+ ],
+ "eklem_araligi": {
+  "one_arka": [
+   -45.0,
+   135.0
+  ],
+  "yana": [
+   5.0,
+   120.0
+  ]
+ },
+ "zarf": {
+  "omuz_sag": [
+   100.54518225263085,
+   357.27946698674975,
+   1097.5034727911668,
+   1442.2794669867496,
+   -161.84931864335448,
+   172.49652720883333
+  ],
+  "omuz_sol": [
+   -357.27946698674975,
+   -100.54518225263085,
+   1097.5034727911668,
+   1442.2794669867496,
+   -161.84931864335448,
+   172.49652720883333
+  ]
+ },
+ "tarama": {
+  "ortak_tarama": [],
+  "aciklama": "omuz_montaj taramasi: one-arka -60...180, yana -20...150 (5-10 derece adim)",
+  "poz_sayisi": 875,
+  "n_poz": 70,
+  "kesisim_testi": 1642,
+  "yakin": [
+   0.0,
+   [
+    [
+     40,
+     -20
+    ],
+    "Kol catali",
+    "kabuk",
+    "Omuz bandi sag"
+   ]
+  ],
+  "mod_yakin": [
+   [
+    "kabuk",
+    0.4999999999997624,
+    [
+     [
+      40,
+      5
+     ],
+     "S1 kablo tamburu",
+     "S1 kaset govdesi sag"
+    ]
+   ]
+  ],
+  "mod_cak": [
+   [
+    "kabuk",
+    [
+     [
+      40,
+      -20
+     ],
+     [
+      40,
+      -15
+     ],
+     [
+      40,
+      -10
+     ],
+     [
+      40,
+      -5
+     ],
+     [
+      40,
+      0
+     ],
+     [
+      50,
+      -20
+     ],
+     [
+      50,
+      -15
+     ],
+     [
+      50,
+      -10
+     ],
+     [
+      50,
+      -5
+     ],
+     [
+      50,
+      0
+     ]
+    ]
+   ]
+  ],
+  "cakismalar": [
+   {
+    "i": 350,
+    "poz": [
+     40,
+     -20
+    ],
+    "anahtar": "(40, -20)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sag",
+      1336.5395691494205
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      466.64056003561575
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      758.724657663072
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sag psi 200)",
+      19.31568002724453
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 200)",
+      116.95835104782458
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 226)",
+      37.7548091897456
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sag",
+      1140.0201077830957
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sag",
+      620.482367502369
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus ekrani cercevesi sag",
+      401.3530411098832
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      278.68801619383436
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      149.00764703119265
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus ekrani 11,6 in HDMI 1920x1080 kasali",
+      6940.831446109754
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sag psi 200)",
+      3.3533003232738237
+     ]
+    ]
+   },
+   {
+    "i": 351,
+    "poz": [
+     40,
+     -15
+    ],
+    "anahtar": "(40, -15)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sag",
+      961.1690625276303
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      393.5184367469767
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      732.123086386433
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sag psi 200)",
+      2.750568480979697
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 200)",
+      93.12242369022924
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sag psi 226)",
+      7.441678347973342
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 226)",
+      66.62368425347955
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sag",
+      950.6225671103108
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sag",
+      805.0683355074402
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus ekrani cercevesi sag",
+      328.5429423845543
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      293.9311588807317
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      201.46322308000364
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus ekrani 11,6 in HDMI 1920x1080 kasali",
+      6061.205118074629
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sag psi 200)",
+      15.075679450761381
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 200)",
+      20.488477781217583
+     ]
+    ]
+   },
+   {
+    "i": 352,
+    "poz": [
+     40,
+     -10
+    ],
+    "anahtar": "(40, -10)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sag",
+      113.8025749021165
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      219.3356768342736
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      629.9111539410533
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 200)",
+      42.712059054813835
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sag psi 226)",
+      4.848838738051745
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 226)",
+      100.39412397677485
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sag",
+      1048.7980158887356
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sag",
+      1101.837273446438
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus ekrani cercevesi sag",
+      263.5438199750183
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      373.9399770683138
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      274.94008004678636
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus ekrani 11,6 in HDMI 1920x1080 kasali",
+      3964.71213657551
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 200)",
+      34.2035566452402
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sag psi 226)",
+      13.59553532597848
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 226)",
+      13.824835406807157
+     ]
+    ]
+   },
+   {
+    "i": 353,
+    "poz": [
+     40,
+     -5
+    ],
+    "anahtar": "(40, -5)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      473.6631984977817
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 226)",
+      66.52997009102765
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sag",
+      1996.1733715019595
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sag",
+      595.1404481335339
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus ekrani cercevesi sag",
+      718.0022092525775
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      540.1615429615053
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      319.52862930478057
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 200)",
+      23.70132548022556
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 226)",
+      17.26441211685559
+     ]
+    ]
+   },
+   {
+    "i": 354,
+    "poz": [
+     40,
+     0
+    ],
+    "anahtar": "(40, 0)",
+    "ea": false,
+    "hits": [
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      29.412433435714828
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      748.1208814546884
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 226)",
+      29.274857300628447
+     ]
+    ]
+   },
+   {
+    "i": 385,
+    "poz": [
+     50,
+     -20
+    ],
+    "anahtar": "(50, -20)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sag",
+      1460.5810721570438
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      375.23475925769725
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      710.9611435033585
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 200)",
+      8.910995005617275
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 226)",
+      34.57954596123037
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sag",
+      685.5203327367313
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sag",
+      826.3328357060104
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus ekrani cercevesi sag",
+      404.69613195246524
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      237.59930204208777
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      190.2393299436542
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus ekrani 11,6 in HDMI 1920x1080 kasali",
+      3938.583529172466
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 200)",
+      39.19656598802477
+     ]
+    ]
+   },
+   {
+    "i": 386,
+    "poz": [
+     50,
+     -15
+    ],
+    "anahtar": "(50, -15)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sag",
+      1151.039287467526
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      326.8858715076827
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      667.6280126205754
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sag psi 226)",
+      6.076717296866524
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 226)",
+      60.98407932779961
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sag",
+      697.1963360178345
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sag",
+      855.2790778839012
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus ekrani cercevesi sag",
+      426.25219394101003
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      256.1451196179324
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      221.105138414433
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus ekrani 11,6 in HDMI 1920x1080 kasali",
+      2307.754602497551
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 200)",
+      16.389891130297315
+     ]
+    ]
+   },
+   {
+    "i": 387,
+    "poz": [
+     50,
+     -10
+    ],
+    "anahtar": "(50, -10)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sag",
+      183.01592048152273
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      264.281553790751
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      616.195184609946
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sag psi 226)",
+      7.775474258189067
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 226)",
+      103.77671789478623
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sag",
+      771.4609020385292
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sag",
+      1312.2342085670662
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus ekrani cercevesi sag",
+      561.8734729997198
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      282.87830027999325
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      233.11280087939406
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus ekrani 11,6 in HDMI 1920x1080 kasali",
+      618.0013794011955
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sag psi 226)",
+      13.192292712422516
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 226)",
+      7.724763975401512
+     ]
+    ]
+   },
+   {
+    "i": 388,
+    "poz": [
+     50,
+     -5
+    ],
+    "anahtar": "(50, -5)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      4.829201566973977
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      503.13651164754543
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 226)",
+      72.65200914227061
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sag",
+      1029.4725486945554
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sag",
+      498.1295147560397
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      560.3355252902303
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      299.4357089600083
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 226)",
+      16.75557860770449
+     ]
+    ]
+   },
+   {
+    "i": 389,
+    "poz": [
+     50,
+     0
+    ],
+    "anahtar": "(50, 0)",
+    "ea": false,
+    "hits": [
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      25.572344126418972
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      761.7229043855546
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 226)",
+      45.09944200534776
+     ]
+    ]
+   }
+  ]
+ }
+}

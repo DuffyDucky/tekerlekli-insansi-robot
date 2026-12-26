@@ -1,10 +1,10 @@
 ﻿Tur;Kalem;Adet;Toplam kutle (g)
 Baglanti;M2,5x5 DIN 912;8;3.7
 Baglanti;M2,5x8 DIN 912;8;4.6
-Baglanti;M3 DIN 125 pul;8;1.0
-Baglanti;M3 isil gomme somun;14;3.7
+Baglanti;M3 DIN 125 pul;6;0.7
+Baglanti;M3 isil gomme somun;12;3.2
 Baglanti;M3x10 ISO 7380;4;3.4
-Baglanti;M3x35 DIN 912;8;19.4
+Baglanti;M3x35 DIN 912;6;14.6
 Baglanti;M3x6 DIN 912;88;71.8
 Baglanti;M3x8 DIN 912;34;31.5
 Baglanti;M4 DIN 125 pul;15;4.6
@@ -23,8 +23,8 @@ Baglanti;M6x14 ISO 7380;4;20.5
 Baski;Aku on takozu;1;68.7
 Baski;Bara tutucusu anahtarli bara (+) (4 saplama);1;23.0
 Baski;Bara tutucusu yildiz barasi (GND) (5 saplama);1;28.2
-Baski;Omni gobek adaptoru (on sag);1;25.4
-Baski;Omni gobek adaptoru (on sol);1;25.4
+Baski;Omni gobek adaptoru (on sag);1;43.3
+Baski;Omni gobek adaptoru (on sol);1;43.3
 Baski;Sonar tutucu orta;1;5.6
 Baski;Sonar tutucu sag;1;5.0
 Baski;Sonar tutucu sol;1;5.0
@@ -56,7 +56,7 @@ Satin;LiFePO4 12,8 V 20 Ah Victron SuperPack (yuva 181 x 77 x 167);1;3000.0
 Satin;M2,5x8 pirinc burc;8;9.1
 Satin;M3x8 naylon burc;52;9.1
 Satin;M5 x 40 burc, disi-disi, AA 8;8;96.0
-Satin;Nexus 14073 omni teker O127 x 29, 22 makara (14075 ayni dis olcu);2;960.0
+Satin;Nexus 14075 omni teker O127 x 39,5, 22 makara (14073 ayni olcu, rulmanli);2;960.0
 Satin;PCA9685 16 kanal (Adafruit 815 delik duzeni);1;9.0
 Satin;XL4016 8 A DC-DC dusurucu;4;240.0
 Pay;Kablo payi (tahmini, geometri yok);1;400.0

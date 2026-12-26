@@ -148,13 +148,13 @@ def uc_bolgesi(r):
 
 
 def kafa_ici_qled():
-    """10,1" QLED kafa ici kablolari (Bas cercevesi: tilt ekseni orijin, mm). Konnektorler +X kenarinda (arayuz.KAFA_EKRAN_QLED port). Sema: fis ucundan U donus -> panel arkasi / tabla onu gecidi -> tabla ustu.
+    """10,1" QLED kafa ici kablolari (Bas cercevesi: tilt ekseni orijin, mm). Konnektorler +X kenarinda (arayuz.KAFA_EKRAN_QLED port). 15.12.2026: yuz ekrani Touch Display 2 (DSI serit arka orta, -X'e cikar; J1 yeri DOGRULANMADI): bu QLED yollari GECERSIZ, DSI + J1 yollariyla yeniden yazilip kosulmali (arayuz.KAFA_EKRAN_TD2 dsi / j1). Sema: fis ucundan U donus -> panel arkasi / tabla onu gecidi -> tabla ustu.
     Doner: ad -> (nokta listesi, liste kablo boyu mm). HDMI yolu fis ucundan basliyor (30 cm serit fislerin arasinda). Bukum R ve fis boyu TAHMIN."""
     E = A.KAFA["ekran"]
     if "port" not in E:
         return {}
     dy = A.KAFA["denge"]["dy"]
-    zg = 44.5 - 6.3 - 5.0                       # gecit ortasi: panel arkasi ile tabla onu arasi (z ~33)
+    zg = 44.5 - E["cam_panel_t"] - 5.0             # gecit ortasi: panel arkasi ile tabla onu arasi (QLED 6,3 -> z ~33; 15.12 TD2 govde 7,05 -> z ~32,5)
     F, PT = E["fis"], E["port"]
     y_gecit = 40.0                               # tabla ust yuzu 32 + bilesen payi
     hdmi0 = (-16.7, 43.0, -0.35)                 # Pi micro HDMI 0 fis ucu (HDMI 1 x -3,3; Pi 5 cizimi: HDMI0 25,8, HDMI1 39,2 kenardan)

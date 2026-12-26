@@ -1,0 +1,254 @@
+{
+ "bolum": "statik",
+ "kosu": "20261121-023529",
+ "baslangic": "2026-11-21T02:36:38",
+ "bitis": "2026-11-21T02:36:52",
+ "sure_s": 13.7,
+ "yukleme_s": 65.6,
+ "tepe_bellek_mb": 751,
+ "tepe_sayfa_mb": 2660,
+ "ayni_surec": [
+  "statik"
+ ],
+ "pid": 3288,
+ "moduller": [
+  "iskelet",
+  "omuz_sag",
+  "omuz_sol",
+  "kabuk",
+  "dirsek_sag",
+  "dirsek_sol",
+  "kafa",
+  "taban"
+ ],
+ "kaynak": {
+  "carpisma.py": "c688d738c3",
+  "arayuz.py": "288cc20c6e",
+  "ortak_lib.py": "a668036c1b",
+  "sigma_profil.py": "7db14eb8d5",
+  "iskelet/iskelet_parcalar.py": "da1de9d063",
+  "omuz/omuz_parcalar.py": "2093a4ebd4",
+  "kabuk/kabuk_parcalar.py": "cb2d75a334",
+  "dirsek/dirsek_parcalar.py": "7182c29899",
+  "kafa/kafa_parcalar.py": "2421681738",
+  "taban/taban_parcalar.py": "5f6f3d9e81",
+  "kafa/kafa-analiz.json": "682d561278",
+  "dirsek/dirsek_lib.py": "51238e19bd",
+  "kabuk/kabuk_lib.py": "ec1c00a7bd",
+  "kafa/kafa10_lib.py": "32479026d5",
+  "kafa/kafa_lib.py": "a0240ebf6f",
+  "omuz/omuz_lib.py": "b5c14c4ed2",
+  "taban/taban_lib.py": "638881cefc"
+ },
+ "sonuc": {
+  "moduller": [
+   {
+    "ad": "iskelet",
+    "konum": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ayna": false,
+    "parca": 59,
+    "haric": [],
+    "haric_neden": "",
+    "hareketli": false,
+    "bagli": null
+   },
+   {
+    "ad": "omuz_sag",
+    "konum": [
+     0.0,
+     1270.0,
+     0.0
+    ],
+    "ayna": false,
+    "parca": 75,
+    "haric": [
+     "Omuz traversi (sigma 40x40 agir, 200 mm)",
+     "Govde kabugu yan yuzu (referans)"
+    ],
+    "haric_neden": "travers iskeletin parcasi (arayuz uyumu ayrica kontrol edilir); kabuk duvari kabuk modulunun yer tutucusu",
+    "hareketli": true,
+    "bagli": null
+   },
+   {
+    "ad": "omuz_sol",
+    "konum": [
+     0.0,
+     1270.0,
+     0.0
+    ],
+    "ayna": true,
+    "parca": 75,
+    "haric": [
+     "Omuz traversi (sigma 40x40 agir, 200 mm)",
+     "Govde kabugu yan yuzu (referans)"
+    ],
+    "haric_neden": "travers iskeletin parcasi (arayuz uyumu ayrica kontrol edilir); kabuk duvari kabuk modulunun yer tutucusu",
+    "hareketli": true,
+    "bagli": null
+   },
+   {
+    "ad": "kabuk",
+    "konum": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ayna": false,
+    "parca": 357,
+    "haric": [],
+    "haric_neden": "",
+    "hareketli": false,
+    "bagli": null
+   },
+   {
+    "ad": "dirsek_sag",
+    "konum": [
+     0.0,
+     1270.0,
+     0.0
+    ],
+    "ayna": false,
+    "parca": 57,
+    "haric": [],
+    "haric_neden": "",
+    "hareketli": true,
+    "bagli": "omuz_sag"
+   },
+   {
+    "ad": "dirsek_sol",
+    "konum": [
+     0.0,
+     1270.0,
+     0.0
+    ],
+    "ayna": true,
+    "parca": 57,
+    "haric": [],
+    "haric_neden": "",
+    "hareketli": true,
+    "bagli": "omuz_sol"
+   },
+   {
+    "ad": "kafa",
+    "konum": [
+     0.0,
+     1290.0,
+     0.0
+    ],
+    "ayna": false,
+    "parca": 161,
+    "haric": [],
+    "haric_neden": "kablo demeti gosterimi (Referans grubu, 0 g); carpisma taramasina girmez",
+    "hareketli": true,
+    "bagli": null
+   },
+   {
+    "ad": "taban",
+    "konum": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ayna": false,
+    "parca": 427,
+    "haric": [
+     "Ana anahtar dugmesi (gosterim, kabuk deligi gerekir)",
+     "Kablo yolu 1: 12 V ana hat: aku + -> XT60 -> ana sigorta 30 A -> ana anahtar -> sigorta kutusu",
+     "Kablo yolu 2: Toprak: aku - -> yildiz barasi 3. saplama (guc paneli) -> tum donusturuculer",
+     "Kablo yolu 3: Motor 12 V: F1 20 A -> role K1 -> anahtarli bara 3. saplama (kopru) 1. saplama -> BTS7960 sol -> on sol motor",
+     "Kablo yolu 4: Motor 12 V sag kol + arka motorlar: anahtarli bara / yildiz 2. saplama -> BTS7960 sag (plaka altindan z 36 deliginden)",
+     "Kablo yolu 5: Servo 6 V A (E1): anahtarli bara / yildiz 1. saplama -> 7,5 A hat sigortasi -> XL4016 A (0; 170) -> 16 AWG -> dagitim A (72; 205) -> uzatmalar: sag kol",
+     "Kablo yolu 6: Servo uzatmalari kafaya: pan + tilt (hat C, XL4016 C guc panelinde; direk ustu, R62 halkasindan)",
+     "Kablo yolu 7: Servo 6 V B (E1): anahtarli bara / yildiz 1. saplama -> 7,5 A hat sigortasi -> XL4016 B (-49; 75) -> 16 AWG -> dagitim B (-72; 205) -> sol kol",
+     "Kablo yolu 8: Kafa 12 V (K4/E4): F3 5 A + yildiz 4. saplama -> 18 AWG cift -> direk on yuzu -> R62 -> kafada 5 V/5,5 A cevirici (Pi 5, LCD)",
+     "Kablo yolu 9: Cevre 5 V: F4 5 A + yildiz 4. saplama -> XL4016 cevre -> ESP32 / sensorler / PCA ve BNO 3V3 (ESP32 regulatorunden)",
+     "Kablo yolu 10: Acil stop (E3): F5 -> mantar (NC) -> role bobini -> MOSFET (arayuz karti, ESP32 'devreye al') ; PC817 mantar sonrasi gerilimi okur",
+     "Kablo yolu 11: Sinyal: sonar x3 -> arayuz karti bolucu (4,7k/10k) -> ESP32 (on ara ray ustunden)",
+     "Kablo yolu 12: Sinyal: enkoder + BTS PWM/EN/IS -> ESP32; ESP32 -> kafa USB (VBUS hattinda seri 1N5819)"
+    ],
+    "haric_neden": "kablo yolu semalari ve ana anahtar dugmesi gosterimi (Referans grubu, 0 g); dugme kol x taban taramasinda (bolum 4c) hedef",
+    "hareketli": false,
+    "bagli": null
+   }
+  ],
+  "ayrilmis_bolge": {
+   "sayi": 0,
+   "sahipler": []
+  },
+  "arayuz_uyumu": [
+   {
+    "modul": "omuz_sag",
+    "hacim_omuz": 145259.701,
+    "hacim_iskelet": 145259.701,
+    "ortak": 145259.701,
+    "sinir_kutusu_fark": 0.0,
+    "ayni": true
+   },
+   {
+    "modul": "omuz_sol",
+    "hacim_omuz": 145259.701,
+    "hacim_iskelet": 145259.701,
+    "ortak": 145259.701,
+    "sinir_kutusu_fark": 0.0,
+    "ayni": true
+   }
+  ],
+  "ev_pozu_cakisma": [],
+  "ev_pozu_kesisen_cift": 904,
+  "ev_pozu_poz": {
+   "one_arka": 0.0,
+   "yana": 5.0,
+   "not_": "yazilim ev pozu (K6); kutle/AM FCStd yerlesiminde (S2 0)"
+  },
+  "ev_pozu_cakisma_s2_0": [
+   {
+    "a": "omuz_sag",
+    "pa": "Ust kol tupu",
+    "b": "kabuk",
+    "pb": "S1 kaset kapagi sag",
+    "hacim": 6.42
+   },
+   {
+    "a": "omuz_sol",
+    "pa": "Ust kol tupu",
+    "b": "kabuk",
+    "pb": "S1 kaset kapagi sol",
+    "hacim": 6.42
+   },
+   {
+    "a": "kabuk",
+    "pa": "Civata M5x18 ISO 7380 (Govde braketi sag y1095)",
+    "b": "dirsek_sag",
+    "pb": "Dirsek catali",
+    "hacim": 20.53
+   },
+   {
+    "a": "kabuk",
+    "pa": "Civata M5x18 ISO 7380 (Govde braketi sol y1095)",
+    "b": "dirsek_sol",
+    "pb": "Dirsek catali",
+    "hacim": 20.53
+   }
+  ],
+  "kutle_g": {
+   "iskelet": 6410.8,
+   "omuz_sag": 570.0,
+   "omuz_sol": 570.0,
+   "kabuk": 7170.4,
+   "dirsek_sag": 400.5,
+   "dirsek_sol": 400.5,
+   "kafa": 2081.4,
+   "taban": 8272.5
+  },
+  "kutle_toplam_g": 25876.1,
+  "agirlik_merkezi": [
+   0.03,
+   526.18,
+   -9.71
+  ]
+ }
+}

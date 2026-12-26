@@ -1,0 +1,585 @@
+{
+ "bolum": "kafa_sabit",
+ "kosu": "20261121-023529",
+ "baslangic": "2026-11-21T06:13:08",
+ "bitis": "2026-11-21T06:14:39",
+ "sure_s": 91.4,
+ "yukleme_s": 62.2,
+ "tepe_bellek_mb": 743,
+ "tepe_sayfa_mb": 2651,
+ "ayni_surec": [
+  "kafa_sabit"
+ ],
+ "pid": 24256,
+ "moduller": [
+  "iskelet",
+  "omuz_sag",
+  "omuz_sol",
+  "kabuk",
+  "kafa",
+  "taban"
+ ],
+ "kaynak": {
+  "carpisma.py": "c688d738c3",
+  "arayuz.py": "288cc20c6e",
+  "ortak_lib.py": "a668036c1b",
+  "sigma_profil.py": "7db14eb8d5",
+  "iskelet/iskelet_parcalar.py": "da1de9d063",
+  "omuz/omuz_parcalar.py": "2093a4ebd4",
+  "kabuk/kabuk_parcalar.py": "cb2d75a334",
+  "dirsek/dirsek_parcalar.py": "7182c29899",
+  "kafa/kafa_parcalar.py": "2421681738",
+  "taban/taban_parcalar.py": "5f6f3d9e81",
+  "kafa/kafa-analiz.json": "682d561278",
+  "dirsek/dirsek_lib.py": "51238e19bd",
+  "kabuk/kabuk_lib.py": "ec1c00a7bd",
+  "kafa/kafa10_lib.py": "32479026d5",
+  "kafa/kafa_lib.py": "a0240ebf6f",
+  "omuz/omuz_lib.py": "b5c14c4ed2",
+  "taban/taban_lib.py": "638881cefc"
+ },
+ "sonuc": {
+  "aralik": {
+   "pan": [
+    -90.0,
+    90.0
+   ],
+   "tilt": [
+    -13.0,
+    13.0
+   ]
+  },
+  "serbest": {
+   "pan": [
+    -180.0,
+    180.0
+   ],
+   "tilt": [
+    -15.0,
+    15.0
+   ]
+  },
+  "kaba": {
+   "pan": [
+    -180,
+    -165,
+    -150,
+    -135,
+    -120,
+    -105,
+    -90,
+    -75,
+    -60,
+    -45,
+    -30,
+    -15,
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165
+   ],
+   "tilt": [
+    -25,
+    -10,
+    0,
+    10,
+    20,
+    30,
+    40
+   ]
+  },
+  "ince_adim": [
+   [
+    -10,
+    -5,
+    0,
+    5,
+    10
+   ],
+   [
+    -10,
+    -5,
+    0,
+    5,
+    10
+   ]
+  ],
+  "sinir_adim": {
+   "kafa": 5,
+   "omuz": 5,
+   "yana": 5,
+   "dirsek": 5,
+   "bilek": 15
+  },
+  "sinir_tur_siniri": 40,
+  "lim_mm": 100.0,
+  "yakin_mm": 5.0,
+  "kisimlar": [
+   "sabit"
+  ],
+  "jest": [
+   {
+    "ad": "ev",
+    "poz": [
+     0,
+     5.0,
+     0,
+     0
+    ]
+   },
+   {
+    "ad": "selam (montaj gorseli)",
+    "poz": [
+     20,
+     100,
+     95,
+     -60
+    ]
+   },
+   {
+    "ad": "selam, kol yukarida",
+    "poz": [
+     0,
+     120,
+     105,
+     0
+    ]
+   },
+   {
+    "ad": "selam, yan",
+    "poz": [
+     30,
+     90,
+     105,
+     90
+    ]
+   },
+   {
+    "ad": "kafa kasima",
+    "poz": [
+     135,
+     30,
+     105,
+     0
+    ]
+   },
+   {
+    "ad": "kafa kasima, bilek 90",
+    "poz": [
+     135,
+     45,
+     105,
+     90
+    ]
+   },
+   {
+    "ad": "kafa kasima, yana 60",
+    "poz": [
+     120,
+     60,
+     105,
+     -90
+    ]
+   },
+   {
+    "ad": "kafa kasima, yana 15",
+    "poz": [
+     135,
+     15,
+     105,
+     0
+    ]
+   },
+   {
+    "ad": "el yuze",
+    "poz": [
+     120,
+     5.0,
+     105,
+     0
+    ]
+   },
+   {
+    "ad": "el yuze, bilek 90",
+    "poz": [
+     135,
+     5.0,
+     105,
+     90
+    ]
+   },
+   {
+    "ad": "el agiza",
+    "poz": [
+     105,
+     5.0,
+     105,
+     0
+    ]
+   },
+   {
+    "ad": "kol tepede",
+    "poz": [
+     135,
+     120,
+     0,
+     0
+    ]
+   },
+   {
+    "ad": "kol tepede bukuk",
+    "poz": [
+     135,
+     120,
+     105,
+     0
+    ]
+   },
+   {
+    "ad": "kol yana yukari bukuk",
+    "poz": [
+     45,
+     120,
+     105,
+     0
+    ]
+   },
+   {
+    "ad": "eller basta",
+    "poz": [
+     120,
+     90,
+     105,
+     0
+    ]
+   }
+  ],
+  "sabit": {
+   "kaba": {
+    "pan": [
+     -180,
+     -165,
+     -150,
+     -135,
+     -120,
+     -105,
+     -90,
+     -75,
+     -60,
+     -45,
+     -30,
+     -15,
+     0,
+     15,
+     30,
+     45,
+     60,
+     75,
+     90,
+     105,
+     120,
+     135,
+     150,
+     165
+    ],
+    "tilt": [
+     -25,
+     -10,
+     0,
+     10,
+     20,
+     30,
+     40
+    ],
+    "poz": 168
+   },
+   "aday": 44308,
+   "ince_cift": 6,
+   "tam_olcum": 553,
+   "cakisma_aralikta": [],
+   "cakisma_aralik_disi": [],
+   "cakisan_alt_poz_aralikta": 0,
+   "cakisan_alt_poz_aralik_disi": 0,
+   "en_kucuk_aralikta": {
+    "iskelet (kafa govdesi)": {
+     "kafa_grup": "Govde",
+     "kafa_poz": [],
+     "parca": "Boyun plakasi",
+     "hedef_modul": "iskelet (kafa govdesi)",
+     "hedef": "Omuz traversi",
+     "bosluk_mm": 0.0,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    "kabuk (kafa govdesi)": {
+     "kafa_grup": "Govde",
+     "kafa_poz": [],
+     "parca": "Boyun plakasi",
+     "hedef_modul": "kabuk (kafa govdesi)",
+     "hedef": "Omuz bandi sag",
+     "bosluk_mm": 8.41,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    "omuz_sag govde (kafa govdesi)": {
+     "kafa_grup": "Govde",
+     "kafa_poz": [],
+     "parca": "Boyun plakasi",
+     "hedef_modul": "omuz_sag govde (kafa govdesi)",
+     "hedef": "Omuz yuvasi",
+     "bosluk_mm": 22.0,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    "omuz_sol govde (kafa govdesi)": {
+     "kafa_grup": "Govde",
+     "kafa_poz": [],
+     "parca": "Boyun plakasi",
+     "hedef_modul": "omuz_sol govde (kafa govdesi)",
+     "hedef": "Omuz yuvasi",
+     "bosluk_mm": 22.0,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    "kabuk": {
+     "kafa_grup": "Kafa",
+     "kafa_poz": [
+      -30.0,
+      -10.0
+     ],
+     "parca": "Arka kafa kabugu sag",
+     "hedef_modul": "kabuk",
+     "hedef": "S1 kaset govdesi sag",
+     "bosluk_mm": 37.02,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    "iskelet": {
+     "kafa_grup": "Pan",
+     "kafa_poz": [
+      -90.0
+     ],
+     "parca": "Pan horn merkez vidasi M3",
+     "hedef_modul": "iskelet",
+     "hedef": "Omuz traversi",
+     "bosluk_mm": 43.05,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    "omuz_sag govde": {
+     "kafa_grup": "Kafa",
+     "kafa_poz": [
+      -30.0,
+      -10.0
+     ],
+     "parca": "Arka kafa kabugu sag",
+     "hedef_modul": "omuz_sag govde",
+     "hedef": "Yuva baglanti civatasi M6x16",
+     "bosluk_mm": 50.91,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    "omuz_sol govde": {
+     "kafa_grup": "Kafa",
+     "kafa_poz": [
+      30.0,
+      -10.0
+     ],
+     "parca": "Arka kafa kabugu sol",
+     "hedef_modul": "omuz_sol govde",
+     "hedef": "Yuva baglanti civatasi M6x16",
+     "bosluk_mm": 50.91,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    }
+   },
+   "en_kucuk_aralik_disi": {
+    "kabuk": {
+     "kafa_grup": "Kafa",
+     "kafa_poz": [
+      -15.0,
+      -25.0
+     ],
+     "parca": "Arka kafa kabugu sag",
+     "hedef_modul": "kabuk",
+     "hedef": "S1 kaset govdesi sag",
+     "bosluk_mm": 31.31,
+     "hacim_mm3": 0.0,
+     "aralikta": false
+    },
+    "omuz_sag govde": {
+     "kafa_grup": "Kafa",
+     "kafa_poz": [
+      0.0,
+      -25.0
+     ],
+     "parca": "Arka kafa kabugu sag",
+     "hedef_modul": "omuz_sag govde",
+     "hedef": "Yuva baglanti civatasi M6x16",
+     "bosluk_mm": 38.33,
+     "hacim_mm3": 0.0,
+     "aralikta": false
+    },
+    "omuz_sol govde": {
+     "kafa_grup": "Kafa",
+     "kafa_poz": [
+      -180.0,
+      -25.0
+     ],
+     "parca": "Arka kafa kabugu sag",
+     "hedef_modul": "omuz_sol govde",
+     "hedef": "Yuva baglanti civatasi M6x16",
+     "bosluk_mm": 38.33,
+     "hacim_mm3": 0.0,
+     "aralikta": false
+    },
+    "iskelet": {
+     "kafa_grup": "Pan",
+     "kafa_poz": [
+      -180.0
+     ],
+     "parca": "Pan horn merkez vidasi M3",
+     "hedef_modul": "iskelet",
+     "hedef": "Omuz traversi",
+     "bosluk_mm": 43.05,
+     "hacim_mm3": 0.0,
+     "aralikta": false
+    }
+   },
+   "en_kucuk_ciftler_aralikta": [
+    {
+     "kafa_grup": "Govde",
+     "kafa_poz": [],
+     "parca": "Boyun plakasi",
+     "hedef_modul": "iskelet (kafa govdesi)",
+     "hedef": "Omuz traversi",
+     "bosluk_mm": 0.0,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "kafa_grup": "Govde",
+     "kafa_poz": [],
+     "parca": "Cekic somun M6 (travers ust kanali)",
+     "hedef_modul": "iskelet (kafa govdesi)",
+     "hedef": "Omuz traversi",
+     "bosluk_mm": 0.0,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "kafa_grup": "Govde",
+     "kafa_poz": [],
+     "parca": "Boyun civatasi M6x20",
+     "hedef_modul": "iskelet (kafa govdesi)",
+     "hedef": "Omuz traversi",
+     "bosluk_mm": 1.4,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "kafa_grup": "Govde",
+     "kafa_poz": [],
+     "parca": "Servo yuvasi",
+     "hedef_modul": "iskelet (kafa govdesi)",
+     "hedef": "Omuz traversi",
+     "bosluk_mm": 3.0,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "kafa_grup": "Govde",
+     "kafa_poz": [],
+     "parca": "Boyun plakasi",
+     "hedef_modul": "kabuk (kafa govdesi)",
+     "hedef": "Omuz bandi sag",
+     "bosluk_mm": 8.41,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "kafa_grup": "Govde",
+     "kafa_poz": [],
+     "parca": "Boyun plakasi",
+     "hedef_modul": "kabuk (kafa govdesi)",
+     "hedef": "Omuz bandi sol",
+     "bosluk_mm": 8.41,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "kafa_grup": "Govde",
+     "kafa_poz": [],
+     "parca": "Servo yuvasi",
+     "hedef_modul": "kabuk (kafa govdesi)",
+     "hedef": "Omuz bandi sag",
+     "bosluk_mm": 11.81,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "kafa_grup": "Govde",
+     "kafa_poz": [],
+     "parca": "Servo yuvasi",
+     "hedef_modul": "kabuk (kafa govdesi)",
+     "hedef": "Omuz bandi sol",
+     "bosluk_mm": 11.81,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "kafa_grup": "Govde",
+     "kafa_poz": [],
+     "parca": "Boyun civata pulu M6",
+     "hedef_modul": "kabuk (kafa govdesi)",
+     "hedef": "Omuz bandi sag",
+     "bosluk_mm": 16.0,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "kafa_grup": "Govde",
+     "kafa_poz": [],
+     "parca": "Boyun civata pulu M6",
+     "hedef_modul": "kabuk (kafa govdesi)",
+     "hedef": "Omuz bandi sol",
+     "bosluk_mm": 16.0,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "kafa_grup": "Govde",
+     "kafa_poz": [],
+     "parca": "Boyun civatasi M6x20",
+     "hedef_modul": "kabuk (kafa govdesi)",
+     "hedef": "Omuz bandi sag",
+     "bosluk_mm": 17.0,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "kafa_grup": "Govde",
+     "kafa_poz": [],
+     "parca": "Boyun civatasi M6x20",
+     "hedef_modul": "kabuk (kafa govdesi)",
+     "hedef": "Omuz bandi sol",
+     "bosluk_mm": 17.0,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    }
+   ],
+   "sure_s": 91.3
+  },
+  "kol": {},
+  "not_": "kafa pozu = (pan, tilt); kol pozu = (one-arka, yana, dirsek, bilek); alt poz: kafa Govde (), Pan (pan), Kafa (pan, tilt); kol Gobek (one-arka), Kol/UstKol (one-arka, yana), OnKol (+dirsek), El (+bilek). Eklem araligi: kafa pan +-90, tilt -25...30 ve kol araligi; aralik disi = kafa pan +-90 disi ya da tilt 40 (serbest -25...40) ya da kol ince komsulugu disi. Olculmeyen ciftlerin boslugu >= 100 mm (sinir kutusu).",
+  "sure_s": 91.4
+ }
+}

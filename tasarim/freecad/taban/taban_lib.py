@@ -200,17 +200,17 @@ def teker_local():
     return tire.fuse(jant).removeSplitter()
 
 
-# ON OMNI TEKER (gecerli tasarim, K75; arayuz.TABAN['omni']: Nexus 14073, O127 x 29, 2 sira x 11 = 22 makara O19, 480 g).
-# Merkez arayuz.OMNI_X (201,5; lastik 216). Yerel cerceve (teker + adaptor ortak): merkez orijin, eksen X (+X robotun disi),
-# ic yuz x = -14,5 (adaptor flansinin teker yuzu), dis yuz x = +14,5. Kaplin ucu yerelde OMNI_YEREL_KAPLIN (+3,0).
-# Gosterim (olcu: cap, en, makara capi; geri kalani arayuz.TABAN['omni']['tahmin']): aluminyum govde tek disk (govde_r, tam genislik),
+# ON OMNI TEKER (gecerli tasarim, K75; arayuz.TABAN['omni']: Nexus 14075, O127 x 39,5, 2 sira x 11 = 22 makara O19, 480 g).
+# Merkez arayuz.OMNI_X (207,25; lastik 216). Yerel cerceve (teker + adaptor ortak): merkez orijin, eksen X (+X robotun disi),
+# plaka ic yuzu x = -13,75 (adaptor flansinin teker yuzu), dis yuzu +13,75; makaralar +-19,75. Kaplin ucu yerelde OMNI_YEREL_KAPLIN (-2,75).
+# Gosterim (olcu: cap, en, govde_en, makara capi; geri kalani arayuz.TABAN['omni']['tahmin']): aluminyum govde tek disk (govde_r, govde_en),
 # merkez deligi + gobek civata delikleri + 6 hafifletme deligi; makaralar fici (dis profili teker capi cemberinde: zarf her acida
 # O127), iki sira x +-sira_ofset, yarim adim kaydirilmis, govdeye ~1 mm gomulu (tek kati).
-OMNI_YEREL_KAPLIN = A.TABAN["omni"]["kaplin_ucu_x"] - A.OMNI_X       # +3,0
+OMNI_YEREL_KAPLIN = A.TABAN["omni"]["kaplin_ucu_x"] - A.OMNI_X       # -2,75
 assert abs(A.TABAN["omni"]["kaplin_ucu_x"] - (A._X_BR + BRK["t"] + 2.0 + KAP["L"])) < 1e-9, "arayuz kaplin_ucu_x taban_lib ile uyusmuyor"
-assert abs(A.TABAN["omni"]["kavrama"] - TEK["yuva_derin"]) < 1e-9 and abs(A.TABAN["omni"]["adaptor"]["gogus"] - TEK["gogus"]) < 1e-9
-# lastik tekerin ic yuzu = adaptorun teker oturma yuzu (ayni kaplin, ayni kavrama): merkez farki = (TEKER_W - en) / 2
-assert abs((A._X_WH - A.TEKER_W / 2) - (A.OMNI_X - A.TABAN["omni"]["en"] / 2)) < 1e-9
+assert abs(A.TABAN["omni"]["adaptor"]["gogus"] - TEK["gogus"]) < 1e-9, "gogus lastik tekerle ayni olmali (ayni M4x16)"
+# makara ic yuzu lastik tekerin ic yuzunden (187) iceri girmemeli: alt plaka / braket acikligi o yuzeye gore kabul edildi
+assert A.OMNI_X - A.TABAN["omni"]["en"] / 2 >= A._X_WH - A.TEKER_W / 2 - 1e-9, "omni makara ic yuzu lastik ic yuzunden iceride"
 
 
 def omni_makara(rd, boy, R, rc):
@@ -227,15 +227,15 @@ def omni_makara(rd, boy, R, rc):
 def omni_local():
     O = A.TABAN["omni"]
     Tm = O["tahmin"]
-    R, w, rd = O["cap"] / 2, O["en"], O["makara_d"] / 2
+    R, w, rd = O["cap"] / 2, O["govde_en"], O["makara_d"] / 2
     rc = R - rd                                              # makara ekseni yaricapi (54)
     n = O["makara"] // 2
     boy = Tm["makara_boy"]
     disk = Part.makeCylinder(Tm["govde_r"], w, V(-w / 2, 0, 0), V(1, 0, 0))
     disk = disk.cut(Part.makeCylinder(Tm["gobek_delik_d"] / 2, w + 2, V(-w / 2 - 1, 0, 0), V(1, 0, 0)))
-    for k in range(Tm["civata_n"]):                          # gobek civata delikleri (gecme)
-        a = math.radians(Tm["civata_aci0"] + 360.0 * k / Tm["civata_n"])
-        disk = disk.cut(Part.makeCylinder(A.CLEAR[Tm["civata_d"]] / 2, w + 2, V(-w / 2 - 1, Tm["pcd"] / 2 * math.sin(a), Tm["pcd"] / 2 * math.cos(a)), V(1, 0, 0)))
+    for k in range(Tm["delik_n"]):                           # gobek civata delikleri (gecme; 6 delik, 3'u kullanilir)
+        a = math.radians(Tm["civata_aci0"] + 360.0 * k / Tm["delik_n"])
+        disk = disk.cut(Part.makeCylinder(Tm["delik_d"] / 2, w + 2, V(-w / 2 - 1, Tm["pcd"] / 2 * math.sin(a), Tm["pcd"] / 2 * math.cos(a)), V(1, 0, 0)))
     for i in range(6):                                       # hafifletme (gosterim)
         a = math.radians(60 * i)
         disk = disk.cut(Part.makeCylinder(6.0, w + 2, V(-w / 2 - 1, 34.5 * math.sin(a), 34.5 * math.cos(a)), V(1, 0, 0)))
@@ -251,12 +251,13 @@ def omni_local():
 
 
 def omni_adaptor_local():
-    """12 mm altigen kaplin -> omni gobegi adaptoru (PETG baski), omni_local ile ayni yerel cerceve. Flans (motor tarafi) x -22,5...-14,5;
-    pilot x -14,5...+9 (teker gobek deligine girer); altigen yuva flans yuzunden kaplin ucuna (x +3) dek; gogus x +3...+9, M4 gecme
-    deligi (lastik tekerdeki M4x16 + pul aynen); teker yuzunde 4x M3 isil gomme somun deligi (gobek deseni, TAHMIN)."""
+    """12 mm altigen kaplin -> omni gobegi adaptoru (PETG baski), omni_local ile ayni yerel cerceve. Flans (motor tarafi) x -28,25...-13,75;
+    pilot x -13,75...+3,25 (teker gobek deligine girer); altigen yuva flans yuzunden kaplin ucuna (x -2,75) dek; gogus x -2,75...+3,25,
+    M4 gecme deligi (lastik tekerdeki M4x16 + pul aynen); teker yuzunde 3x M3 isil gomme somun deligi ve aralarinda 3 bosluk cebi
+    (tekerin kendi civata bas / somunlari). Gobek deseni uretici ciziminden, parca elde olculmedi."""
     O = A.TABAN["omni"]
     Tm, Ad = O["tahmin"], O["adaptor"]
-    w = O["en"]
+    w = O["govde_en"]
     xf0, xf1 = -w / 2 - Ad["flans_t"], -w / 2
     xk = OMNI_YEREL_KAPLIN
     xg = xk + Ad["gogus"]
@@ -267,7 +268,9 @@ def omni_adaptor_local():
     s = s.cut(Part.makeCylinder(Ad["m4_delik"] / 2, xg - xk + 2, V(xk - 1, 0, 0), V(1, 0, 0)))
     for k in range(Tm["civata_n"]):
         a = math.radians(Tm["civata_aci0"] + 360.0 * k / Tm["civata_n"])
-        s = s.cut(insert_hole(Ad["insert"], (xf1, Tm["pcd"] / 2 * math.sin(a), Tm["pcd"] / 2 * math.cos(a)), V(-1, 0, 0)))
+        s = s.cut(insert_hole(Ad["insert"], (xf1, Tm["pcd"] / 2 * math.sin(a), Tm["pcd"] / 2 * math.cos(a)), V(-1, 0, 0), extra=2.5))
+        b = a + math.pi / Tm["civata_n"]                     # aradaki delik: bosluk cebi (flans kenarina acik)
+        s = s.cut(Part.makeCylinder(Ad["cep_d"] / 2, Ad["cep_t"], V(xf1 - Ad["cep_t"], Tm["pcd"] / 2 * math.sin(b), Tm["pcd"] / 2 * math.cos(b)), V(1, 0, 0)))
     return s.removeSplitter()
 
 
@@ -275,7 +278,7 @@ def omni_olcu():
     """Adaptor / teker zincirinin analitik olculeri (rapor ve kontrol icin; mm, global sag on)."""
     O = A.TABAN["omni"]
     Tm, Ad = O["tahmin"], O["adaptor"]
-    w = O["en"]
+    w = O["govde_en"]
     m3d, m3L = Ad["civata"]
     alt_pay = (KAP["af"] + Ad["altigen_pay"]) / math.sqrt(3)            # altigen kose yaricapi
     rp = (Tm["gobek_delik_d"] - Ad["pilot_bosluk"]) / 2
@@ -291,7 +294,8 @@ def omni_olcu():
         kaplin_kavrama=O["kaplin_ucu_x"] - (A.OMNI_X - w / 2 - Ad["flans_t"]),
         kaplin_acik=(A.OMNI_X - w / 2 - Ad["flans_t"]) - (A._X_BR + BRK["t"] + 2.0),
         pilot_d=2 * rp, pilot_et=rp - alt_pay, flans_et_insert=Ad["flans_d"] / 2 - Tm["pcd"] / 2 - A.INSERT_DELIK[Ad["insert"]] / 2,
-        insert_taban=Ad["flans_t"] - (A.INSERT[Ad["insert"]][1] + 0.5),
+        insert_taban=Ad["flans_t"] - (A.INSERT[Ad["insert"]][1] + 2.5),
+        makara_ic_yuz_x=A.OMNI_X - O["en"] / 2, makara_dis_yuz_x=A.OMNI_X + O["en"] / 2,
         m4_kavrama=16 - pul4 - Ad["gogus"], m3_kavrama=m3L - pul3 - Tm["gobek_t"],
         zemin_y=A.AX - O["cap"] / 2, cap_farki_yaricap=O["cap"] / 2 - A.TEKER_D / 2)
 

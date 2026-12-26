@@ -1,0 +1,449 @@
+{
+ "tur": "omuz_parca",
+ "surum": 2,
+ "kopya_md5": "ca2a0c24870933c73eb6e7fc7d0e4274",
+ "bolum": "omuz",
+ "kosu": "20261126-165510",
+ "kaynak": {
+  "carpisma.py": "c688d738c3",
+  "arayuz.py": "4c18a74396",
+  "ortak_lib.py": "a668036c1b",
+  "sigma_profil.py": "7db14eb8d5",
+  "iskelet/iskelet_parcalar.py": "da1de9d063",
+  "omuz/omuz_parcalar.py": "2093a4ebd4",
+  "kabuk/kabuk_parcalar.py": "cb2d75a334",
+  "dirsek/dirsek_parcalar.py": "7182c29899",
+  "kafa/kafa_parcalar.py": "2421681738",
+  "taban/taban_parcalar.py": "4ff64627ab",
+  "kafa/kafa-analiz.json": "682d561278",
+  "dirsek/dirsek_lib.py": "51238e19bd",
+  "kabuk/kabuk_lib.py": "ec1c00a7bd",
+  "kafa/kafa10_lib.py": "32479026d5",
+  "kafa/kafa_lib.py": "a0240ebf6f",
+  "omuz/omuz_lib.py": "b5c14c4ed2",
+  "taban/taban_lib.py": "854ebf914e"
+ },
+ "modul": "omuz_sol",
+ "bas": 70,
+ "son": 140,
+ "baslangic": "2026-11-27T05:39:03",
+ "bitis": "2026-11-27T05:54:51",
+ "yukleme_s": 71.14471483230591,
+ "zarf_s": 36.65898060798645,
+ "tarama_s": 911.1709792613983,
+ "sure_s": 947.8299598693848,
+ "tepe_bellek_mb": 668,
+ "tepe_sayfa_mb": 2574,
+ "pid": 14260,
+ "ayni_surec": [
+  "omuz"
+ ],
+ "moduller": [
+  "iskelet",
+  "omuz_sag",
+  "omuz_sol",
+  "kabuk",
+  "taban"
+ ],
+ "hareketli_moduller": [
+  "omuz_sag",
+  "omuz_sol"
+ ],
+ "adlar": [
+  "iskelet",
+  "omuz_sag",
+  "omuz_sol",
+  "kabuk",
+  "taban",
+  "ayrilmis_bolgeler"
+ ],
+ "tol": 0.5,
+ "b_omuz_md5": "55b745801464d86e1a438aa25eeaba91",
+ "bosluk_notu": "kabuk icin en kucuk bosluk yalniz eklem araligindaki pozlarda olculdu (cakisma tum pozlarda)",
+ "phis": [
+  -60,
+  -50,
+  -40,
+  -30,
+  -20,
+  -10,
+  0,
+  10,
+  20,
+  30,
+  40,
+  50,
+  60,
+  70,
+  80,
+  90,
+  100,
+  110,
+  120,
+  130,
+  140,
+  150,
+  160,
+  170,
+  180
+ ],
+ "ths": [
+  -20,
+  -15,
+  -10,
+  -5,
+  0,
+  5,
+  10,
+  15,
+  20,
+  25,
+  30,
+  35,
+  40,
+  45,
+  50,
+  55,
+  60,
+  65,
+  70,
+  75,
+  80,
+  85,
+  90,
+  95,
+  100,
+  105,
+  110,
+  115,
+  120,
+  125,
+  130,
+  135,
+  140,
+  145,
+  150
+ ],
+ "eklem_araligi": {
+  "one_arka": [
+   -45.0,
+   135.0
+  ],
+  "yana": [
+   5.0,
+   120.0
+  ]
+ },
+ "zarf": {
+  "omuz_sag": [
+   100.54518225263085,
+   357.27946698674975,
+   1097.5034727911668,
+   1442.2794669867496,
+   -161.84931864335448,
+   172.49652720883333
+  ],
+  "omuz_sol": [
+   -357.27946698674975,
+   -100.54518225263085,
+   1097.5034727911668,
+   1442.2794669867496,
+   -161.84931864335448,
+   172.49652720883333
+  ]
+ },
+ "tarama": {
+  "ortak_tarama": [],
+  "aciklama": "omuz_montaj taramasi: one-arka -60...180, yana -20...150 (5-10 derece adim)",
+  "poz_sayisi": 875,
+  "n_poz": 70,
+  "kesisim_testi": 1768,
+  "yakin": [
+   0.0,
+   [
+    [
+     -40,
+     -20
+    ],
+    "Kol catali",
+    "kabuk",
+    "Omuz bandi sol"
+   ]
+  ],
+  "mod_yakin": [
+   [
+    "kabuk",
+    0.49999999999975325,
+    [
+     [
+      -30,
+      5
+     ],
+     "S1 kablo tamburu",
+     "S1 kaset govdesi sol"
+    ]
+   ]
+  ],
+  "mod_cak": [
+   [
+    "kabuk",
+    [
+     [
+      -40,
+      -20
+     ],
+     [
+      -40,
+      -15
+     ],
+     [
+      -40,
+      -10
+     ],
+     [
+      -40,
+      -5
+     ],
+     [
+      -30,
+      -20
+     ],
+     [
+      -30,
+      -15
+     ],
+     [
+      -30,
+      -10
+     ],
+     [
+      -30,
+      -5
+     ]
+    ]
+   ]
+  ],
+  "cakismalar": [
+   {
+    "i": 70,
+    "poz": [
+     -40,
+     -20
+    ],
+    "anahtar": "(-40, -20)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sol",
+      1679.4128759551575
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sol",
+      1569.8275523648945
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      1020.255461252609
+     ]
+    ]
+   },
+   {
+    "i": 71,
+    "poz": [
+     -40,
+     -15
+    ],
+    "anahtar": "(-40, -15)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sol",
+      1291.5675818442908
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sol",
+      1432.3365225800821
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      1173.3443019463816
+     ]
+    ]
+   },
+   {
+    "i": 72,
+    "poz": [
+     -40,
+     -10
+    ],
+    "anahtar": "(-40, -10)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sol",
+      204.21995429969687
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sol",
+      1318.4198482584932
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      1646.761110686107
+     ]
+    ]
+   },
+   {
+    "i": 73,
+    "poz": [
+     -40,
+     -5
+    ],
+    "anahtar": "(-40, -5)",
+    "ea": false,
+    "hits": [
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sol",
+      1638.02730615972
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      721.8331185467605
+     ]
+    ]
+   },
+   {
+    "i": 105,
+    "poz": [
+     -30,
+     -20
+    ],
+    "anahtar": "(-30, -20)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sol",
+      1412.6042447762236
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sol",
+      1699.862713674009
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      689.2135233704117
+     ]
+    ]
+   },
+   {
+    "i": 106,
+    "poz": [
+     -30,
+     -15
+    ],
+    "anahtar": "(-30, -15)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sol",
+      1162.4097088924543
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sol",
+      1432.702713298855
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      895.4781618178863
+     ]
+    ]
+   },
+   {
+    "i": 107,
+    "poz": [
+     -30,
+     -10
+    ],
+    "anahtar": "(-30, -10)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sol",
+      202.09943230804737
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sol",
+      1529.364134942491
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      1385.5769863653231
+     ]
+    ]
+   },
+   {
+    "i": 108,
+    "poz": [
+     -30,
+     -5
+    ],
+    "anahtar": "(-30, -5)",
+    "ea": false,
+    "hits": [
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sol",
+      2669.0228733169697
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      392.5128891083541
+     ]
+    ]
+   }
+  ]
+ }
+}

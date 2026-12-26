@@ -1,0 +1,6340 @@
+{
+ "bolum": "kolkol",
+ "kosu": "20261121-023529",
+ "baslangic": "2026-11-21T06:11:24",
+ "bitis": "2026-11-21T06:12:05",
+ "sure_s": 41.0,
+ "yukleme_s": 11.4,
+ "tepe_bellek_mb": 197,
+ "tepe_sayfa_mb": 2197,
+ "ayni_surec": [
+  "kolkol"
+ ],
+ "pid": 25452,
+ "moduller": [
+  "omuz_sag",
+  "omuz_sol",
+  "dirsek_sag",
+  "dirsek_sol"
+ ],
+ "kaynak": {
+  "carpisma.py": "c688d738c3",
+  "arayuz.py": "288cc20c6e",
+  "ortak_lib.py": "a668036c1b",
+  "sigma_profil.py": "7db14eb8d5",
+  "iskelet/iskelet_parcalar.py": "da1de9d063",
+  "omuz/omuz_parcalar.py": "2093a4ebd4",
+  "kabuk/kabuk_parcalar.py": "cb2d75a334",
+  "dirsek/dirsek_parcalar.py": "7182c29899",
+  "kafa/kafa_parcalar.py": "2421681738",
+  "taban/taban_parcalar.py": "5f6f3d9e81",
+  "kafa/kafa-analiz.json": "682d561278",
+  "dirsek/dirsek_lib.py": "51238e19bd",
+  "kabuk/kabuk_lib.py": "ec1c00a7bd",
+  "kafa/kafa10_lib.py": "32479026d5",
+  "kafa/kafa_lib.py": "a0240ebf6f",
+  "omuz/omuz_lib.py": "b5c14c4ed2",
+  "taban/taban_lib.py": "638881cefc"
+ },
+ "sonuc": {
+  "poz_cifti": 227,
+  "cakisan": 0,
+  "en_kucuk": {
+   "tip": "simetrik",
+   "sag": [
+    -45,
+    5.0,
+    0,
+    -90
+   ],
+   "sol": [
+    -45,
+    5.0,
+    0,
+    -90
+   ],
+   "bosluk_mm": 290.0,
+   "cift": [
+    "S1 horn merkez vidasi M3",
+    "S1 horn merkez vidasi M3"
+   ],
+   "cakisma": [],
+   "dirsek_bosluk_mm": 333.5,
+   "dirsek_cift": [
+    "Dirsek catali",
+    "Dirsek catali"
+   ],
+   "kutu_bosluk_min": 290.0
+  },
+  "en_kucuk_dirsek": {
+   "tip": "simetrik",
+   "sag": [
+    -45,
+    5.0,
+    105,
+    -90
+   ],
+   "sol": [
+    -45,
+    5.0,
+    105,
+    -90
+   ],
+   "bosluk_mm": 290.0,
+   "cift": [
+    "S1 horn merkez vidasi M3",
+    "S1 horn merkez vidasi M3"
+   ],
+   "cakisma": [],
+   "dirsek_bosluk_mm": 331.2,
+   "dirsek_cift": [
+    "El",
+    "El"
+   ],
+   "kutu_bosluk_min": 290.0
+  },
+  "tip_ozet": {
+   "birlikte one": {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     5.0,
+     0,
+     -90
+    ],
+    "sol": [
+     90,
+     5.0,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   "birlikte one (bilek ayni)": {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     5.0,
+     0,
+     -90
+    ],
+    "sol": [
+     90,
+     5.0,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   "simetrik": {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     5.0,
+     0,
+     -90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   "zit": {
+    "tip": "zit",
+    "sag": [
+     135,
+     5.0,
+     0,
+     -90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 444.8,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   }
+  },
+  "pozlar": [
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     5.0,
+     0,
+     -90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     5.0,
+     0,
+     90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     5.0,
+     60,
+     -90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     5.0,
+     60,
+     90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     5.0,
+     105,
+     -90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 331.2,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     5.0,
+     105,
+     90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     60,
+     0,
+     -90
+    ],
+    "sol": [
+     -45,
+     60,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     60,
+     0,
+     90
+    ],
+    "sol": [
+     -45,
+     60,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     60,
+     60,
+     -90
+    ],
+    "sol": [
+     -45,
+     60,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     60,
+     60,
+     90
+    ],
+    "sol": [
+     -45,
+     60,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     60,
+     105,
+     -90
+    ],
+    "sol": [
+     -45,
+     60,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     60,
+     105,
+     90
+    ],
+    "sol": [
+     -45,
+     60,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 568.7,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     120,
+     0,
+     -90
+    ],
+    "sol": [
+     -45,
+     120,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     120,
+     0,
+     90
+    ],
+    "sol": [
+     -45,
+     120,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     120,
+     60,
+     -90
+    ],
+    "sol": [
+     -45,
+     120,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     120,
+     60,
+     90
+    ],
+    "sol": [
+     -45,
+     120,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     120,
+     105,
+     -90
+    ],
+    "sol": [
+     -45,
+     120,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     -45,
+     120,
+     105,
+     90
+    ],
+    "sol": [
+     -45,
+     120,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 568.7,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     5.0,
+     0,
+     -90
+    ],
+    "sol": [
+     0,
+     5.0,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     5.0,
+     0,
+     90
+    ],
+    "sol": [
+     0,
+     5.0,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     5.0,
+     60,
+     -90
+    ],
+    "sol": [
+     0,
+     5.0,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     5.0,
+     60,
+     90
+    ],
+    "sol": [
+     0,
+     5.0,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     5.0,
+     105,
+     -90
+    ],
+    "sol": [
+     0,
+     5.0,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 331.2,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     5.0,
+     105,
+     90
+    ],
+    "sol": [
+     0,
+     5.0,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     60,
+     0,
+     -90
+    ],
+    "sol": [
+     0,
+     60,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     60,
+     0,
+     90
+    ],
+    "sol": [
+     0,
+     60,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     60,
+     60,
+     -90
+    ],
+    "sol": [
+     0,
+     60,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     60,
+     60,
+     90
+    ],
+    "sol": [
+     0,
+     60,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     60,
+     105,
+     -90
+    ],
+    "sol": [
+     0,
+     60,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     60,
+     105,
+     90
+    ],
+    "sol": [
+     0,
+     60,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 568.7,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     120,
+     0,
+     -90
+    ],
+    "sol": [
+     0,
+     120,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     120,
+     0,
+     90
+    ],
+    "sol": [
+     0,
+     120,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     120,
+     60,
+     -90
+    ],
+    "sol": [
+     0,
+     120,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     120,
+     60,
+     90
+    ],
+    "sol": [
+     0,
+     120,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     120,
+     105,
+     -90
+    ],
+    "sol": [
+     0,
+     120,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     0,
+     120,
+     105,
+     90
+    ],
+    "sol": [
+     0,
+     120,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 568.7,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     5.0,
+     0,
+     -90
+    ],
+    "sol": [
+     45,
+     5.0,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     5.0,
+     0,
+     90
+    ],
+    "sol": [
+     45,
+     5.0,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     5.0,
+     60,
+     -90
+    ],
+    "sol": [
+     45,
+     5.0,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     5.0,
+     60,
+     90
+    ],
+    "sol": [
+     45,
+     5.0,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     5.0,
+     105,
+     -90
+    ],
+    "sol": [
+     45,
+     5.0,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 331.2,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     5.0,
+     105,
+     90
+    ],
+    "sol": [
+     45,
+     5.0,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     60,
+     0,
+     -90
+    ],
+    "sol": [
+     45,
+     60,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     60,
+     0,
+     90
+    ],
+    "sol": [
+     45,
+     60,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     60,
+     60,
+     -90
+    ],
+    "sol": [
+     45,
+     60,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     60,
+     60,
+     90
+    ],
+    "sol": [
+     45,
+     60,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     60,
+     105,
+     -90
+    ],
+    "sol": [
+     45,
+     60,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     60,
+     105,
+     90
+    ],
+    "sol": [
+     45,
+     60,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 568.7,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     120,
+     0,
+     -90
+    ],
+    "sol": [
+     45,
+     120,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     120,
+     0,
+     90
+    ],
+    "sol": [
+     45,
+     120,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     120,
+     60,
+     -90
+    ],
+    "sol": [
+     45,
+     120,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     120,
+     60,
+     90
+    ],
+    "sol": [
+     45,
+     120,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     120,
+     105,
+     -90
+    ],
+    "sol": [
+     45,
+     120,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     45,
+     120,
+     105,
+     90
+    ],
+    "sol": [
+     45,
+     120,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 568.7,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     5.0,
+     0,
+     -90
+    ],
+    "sol": [
+     90,
+     5.0,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     5.0,
+     0,
+     90
+    ],
+    "sol": [
+     90,
+     5.0,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     5.0,
+     60,
+     -90
+    ],
+    "sol": [
+     90,
+     5.0,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     5.0,
+     60,
+     90
+    ],
+    "sol": [
+     90,
+     5.0,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     5.0,
+     105,
+     -90
+    ],
+    "sol": [
+     90,
+     5.0,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 331.2,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     5.0,
+     105,
+     90
+    ],
+    "sol": [
+     90,
+     5.0,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     60,
+     0,
+     -90
+    ],
+    "sol": [
+     90,
+     60,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     60,
+     0,
+     90
+    ],
+    "sol": [
+     90,
+     60,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     60,
+     60,
+     -90
+    ],
+    "sol": [
+     90,
+     60,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     60,
+     60,
+     90
+    ],
+    "sol": [
+     90,
+     60,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     60,
+     105,
+     -90
+    ],
+    "sol": [
+     90,
+     60,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     60,
+     105,
+     90
+    ],
+    "sol": [
+     90,
+     60,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 568.7,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     120,
+     0,
+     -90
+    ],
+    "sol": [
+     90,
+     120,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     120,
+     0,
+     90
+    ],
+    "sol": [
+     90,
+     120,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     120,
+     60,
+     -90
+    ],
+    "sol": [
+     90,
+     120,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     120,
+     60,
+     90
+    ],
+    "sol": [
+     90,
+     120,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     120,
+     105,
+     -90
+    ],
+    "sol": [
+     90,
+     120,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     90,
+     120,
+     105,
+     90
+    ],
+    "sol": [
+     90,
+     120,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 568.7,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     5.0,
+     0,
+     -90
+    ],
+    "sol": [
+     135,
+     5.0,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     5.0,
+     0,
+     90
+    ],
+    "sol": [
+     135,
+     5.0,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     5.0,
+     60,
+     -90
+    ],
+    "sol": [
+     135,
+     5.0,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     5.0,
+     60,
+     90
+    ],
+    "sol": [
+     135,
+     5.0,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     5.0,
+     105,
+     -90
+    ],
+    "sol": [
+     135,
+     5.0,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 331.2,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     5.0,
+     105,
+     90
+    ],
+    "sol": [
+     135,
+     5.0,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     60,
+     0,
+     -90
+    ],
+    "sol": [
+     135,
+     60,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     60,
+     0,
+     90
+    ],
+    "sol": [
+     135,
+     60,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     60,
+     60,
+     -90
+    ],
+    "sol": [
+     135,
+     60,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     60,
+     60,
+     90
+    ],
+    "sol": [
+     135,
+     60,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     60,
+     105,
+     -90
+    ],
+    "sol": [
+     135,
+     60,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     60,
+     105,
+     90
+    ],
+    "sol": [
+     135,
+     60,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 568.7,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     120,
+     0,
+     -90
+    ],
+    "sol": [
+     135,
+     120,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     120,
+     0,
+     90
+    ],
+    "sol": [
+     135,
+     120,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     120,
+     60,
+     -90
+    ],
+    "sol": [
+     135,
+     120,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     120,
+     60,
+     90
+    ],
+    "sol": [
+     135,
+     120,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     120,
+     105,
+     -90
+    ],
+    "sol": [
+     135,
+     120,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 590.1,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "simetrik",
+    "sag": [
+     135,
+     120,
+     105,
+     90
+    ],
+    "sol": [
+     135,
+     120,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 568.7,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     135,
+     5.0,
+     0,
+     -90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 444.8,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     135,
+     5.0,
+     0,
+     90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 444.8,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     135,
+     5.0,
+     105,
+     -90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 444.8,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     135,
+     5.0,
+     105,
+     90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 444.8,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     -45,
+     5.0,
+     0,
+     -90
+    ],
+    "sol": [
+     135,
+     5.0,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 444.8,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     -45,
+     5.0,
+     0,
+     90
+    ],
+    "sol": [
+     135,
+     5.0,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 444.8,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     -45,
+     5.0,
+     105,
+     -90
+    ],
+    "sol": [
+     135,
+     5.0,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 444.8,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     -45,
+     5.0,
+     105,
+     90
+    ],
+    "sol": [
+     135,
+     5.0,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 444.8,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     90,
+     5.0,
+     0,
+     -90
+    ],
+    "sol": [
+     0,
+     5.0,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 362.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     90,
+     5.0,
+     0,
+     90
+    ],
+    "sol": [
+     0,
+     5.0,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 364.4,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     90,
+     5.0,
+     105,
+     -90
+    ],
+    "sol": [
+     0,
+     5.0,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 388.4,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     90,
+     5.0,
+     105,
+     90
+    ],
+    "sol": [
+     0,
+     5.0,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 388.4,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     135,
+     120,
+     0,
+     -90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 464.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     135,
+     120,
+     0,
+     90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 464.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     135,
+     120,
+     105,
+     -90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 464.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     135,
+     120,
+     105,
+     90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 464.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     0,
+     120,
+     0,
+     -90
+    ],
+    "sol": [
+     135,
+     5.0,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 472.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     0,
+     120,
+     0,
+     90
+    ],
+    "sol": [
+     135,
+     5.0,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 472.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     0,
+     120,
+     105,
+     -90
+    ],
+    "sol": [
+     135,
+     5.0,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 470.0,
+    "dirsek_cift": [
+     "On kol govdesi",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     0,
+     120,
+     105,
+     90
+    ],
+    "sol": [
+     135,
+     5.0,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 459.0,
+    "dirsek_cift": [
+     "El",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     90,
+     30,
+     0,
+     -90
+    ],
+    "sol": [
+     -45,
+     60,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 551.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     90,
+     30,
+     0,
+     90
+    ],
+    "sol": [
+     -45,
+     60,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 566.7,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     90,
+     30,
+     105,
+     -90
+    ],
+    "sol": [
+     -45,
+     60,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 568.6,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     90,
+     30,
+     105,
+     90
+    ],
+    "sol": [
+     -45,
+     60,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 568.6,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     45,
+     5.0,
+     0,
+     -90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 362.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     45,
+     5.0,
+     0,
+     90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 364.4,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     45,
+     5.0,
+     105,
+     -90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 388.4,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     45,
+     5.0,
+     105,
+     90
+    ],
+    "sol": [
+     -45,
+     5.0,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 388.4,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     120,
+     5.0,
+     0,
+     -90
+    ],
+    "sol": [
+     -30,
+     5.0,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 435.6,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     120,
+     5.0,
+     0,
+     90
+    ],
+    "sol": [
+     -30,
+     5.0,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 437.0,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     120,
+     5.0,
+     105,
+     -90
+    ],
+    "sol": [
+     -30,
+     5.0,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 437.0,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "zit",
+    "sag": [
+     120,
+     5.0,
+     105,
+     90
+    ],
+    "sol": [
+     -30,
+     5.0,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 437.0,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     5.0,
+     0,
+     -90
+    ],
+    "sol": [
+     90,
+     5.0,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     5.0,
+     0,
+     -90
+    ],
+    "sol": [
+     90,
+     5.0,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     5.0,
+     0,
+     0
+    ],
+    "sol": [
+     90,
+     5.0,
+     0,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     5.0,
+     0,
+     0
+    ],
+    "sol": [
+     90,
+     5.0,
+     0,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     5.0,
+     0,
+     90
+    ],
+    "sol": [
+     90,
+     5.0,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     5.0,
+     0,
+     90
+    ],
+    "sol": [
+     90,
+     5.0,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     5.0,
+     30,
+     -90
+    ],
+    "sol": [
+     90,
+     5.0,
+     30,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     5.0,
+     30,
+     -90
+    ],
+    "sol": [
+     90,
+     5.0,
+     30,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     5.0,
+     30,
+     0
+    ],
+    "sol": [
+     90,
+     5.0,
+     30,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     5.0,
+     30,
+     0
+    ],
+    "sol": [
+     90,
+     5.0,
+     30,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     5.0,
+     30,
+     90
+    ],
+    "sol": [
+     90,
+     5.0,
+     30,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     5.0,
+     30,
+     90
+    ],
+    "sol": [
+     90,
+     5.0,
+     30,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     5.0,
+     60,
+     -90
+    ],
+    "sol": [
+     90,
+     5.0,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     5.0,
+     60,
+     -90
+    ],
+    "sol": [
+     90,
+     5.0,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     5.0,
+     60,
+     0
+    ],
+    "sol": [
+     90,
+     5.0,
+     60,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     5.0,
+     60,
+     0
+    ],
+    "sol": [
+     90,
+     5.0,
+     60,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     5.0,
+     60,
+     90
+    ],
+    "sol": [
+     90,
+     5.0,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     5.0,
+     60,
+     90
+    ],
+    "sol": [
+     90,
+     5.0,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     5.0,
+     90,
+     -90
+    ],
+    "sol": [
+     90,
+     5.0,
+     90,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     5.0,
+     90,
+     -90
+    ],
+    "sol": [
+     90,
+     5.0,
+     90,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     5.0,
+     90,
+     0
+    ],
+    "sol": [
+     90,
+     5.0,
+     90,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     5.0,
+     90,
+     0
+    ],
+    "sol": [
+     90,
+     5.0,
+     90,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     5.0,
+     90,
+     90
+    ],
+    "sol": [
+     90,
+     5.0,
+     90,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     5.0,
+     90,
+     90
+    ],
+    "sol": [
+     90,
+     5.0,
+     90,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     5.0,
+     105,
+     -90
+    ],
+    "sol": [
+     90,
+     5.0,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     5.0,
+     105,
+     -90
+    ],
+    "sol": [
+     90,
+     5.0,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 331.2,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     5.0,
+     105,
+     0
+    ],
+    "sol": [
+     90,
+     5.0,
+     105,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     5.0,
+     105,
+     0
+    ],
+    "sol": [
+     90,
+     5.0,
+     105,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     5.0,
+     105,
+     90
+    ],
+    "sol": [
+     90,
+     5.0,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     5.0,
+     105,
+     90
+    ],
+    "sol": [
+     90,
+     5.0,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     15,
+     0,
+     -90
+    ],
+    "sol": [
+     90,
+     15,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     15,
+     0,
+     -90
+    ],
+    "sol": [
+     90,
+     15,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     15,
+     0,
+     0
+    ],
+    "sol": [
+     90,
+     15,
+     0,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     15,
+     0,
+     0
+    ],
+    "sol": [
+     90,
+     15,
+     0,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     15,
+     0,
+     90
+    ],
+    "sol": [
+     90,
+     15,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     15,
+     0,
+     90
+    ],
+    "sol": [
+     90,
+     15,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     15,
+     30,
+     -90
+    ],
+    "sol": [
+     90,
+     15,
+     30,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     15,
+     30,
+     -90
+    ],
+    "sol": [
+     90,
+     15,
+     30,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     15,
+     30,
+     0
+    ],
+    "sol": [
+     90,
+     15,
+     30,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     15,
+     30,
+     0
+    ],
+    "sol": [
+     90,
+     15,
+     30,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     15,
+     30,
+     90
+    ],
+    "sol": [
+     90,
+     15,
+     30,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     15,
+     30,
+     90
+    ],
+    "sol": [
+     90,
+     15,
+     30,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     15,
+     60,
+     -90
+    ],
+    "sol": [
+     90,
+     15,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     15,
+     60,
+     -90
+    ],
+    "sol": [
+     90,
+     15,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     15,
+     60,
+     0
+    ],
+    "sol": [
+     90,
+     15,
+     60,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     15,
+     60,
+     0
+    ],
+    "sol": [
+     90,
+     15,
+     60,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     15,
+     60,
+     90
+    ],
+    "sol": [
+     90,
+     15,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     15,
+     60,
+     90
+    ],
+    "sol": [
+     90,
+     15,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     15,
+     90,
+     -90
+    ],
+    "sol": [
+     90,
+     15,
+     90,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     15,
+     90,
+     -90
+    ],
+    "sol": [
+     90,
+     15,
+     90,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     15,
+     90,
+     0
+    ],
+    "sol": [
+     90,
+     15,
+     90,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     15,
+     90,
+     0
+    ],
+    "sol": [
+     90,
+     15,
+     90,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     15,
+     90,
+     90
+    ],
+    "sol": [
+     90,
+     15,
+     90,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     15,
+     90,
+     90
+    ],
+    "sol": [
+     90,
+     15,
+     90,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     15,
+     105,
+     -90
+    ],
+    "sol": [
+     90,
+     15,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     15,
+     105,
+     -90
+    ],
+    "sol": [
+     90,
+     15,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     15,
+     105,
+     0
+    ],
+    "sol": [
+     90,
+     15,
+     105,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     15,
+     105,
+     0
+    ],
+    "sol": [
+     90,
+     15,
+     105,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     15,
+     105,
+     90
+    ],
+    "sol": [
+     90,
+     15,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     15,
+     105,
+     90
+    ],
+    "sol": [
+     90,
+     15,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 385.2,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     30,
+     0,
+     -90
+    ],
+    "sol": [
+     90,
+     30,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     30,
+     0,
+     -90
+    ],
+    "sol": [
+     90,
+     30,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     30,
+     0,
+     0
+    ],
+    "sol": [
+     90,
+     30,
+     0,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     30,
+     0,
+     0
+    ],
+    "sol": [
+     90,
+     30,
+     0,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     30,
+     0,
+     90
+    ],
+    "sol": [
+     90,
+     30,
+     0,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     30,
+     0,
+     90
+    ],
+    "sol": [
+     90,
+     30,
+     0,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     30,
+     30,
+     -90
+    ],
+    "sol": [
+     90,
+     30,
+     30,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     30,
+     30,
+     -90
+    ],
+    "sol": [
+     90,
+     30,
+     30,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     30,
+     30,
+     0
+    ],
+    "sol": [
+     90,
+     30,
+     30,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     30,
+     30,
+     0
+    ],
+    "sol": [
+     90,
+     30,
+     30,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     30,
+     30,
+     90
+    ],
+    "sol": [
+     90,
+     30,
+     30,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     30,
+     30,
+     90
+    ],
+    "sol": [
+     90,
+     30,
+     30,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     30,
+     60,
+     -90
+    ],
+    "sol": [
+     90,
+     30,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     30,
+     60,
+     -90
+    ],
+    "sol": [
+     90,
+     30,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     30,
+     60,
+     0
+    ],
+    "sol": [
+     90,
+     30,
+     60,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     30,
+     60,
+     0
+    ],
+    "sol": [
+     90,
+     30,
+     60,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     30,
+     60,
+     90
+    ],
+    "sol": [
+     90,
+     30,
+     60,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     30,
+     60,
+     90
+    ],
+    "sol": [
+     90,
+     30,
+     60,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     30,
+     90,
+     -90
+    ],
+    "sol": [
+     90,
+     30,
+     90,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     30,
+     90,
+     -90
+    ],
+    "sol": [
+     90,
+     30,
+     90,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     30,
+     90,
+     0
+    ],
+    "sol": [
+     90,
+     30,
+     90,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     30,
+     90,
+     0
+    ],
+    "sol": [
+     90,
+     30,
+     90,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     30,
+     90,
+     90
+    ],
+    "sol": [
+     90,
+     30,
+     90,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     30,
+     90,
+     90
+    ],
+    "sol": [
+     90,
+     30,
+     90,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     30,
+     105,
+     -90
+    ],
+    "sol": [
+     90,
+     30,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     30,
+     105,
+     -90
+    ],
+    "sol": [
+     90,
+     30,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     30,
+     105,
+     0
+    ],
+    "sol": [
+     90,
+     30,
+     105,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 458.2,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     30,
+     105,
+     0
+    ],
+    "sol": [
+     90,
+     30,
+     105,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 458.2,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     90,
+     30,
+     105,
+     90
+    ],
+    "sol": [
+     90,
+     30,
+     105,
+     -90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 461.3,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one (bilek ayni)",
+    "sag": [
+     90,
+     30,
+     105,
+     90
+    ],
+    "sol": [
+     90,
+     30,
+     105,
+     90
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 458.2,
+    "dirsek_cift": [
+     "El",
+     "El"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     60,
+     5.0,
+     0,
+     0
+    ],
+    "sol": [
+     60,
+     5.0,
+     0,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     60,
+     5.0,
+     60,
+     0
+    ],
+    "sol": [
+     60,
+     5.0,
+     60,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     60,
+     5.0,
+     105,
+     0
+    ],
+    "sol": [
+     60,
+     5.0,
+     105,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     75,
+     5.0,
+     0,
+     0
+    ],
+    "sol": [
+     75,
+     5.0,
+     0,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     75,
+     5.0,
+     60,
+     0
+    ],
+    "sol": [
+     75,
+     5.0,
+     60,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     75,
+     5.0,
+     105,
+     0
+    ],
+    "sol": [
+     75,
+     5.0,
+     105,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     105,
+     5.0,
+     0,
+     0
+    ],
+    "sol": [
+     105,
+     5.0,
+     0,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     105,
+     5.0,
+     60,
+     0
+    ],
+    "sol": [
+     105,
+     5.0,
+     60,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     105,
+     5.0,
+     105,
+     0
+    ],
+    "sol": [
+     105,
+     5.0,
+     105,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     120,
+     5.0,
+     0,
+     0
+    ],
+    "sol": [
+     120,
+     5.0,
+     0,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     120,
+     5.0,
+     60,
+     0
+    ],
+    "sol": [
+     120,
+     5.0,
+     60,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     120,
+     5.0,
+     105,
+     0
+    ],
+    "sol": [
+     120,
+     5.0,
+     105,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     135,
+     5.0,
+     0,
+     0
+    ],
+    "sol": [
+     135,
+     5.0,
+     0,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     135,
+     5.0,
+     60,
+     0
+    ],
+    "sol": [
+     135,
+     5.0,
+     60,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   },
+   {
+    "tip": "birlikte one",
+    "sag": [
+     135,
+     5.0,
+     105,
+     0
+    ],
+    "sol": [
+     135,
+     5.0,
+     105,
+     0
+    ],
+    "bosluk_mm": 290.0,
+    "cift": [
+     "S1 horn merkez vidasi M3",
+     "S1 horn merkez vidasi M3"
+    ],
+    "cakisma": [],
+    "dirsek_bosluk_mm": 333.5,
+    "dirsek_cift": [
+     "Dirsek catali",
+     "Dirsek catali"
+    ],
+    "kutu_bosluk_min": 290.0
+   }
+  ],
+  "sure_s": 41.0,
+  "not_": "hareketli: iki kolun omuz gobegi + ust kol (omuz) + dirsek parcalari; poz = (one-arka, yana, dirsek, bilek), sol kolda ayni acilar aynali hareket"
+ }
+}

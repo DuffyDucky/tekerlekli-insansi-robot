@@ -351,7 +351,7 @@ def kol_katkisi(poz_sag, poz_sol, yuk=False):
 
 
 m_ev, mom_ev = kol_katkisi((0, 0, 0), (0, 0, 0))
-# Teker temas hatti: teker merkez duzlemleri. On koseler omniyse destek cokgeni yamuk: on x = arayuz.OMNI_X (201,5; on iz 403),
+# Teker temas hatti: teker merkez duzlemleri. On koseler omniyse destek cokgeni yamuk: on x = arayuz.OMNI_X (207,25; on iz 414,5),
 # arka x = _X_WH (216; arka iz 432); z +-185. XC (eski ad) arka / lastik x'i olarak kalir (125 cm 178).
 XC, ZC = A._X_WH, A.L0 / 2 - 65
 XF, XR = (A.OMNI_X if TP.OMNI else A._X_WH), A._X_WH

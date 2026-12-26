@@ -537,7 +537,7 @@ MODULLER["dirsek_sol"] = dict(konum=(0.0, S3, 0.0), ayna=True, not_="sag dirsegi
 #     eksen etrafinda). Ev pozu: duz bakis (pan 0, tilt 0). Gruplar: Govde (traverse sabit), Pan (pan ekseninde doner),
 #     Kafa (Pan * tilt). Ayrintilar ve dayanaklari kafa/kafa_parcalar.py ve kafa/rapor.html'de.
 #     1,65 m (Y2a; karar 21 Ekim 2026): 10,1" HDMI yuz ekranli YENI KAFA (kafa/kafa10_lib.py; taslak-170/kafa10.py'den tasindi).
-#     1,58 m: 01.11.2026 ayni kabukta 7" ekran (KAFA_EKRAN7, duruyor); 03.11.2026 gece 10,1" QLED karari, 04.11.2026 modele girdi (KAFA_EKRAN_QLED, dy yeniden cozuldu, zb sabit). Dosya adi kafa10_lib kaldi.
+#     1,58 m: 01.11.2026 ayni kabukta 7" ekran (KAFA_EKRAN7, duruyor); 03.11.2026 gece 10,1" QLED karari, 04.11.2026 modele girdi (KAFA_EKRAN_QLED, dy yeniden cozuldu, zb sabit). Dosya adi kafa10_lib kaldi. 15.12.2026: yuz ekrani Raspberry Pi Touch Display 2 10,1" (KAFA_EKRAN_TD2, dosya sonunda; KAFA["ekran"] orada degisir).
 #     Govde ve Pan gruplari 125 cm kafasindan (kafa/kafa7_parcalar.py, KAFA7 olculeri) aynen; egme catali + tilt servosu + 625ZZ pimi
 #     boyun yukseltme adaptoruyle (PETG-CF, karar 29.10; 4x M3 saplama) adaptor_h yukari; tilt ekseni kafa (Bas) grubunun AM'sinden gecer (denge).
 # =====================================================================================================
@@ -583,7 +583,7 @@ KAFA_EKRAN_QLED = dict(
 )
 _KAFA_ALT = 75.0                 # kafa kabugu alt yuzu (yerel): pan suprulmesinde omuz S1 kaseti tepesi y ~57 + 18 mm pay (V3 95)
 _KAFA_GOVDE_Y = (-100.0, 115.0)  # kafa kabugu alt / ust dis yuzu, ekran (cam) merkezine gore (215 mm)
-_KAFA_DENGE = dict(dy=-13.878, zb=-89.893,      # kafa10_lib.dengele() sonucu, 10,1" QLED 600 g VARSAYIM (ekran = cam merkezinin tilt eksenine gore y'si, arka dis yuz z'si; 7"te -17,770; eski tahmini 10,1" (B) modelinde -13,255)
+_KAFA_DENGE = dict(dy=-13.878, zb=-89.893,      # kafa10_lib.dengele() sonucu, 10,1" QLED 600 g VARSAYIM (15.12: TD2 de 600 g VARSAYIM ama govde ince ve kutle dagilimi farkli -> YENIDEN COZULMELI) (ekran = cam merkezinin tilt eksenine gore y'si, arka dis yuz z'si; 7"te -17,770; eski tahmini 10,1" (B) modelinde -13,255)
                    # zb SABIT (7" kosusundaki sebeple: tam denge zb -62,3 arka kabugu tilt -5'te boyna carpiyordu). QLED ile zb degismeden AM eksene geldi: safra gereksiz (olcum kafa_montaj tork, not lale158/qled-cerceve-tasarim-notu.md).
                    kaynak="kafa10_lib.dengele (dy sekant, zb sabit; 04.11.2026, QLED 600 g: Bas 1.472,3 g parca, AM eksenden y 0,00, z -0,06, x 1,71 mm). "
                           "Sabit parametre: kafa_montaj AM'nin eksende kaldigini her kosuda olcer")
@@ -599,11 +599,11 @@ KAFA = dict(
     kafa_alt_y=_KAFA_ALT,
     govde_y=_KAFA_GOVDE_Y,
     kafa_kutu=(270.0, _KAFA_GOVDE_Y[1] - _KAFA_GOVDE_Y[0], 47.0 - _KAFA_DENGE["zb"]),   # 270 x 215 x 136,9 (on dis yuz eksenin 47 onunde)
-    ekran=KAFA_EKRAN_QLED,
+    ekran=KAFA_EKRAN_QLED,                     # 15.12.2026: dosya sonunda KAFA_EKRAN_TD2 ile degistirilir (satir numaralari korunsun diye)
     denge=_KAFA_DENGE,
     adaptor_h=_KAFA_ALT - _KAFA_GOVDE_Y[0] - _KAFA_DENGE["dy"] - KAFA7["tilt_nokta"][1],    # 58,878: boyun yukseltme adaptoru (7"te 62,77)
     # 04.11.2026 QLED kablolari (elektrik.md 'Ekran kablosu'; kalem kutleleri TAHMIN, tartilmadi): HDMI 30 cm serit ~10 g + 2 lehimsiz fis ~16 g, Power 30 cm USB-A -> micro B ~9 g, Touch 35 cm ~11 g, kamera FPC ~3 g, USB-C ~6 g, 12 V ~4 g. Hub kablosu hub kutlesinde.
-    kablo_payi=dict(kutle_g=59.0, merkez_eksen=(30.0, -5.0, 15.0), kaynak="HDMI 26, Power 9, Touch 11, FPC 3, USB-C 6, 12 V 4 g, kalem kutleleri TAHMIN (planlama/adim3/elektrik.md kablo listesi; eski 25 g FPC + micro HDMI + USB-C + 12 V); merkez TAHMIN (eksen cercevesi): kablolarin cogu +X'te ekran arkasinda; tork hesabina nokta kutle"),
+    kablo_payi=dict(kutle_g=25.0, merkez_eksen=(30.0, -5.0, 15.0), kaynak="15.12.2026 TD2: HDMI 26 ve Touch 11 dustu, DSI FFC ~3 g eklendi, guc kablosu ~9 g (kutu kablosu, TAHMIN) -> 59 - 37 + 3 = 25 g; dagilim yeniden bakilmali. Eski: HDMI 26, Power 9, Touch 11, FPC 3, USB-C 6, 12 V 4 g, kalem kutleleri TAHMIN (planlama/adim3/elektrik.md kablo listesi; eski 25 g FPC + micro HDMI + USB-C + 12 V); merkez TAHMIN (eksen cercevesi): kablolarin cogu +X'te ekran arkasinda; tork hesabina nokta kutle"),
     boyun_plaka=dict(t=3.0, x=(-35.0, 35.0), z=(-25.0, 45.0), kulak_x=48.0, kulak_z=10.0, civata_x=40.0,
                      not_="V3 70x70 (rc:647) + iki yan kulak; 2x M6 traversin ust kanalina (kanal z = 0'da; rc:650'deki "
                           "z -15/35 delikleri kanala denk gelmiyordu)"),
@@ -705,35 +705,38 @@ TABAN = dict(
     # Geri donus (lastik on teker): aktif=False ya da ortam degiskeni TABAN_OMNI=0 (taban_parcalar). Arka teker, motor, braket, kaplin,
     # enkoder degismez. Teker merkezi tek degerden: OMNI_X (asagida, modul duzeyi); taban_lib / taban_parcalar / donus_hesap bunu okur.
     # Merkez zinciri (taban_lib olculeri; taban_lib.omni_olcu() ve omni/omni_kontrol.py ayni sayilari dogrular): kaplin ucu x = _X_BR 171 +
-    # braket 1,5 + bosluk 2 + kaplin 30 = 204,5 (oturma duzlemi, degismez); adaptor lastik tekerin gobegini taklit eder: teker oturma
-    # yuzu kaplin ucundan 17,5 mm iceride (lastik tekerin yuva derinligi), gogus 6 mm, ayni M4x16 + pul. Adaptorun altigen yuvasi
-    # flans dahil kaplini 25,5 mm sarar (flans motor yuzu 179). Teker oturma yuzu = kaplin ucu - 17,5 = 187 = lastik tekerin ic yuzu
-    # -> omni merkezi 187 + 29 / 2 = 201,5 (lastik 216: 14,5 mm iceri; on iz 403, arka iz 432). 2. asama (23.11.2026) bagimsiz olcumu ayni.
-    omni=dict(aktif=True, konum="on", cap=127.0, en=29.0, makara_d=19.0, makara=22, makara_boy=22.0, kutle_g=480.0, yuk_kg=30.0,
-              urun="Nexus Robot 14073, 127 mm cift sira aluminyum omni, rulmanli makara (14075 'Basic' ayni dis olcu, pirinc boru yatak)",
-              kaynak="urun sayfasi (ozrobotics.com 14073 / 14075, 23.11.2026 okundu): O127, eksenel 29 mm, 2 sira x 11 = 22 kaucuk makara "
-                     "O19, 480 g, 30 kg. Makara boyu sayfada yok (22, TAHMIN; kod/fizik/omni_teker.json ile ayni)",
+    # braket 1,5 + bosluk 2 + kaplin 30 = 204,5 (kaplin ucu, degismez); gogus 6 mm, ayni M4x16 + pul. Adaptorun altigen yuvasi flans
+    # dahil kaplini 25,5 mm sarar (flans motor yuzu 179).
+    # 21.12.2026 (K75; uretici cizimi okundu): makaralar govde plakasindan iki yana (39,5 - 27,5) / 2 = 6 mm tasar. Teker oturma yuzu
+    # 187 -> 193,5 (kaplin ucu - 11), flans 8 -> 14,5: makara ic yuzu 187,5 (eski 187), alt plaka / braket acikligi korunur.
+    # -> omni merkezi 193,5 + 27,5 / 2 = 207,25 (lastik 216: 8,75 mm iceri; on iz 414,5, arka iz 432). Eski (23.11, 29 mm kabulu): 201,5.
+    omni=dict(aktif=True, konum="on", cap=127.0, en=39.5, govde_en=27.5, makara_d=19.0, makara=22, makara_boy=18.5, kutle_g=480.0, yuk_kg=30.0,
+              urun="Nexus Robot 14075 'Basic', 127 mm cift sira aluminyum omni, pirinc boru yatakli makara (Ahmet, 21.12.2026; 14073 rulmanli, ayni olcu)",
+              kaynak="uretici cizimi vstone.co.jp nexus_14075.pdf / nexus_14073.pdf (21.12.2026 okundu, ikisi ayni): O127, toplam en 39,5 (satici "
+                     "sayfasi 29 yaziyor), plaka dis yuzleri arasi 27,5, 2 sira x 11 = 22 kaucuk makara O19 x 18,5, 480 g, 30 kg",
               kaplin_ucu_x=_X_BR + 1.5 + 2.0 + 30.0,        # 204,5: taban_lib BRK t + kaplin araligi + KAP L (kaplin teker tarafi ucu)
-              kavrama=17.5,                                 # teker oturma yuzunun kaplin ucuna uzakligi (lastik teker yuva_derin ile ayni; adaptorun kaplini sarmasi 25,5)
+              kavrama=11.0,                                 # teker oturma yuzunun kaplin ucuna uzakligi (lastik tekerde 17,5; adaptorun kaplini sarmasi 25,5)
               # Gobek adaptoru (PETG baski; 12 mm altigen kaplin -> omni gobek deseni). Teker yuzu (oturma) = kaplin_ucu_x - kavrama.
-              adaptor=dict(flans_d=56.0, flans_t=8.0, pilot_bosluk=0.4, altigen_pay=0.1, gogus=6.0, m4_delik=4.5,
+              adaptor=dict(flans_d=56.0, flans_t=14.5, cep_d=10.0, cep_t=5.0, pilot_bosluk=0.4, altigen_pay=0.1, gogus=6.0, m4_delik=4.5,
                            insert=3, civata=(3, 35), malzeme="PETG", yon="flansin motor tarafi yuzu tablada (pilot yukari)",
-                           not_="pilot teker gobek deligine girer (merkezleme), tork altigenden, teker 4x M3 ile flanstaki isil gomme somunlara"),
-              # TAHMIN: satici ciziminden DOGRULANMADI (Nexus 14073/14075 PDF cizimi okunamadi; Omni-teker-adaylari arastirmasi). Tek yer burasi;
-              # siparis oncesi kumpasla / saticidan dogrulanacak. Deger degisince adaptor bu sozlukten yeniden uretilir.
-              tahmin=dict(gobek_delik_d=22.4,      # teker merkez deligi (pilot buraya girer; pilot = delik - pilot_bosluk)
-                          pcd=44.0,                # gobek civata dairesi capi (Nexus gobek 18007 dis O57 icinde kabul)
-                          civata_n=4,              # gobek civata adedi
+                           not_="pilot teker gobek deligine girer (merkezleme), tork altigenden, teker 3x M3 ile flanstaki isil gomme somunlara; "
+                                "aradaki 3 cep tekerin kendi civata bas / somunlari icin (uretici ciziminde 3 delik civatali)"),
+              # 21.12.2026: uretici cizimi + urun fotografi (PCD 47,5 olcek alininca fotografta orta delik 30,0, civata deligi 5,0, basamak
+              # O57,4). Parca elde OLCULMEDI: baskidan once kumpasla dogrulanacak. Deger degisince adaptor bu sozlukten yeniden uretilir.
+              tahmin=dict(gobek_delik_d=30.0,      # teker merkez deligi, cizim O30 + fotograf (pilot buraya girer; pilot = delik - pilot_bosluk)
+                          pcd=47.5,                # gobek civata dairesi capi (cizim)
+                          civata_n=3,              # kullanilan civata adedi (120 derece; tekerde 6 delik var)
+                          delik_n=6, delik_d=5.0,  # tekerdeki gobek delikleri (cizim 6 adet; cap fotograftan)
                           civata_d=3,              # gobek civata dis capi (M3)
                           civata_aci0=45.0,        # ilk civatanin acisi (derece; y ekseninden)
-                          gobek_t=29.0,            # civatanin gectigi teker gobek kalinligi (tam genislik kabul)
+                          gobek_t=27.5,            # civatanin gectigi teker gobek kalinligi (cizim: plaka dis yuzleri arasi)
                           govde_r=45.5,            # aluminyum govde yaricapi (gosterim; makaralara 1 mm gomulu)
-                          makara_boy=22.0,         # makara boyu (sayfada yok)
-                          sira_ofset=5.0),         # iki sira makara ekseninin teker orta duzleminden uzakligi (29 - 19) / 2
-              olculecek=["teker merkez (gobek) deligi capi ve derinligi: pilot O22 buna gore (22,4 - 0,4)",
-                         "gobek civata deseni: PCD, civata adedi, dis capi, delik gecme mi disli mi (Nexus gobek 18007 ile ayni desen)",
-                         "civatanin gectigi gobek kalinligi (M3 boyu buna bagli; 29 kabul -> M3x35)",
-                         "teker ic yuzunden flansa kadar duzluk: flans O56 tekere tam oturuyor mu (ic yuzde cikinti / civata basi var mi)",
+                          makara_boy=18.5,         # makara boyu (cizim 18,5 x 11)
+                          sira_ofset=10.25),       # iki sira makara ekseninin teker orta duzleminden uzakligi (39,5 - 19) / 2
+              olculecek=["teker merkez (gobek) deligi capi ve derinligi: pilot O29,6 buna gore (30 - 0,4)",
+                         "gobek civata deseni: PCD 47,5, 6 delik, delik capi (5,0), delik gecme mi disli mi",
+                         "civatanin gectigi gobek kalinligi (M3 boyu buna bagli; 27,5 -> M3x35) ve iki plaka arasinin gobekte dolu olup olmadigi",
+                         "teker ic yuzu: O57 basamak girinti mi cikinti mi, flans O56 tam oturuyor mu, civata basi / somun cikintisi 5 mm cebe sigiyor mu",
                          "JGB37 mil boyu ve D duzlugu (CAD 15 mm, tahmini): kaplin set vidasi duzluge oturuyor mu (degismedi, lastik tekerle ortak)",
                          "makara boyu ve govde yaricapi (yalniz gorsel / bosluk; etek payini etkilemez)"]),
 )
@@ -741,9 +744,9 @@ TABAN = dict(
 # OMNI_AKTIF: aktif bayragi; ortam degiskeni TABAN_OMNI=0 lastik on tekere doner, TABAN_OMNI=1 omniyi zorlar.
 import os as _os
 OMNI_AKTIF = (bool(TABAN["omni"]["aktif"]) and _os.environ.get("TABAN_OMNI", "") != "0") or _os.environ.get("TABAN_OMNI", "") == "1"
-OMNI_X = TABAN["omni"]["kaplin_ucu_x"] - TABAN["omni"]["kavrama"] + TABAN["omni"]["en"] / 2    # 201,5
-OMNI_ICERI = _X_WH - OMNI_X                                                                       # 14,5
-ON_IZ = 2 * (OMNI_X if OMNI_AKTIF else _X_WH)                                                     # 403 (lastikle 432)
+OMNI_X = TABAN["omni"]["kaplin_ucu_x"] - TABAN["omni"]["kavrama"] + TABAN["omni"]["govde_en"] / 2    # 207,25
+OMNI_ICERI = _X_WH - OMNI_X                                                                       # 8,75
+ON_IZ = 2 * (OMNI_X if OMNI_AKTIF else _X_WH)                                                     # 414,5 (lastikle 432)
 ARKA_IZ = 2 * _X_WH                                                                               # 432
 MODULLER["taban"] = dict(konum=(0.0, 0.0, 0.0), ayna=False,
                          not_="yerel = global; plakalar, tahrik, aku, guc, elektronik kati, sonar, acil stop (statik)")
@@ -1076,6 +1079,39 @@ SES_USB = dict(
              fis_payi=40.0, kablo_mm=130.0, durum="Olcu satici sayfasi; port yonu VARSAYIM; 2 port bos birakildi"),
     kablo_pay=1.25, kapak_sokme_pay=150.0,                                                         # siparis boyu = yol x 1,25 + (kapaga bagli kablolarda) kapak sokme payi 150 TAHMIN
 )
+
+
+# 15.12.2026 KAFA (YUZ) EKRANI: Raspberry Pi Touch Display 2 10,1" (Ahmet karari; Robotistan 25119, 5.048,06 TL; vault tarama-2026-12-14/11 ve 12).
+# Kaynak: resmi urun ozeti RP-010276 "Touch Display 2 - 10" Portrait" (pip.raspberrypi.com, Ekim 2026) s.3 ozellik + s.4 olcu cizimi (15.12 okundu);
+# raspberrypi.com/documentation/accessories/touch-display-2 (port, J1 guc kablosu, serit yonu). Panel DOGAL DIKEY (1200x1920); kafada YATAY: cizim
+# 90 derece dondurulur, portre "ust" kenari robot +X'e (VARSAYIM: serit cikisi portre altina, yani -X'e, Pi tabla uzerinde x -42,5). Cerceve
+# KAFA_EKRAN_QLED ile ayni: X robot, Y yukari, Z disa, orijin cam on yuzu merkezi. Bu sozluk KAFA_EKRAN_QLED'in anahtarlarini tasir ki kafa10_lib /
+# kablo_yolu_ekran calissin; TD2'de karsiligi olmayan anahtarlar (port, fis, kart, tirnak) QLED degerini korur ve DOGRULANMADI isaretlidir.
+# CAD KOSULMADI: carpisma taramasi, kafa_montaj denge (dy) ve kafa-analiz.json yeniden kosulmali; tutucu plaka (arka M2.5) cizilmeli.
+KAFA_EKRAN_TD2 = dict(
+    model="Raspberry Pi Touch Display 2 10,1 in 1200x1920 IPS, MIPI DSI 4 serit, kapasitif 10 nokta (kafada yatay)",
+    kaynak="Raspberry Pi urun ozeti RP-010276 s.3-4 (15.12.2026 okundu); kutle VARSAYIM 600 g (uretici kutle yok; Waveshare/Adafruit 603 g, paketli olabilir)",
+    cam=(248.096, 166.88), cam_r=5.0, gorunen=(216.576, 135.36), gorunen_dy=0.0,   # cizim: aktif alan cama gore ORTALI (dort kenar 15,76); dis cerceve 248,096 x 166,88, kose R5
+    gorunen_cerceve=(217.576, 136.36),                                             # cizimdeki ikinci ic dikdortgen (dort kenar 15,26): siyah maske siniri olabilir, DOGRULANMADI
+    kalinlik=15.55, kalinlik_step=7.05, cam_panel_t=7.05, cam_t=1.1,               # 15,55 = govde 7,05 (lens 1,1 dahil) + Pi distansi 8,5; braket cikintilari govdeden +3 (10,05). kalinlik_step: STEP yok, govde degeri
+    distans_h=8.5, braket_t=3.0,
+    panel=(228.73, 143.36), panel_x=(-116.548, 112.188), panel_y=(-71.68, 71.68),  # arka metal plaka (cizim, dikeyde 143,36 x 228,73); cam tasmasi: yan 11,76, portre ust 11,86 (+X), portre alt 7,5 (-X)
+    delik=dict(m="M2.5", adet=8,                                                   # cizim "8 x M2.5" (8 vida kutuda); 4 Pi + 4 kose braketi oldugu cizimden YORUM
+               pi=[(22.128, 24.5), (22.128, -24.5), (-35.872, 24.5), (-35.872, -24.5)],          # (x, y) cam merkezine gore; Pi deseni 58 x 49, plaka ustunden 90,06
+               kose=[(77.628, 60.9), (77.628, -60.9), (-82.372, 60.9), (-82.372, -60.9)],        # kose braketleri 160 x 121,8, plaka kenarindan 10,78 / ustten 34,56
+               durum="cizimden (olculer 'approximate, reference only'); vida boyu ve dis derinligi DOGRULANMADI"),
+    dsi=dict(x=2.5, y=-3.3, yon=(-1.0, 0.0, 0.0), pin=22,                         # DSI konnektoru: arka gorunumde plaka merkezinden ~3 mm yanda, serit portre altina (-X) cikar. CIZIMDEN OLCEKLE TAHMIN
+             durum="yer cizimin olcekli goruntusunden (+-3 mm); serit 'Mini-Mini 22-way to 22-way FFC', boy belgede yok"),
+    j1=dict(durum="J1 guc girisi yeri ve fis tipi belgede yok: DOGRULANMADI (kutu guc kablosu, Pi tarafi 3 pin; kafada SY8205'e)"),
+    kart=(110.0, 60.0), kart_x=(-54.1, 55.9), kart_y=(-44.59, 15.41),              # DOGRULANMADI: QLED surucu karti degeri korundu (TD2'de ayri kart cizimde yok; surucu metal plaka arkasinda)
+    port=KAFA_EKRAN_QLED["port"],                                                   # DOGRULANMADI: QLED HDMI / micro USB yerleri korundu (kafa10_lib zarflari icin); TD2'de yok -> dsi / j1
+    fis=KAFA_EKRAN_QLED["fis"],                                                     # DOGRULANMADI: QLED fis zarflari korundu; TD2'de HDMI / micro USB fisi yok
+    kutle_g=600.0, guc_W=5.1,     # guc: urun ozeti 5,1 W (arka isik 5 V 800 mA + TFT 3,3 V 340 mA) -> 5 V'ta ~1,02 A, olculmedi; kutle VARSAYIM
+    kenar=0.0,                    # cam dogrudan on duvarin ic yuzune oturur (QLED kurali)
+    pencere_pay=1.0, cep_bosluk=0.25, cep_duvar=1.6, cep_h=3.0,   # pencere = gorunen alan + 1 -> 217,6 x 136,4 (QLED 226,6 x 128,4); cep 248,1 + 2 x 1,85 = 251,8 <= ic 265
+    tirnak=KAFA_EKRAN_QLED["tirnak"],                               # DOGRULANMADI: QLED tirnaklari (x +-85) korundu; TD2'de arka M2.5 delikleriyle tutucu plaka onerilir (cizilmedi)
+)
+KAFA["ekran"] = KAFA_EKRAN_TD2   # 15.12.2026: yuz ekrani TD2 (geri donus: KAFA["ekran"] = KAFA_EKRAN_QLED). _KAFA_DENGE (dy) QLED kosusundan; yeniden cozulmeli
 
 
 if __name__ == "__main__":

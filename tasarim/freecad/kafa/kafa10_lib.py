@@ -1,4 +1,4 @@
-# Lale 1,58 m - KAFA: 10,1" QLED HDMI yuz ekrani (Ahmet 03.11.2026; arayuz.KAFA_EKRAN_QLED), tilt ekseni kafa AM'sinden (FreeCAD 1.1, Part). Dosya adi kafa10_lib kaldi.
+# Lale 1,58 m - KAFA: 10,1" QLED HDMI yuz ekrani (Ahmet 03.11.2026; arayuz.KAFA_EKRAN_QLED), tilt ekseni kafa AM'sinden (FreeCAD 1.1, Part). Dosya adi kafa10_lib kaldi. 15.12.2026: yuz ekrani Touch Display 2 10,1" (arayuz.KAFA_EKRAN_TD2; QLED anahtarlariyla, tirnak / port / fis QLED degeri DOGRULANMADI) -> model YENIDEN KOSULMALI; tutucu plaka (arka M2.5) cizilmeli.
 # QLED: vida deligi yok. Cam on duvarin ic yuzune oturur, cep duvari (1,6) kenardan yer gosterir, 4 cikarilabilir tirnak (ust/alt, x +-85; 1x M3x6 ISO 7380 + M3 isil gomme) panel disina
 # tasan cam seridine 1 mm kopuk bant uzerinden arkadan basar. Pencere = gorunen alan + 1 mm. Kabuk disi 270 x 215 x 136,9 degismedi: HEAD_UP 290 sabit. dy yeniden cozuldu, zb sabit.
 # 7" yol kodu (KAFA_EKRAN7, kafa_lib.LCD) geri donus icin duruyor: arayuz.KAFA["ekran"] = KAFA_EKRAN7 + denge dy -17,770 ile eski kafa kurulur.
@@ -32,7 +32,7 @@ from kabuk_lib import damla
 EK = A.KAFA["ekran"]
 QLED = "tirnak" in EK       # True: KAFA_EKRAN_QLED (cam + tirnak); False: KAFA_EKRAN7 (kulak + M3)
 KAFA_GOVDE_Y = A.KAFA["govde_y"]          # kafa kabugu alt / ust dis yuzu, ekran merkezine gore (-100, 115)
-KX = 135.0                  # kafa yari genisligi (10,1" cam icin kuruldu; ic genislik 265, cam 245,8)
+KX = 135.0                  # kafa yari genisligi (10,1" cam icin kuruldu; ic genislik 265, cam 245,8; 15.12 TD2 cam 248,1 + cep 2 x 1,85 = 251,8 -> sigar, degismedi)
 KT = 2.5                    # kabuk duvari (eski kafa ile ayni)
 R_ON, R_K = 20.0, 5.0       # Z'ye paralel kenar yaricapi, on/arka yuz kenar yaricapi (5: alt cerceve dikis boss'u duz yuzde kalsin)
 ZF = 47.0                   # on dis yuz (eksenden)
@@ -50,7 +50,7 @@ YARIK = dict(x=38.0, z_on=41.0, h=12.0, r=12.0)  # kafa alt duvarinda boyun acik
 SU = A.SES_USB               # kafa ici ses + USB yerlesimi (secim B + R1, Ahmet 05.11.2026; lale158/kafa-yerlesim)
 STP_DIZI = os.path.join(UST, "lale158", "kafa-yerlesim", "kaynak", "RESPEAKER-MIC-3D-v2.0.stp")
 _stp_dizi = None
-CAM_Y = 101.0               # kamera lens ekseni (ekran merkezine gore), ekranin ustunde
+CAM_Y = 101.0               # kamera lens ekseni (ekran merkezine gore), ekranin ustunde (15.12 TD2: cam ust kenari 83,44, cep duvari 85,29'a kadar; kamera karti alti ~89 TAHMIN -> ~3,7 mm pay, carpisma taramasiyla dogrulanmali)
 Z_CAM = ZF - KT - 6.5       # kamera PCB on yuzu (eski kafada on duvar icinden 6,5 geride)
 DOLULUK = 0.80              # kucuk PETG parcalar (eski kafa ile ayni, tahmini)
 HAVSA = 1.7                 # tepe dikis civatalari: ISO 7380 basi (k 1,65) yuzeyin altinda
@@ -469,7 +469,7 @@ def kur(dy, zb, log=print):
         zr("Kablo bukum payi", PT["power"]["x"][1] + F["usb"][0], xk + 15.0, dy + PT["hdmi"]["y"] - F["hdmi"][1] / 2, dy + PT["power"]["y"] + F["usb"][1] / 2, 28.5, z_p - 0.1, (0.6, 0.3, 0.8),
            "U donus ve yukari cikis; bukum R 15 TAHMIN (kablo gelince olculur)")
         zr("Tabla onu kablo gecidi", 60.0, 100.0, dy + PT["power"]["y"] + F["usb"][1] / 2, 44.0, 28.5, z_p - 0.1, (0.6, 0.3, 0.8), "HDMI + Touch + Power panel arkasi ile tabla onu arasindan tabla ustune")
-        zr("Tabla ustu kablo yolu", -36.0, 60.0, 38.2, 56.0, -26.0 + SECENEK["pi_dz"], 28.0, (0.6, 0.3, 0.8), "Pi micro HDMI 0 / USB ve SY8205 cikisina")
+        zr("Tabla ustu kablo yolu", -36.0, 60.0, 38.2, 56.0, -26.0 + SECENEK["pi_dz"], 28.0, (0.6, 0.3, 0.8), "Pi micro HDMI 0 / USB ve SY8205 cikisina (15.12 TD2: micro HDMI 0 bos, DSI serit CAM/DISP 1)")
         # B + R1: dizi USB fisi; ses karti USB-A fisi, L dirsek, uzatma disi ucu, L 3,5 mm fis (VARSAYIM; kutlesi olanlar kafa_montaj tork hesabina nokta kutle)
         _ux, _uy, _uz = _dizi(_D["usb_x"], -35.0, 1.4)
         _F = _D["fis"]

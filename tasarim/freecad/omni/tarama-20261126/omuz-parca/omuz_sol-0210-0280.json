@@ -1,0 +1,893 @@
+{
+ "tur": "omuz_parca",
+ "surum": 2,
+ "kopya_md5": "ca2a0c24870933c73eb6e7fc7d0e4274",
+ "bolum": "omuz",
+ "kosu": "20261126-165510",
+ "kaynak": {
+  "carpisma.py": "c688d738c3",
+  "arayuz.py": "4c18a74396",
+  "ortak_lib.py": "a668036c1b",
+  "sigma_profil.py": "7db14eb8d5",
+  "iskelet/iskelet_parcalar.py": "da1de9d063",
+  "omuz/omuz_parcalar.py": "2093a4ebd4",
+  "kabuk/kabuk_parcalar.py": "cb2d75a334",
+  "dirsek/dirsek_parcalar.py": "7182c29899",
+  "kafa/kafa_parcalar.py": "2421681738",
+  "taban/taban_parcalar.py": "4ff64627ab",
+  "kafa/kafa-analiz.json": "682d561278",
+  "dirsek/dirsek_lib.py": "51238e19bd",
+  "kabuk/kabuk_lib.py": "ec1c00a7bd",
+  "kafa/kafa10_lib.py": "32479026d5",
+  "kafa/kafa_lib.py": "a0240ebf6f",
+  "omuz/omuz_lib.py": "b5c14c4ed2",
+  "taban/taban_lib.py": "854ebf914e"
+ },
+ "modul": "omuz_sol",
+ "bas": 210,
+ "son": 280,
+ "baslangic": "2026-11-27T06:14:46",
+ "bitis": "2026-11-27T06:29:58",
+ "yukleme_s": 71.38549590110779,
+ "zarf_s": 36.56983828544617,
+ "tarama_s": 875.4811804294586,
+ "sure_s": 912.0510187149048,
+ "tepe_bellek_mb": 651,
+ "tepe_sayfa_mb": 2555,
+ "pid": 22004,
+ "ayni_surec": [
+  "omuz"
+ ],
+ "moduller": [
+  "iskelet",
+  "omuz_sag",
+  "omuz_sol",
+  "kabuk",
+  "taban"
+ ],
+ "hareketli_moduller": [
+  "omuz_sag",
+  "omuz_sol"
+ ],
+ "adlar": [
+  "iskelet",
+  "omuz_sag",
+  "omuz_sol",
+  "kabuk",
+  "taban",
+  "ayrilmis_bolgeler"
+ ],
+ "tol": 0.5,
+ "b_omuz_md5": "55b745801464d86e1a438aa25eeaba91",
+ "bosluk_notu": "kabuk icin en kucuk bosluk yalniz eklem araligindaki pozlarda olculdu (cakisma tum pozlarda)",
+ "phis": [
+  -60,
+  -50,
+  -40,
+  -30,
+  -20,
+  -10,
+  0,
+  10,
+  20,
+  30,
+  40,
+  50,
+  60,
+  70,
+  80,
+  90,
+  100,
+  110,
+  120,
+  130,
+  140,
+  150,
+  160,
+  170,
+  180
+ ],
+ "ths": [
+  -20,
+  -15,
+  -10,
+  -5,
+  0,
+  5,
+  10,
+  15,
+  20,
+  25,
+  30,
+  35,
+  40,
+  45,
+  50,
+  55,
+  60,
+  65,
+  70,
+  75,
+  80,
+  85,
+  90,
+  95,
+  100,
+  105,
+  110,
+  115,
+  120,
+  125,
+  130,
+  135,
+  140,
+  145,
+  150
+ ],
+ "eklem_araligi": {
+  "one_arka": [
+   -45.0,
+   135.0
+  ],
+  "yana": [
+   5.0,
+   120.0
+  ]
+ },
+ "zarf": {
+  "omuz_sag": [
+   100.54518225263085,
+   357.27946698674975,
+   1097.5034727911668,
+   1442.2794669867496,
+   -161.84931864335448,
+   172.49652720883333
+  ],
+  "omuz_sol": [
+   -357.27946698674975,
+   -100.54518225263085,
+   1097.5034727911668,
+   1442.2794669867496,
+   -161.84931864335448,
+   172.49652720883333
+  ]
+ },
+ "tarama": {
+  "ortak_tarama": [],
+  "aciklama": "omuz_montaj taramasi: one-arka -60...180, yana -20...150 (5-10 derece adim)",
+  "poz_sayisi": 875,
+  "n_poz": 70,
+  "kesisim_testi": 1541,
+  "yakin": [
+   0.0,
+   [
+    [
+     0,
+     -20
+    ],
+    "Kol catali",
+    "kabuk",
+    "Omuz bandi sol"
+   ]
+  ],
+  "mod_yakin": [
+   [
+    "kabuk",
+    0.4999999999997624,
+    [
+     [
+      0,
+      5
+     ],
+     "S1 kablo tamburu",
+     "S1 kaset kapagi sol"
+    ]
+   ]
+  ],
+  "mod_cak": [
+   [
+    "kabuk",
+    [
+     [
+      0,
+      -20
+     ],
+     [
+      0,
+      -15
+     ],
+     [
+      0,
+      -10
+     ],
+     [
+      0,
+      -5
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      10,
+      -20
+     ],
+     [
+      10,
+      -15
+     ],
+     [
+      10,
+      -10
+     ],
+     [
+      10,
+      -5
+     ],
+     [
+      10,
+      0
+     ]
+    ]
+   ]
+  ],
+  "cakismalar": [
+   {
+    "i": 210,
+    "poz": [
+     0,
+     -20
+    ],
+    "anahtar": "(0, -20)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sol",
+      476.74580385798777
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      247.53665269286665
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      274.01411505942946
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sol psi 200)",
+      10.320484175172256
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sol psi 200)",
+      110.22267408223264
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sol",
+      1776.5136223400543
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      604.879762312642
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      119.85277561166127
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      100.37123285265682
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sol psi 200)",
+      14.032642794102077
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sol psi 200)",
+      5.049031159996465
+     ]
+    ]
+   },
+   {
+    "i": 211,
+    "poz": [
+     0,
+     -15
+    ],
+    "anahtar": "(0, -15)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sol",
+      249.2457449295837
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      204.26950946567777
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      214.39053818030072
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sol psi 200)",
+      70.02155217801388
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sol",
+      1488.488250776746
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      583.182281996101
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      150.99292221856285
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      137.2721441571514
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sol psi 200)",
+      7.243514997137234
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sol psi 200)",
+      27.367657827430232
+     ]
+    ]
+   },
+   {
+    "i": 212,
+    "poz": [
+     0,
+     -10
+    ],
+    "anahtar": "(0, -10)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sol",
+      26.397059138506968
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      110.00724287737529
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      139.50680761817767
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sol psi 200)",
+      13.17107682332423
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sol",
+      1762.7010498462846
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      555.5352168500867
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      185.03239894575532
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      137.93898009631778
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sol psi 200)",
+      43.77432673549425
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Govde braketi sol y1095",
+      10.39720354647634
+     ]
+    ]
+   },
+   {
+    "i": 213,
+    "poz": [
+     0,
+     -5
+    ],
+    "anahtar": "(0, -5)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      14.793457199773922
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      53.57275056288603
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sol",
+      3441.4654307971537
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      105.36278707742265
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      174.26408071632258
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      145.3292437918268
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sol psi 200)",
+      4.3206743214812615
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Civata M5x18 ISO 7380 (Govde braketi sol y1095)",
+      46.41838971197048
+     ]
+    ]
+   },
+   {
+    "i": 214,
+    "poz": [
+     0,
+     0
+    ],
+    "anahtar": "(0, 0)",
+    "ea": false,
+    "hits": [
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      6.41743273809004
+     ]
+    ]
+   },
+   {
+    "i": 245,
+    "poz": [
+     10,
+     -20
+    ],
+    "anahtar": "(10, -20)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sol",
+      535.438086402692
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      275.4902000395658
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      345.65735622401195
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sol psi 200)",
+      5.962916275580415
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sol psi 200)",
+      78.36156782243614
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sol",
+      1935.749607514926
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      406.0266014080673
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      82.85420254647893
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      100.15779216976986
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Govde braketi sol y1095",
+      195.75517845062075
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Civata M5x18 ISO 7380 (Govde braketi sol y1095)",
+      131.76636661445468
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Percin somun M5 (Govde braketi sol y1095)",
+      67.94434194114521
+     ]
+    ]
+   },
+   {
+    "i": 246,
+    "poz": [
+     10,
+     -15
+    ],
+    "anahtar": "(10, -15)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sol",
+      308.05951421873965
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      288.0961330205962
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      339.4946253079298
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sol psi 200)",
+      14.751415828176583
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sol psi 200)",
+      110.76448039160185
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sol",
+      1629.2879251321347
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      644.979707228702
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      115.6484167955355
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      103.88832056104624
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sol psi 200)",
+      3.2725806579998125
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Govde braketi sol y1095",
+      183.797613922444
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Civata M5x18 ISO 7380 (Govde braketi sol y1095)",
+      199.09921162465898
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Percin somun M5 (Govde braketi sol y1095)",
+      67.26502469043113
+     ]
+    ]
+   },
+   {
+    "i": 247,
+    "poz": [
+     10,
+     -10
+    ],
+    "anahtar": "(10, -10)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sol",
+      77.96747577842872
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      255.34894949770046
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      330.04915303248663
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sol psi 200)",
+      0.7013745204270518
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sol psi 200)",
+      91.18368421102689
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sol",
+      1881.3433741840731
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      613.6883458936537
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      170.4704757092188
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      115.6387091826632
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Isil gomme somun M3 (S1 kaseti sol psi 200)",
+      12.628241543114397
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sol psi 200)",
+      18.33189398765058
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Govde braketi sol y1095",
+      294.1039866566921
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Civata M5x18 ISO 7380 (Govde braketi sol y1095)",
+      140.39103058746008
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Percin somun M5 (Govde braketi sol y1095)",
+      21.400212033545273
+     ]
+    ]
+   },
+   {
+    "i": 248,
+    "poz": [
+     10,
+     -5
+    ],
+    "anahtar": "(10, -5)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      73.06280849630241
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      190.48576255411496
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "Kaset civatasi M3x8 (sol psi 200)",
+      43.28698469999759
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sol",
+      3091.0408186355353
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      122.12068104975272
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      306.47895569904375
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      210.4844871668127
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sol psi 200)",
+      28.006855468753606
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Civata M5x18 ISO 7380 (Govde braketi sol y1095)",
+      7.769813240231628
+     ]
+    ]
+   },
+   {
+    "i": 249,
+    "poz": [
+     10,
+     0
+    ],
+    "anahtar": "(10, 0)",
+    "ea": false,
+    "hits": [
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      80.55462272225284
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      328.9150652918078
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sol psi 200)",
+      9.671366305867506
+     ]
+    ]
+   }
+  ]
+ }
+}

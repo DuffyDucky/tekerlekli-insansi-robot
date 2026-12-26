@@ -1,0 +1,610 @@
+{
+ "tur": "omuz_parca",
+ "surum": 2,
+ "kopya_md5": "ca2a0c24870933c73eb6e7fc7d0e4274",
+ "bolum": "omuz",
+ "kosu": "20261126-165510",
+ "kaynak": {
+  "carpisma.py": "c688d738c3",
+  "arayuz.py": "4c18a74396",
+  "ortak_lib.py": "a668036c1b",
+  "sigma_profil.py": "7db14eb8d5",
+  "iskelet/iskelet_parcalar.py": "da1de9d063",
+  "omuz/omuz_parcalar.py": "2093a4ebd4",
+  "kabuk/kabuk_parcalar.py": "cb2d75a334",
+  "dirsek/dirsek_parcalar.py": "7182c29899",
+  "kafa/kafa_parcalar.py": "2421681738",
+  "taban/taban_parcalar.py": "4ff64627ab",
+  "kafa/kafa-analiz.json": "682d561278",
+  "dirsek/dirsek_lib.py": "51238e19bd",
+  "kabuk/kabuk_lib.py": "ec1c00a7bd",
+  "kafa/kafa10_lib.py": "32479026d5",
+  "kafa/kafa_lib.py": "a0240ebf6f",
+  "omuz/omuz_lib.py": "b5c14c4ed2",
+  "taban/taban_lib.py": "854ebf914e"
+ },
+ "modul": "omuz_sol",
+ "bas": 700,
+ "son": 770,
+ "baslangic": "2026-11-27T08:13:07",
+ "bitis": "2026-11-27T08:15:06",
+ "yukleme_s": 71.06735801696777,
+ "zarf_s": 36.379294872283936,
+ "tarama_s": 82.61622285842896,
+ "sure_s": 118.99551773071289,
+ "tepe_bellek_mb": 668,
+ "tepe_sayfa_mb": 2571,
+ "pid": 5928,
+ "ayni_surec": [
+  "omuz"
+ ],
+ "moduller": [
+  "iskelet",
+  "omuz_sag",
+  "omuz_sol",
+  "kabuk",
+  "taban"
+ ],
+ "hareketli_moduller": [
+  "omuz_sag",
+  "omuz_sol"
+ ],
+ "adlar": [
+  "iskelet",
+  "omuz_sag",
+  "omuz_sol",
+  "kabuk",
+  "taban",
+  "ayrilmis_bolgeler"
+ ],
+ "tol": 0.5,
+ "b_omuz_md5": "55b745801464d86e1a438aa25eeaba91",
+ "bosluk_notu": "kabuk icin en kucuk bosluk yalniz eklem araligindaki pozlarda olculdu (cakisma tum pozlarda)",
+ "phis": [
+  -60,
+  -50,
+  -40,
+  -30,
+  -20,
+  -10,
+  0,
+  10,
+  20,
+  30,
+  40,
+  50,
+  60,
+  70,
+  80,
+  90,
+  100,
+  110,
+  120,
+  130,
+  140,
+  150,
+  160,
+  170,
+  180
+ ],
+ "ths": [
+  -20,
+  -15,
+  -10,
+  -5,
+  0,
+  5,
+  10,
+  15,
+  20,
+  25,
+  30,
+  35,
+  40,
+  45,
+  50,
+  55,
+  60,
+  65,
+  70,
+  75,
+  80,
+  85,
+  90,
+  95,
+  100,
+  105,
+  110,
+  115,
+  120,
+  125,
+  130,
+  135,
+  140,
+  145,
+  150
+ ],
+ "eklem_araligi": {
+  "one_arka": [
+   -45.0,
+   135.0
+  ],
+  "yana": [
+   5.0,
+   120.0
+  ]
+ },
+ "zarf": {
+  "omuz_sag": [
+   100.54518225263085,
+   357.27946698674975,
+   1097.5034727911668,
+   1442.2794669867496,
+   -161.84931864335448,
+   172.49652720883333
+  ],
+  "omuz_sol": [
+   -357.27946698674975,
+   -100.54518225263085,
+   1097.5034727911668,
+   1442.2794669867496,
+   -161.84931864335448,
+   172.49652720883333
+  ]
+ },
+ "tarama": {
+  "ortak_tarama": [],
+  "aciklama": "omuz_montaj taramasi: one-arka -60...180, yana -20...150 (5-10 derece adim)",
+  "poz_sayisi": 875,
+  "n_poz": 70,
+  "kesisim_testi": 1670,
+  "yakin": [
+   0.0,
+   [
+    [
+     140,
+     -20
+    ],
+    "Kol catali",
+    "kabuk",
+    "Omuz bandi sol"
+   ]
+  ],
+  "mod_yakin": [],
+  "mod_cak": [
+   [
+    "kabuk",
+    [
+     [
+      140,
+      -20
+     ],
+     [
+      140,
+      -15
+     ],
+     [
+      140,
+      -10
+     ],
+     [
+      140,
+      -5
+     ],
+     [
+      140,
+      0
+     ],
+     [
+      150,
+      -20
+     ],
+     [
+      150,
+      -15
+     ],
+     [
+      150,
+      -10
+     ],
+     [
+      150,
+      -5
+     ],
+     [
+      150,
+      0
+     ]
+    ]
+   ]
+  ],
+  "cakismalar": [
+   {
+    "i": 700,
+    "poz": [
+     140,
+     -20
+    ],
+    "anahtar": "(140, -20)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sol",
+      756.6966499075257
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      438.39994473957836
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      487.8548510523947
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      628.7001055682981
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      100.22460843294785
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      76.5759330541789
+     ]
+    ]
+   },
+   {
+    "i": 701,
+    "poz": [
+     140,
+     -15
+    ],
+    "anahtar": "(140, -15)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sol",
+      233.06201696161182
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      479.982593920895
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      486.1051033951194
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      385.123879845132
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      200.04237953810718
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      138.74711947316692
+     ]
+    ]
+   },
+   {
+    "i": 702,
+    "poz": [
+     140,
+     -10
+    ],
+    "anahtar": "(140, -10)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      428.00742669250707
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      489.87899811656075
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      91.96534661119816
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      291.3746040439658
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      131.49223269335914
+     ]
+    ]
+   },
+   {
+    "i": 703,
+    "poz": [
+     140,
+     -5
+    ],
+    "anahtar": "(140, -5)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      35.657664212653884
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      412.92799495617356
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      617.3358035211432
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      202.16360579614977
+     ]
+    ]
+   },
+   {
+    "i": 704,
+    "poz": [
+     140,
+     0
+    ],
+    "anahtar": "(140, 0)",
+    "ea": false,
+    "hits": [
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      35.00257717840035
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      704.0934441534046
+     ]
+    ]
+   },
+   {
+    "i": 735,
+    "poz": [
+     150,
+     -20
+    ],
+    "anahtar": "(150, -20)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sol",
+      138.0503574442513
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      314.571938473182
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      373.3194977276499
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      326.1204497531812
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      93.42218690889544
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      76.57593305434204
+     ]
+    ]
+   },
+   {
+    "i": 736,
+    "poz": [
+     150,
+     -15
+    ],
+    "anahtar": "(150, -15)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sol",
+      9.602717197552618
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      335.21660070153825
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      360.9207522467488
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      72.68874653118053
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      127.96264581635285
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      105.76567005217123
+     ]
+    ]
+   },
+   {
+    "i": 737,
+    "poz": [
+     150,
+     -10
+    ],
+    "anahtar": "(150, -10)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      343.9745775571136
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      341.74011098968674
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sol",
+      1.1344758679997844
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      167.92841681580006
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      117.48050713612635
+     ]
+    ]
+   },
+   {
+    "i": 738,
+    "poz": [
+     150,
+     -5
+    ],
+    "anahtar": "(150, -5)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      160.74646308867048
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      304.4367047597766
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      410.6005831216073
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      149.8121517381253
+     ]
+    ]
+   },
+   {
+    "i": 739,
+    "poz": [
+     150,
+     0
+    ],
+    "anahtar": "(150, 0)",
+    "ea": false,
+    "hits": [
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sol",
+      105.48988361645985
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sol",
+      415.7167077218511
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "kosu": "20261126-165510",
+ "kip": "deneme omuz_sag [0, 8)",
+ "dizin": "<ev>\\<bulut>\\<masa>\\Robot\\tasarim\\freecad\\omni\\tarama-20261126\\omuz-parca-deneme",
+ "surucu_pid": 4396,
+ "surucu_baslangic": "2026-11-27T01:09:52",
+ "guncelleme": "2026-11-27T01:11:12",
+ "toplam_poz": 8,
+ "biten_poz": 0,
+ "parca_sayisi": 1,
+ "biten_parca": 0,
+ "son_olay": "DUR",
+ "tahmini_kalan_sn": null,
+ "tahmini_bitis": null,
+ "son_olcum": "cpu 9.6% | kullanilabilir bellek 6525 MB | en sicak 45.1 C | tsz0 45.1 C | ac_guc 0 | seviye normal",
+ "bitti": false,
+ "parcalar": [
+  {
+   "ad": "omuz_sag-0000-0008",
+   "modul": "omuz_sag",
+   "bas": 0,
+   "son": 8,
+   "durum": "hata",
+   "baslangic": "2026-11-27T01:09:52",
+   "deneme": 1,
+   "bitis": "2026-11-27T01:11:12",
+   "duvar_s": 80.1,
+   "rc": 4294967295,
+   "aski_sayisi": 2,
+   "aski_s": 10.0,
+   "aski_asama": {
+    "yukleme": 10.0
+   },
+   "tepe_c": 95.1,
+   "izleyici_bayat": false,
+   "mola_s": 0.0,
+   "hata": "rc 4294967295; cikti yok; gunluk sonu: OMUZ_PARCA 2026-11-27 01:09:53 BASLADI omuz_sag [0, 8) kosu 20261126-165510 pid 14292 cikti <ev>\\<bulut>\\Masa\\xfcst\\xfc\\Robot\\tasarim\\freecad\\omni\\tarama-20261126\\omuz-parca-deneme\\omuz_sag-0000-0008.json / OMUZ_PARCA 2026-11-27 01:09:53 KAYNAK DOGRULANDI b_omuz md5 55b745801464d86e1a438aa25eeaba91 | omuz_parca.py kopya md5 6ee5c6fce79d1cb8fb13a34a7ca0fc52 surum 2 / bolum: omuz  | moduller: iskelet,omuz_sag,omuz_sol,kabuk,taban"
+  }
+ ]
+}

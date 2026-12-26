@@ -197,7 +197,7 @@ def model_b(m_kg, am, mu, R_m=0.0, mot=None):
 
 
 # Model C (2. asama omni kontrolu, 23.11.2026): motor hiz-tork egrisi. Model A her yandaki iki tekere AYNI cevre hizini dayatir
-# (sonsuz sert motor): on omni x 201,5, arka lastik x 216 oldugunda yerinde donuste ayni yandaki iki teker kinematik olarak farkli
+# (sonsuz sert motor): on omni x 207,25, arka lastik x 216 oldugunda yerinde donuste ayni yandaki iki teker kinematik olarak farkli
 # hiz ister (cap orani dahil on teker acisal hizi %8,2 dusuk), ikisi birbirine karsi calisir ve on motor torku sisirilir (UST SINIR).
 # Gercekte her teker ayri JGB37 ile, yan basina ayni PWM'le (ayni gerilim) surulur; DC motor T = Ts (d - wm / w0): hiz farki
 # kucuk bir tork farkina doner. Bilinmeyenler govde (vx, vz, w) + 4 teker cevre hizi; denklemler kuvvet / moment dengesi (yari

@@ -1,0 +1,56 @@
+
+==== deneme 2026-11-27T04:34:55 omuz_sag-0560-0630 komut ['<ev>\\AppData\\Local\\Programs\\FreeCAD 1.1\\bin\\freecadcmd.exe', '<ev>\\.robot-cad\\run_fc.py']
+OMUZ_PARCA 2026-11-27 04:34:55 BASLADI omuz_sag [560, 630) kosu 20261126-165510 pid 26100 cikti <ev>\<bulut>\Masa\xfcst\xfc\Robot\tasarim\freecad\omni\tarama-20261126\omuz-parca\omuz_sag-0560-0630.json
+OMUZ_PARCA 2026-11-27 04:34:55 KAYNAK DOGRULANDI b_omuz md5 55b745801464d86e1a438aa25eeaba91 | omuz_parca.py kopya md5 ca2a0c24870933c73eb6e7fc7d0e4274 surum 2
+bolum: omuz  | moduller: iskelet,omuz_sag,omuz_sol,kabuk,taban
+modul iskelet parca 59 haric 0 0.7s
+modul omuz_sag parca 75 haric 2 2.2s
+modul omuz_sol parca 75 haric 2 2.3s
+govde zarf: kabuk hacmi 2463 cm3 3.9s
+govde parcalari: {'alt sag': 1, 'alt sol': 1, 'uzatma1 sag': 1, 'uzatma1 sol': 1, 'uzatma2 sag': 1, 'uzatma2 sol': 1, 'orta sag': 1, 'orta sol': 1, 'gogus sag': 1, 'gogus sol': 1, 'omuz sag': 1, 'omuz sol': 1, 'kapak ': 1, 'kapak2 ': 1} 13.1s
+etek zarf: kabuk hacmi 1747 cm3 14.1s
+etek parcalari: {'arka sag': 1, 'arka sol': 1, 'orta sag': 1, 'orta sol': 1, 'on sag': 1, 'on sol': 1} {'dolgu arka': 1, 'dolgu on': 1} 16.1s
+S1 kaseti: psi 190.0...303.2 (U ucu 324.3, u_pay 6.5, pim 331.8, pim2 300.0), govde 7.9 cm3, kapak 6.0 cm3, kati 1/1 22.4s
+S1 kaseti: dikme somunlari [('Omuz bandi sag', 200.0), ('Omuz bandi sag', 226.0), ('Omuz bandi sol', 200.0), ('Omuz bandi sol', 226.0)] 22.7s
+bindirme civatasi: 84 yer, 0 atlandi [] 29.2s
+gogus cercevesi civatalari: [('sag', 'Gogus bandi sag'), ('sag', 'Gogus bandi sag'), ('sag', 'Gogus bandi sag'), ('sag', 'Gogus bandi sag'), ('sol', 'Gogus bandi sol'), ('sol', 'Gogus bandi sol'), ('sol', 'Gogus bandi sol'), ('sol', 'Gogus bandi sol')] 29.3s
+etek kapak civatalari: [('igorta kutusu)', 'Etek arka sol'), ('igorta kutusu)', 'Etek arka sol'), ('igorta kutusu)', 'Etek arka sag'), ('igorta kutusu)', 'Etek arka sag'), (' (ana sigorta)', 'Etek arka sag'), (' (ana sigorta)', 'Etek arka sag'), (' (ana sigorta)', 'Etek arka sag'), (' (ana sigorta)', 'Etek arka sag')] 29.6s
+boss ve delikler islendi; ayri kalan delik tapasi: [] 46.5s
+kabuk parca sayisi 357 (baski 34), kutle 7170 g 50.3s
+modul kabuk parca 357 haric 0 53.0s
+alt plaka 52 kesim 0.1s
+plakalar + burclar 0.6s
+tahrik 1.6s
+aku 1.6s
+guc 2.9s
+elektronik kati 3.5s
+sensor 3.7s
+kablo yolu 4.9s
+parca 453 toplam 9026 g 5.5s
+modul taban parca 453 haric 13 59.9s
+kafa (1,58 m): 161 parca (Govde/Pan 61, adaptor 13, Bas 87), 2081.4 g  6.0s
+OMUZ_PARCA 2026-11-27 04:36:06 YUKLEME BITTI 71.3s bellek (664, 411, 2569)
+==== bolum omuz (dilim omuz_sag [560, 630)) basladi (bellek 411 MB)
+zarf omuz_sag x 101...357 y 1098...1442 z -162...172
+zarf omuz_sol x -357...-101 y 1098...1442 z -162...172
+OMUZ_PARCA 2026-11-27 04:36:42 ZARF BITTI 36.1s bellek (664, 428, 2569)
+OMUZ_PARCA 2026-11-27 04:36:52 ILERLEME omuz_sag 5/70 poz (i=564, poz (100, 0)) cakisan 5 10s
+OMUZ_PARCA 2026-11-27 04:38:13 ILERLEME omuz_sag 10/70 poz (i=569, poz (100, 25)) cakisan 5 91s
+OMUZ_PARCA 2026-11-27 04:39:32 ILERLEME omuz_sag 15/70 poz (i=574, poz (100, 50)) cakisan 5 170s
+OMUZ_PARCA 2026-11-27 04:40:49 ILERLEME omuz_sag 20/70 poz (i=579, poz (100, 75)) cakisan 5 247s
+OMUZ_PARCA 2026-11-27 04:42:07 ILERLEME omuz_sag 25/70 poz (i=584, poz (100, 100)) cakisan 5 325s
+OMUZ_PARCA 2026-11-27 04:43:10 ILERLEME omuz_sag 30/70 poz (i=589, poz (100, 125)) cakisan 5 387s
+OMUZ_PARCA 2026-11-27 04:43:15 ILERLEME omuz_sag 35/70 poz (i=594, poz (100, 150)) cakisan 5 392s
+OMUZ_PARCA 2026-11-27 04:43:25 ILERLEME omuz_sag 40/70 poz (i=599, poz (110, 0)) cakisan 10 402s
+OMUZ_PARCA 2026-11-27 04:44:48 ILERLEME omuz_sag 45/70 poz (i=604, poz (110, 25)) cakisan 10 486s
+OMUZ_PARCA 2026-11-27 04:46:10 ILERLEME omuz_sag 50/70 poz (i=609, poz (110, 50)) cakisan 10 567s
+OMUZ_PARCA 2026-11-27 04:47:29 ILERLEME omuz_sag 55/70 poz (i=614, poz (110, 75)) cakisan 10 647s
+OMUZ_PARCA 2026-11-27 04:48:49 ILERLEME omuz_sag 60/70 poz (i=619, poz (110, 100)) cakisan 10 726s
+OMUZ_PARCA 2026-11-27 04:49:53 ILERLEME omuz_sag 65/70 poz (i=624, poz (110, 125)) cakisan 10 790s
+OMUZ_PARCA 2026-11-27 04:49:58 ILERLEME omuz_sag 70/70 poz (i=629, poz (110, 150)) cakisan 10 796s
+OMUZ_PARCA 2026-11-27 04:49:58 TARAMA BITTI 795.7s 11.37 s/poz cakisan 10 tepe bellek 664
+OMUZ_PARCA 2026-11-27 04:49:58 YAZILDI <ev>\<bulut>\Masa\xfcst\xfc\Robot\tasarim\freecad\omni\tarama-20261126\omuz-parca\omuz_sag-0560-0630.json
+FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+

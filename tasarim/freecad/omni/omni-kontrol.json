@@ -2,43 +2,45 @@
  "asama": "1 (tasarim ajani; resmi carpisma taramasi, taban_montaj / ana montaj regresyonu 2. asamada)",
  "olcu": {
   "kaplin_ucu_x": 204.5,
-  "teker_ic_yuz_x": 187.0,
-  "teker_dis_yuz_x": 216.0,
-  "merkez_x": 201.5,
+  "teker_ic_yuz_x": 193.5,
+  "teker_dis_yuz_x": 221.0,
+  "merkez_x": 207.25,
   "lastik_merkez_x": 216.0,
-  "iceri_mm": 14.5,
-  "on_iz": 403.0,
+  "iceri_mm": 8.75,
+  "on_iz": 414.5,
   "arka_iz": 432.0,
-  "on_iz_daralma": 29.0,
+  "on_iz_daralma": 17.5,
   "flans_motor_yuzu_x": 179.0,
   "gogus_dis_x": 210.5,
   "m4_bas_dis_x": 215.3,
-  "m3_bas_dis_x": 219.5,
+  "m3_bas_dis_x": 224.5,
   "kaplin_kavrama": 25.5,
   "kaplin_acik": 4.5,
-  "pilot_d": 22.0,
-  "pilot_et": 4.014061742805528,
-  "flans_et_insert": 4.0,
-  "insert_taban": 1.7999999999999998,
+  "pilot_d": 29.6,
+  "pilot_et": 7.814061742805529,
+  "flans_et_insert": 2.25,
+  "insert_taban": 6.300000000000001,
+  "makara_ic_yuz_x": 187.5,
+  "makara_dis_yuz_x": 227.0,
   "m4_kavrama": 9.2,
-  "m3_kavrama": 5.5,
+  "m3_kavrama": 7.0,
   "zemin_y": -1.0,
   "cap_farki_yaricap": 1.0
  },
  "olcu_not": "taban_lib.omni_olcu(): analitik zincir (mm, sag on kose; sol ayna)",
  "merkez": {
-  "omni_x": 201.5,
+  "omni_x": 207.25,
   "lastik_x": 216.0,
-  "iceri_mm": 14.5,
-  "on_iz": 403.0,
+  "iceri_mm": 8.75,
+  "on_iz": 414.5,
   "arka_iz": 432.0,
-  "beklenti_iceri": 14.5,
-  "beklenti_daralma": 29.0,
+  "beklenti_iceri": 8.75,
+  "beklenti_daralma": 17.5,
   "fark_iceri": 0.0,
   "fark_daralma": 0.0,
-  "cad_teker_merkez_x": 201.5,
-  "cad_teker_ic_yuz_x": 187.0,
-  "cad_teker_dis_yuz_x": 216.0,
+  "cad_teker_merkez_x": 207.25,
+  "cad_teker_ic_yuz_x": 187.5,
+  "cad_teker_dis_yuz_x": 227.0,
   "cad_kaplin_ucu_x": 204.5,
   "cad_mil_ucu_x": 186.0,
   "cad_adaptor_x": [
@@ -48,18 +50,18 @@
  },
  "yeni_parca": [
   {
-   "ad": "Omni teker 127 x 29 (on sol)",
+   "ad": "Omni teker 127 x 39.5 (on sol)",
    "gecerli": true,
    "kati": 1,
    "kutle_g": 480.0,
-   "hacim_mm3": 271458.0
+   "hacim_mm3": 246492.9
   },
   {
    "ad": "Omni gobek adaptoru (on sol)",
    "gecerli": true,
    "kati": 1,
-   "kutle_g": 25.4,
-   "hacim_mm3": 24996.8
+   "kutle_g": 43.3,
+   "hacim_mm3": 42639.8
   },
   {
    "ad": "Isil gomme somun M3 (omni on sol 1)",
@@ -125,39 +127,18 @@
    "hacim_mm3": 308.9
   },
   {
-   "ad": "Isil gomme somun M3 (omni on sol 4)",
-   "gecerli": true,
-   "kati": 1,
-   "kutle_g": 0.3,
-   "hacim_mm3": 31.3
-  },
-  {
-   "ad": "Pul M3 (omni on sol 4)",
-   "gecerli": true,
-   "kati": 1,
-   "kutle_g": 0.1,
-   "hacim_mm3": 15.2
-  },
-  {
-   "ad": "Civata M3x35 (omni on sol 4)",
-   "gecerli": true,
-   "kati": 1,
-   "kutle_g": 2.4,
-   "hacim_mm3": 308.9
-  },
-  {
-   "ad": "Omni teker 127 x 29 (on sag)",
+   "ad": "Omni teker 127 x 39.5 (on sag)",
    "gecerli": true,
    "kati": 1,
    "kutle_g": 480.0,
-   "hacim_mm3": 271458.0
+   "hacim_mm3": 246492.9
   },
   {
    "ad": "Omni gobek adaptoru (on sag)",
    "gecerli": true,
    "kati": 1,
-   "kutle_g": 25.4,
-   "hacim_mm3": 24996.8
+   "kutle_g": 43.3,
+   "hacim_mm3": 42639.8
   },
   {
    "ad": "Isil gomme somun M3 (omni on sag 1)",
@@ -221,32 +202,11 @@
    "kati": 1,
    "kutle_g": 2.4,
    "hacim_mm3": 308.9
-  },
-  {
-   "ad": "Isil gomme somun M3 (omni on sag 4)",
-   "gecerli": true,
-   "kati": 1,
-   "kutle_g": 0.3,
-   "hacim_mm3": 31.3
-  },
-  {
-   "ad": "Pul M3 (omni on sag 4)",
-   "gecerli": true,
-   "kati": 1,
-   "kutle_g": 0.1,
-   "hacim_mm3": 15.2
-  },
-  {
-   "ad": "Civata M3x35 (omni on sag 4)",
-   "gecerli": true,
-   "kati": 1,
-   "kutle_g": 2.4,
-   "hacim_mm3": 308.9
   }
  ],
  "gecersiz": [],
  "yeni_x_taban": {
-  "cift": 80,
+  "cift": 58,
   "cakisma": []
  },
  "baglanti": [
@@ -292,11 +252,11 @@
    "tip": "insert",
    "olcu": {
     "d": 3,
-    "kavrama": 5.5,
+    "kavrama": 7.0,
     "insert_boy": 5.7
    },
    "hata": [],
-   "aciklama": "teker dis yuzunden M3, adaptor flansinda isil gomme somun; gobek deseni ve kalinligi TAHMIN",
+   "aciklama": "teker dis yuzunden M3, adaptor flansinda isil gomme somun; gobek deseni uretici ciziminden",
    "temas_mm": [
     0.0,
     0.0,
@@ -313,11 +273,11 @@
    "tip": "insert",
    "olcu": {
     "d": 3,
-    "kavrama": 5.5,
+    "kavrama": 7.0,
     "insert_boy": 5.7
    },
    "hata": [],
-   "aciklama": "teker dis yuzunden M3, adaptor flansinda isil gomme somun; gobek deseni ve kalinligi TAHMIN",
+   "aciklama": "teker dis yuzunden M3, adaptor flansinda isil gomme somun; gobek deseni uretici ciziminden",
    "temas_mm": [
     0.0,
     0.0,
@@ -334,32 +294,11 @@
    "tip": "insert",
    "olcu": {
     "d": 3,
-    "kavrama": 5.5,
+    "kavrama": 7.0,
     "insert_boy": 5.7
    },
    "hata": [],
-   "aciklama": "teker dis yuzunden M3, adaptor flansinda isil gomme somun; gobek deseni ve kalinligi TAHMIN",
-   "temas_mm": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "eksen_mm": [
-    0.0,
-    0.0
-   ],
-   "tamam": true
-  },
-  {
-   "ad": "Omni teker - adaptor (on sol 4)",
-   "tip": "insert",
-   "olcu": {
-    "d": 3,
-    "kavrama": 5.5,
-    "insert_boy": 5.7
-   },
-   "hata": [],
-   "aciklama": "teker dis yuzunden M3, adaptor flansinda isil gomme somun; gobek deseni ve kalinligi TAHMIN",
+   "aciklama": "teker dis yuzunden M3, adaptor flansinda isil gomme somun; gobek deseni uretici ciziminden",
    "temas_mm": [
     0.0,
     0.0,
@@ -413,11 +352,11 @@
    "tip": "insert",
    "olcu": {
     "d": 3,
-    "kavrama": 5.5,
+    "kavrama": 7.0,
     "insert_boy": 5.7
    },
    "hata": [],
-   "aciklama": "teker dis yuzunden M3, adaptor flansinda isil gomme somun; gobek deseni ve kalinligi TAHMIN",
+   "aciklama": "teker dis yuzunden M3, adaptor flansinda isil gomme somun; gobek deseni uretici ciziminden",
    "temas_mm": [
     0.0,
     0.0,
@@ -434,11 +373,11 @@
    "tip": "insert",
    "olcu": {
     "d": 3,
-    "kavrama": 5.5,
+    "kavrama": 7.0,
     "insert_boy": 5.7
    },
    "hata": [],
-   "aciklama": "teker dis yuzunden M3, adaptor flansinda isil gomme somun; gobek deseni ve kalinligi TAHMIN",
+   "aciklama": "teker dis yuzunden M3, adaptor flansinda isil gomme somun; gobek deseni uretici ciziminden",
    "temas_mm": [
     0.0,
     0.0,
@@ -455,32 +394,11 @@
    "tip": "insert",
    "olcu": {
     "d": 3,
-    "kavrama": 5.5,
+    "kavrama": 7.0,
     "insert_boy": 5.7
    },
    "hata": [],
-   "aciklama": "teker dis yuzunden M3, adaptor flansinda isil gomme somun; gobek deseni ve kalinligi TAHMIN",
-   "temas_mm": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "eksen_mm": [
-    0.0,
-    0.0
-   ],
-   "tamam": true
-  },
-  {
-   "ad": "Omni teker - adaptor (on sag 4)",
-   "tip": "insert",
-   "olcu": {
-    "d": 3,
-    "kavrama": 5.5,
-    "insert_boy": 5.7
-   },
-   "hata": [],
-   "aciklama": "teker dis yuzunden M3, adaptor flansinda isil gomme somun; gobek deseni ve kalinligi TAHMIN",
+   "aciklama": "teker dis yuzunden M3, adaptor flansinda isil gomme somun; gobek deseni uretici ciziminden",
    "temas_mm": [
     0.0,
     0.0,
@@ -493,15 +411,15 @@
    "tamam": true
   }
  ],
- "baglanti_tamam": 12,
+ "baglanti_tamam": 10,
  "bosluk": {
   "zarf_dilim": [
    {
-    "x0": 187.0,
-    "x1": 216.0,
+    "x0": 187.5,
+    "x1": 227.0,
     "r": 63.5,
-    "r_ic": 11.2,
-    "parca": "Omni teker 127 x 29 (on sag)"
+    "r_ic": 15.0,
+    "parca": "Omni teker 127 x 39.5 (on sag)"
    },
    {
     "x0": 210.5,
@@ -518,88 +436,67 @@
     "parca": "Civata M4x16 (teker on sag)"
    },
    {
-    "x0": 181.3,
-    "x1": 187.0,
-    "r": 24.0,
-    "r_ic": 20.0,
+    "x0": 187.8,
+    "x1": 193.5,
+    "r": 25.75,
+    "r_ic": 21.75,
     "parca": "Isil gomme somun M3 (omni on sag 1)"
    },
    {
-    "x0": 216.0,
-    "x1": 216.5,
-    "r": 25.5,
-    "r_ic": 18.5,
+    "x0": 221.0,
+    "x1": 221.5,
+    "r": 27.25,
+    "r_ic": 20.25,
     "parca": "Pul M3 (omni on sag 1)"
    },
    {
-    "x0": 181.5,
-    "x1": 219.5,
-    "r": 24.75,
-    "r_ic": 19.25,
+    "x0": 186.5,
+    "x1": 224.5,
+    "r": 26.5,
+    "r_ic": 21.0,
     "parca": "Civata M3x35 (omni on sag 1)"
    },
    {
-    "x0": 181.3,
-    "x1": 187.0,
-    "r": 24.0,
-    "r_ic": 20.0,
+    "x0": 187.8,
+    "x1": 193.5,
+    "r": 25.75,
+    "r_ic": 21.75,
     "parca": "Isil gomme somun M3 (omni on sag 2)"
    },
    {
-    "x0": 216.0,
-    "x1": 216.5,
-    "r": 25.5,
-    "r_ic": 18.5,
+    "x0": 221.0,
+    "x1": 221.5,
+    "r": 27.25,
+    "r_ic": 20.25,
     "parca": "Pul M3 (omni on sag 2)"
    },
    {
-    "x0": 181.5,
-    "x1": 219.5,
-    "r": 24.75,
-    "r_ic": 19.25,
+    "x0": 186.5,
+    "x1": 224.5,
+    "r": 26.5,
+    "r_ic": 21.0,
     "parca": "Civata M3x35 (omni on sag 2)"
    },
    {
-    "x0": 181.3,
-    "x1": 187.0,
-    "r": 24.0,
-    "r_ic": 20.0,
+    "x0": 187.8,
+    "x1": 193.5,
+    "r": 25.75,
+    "r_ic": 21.75,
     "parca": "Isil gomme somun M3 (omni on sag 3)"
    },
    {
-    "x0": 216.0,
-    "x1": 216.5,
-    "r": 25.5,
-    "r_ic": 18.5,
+    "x0": 221.0,
+    "x1": 221.5,
+    "r": 27.25,
+    "r_ic": 20.25,
     "parca": "Pul M3 (omni on sag 3)"
    },
    {
-    "x0": 181.5,
-    "x1": 219.5,
-    "r": 24.75,
-    "r_ic": 19.25,
+    "x0": 186.5,
+    "x1": 224.5,
+    "r": 26.5,
+    "r_ic": 21.0,
     "parca": "Civata M3x35 (omni on sag 3)"
-   },
-   {
-    "x0": 181.3,
-    "x1": 187.0,
-    "r": 24.0,
-    "r_ic": 20.0,
-    "parca": "Isil gomme somun M3 (omni on sag 4)"
-   },
-   {
-    "x0": 216.0,
-    "x1": 216.5,
-    "r": 25.5,
-    "r_ic": 18.5,
-    "parca": "Pul M3 (omni on sag 4)"
-   },
-   {
-    "x0": 181.5,
-    "x1": 219.5,
-    "r": 24.75,
-    "r_ic": 19.25,
-    "parca": "Civata M3x35 (omni on sag 4)"
    },
    {
     "x0": 179.0,
@@ -896,9 +793,9 @@
   "sensor": [
    {
     "parca": "Sonar tutucu sag",
-    "bosluk_mm": 82.15,
+    "bosluk_mm": 82.65,
     "nokta_teker": [
-     187.0,
+     187.5,
      91.6,
      241.4
     ],
@@ -910,9 +807,9 @@
    },
    {
     "parca": "Sonar HC-SR04 (sag)",
-    "bosluk_mm": 86.47,
+    "bosluk_mm": 86.96,
     "nokta_teker": [
-     187.0,
+     187.5,
      92.7,
      240.9
     ],
@@ -984,35 +881,35 @@
     "parca": "Kabuk/etek katisi 018",
     "bosluk_mm": 11.0,
     "nokta_teker": [
-     216.0,
+     227.0,
      62.5,
      248.5
     ],
     "nokta_diger": [
-     216.0,
+     227.0,
      62.5,
      259.5
     ]
    },
    {
     "parca": "Kabuk/etek katisi 345",
-    "bosluk_mm": 33.5,
+    "bosluk_mm": 27.45,
     "nokta_teker": [
-     216.0,
-     109.6,
-     142.4
+     227.0,
+     98.1,
+     132.4
     ],
     "nokta_diger": [
-     216.0,
-     134.5,
+     250.0,
+     106.5,
      120.0
     ]
    },
    {
     "parca": "Kabuk/etek katisi 016",
-    "bosluk_mm": 42.71,
+    "bosluk_mm": 34.18,
     "nokta_teker": [
-     216.0,
+     227.0,
      60.8,
      121.5
     ],
@@ -1023,24 +920,10 @@
     ]
    },
    {
-    "parca": "Kabuk/etek katisi 350",
-    "bosluk_mm": 44.01,
-    "nokta_teker": [
-     216.0,
-     100.0,
-     133.7
-    ],
-    "nokta_diger": [
-     245.0,
-     119.5,
-     107.0
-    ]
-   },
-   {
     "parca": "Kabuk/etek katisi 178",
-    "bosluk_mm": 45.08,
+    "bosluk_mm": 36.65,
     "nokta_teker": [
-     216.0,
+     227.0,
      60.8,
      121.5
     ],
@@ -1051,24 +934,24 @@
     ]
    },
    {
-    "parca": "Kabuk/etek katisi 349",
-    "bosluk_mm": 45.23,
+    "parca": "Kabuk/etek katisi 350",
+    "bosluk_mm": 37.68,
     "nokta_teker": [
-     216.0,
+     227.0,
      100.0,
      133.7
     ],
     "nokta_diger": [
-     245.7,
-     120.1,
-     106.2
+     245.0,
+     119.5,
+     107.0
     ]
    },
    {
     "parca": "Kabuk/etek katisi 179",
-    "bosluk_mm": 46.39,
+    "bosluk_mm": 37.89,
     "nokta_teker": [
-     216.0,
+     227.0,
      60.8,
      121.5
     ],
@@ -1080,9 +963,9 @@
    },
    {
     "parca": "Kabuk/etek katisi 180",
-    "bosluk_mm": 46.68,
+    "bosluk_mm": 38.61,
     "nokta_teker": [
-     216.0,
+     227.0,
      77.7,
      123.3
     ],
@@ -1090,6 +973,20 @@
      252.8,
      84.5,
      95.4
+    ]
+   },
+   {
+    "parca": "Kabuk/etek katisi 349",
+    "bosluk_mm": 38.9,
+    "nokta_teker": [
+     227.0,
+     100.0,
+     133.7
+    ],
+    "nokta_diger": [
+     245.7,
+     120.1,
+     106.2
     ]
    }
   ],
@@ -1152,9 +1049,9 @@
    },
    {
     "parca": "Iskelet katisi 041",
-    "bosluk_mm": 117.99,
+    "bosluk_mm": 118.35,
     "nokta_teker": [
-     187.0,
+     187.5,
      81.5,
      124.4
     ],
@@ -1166,9 +1063,9 @@
    },
    {
     "parca": "Iskelet katisi 043",
-    "bosluk_mm": 122.24,
+    "bosluk_mm": 122.57,
     "nokta_teker": [
-     187.0,
+     187.5,
      83.3,
      125.0
     ],
@@ -1183,11 +1080,11 @@
   "iskelet_cakisma": [],
   "yon": {
    "yan (+x, teker dis yuzunden, aks yuksekliginde)": {
-    "bosluk_mm": 41.0,
+    "bosluk_mm": 30.0,
     "parca": "Kabuk/etek katisi 018"
    },
    "yan (+x, M3 basi dis yuzunden)": {
-    "bosluk_mm": 37.5,
+    "bosluk_mm": 32.5,
     "parca": "Kabuk/etek katisi 018"
    },
    "on (+z, aks yuksekliginde)": {
@@ -1195,11 +1092,11 @@
     "parca": "Kabuk/etek katisi 018"
    },
    "ust (+y, teker tepesinden)": {
-    "bosluk_mm": 108.04,
+    "bosluk_mm": 98.3,
     "parca": "Kabuk/etek katisi 018"
    },
    "ic (-x, teker ic yuzunden, aks ustu 45)": {
-    "bosluk_mm": 52.0,
+    "bosluk_mm": 52.5,
     "parca": "Iskelet katisi 1"
    }
   },
@@ -1217,7 +1114,7 @@
    "kaplin_acik_boy": 4.5
   },
   "zemin": {
-   "teker_alt_y": -1.011,
+   "teker_alt_y": -1.016,
    "aks_y": 62.5,
    "teker_yaricap": 63.5,
    "analitik": -1.0,
@@ -1235,20 +1132,31 @@
    56.0,
    31.5
   ],
-  "tabla_aci": 45,
+  "tabla_aci": 4,
   "sigar": true,
   "sigar_cift": true,
-  "cikinti_orani": 0.0118,
+  "cikinti_orani": 0.0103,
   "cikinti_alan_cm2": 1.11,
-  "yuzey_cm2": 93.8,
-  "destek_sorun": [],
-  "destek_sorun_sayi": 0,
-  "desteksiz": true,
+  "yuzey_cm2": 107.7,
+  "destek_sorun": [
+   {
+    "z": 14.5,
+    "alan": 688.1,
+    "boy": 29.6
+   },
+   {
+    "z": 15.5,
+    "alan": 516.3,
+    "boy": 29.6
+   }
+  ],
+  "destek_sorun_sayi": 2,
+  "desteksiz": false,
   "kesit_kaydirma": [],
-  "hacim_cm3": 25.0,
-  "kutle_g": 25.4,
-  "filament_g": 26.7,
-  "sure_saat": 0.56,
+  "hacim_cm3": 42.6,
+  "kutle_g": 43.3,
+  "filament_g": 45.5,
+  "sure_saat": 0.95,
   "katman": 31,
   "yon": "flansin motor tarafi yuzu tablada (pilot yukari) (2 adet; sol ayni parca)",
   "adet": 2
@@ -1259,24 +1167,24 @@
    "tur": "Baglanti",
    "kalem": "M3 DIN 125 pul",
    "malzeme": "Celik",
-   "adet": 8,
-   "kutle_g": 1.0
+   "adet": 6,
+   "kutle_g": 0.7
   },
   {
    "degisim": "eklenir",
    "tur": "Baglanti",
    "kalem": "M3 isil gomme somun",
    "malzeme": "Pirinc",
-   "adet": 8,
-   "kutle_g": 2.1
+   "adet": 6,
+   "kutle_g": 1.6
   },
   {
    "degisim": "eklenir",
    "tur": "Baglanti",
    "kalem": "M3x35 DIN 912",
    "malzeme": "Celik 8.8",
-   "adet": 8,
-   "kutle_g": 19.4
+   "adet": 6,
+   "kutle_g": 14.6
   },
   {
    "degisim": "eklenir",
@@ -1284,12 +1192,12 @@
    "kalem": "Omni gobek adaptoru: 12 mm altigen kaplin -> omni gobegi, PETG baski",
    "malzeme": "PETG",
    "adet": 2,
-   "kutle_g": 50.8
+   "kutle_g": 86.6
   },
   {
    "degisim": "eklenir",
    "tur": "Satin",
-   "kalem": "Nexus 14073 omni teker O127 x 29, 22 makara (14075 ayni dis olcu)",
+   "kalem": "Nexus 14075 omni teker O127 x 39,5, 22 makara (14073 ayni olcu, rulmanli)",
    "malzeme": "Al + kaucuk",
    "adet": 2,
    "kutle_g": 960.0
@@ -1320,31 +1228,35 @@
   }
  ],
  "kutle": {
-  "on_iki_kose_fark_g": 753.3,
-  "taban_toplam_g": 9025.8
+  "on_iki_kose_fark_g": 783.5,
+  "taban_toplam_g": 9056.0
  },
  "tahmin": {
-  "gobek_delik_d": 22.4,
-  "pcd": 44.0,
-  "civata_n": 4,
+  "gobek_delik_d": 30.0,
+  "pcd": 47.5,
+  "civata_n": 3,
+  "delik_n": 6,
+  "delik_d": 5.0,
   "civata_d": 3,
   "civata_aci0": 45.0,
-  "gobek_t": 29.0,
+  "gobek_t": 27.5,
   "govde_r": 45.5,
-  "makara_boy": 22.0,
-  "sira_ofset": 5.0
+  "makara_boy": 18.5,
+  "sira_ofset": 10.25
  },
  "olculecek": [
-  "teker merkez (gobek) deligi capi ve derinligi: pilot O22 buna gore (22,4 - 0,4)",
-  "gobek civata deseni: PCD, civata adedi, dis capi, delik gecme mi disli mi (Nexus gobek 18007 ile ayni desen)",
-  "civatanin gectigi gobek kalinligi (M3 boyu buna bagli; 29 kabul -> M3x35)",
-  "teker ic yuzunden flansa kadar duzluk: flans O56 tekere tam oturuyor mu (ic yuzde cikinti / civata basi var mi)",
+  "teker merkez (gobek) deligi capi ve derinligi: pilot O29,6 buna gore (30 - 0,4)",
+  "gobek civata deseni: PCD 47,5, 6 delik, delik capi (5,0), delik gecme mi disli mi",
+  "civatanin gectigi gobek kalinligi (M3 boyu buna bagli; 27,5 -> M3x35) ve iki plaka arasinin gobekte dolu olup olmadigi",
+  "teker ic yuzu: O57 basamak girinti mi cikinti mi, flans O56 tam oturuyor mu, civata basi / somun cikintisi 5 mm cebe sigiyor mu",
   "JGB37 mil boyu ve D duzlugu (CAD 15 mm, tahmini): kaplin set vidasi duzluge oturuyor mu (degismedi, lastik tekerle ortak)",
   "makara boyu ve govde yaricapi (yalniz gorsel / bosluk; etek payini etkilemez)"
  ],
  "adaptor": {
   "flans_d": 56.0,
-  "flans_t": 8.0,
+  "flans_t": 14.5,
+  "cep_d": 10.0,
+  "cep_t": 5.0,
   "pilot_bosluk": 0.4,
   "altigen_pay": 0.1,
   "gogus": 6.0,
@@ -1356,7 +1268,7 @@
   ],
   "malzeme": "PETG",
   "yon": "flansin motor tarafi yuzu tablada (pilot yukari)",
-  "not_": "pilot teker gobek deligine girer (merkezleme), tork altigenden, teker 4x M3 ile flanstaki isil gomme somunlara"
+  "not_": "pilot teker gobek deligine girer (merkezleme), tork altigenden, teker 3x M3 ile flanstaki isil gomme somunlara; aradaki 3 cep tekerin kendi civata bas / somunlari icin (uretici ciziminde 3 delik civatali)"
  },
  "geri_donus": {
   "kip": "TABAN_OMNI=0",
@@ -1380,5 +1292,5 @@
   ],
   "toplam_kutle_g": 8272.5
  },
- "sure_s": 11.6
+ "sure_s": 18.7
 }

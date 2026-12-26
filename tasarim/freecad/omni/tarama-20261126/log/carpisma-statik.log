@@ -1,0 +1,40 @@
+bolum: statik  | moduller: iskelet,omuz_sag,omuz_sol,kabuk,dirsek_sag,dirsek_sol,kafa,taban
+modul iskelet parca 59 haric 0 0.5s
+modul omuz_sag parca 75 haric 2 1.9s
+modul omuz_sol parca 75 haric 2 2.0s
+govde zarf: kabuk hacmi 2463 cm3 2.9s
+govde parcalari: {'alt sag': 1, 'alt sol': 1, 'uzatma1 sag': 1, 'uzatma1 sol': 1, 'uzatma2 sag': 1, 'uzatma2 sol': 1, 'orta sag': 1, 'orta sol': 1, 'gogus sag': 1, 'gogus sol': 1, 'omuz sag': 1, 'omuz sol': 1, 'kapak ': 1, 'kapak2 ': 1} 10.5s
+etek zarf: kabuk hacmi 1747 cm3 11.2s
+etek parcalari: {'arka sag': 1, 'arka sol': 1, 'orta sag': 1, 'orta sol': 1, 'on sag': 1, 'on sol': 1} {'dolgu arka': 1, 'dolgu on': 1} 12.8s
+S1 kaseti: psi 190.0...303.2 (U ucu 324.3, u_pay 6.5, pim 331.8, pim2 300.0), govde 7.9 cm3, kapak 6.0 cm3, kati 1/1 18.4s
+S1 kaseti: dikme somunlari [('Omuz bandi sag', 200.0), ('Omuz bandi sag', 226.0), ('Omuz bandi sol', 200.0), ('Omuz bandi sol', 226.0)] 18.6s
+bindirme civatasi: 84 yer, 0 atlandi [] 24.4s
+gogus cercevesi civatalari: [('sag', 'Gogus bandi sag'), ('sag', 'Gogus bandi sag'), ('sag', 'Gogus bandi sag'), ('sag', 'Gogus bandi sag'), ('sol', 'Gogus bandi sol'), ('sol', 'Gogus bandi sol'), ('sol', 'Gogus bandi sol'), ('sol', 'Gogus bandi sol')] 24.5s
+etek kapak civatalari: [('igorta kutusu)', 'Etek arka sol'), ('igorta kutusu)', 'Etek arka sol'), ('igorta kutusu)', 'Etek arka sag'), ('igorta kutusu)', 'Etek arka sag'), (' (ana sigorta)', 'Etek arka sag'), (' (ana sigorta)', 'Etek arka sag'), (' (ana sigorta)', 'Etek arka sag'), (' (ana sigorta)', 'Etek arka sag')] 24.8s
+boss ve delikler islendi; ayri kalan delik tapasi: [] 39.4s
+kabuk parca sayisi 357 (baski 34), kutle 7170 g 42.8s
+modul kabuk parca 357 haric 0 45.1s
+modul dirsek_sag parca 57 haric 0 46.4s
+modul dirsek_sol parca 57 haric 0 46.4s
+kafa (1,58 m): 161 parca (Govde/Pan 61, adaptor 13, Bas 87), 2081.4 g  5.1s
+modul kafa parca 161 haric 0 55.6s
+alt plaka 52 kesim 0.1s
+plakalar + burclar 0.6s
+tahrik 1.4s
+aku 1.4s
+guc 2.5s
+elektronik kati 3.1s
+sensor 3.3s
+kablo yolu 4.2s
+parca 453 toplam 9026 g 4.8s
+modul taban parca 453 haric 13 61.6s
+==== bolum statik basladi (bellek 416 MB)
+arayuz uyumu: [('omuz_sag', True), ('omuz_sol', True)]
+ev pozu (S1 0, S2 5): 0 cakisma (930 sinir kutusu kesisen cift); mekanik sifir S2 0 (bilgi): 4 75.2s
+kutle 26629.4 g, AM (0.03, 513.07, -4.20)
+==== bolum statik bitti: 14 s, tepe bellek 733 MB
+bitti 75.2s
+FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+

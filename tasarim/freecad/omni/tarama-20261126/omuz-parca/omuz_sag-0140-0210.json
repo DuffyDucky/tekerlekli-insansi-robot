@@ -1,0 +1,593 @@
+{
+ "tur": "omuz_parca",
+ "surum": 2,
+ "kopya_md5": "ca2a0c24870933c73eb6e7fc7d0e4274",
+ "bolum": "omuz",
+ "kosu": "20261126-165510",
+ "kaynak": {
+  "carpisma.py": "c688d738c3",
+  "arayuz.py": "4c18a74396",
+  "ortak_lib.py": "a668036c1b",
+  "sigma_profil.py": "7db14eb8d5",
+  "iskelet/iskelet_parcalar.py": "da1de9d063",
+  "omuz/omuz_parcalar.py": "2093a4ebd4",
+  "kabuk/kabuk_parcalar.py": "cb2d75a334",
+  "dirsek/dirsek_parcalar.py": "7182c29899",
+  "kafa/kafa_parcalar.py": "2421681738",
+  "taban/taban_parcalar.py": "4ff64627ab",
+  "kafa/kafa-analiz.json": "682d561278",
+  "dirsek/dirsek_lib.py": "51238e19bd",
+  "kabuk/kabuk_lib.py": "ec1c00a7bd",
+  "kafa/kafa10_lib.py": "32479026d5",
+  "kafa/kafa_lib.py": "a0240ebf6f",
+  "omuz/omuz_lib.py": "b5c14c4ed2",
+  "taban/taban_lib.py": "854ebf914e"
+ },
+ "modul": "omuz_sag",
+ "bas": 140,
+ "son": 210,
+ "baslangic": "2026-11-27T02:52:36",
+ "bitis": "2026-11-27T03:07:43",
+ "yukleme_s": 70.79477858543396,
+ "zarf_s": 36.217174768447876,
+ "tarama_s": 871.3581659793854,
+ "sure_s": 907.5753407478333,
+ "tepe_bellek_mb": 653,
+ "tepe_sayfa_mb": 2559,
+ "pid": 26944,
+ "ayni_surec": [
+  "omuz"
+ ],
+ "moduller": [
+  "iskelet",
+  "omuz_sag",
+  "omuz_sol",
+  "kabuk",
+  "taban"
+ ],
+ "hareketli_moduller": [
+  "omuz_sag",
+  "omuz_sol"
+ ],
+ "adlar": [
+  "iskelet",
+  "omuz_sag",
+  "omuz_sol",
+  "kabuk",
+  "taban",
+  "ayrilmis_bolgeler"
+ ],
+ "tol": 0.5,
+ "b_omuz_md5": "55b745801464d86e1a438aa25eeaba91",
+ "bosluk_notu": "kabuk icin en kucuk bosluk yalniz eklem araligindaki pozlarda olculdu (cakisma tum pozlarda)",
+ "phis": [
+  -60,
+  -50,
+  -40,
+  -30,
+  -20,
+  -10,
+  0,
+  10,
+  20,
+  30,
+  40,
+  50,
+  60,
+  70,
+  80,
+  90,
+  100,
+  110,
+  120,
+  130,
+  140,
+  150,
+  160,
+  170,
+  180
+ ],
+ "ths": [
+  -20,
+  -15,
+  -10,
+  -5,
+  0,
+  5,
+  10,
+  15,
+  20,
+  25,
+  30,
+  35,
+  40,
+  45,
+  50,
+  55,
+  60,
+  65,
+  70,
+  75,
+  80,
+  85,
+  90,
+  95,
+  100,
+  105,
+  110,
+  115,
+  120,
+  125,
+  130,
+  135,
+  140,
+  145,
+  150
+ ],
+ "eklem_araligi": {
+  "one_arka": [
+   -45.0,
+   135.0
+  ],
+  "yana": [
+   5.0,
+   120.0
+  ]
+ },
+ "zarf": {
+  "omuz_sag": [
+   100.54518225263085,
+   357.27946698674975,
+   1097.5034727911668,
+   1442.2794669867496,
+   -161.84931864335448,
+   172.49652720883333
+  ],
+  "omuz_sol": [
+   -357.27946698674975,
+   -100.54518225263085,
+   1097.5034727911668,
+   1442.2794669867496,
+   -161.84931864335448,
+   172.49652720883333
+  ]
+ },
+ "tarama": {
+  "ortak_tarama": [],
+  "aciklama": "omuz_montaj taramasi: one-arka -60...180, yana -20...150 (5-10 derece adim)",
+  "poz_sayisi": 875,
+  "n_poz": 70,
+  "kesisim_testi": 1589,
+  "yakin": [
+   0.0,
+   [
+    [
+     -20,
+     -20
+    ],
+    "Kol catali",
+    "kabuk",
+    "Omuz bandi sag"
+   ]
+  ],
+  "mod_yakin": [
+   [
+    "kabuk",
+    0.499999999999693,
+    [
+     [
+      -10,
+      5
+     ],
+     "S1 kablo tamburu",
+     "S1 kaset kapagi sag"
+    ]
+   ]
+  ],
+  "mod_cak": [
+   [
+    "kabuk",
+    [
+     [
+      -20,
+      -20
+     ],
+     [
+      -20,
+      -15
+     ],
+     [
+      -20,
+      -10
+     ],
+     [
+      -20,
+      -5
+     ],
+     [
+      -10,
+      -20
+     ],
+     [
+      -10,
+      -15
+     ],
+     [
+      -10,
+      -10
+     ],
+     [
+      -10,
+      -5
+     ]
+    ]
+   ]
+  ],
+  "cakismalar": [
+   {
+    "i": 140,
+    "poz": [
+     -20,
+     -20
+    ],
+    "anahtar": "(-20, -20)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sag",
+      965.9834662898083
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sag",
+      1758.9786764956978
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sag",
+      521.72140570944
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      1.5107546043322997
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      6.719758880309666
+     ]
+    ]
+   },
+   {
+    "i": 141,
+    "poz": [
+     -20,
+     -15
+    ],
+    "anahtar": "(-20, -15)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sag",
+      833.9535630940065
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sag",
+      1580.6548814362059
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sag",
+      640.5394599863567
+     ]
+    ]
+   },
+   {
+    "i": 142,
+    "poz": [
+     -20,
+     -10
+    ],
+    "anahtar": "(-20, -10)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sag",
+      186.25037571265025
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sag",
+      1650.670499553789
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sag",
+      1081.0039127371394
+     ]
+    ]
+   },
+   {
+    "i": 143,
+    "poz": [
+     -20,
+     -5
+    ],
+    "anahtar": "(-20, -5)",
+    "ea": false,
+    "hits": [
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sag",
+      2993.93729834183
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sag",
+      210.74489613301398
+     ]
+    ]
+   },
+   {
+    "i": 175,
+    "poz": [
+     -10,
+     -20
+    ],
+    "anahtar": "(-10, -20)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sag",
+      632.7518955558573
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      138.85865943763247
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      88.02620484795146
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sag",
+      1927.4895331554662
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sag",
+      570.4770715488252
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      171.6924892740124
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      108.58660290061727
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Kaset civatasi M3x8 (sag psi 200)",
+      12.440961019118738
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Govde braketi sag y1095",
+      201.8760573968723
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Civata M5x18 ISO 7380 (Govde braketi sag y1095)",
+      79.17246416123625
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Percin somun M5 (Govde braketi sag y1095)",
+      70.7802515357346
+     ]
+    ]
+   },
+   {
+    "i": 176,
+    "poz": [
+     -10,
+     -15
+    ],
+    "anahtar": "(-10, -15)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sag",
+      438.1003756015061
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      55.09082064626614
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      52.17993327347251
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sag",
+      1574.9792963482419
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sag",
+      580.246580982954
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      172.31738081703247
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      86.55288912580569
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Govde braketi sag y1095",
+      176.70575746322487
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Civata M5x18 ISO 7380 (Govde braketi sag y1095)",
+      224.20310107675604
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Percin somun M5 (Govde braketi sag y1095)",
+      67.56540454171542
+     ]
+    ]
+   },
+   {
+    "i": 177,
+    "poz": [
+     -10,
+     -10
+    ],
+    "anahtar": "(-10, -10)",
+    "ea": false,
+    "hits": [
+     [
+      "Kol catali",
+      "kabuk",
+      "Omuz bandi sag",
+      109.9990285618446
+     ],
+     [
+      "Kol catali",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      3.2152555089653627
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sag",
+      1886.2241721281953
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sag",
+      710.6027107716657
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset govdesi sag",
+      40.38838205894742
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      53.12389585833977
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Govde braketi sag y1095",
+      292.5582882898756
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Civata M5x18 ISO 7380 (Govde braketi sag y1095)",
+      77.22796969824168
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Percin somun M5 (Govde braketi sag y1095)",
+      1.8478860942574638
+     ]
+    ]
+   },
+   {
+    "i": 178,
+    "poz": [
+     -10,
+     -5
+    ],
+    "anahtar": "(-10, -5)",
+    "ea": false,
+    "hits": [
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Gogus bandi sag",
+      3087.528382192802
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "Omuz bandi sag",
+      130.1678879053924
+     ],
+     [
+      "Ust kol tupu",
+      "kabuk",
+      "S1 kaset kapagi sag",
+      0.5746387919008928
+     ]
+    ]
+   }
+  ]
+ }
+}

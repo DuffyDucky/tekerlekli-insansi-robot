@@ -1,0 +1,3370 @@
+{
+ "bolum": "kol_sag",
+ "kosu": "20261121-023529",
+ "baslangic": "2026-11-21T06:04:50",
+ "bitis": "2026-11-21T06:07:30",
+ "sure_s": 160.9,
+ "yukleme_s": 60.9,
+ "tepe_bellek_mb": 733,
+ "tepe_sayfa_mb": 2642,
+ "ayni_surec": [
+  "kol_sag"
+ ],
+ "pid": 24636,
+ "moduller": [
+  "iskelet",
+  "omuz_sag",
+  "omuz_sol",
+  "kabuk",
+  "dirsek_sag",
+  "taban"
+ ],
+ "kaynak": {
+  "carpisma.py": "c688d738c3",
+  "arayuz.py": "288cc20c6e",
+  "ortak_lib.py": "a668036c1b",
+  "sigma_profil.py": "7db14eb8d5",
+  "iskelet/iskelet_parcalar.py": "da1de9d063",
+  "omuz/omuz_parcalar.py": "2093a4ebd4",
+  "kabuk/kabuk_parcalar.py": "cb2d75a334",
+  "dirsek/dirsek_parcalar.py": "7182c29899",
+  "kafa/kafa_parcalar.py": "2421681738",
+  "taban/taban_parcalar.py": "5f6f3d9e81",
+  "kafa/kafa-analiz.json": "682d561278",
+  "dirsek/dirsek_lib.py": "51238e19bd",
+  "kabuk/kabuk_lib.py": "ec1c00a7bd",
+  "kafa/kafa10_lib.py": "32479026d5",
+  "kafa/kafa_lib.py": "a0240ebf6f",
+  "omuz/omuz_lib.py": "b5c14c4ed2",
+  "taban/taban_lib.py": "638881cefc"
+ },
+ "sonuc": {
+  "taraf": "sag",
+  "omuz": "omuz_sag",
+  "dirsek": "dirsek_sag",
+  "aralik": {
+   "one_arka": [
+    -45.0,
+    135.0
+   ],
+   "yana": [
+    5.0,
+    120.0
+   ],
+   "dirsek": [
+    0.0,
+    105.0
+   ],
+   "bilek": [
+    -90.0,
+    90.0
+   ]
+  },
+  "kaba_izgara": {
+   "one_arka": [
+    -45,
+    -30,
+    -15,
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135
+   ],
+   "yana": [
+    5,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120
+   ],
+   "dirsek": [
+    0,
+    30,
+    60,
+    90,
+    105
+   ],
+   "bilek": [
+    -90,
+    0,
+    90
+   ],
+   "tam_poz": 1755
+  },
+  "aralik_disi_halka": {
+   "aciklama": "omuz one-arka -60 ve 150 (yana 5...120) + yana -10 (one-arka -45...135); dirsek [0, 60, 105]; bilek [-90, 0, 90]",
+   "tam_poz": 279
+  },
+  "alt_poz": {
+   "kaba": 2860,
+   "ince": 0
+  },
+  "aday": 197666,
+  "tam_olcum": 2164,
+  "cakisan_tam_poz_aralikta": 0,
+  "cakisan_tam_poz_aralik_disi": 63,
+  "cakisan_alt_poz_aralikta": 0,
+  "cakisan_alt_poz_aralik_disi": 53,
+  "cakismalar_aralikta": [],
+  "cakismalar_aralik_disi": [
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 511.2,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 2633.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 1578.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 205.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 450.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 32.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 90.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 224.1,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 5182.3,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Isil gomme somun M3 (govde y1005 yan)",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 15.1,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Bindirme civatasi M3x6 (govde y1005 yan)",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 35.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Isil gomme somun M3 (flansta)",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 5.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Yaka civatasi M3x6 ISO 7380",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 23.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 205.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 457.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 90.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 33.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 254.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 7106.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Isil gomme somun M3 (govde y1005 yan)",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 17.2,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Bindirme civatasi M3x6 (govde y1005 yan)",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 60.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 205.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 450.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 90.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 32.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 5335.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Isil gomme somun M3 (flansta)",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 5.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Yaka civatasi M3x6 ISO 7380",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 23.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 174.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 437.3,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 117.1,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 73.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 5292.2,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 174.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 437.3,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 117.1,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 73.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 10260.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 174.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 437.3,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 73.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 85.2,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 5292.2,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 205.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 450.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 32.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 90.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 5336.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus ekrani 11,6 in HDMI 1920x1080 kasali",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 1241.3,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Isil gomme somun M3 (flansta)",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 5.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Yaka civatasi M3x6 ISO 7380",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 23.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 205.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 457.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 90.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 33.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 7332.1,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus ekrani 11,6 in HDMI 1920x1080 kasali",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 2070.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 205.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 450.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 90.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 32.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 5336.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus ekrani 11,6 in HDMI 1920x1080 kasali",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 2106.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Isil gomme somun M3 (flansta)",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 5.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -30.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Yaka civatasi M3x6 ISO 7380",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 23.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 214.3,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 391.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 50.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 2202.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Isil gomme somun M3 (flansta)",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 21.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Yaka civatasi M3x6 ISO 7380",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 24.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 214.3,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 394.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 50.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 4896.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Isil gomme somun M3 (flansta)",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 19.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Yaka civatasi M3x6 ISO 7380",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 51.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 214.3,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 391.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 50.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 3316.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Isil gomme somun M3 (flansta)",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 21.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Yaka civatasi M3x6 ISO 7380",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 24.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 183.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 442.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 68.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 74.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 6045.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 183.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 442.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 68.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 74.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 8814.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 183.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 442.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 74.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 68.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 4776.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 205.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 450.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 32.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 90.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 2916.2,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus ekrani cercevesi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 631.3,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus ekrani 11,6 in HDMI 1920x1080 kasali",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 2810.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Isil gomme somun M3 (flansta)",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 5.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     -90.0
+    ],
+    "parca": "Yaka civatasi M3x6 ISO 7380",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 23.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 205.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 457.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 90.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 33.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 3675.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus ekrani cercevesi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 116.1,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus ekrani 11,6 in HDMI 1920x1080 kasali",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 816.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 205.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 450.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 90.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 32.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 2916.2,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus ekrani cercevesi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 631.3,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus ekrani 11,6 in HDMI 1920x1080 kasali",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 2389.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Isil gomme somun M3 (flansta)",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 5.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     -15.0,
+     -10.0,
+     105.0,
+     90.0
+    ],
+    "parca": "Yaka civatasi M3x6 ISO 7380",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 23.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 169.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 409.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 75.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 75.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 5245.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 169.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 397.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 75.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 75.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 2486.1,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Isil gomme somun M3 (flansta)",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 2.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 169.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 409.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 75.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 75.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 5245.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 76.2,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 74.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 262.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 162.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 18.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 8.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 1573.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 615.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus ekrani cercevesi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 154.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 76.2,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 74.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 250.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 143.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 18.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 8.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 1573.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 615.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus ekrani cercevesi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 154.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "Isil gomme somun M3 (flansta)",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 2.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     0.0
+    ],
+    "parca": "Isil gomme somun M3 (flansta)",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 8.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 76.2,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 74.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 262.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 162.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 8.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 18.4,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 1573.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 615.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     60.0,
+     90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus ekrani cercevesi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 154.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 184.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Bilek horn merkez vidasi M3",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 33.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 502.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 14.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 0.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 21.1,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 4296.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Isil gomme somun M3 (flansta)",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 14.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "Yaka civatasi M3x6 ISO 7380",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 3.1,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 184.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Bilek horn merkez vidasi M3",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 33.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 521.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 21.1,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 14.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 0.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 5573.2,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "parca": "Isil gomme somun M3 (flansta)",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 8.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Bilek horn 25T aluminyum disk",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 184.9,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Bilek horn merkez vidasi M3",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 33.0,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Bilek flansi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 502.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 21.1,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 14.6,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Flans-horn civatasi M3x8",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 0.8,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 2860.5,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Isil gomme somun M3 (flansta)",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 14.7,
+    "aralikta": false
+   },
+   {
+    "grup": "El",
+    "poz": [
+     15.0,
+     -10.0,
+     0.0,
+     90.0
+    ],
+    "parca": "Yaka civatasi M3x6 ISO 7380",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 3.1,
+    "aralikta": false
+   },
+   {
+    "grup": "OnKol",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0
+    ],
+    "parca": "On kol govdesi",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 903.7,
+    "aralikta": false
+   },
+   {
+    "grup": "OnKol",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0
+    ],
+    "parca": "Bilek servosu MG996R",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 2196.4,
+    "aralikta": false
+   },
+   {
+    "grup": "OnKol",
+    "poz": [
+     -45.0,
+     -10.0,
+     105.0
+    ],
+    "parca": "Bilek servosu cikis mili",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 56.1,
+    "aralikta": false
+   },
+   {
+    "grup": "OnKol",
+    "poz": [
+     -30.0,
+     -10.0,
+     0.0
+    ],
+    "parca": "On kol govdesi",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 411.8,
+    "aralikta": false
+   },
+   {
+    "grup": "OnKol",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0
+    ],
+    "parca": "On kol govdesi",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 51.8,
+    "aralikta": false
+   },
+   {
+    "grup": "OnKol",
+    "poz": [
+     -30.0,
+     -10.0,
+     60.0
+    ],
+    "parca": "On kol govdesi",
+    "hedef_modul": "kabuk",
+    "hedef": "Gogus bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 2430.8,
+    "aralikta": false
+   }
+  ],
+  "en_kucuk_bosluk_aralikta": {
+   "omuz_sag gobek": {
+    "grup": "UstKol",
+    "poz": [
+     -45.0,
+     5.0
+    ],
+    "parca": "Dirsek catali",
+    "hedef_modul": "omuz_sag gobek",
+    "hedef": "S1 kablo tamburu",
+    "bosluk_mm": 103.71,
+    "hacim_mm3": 0.0,
+    "aralikta": true
+   },
+   "omuz_sag govde": {
+    "grup": "UstKol",
+    "poz": [
+     -30.0,
+     5.0
+    ],
+    "parca": "Dirsek catali",
+    "hedef_modul": "omuz_sag govde",
+    "hedef": "Omuz yuvasi",
+    "bosluk_mm": 104.24,
+    "hacim_mm3": 0.0,
+    "aralikta": true
+   }
+  },
+  "en_kucuk_bosluk_aralik_disi": {
+   "iskelet": {
+    "grup": "El",
+    "poz": [
+     0.0,
+     -10.0,
+     0.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "iskelet",
+    "hedef": "Govde diregi",
+    "bosluk_mm": 67.28,
+    "hacim_mm3": 0.0,
+    "aralikta": false
+   },
+   "kabuk": {
+    "grup": "El",
+    "poz": [
+     -45.0,
+     -10.0,
+     60.0,
+     -90.0
+    ],
+    "parca": "El",
+    "hedef_modul": "kabuk",
+    "hedef": "Govde orta bandi sag",
+    "bosluk_mm": 0.0,
+    "hacim_mm3": 511.2,
+    "aralikta": false
+   },
+   "omuz_sag gobek": {
+    "grup": "UstKol",
+    "poz": [
+     0.0,
+     -10.0
+    ],
+    "parca": "Dirsek catali",
+    "hedef_modul": "omuz_sag gobek",
+    "hedef": "S1 kablo tamburu",
+    "bosluk_mm": 96.32,
+    "hacim_mm3": 0.0,
+    "aralikta": false
+   },
+   "omuz_sag govde": {
+    "grup": "UstKol",
+    "poz": [
+     -30.0,
+     -10.0
+    ],
+    "parca": "Dirsek catali",
+    "hedef_modul": "omuz_sag govde",
+    "hedef": "Omuz yuvasi",
+    "bosluk_mm": 88.54,
+    "hacim_mm3": 0.0,
+    "aralikta": false
+   }
+  },
+  "en_kucuk_ciftler_aralikta": {
+   "iskelet": [],
+   "kabuk": [],
+   "omuz_sag gobek": [
+    {
+     "grup": "UstKol",
+     "poz": [
+      -45.0,
+      5.0
+     ],
+     "parca": "Dirsek catali",
+     "hedef_modul": "omuz_sag gobek",
+     "hedef": "S1 kablo tamburu",
+     "bosluk_mm": 103.71,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "grup": "UstKol",
+     "poz": [
+      -15.0,
+      5.0
+     ],
+     "parca": "Dirsek catali",
+     "hedef_modul": "omuz_sag gobek",
+     "hedef": "S1 tambur baglama ipi",
+     "bosluk_mm": 107.58,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "grup": "UstKol",
+     "poz": [
+      120.0,
+      120.0
+     ],
+     "parca": "Dirsek catali",
+     "hedef_modul": "omuz_sag gobek",
+     "hedef": "Omuz gobegi",
+     "bosluk_mm": 111.38,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "grup": "UstKol",
+     "poz": [
+      60.0,
+      5.0
+     ],
+     "parca": "Bilezik kontra somunu M3",
+     "hedef_modul": "omuz_sag gobek",
+     "hedef": "S1 kablo tamburu",
+     "bosluk_mm": 112.49,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "grup": "UstKol",
+     "poz": [
+      60.0,
+      5.0
+     ],
+     "parca": "Bilezik pulu M3 (somun)",
+     "hedef_modul": "omuz_sag gobek",
+     "hedef": "S1 kablo tamburu",
+     "bosluk_mm": 112.79,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "grup": "UstKol",
+     "poz": [
+      60.0,
+      5.0
+     ],
+     "parca": "Bilezik civatasi M3x20",
+     "hedef_modul": "omuz_sag gobek",
+     "hedef": "S1 kablo tamburu",
+     "bosluk_mm": 113.91,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    }
+   ],
+   "omuz_sag govde": [
+    {
+     "grup": "UstKol",
+     "poz": [
+      -30.0,
+      5.0
+     ],
+     "parca": "Dirsek catali",
+     "hedef_modul": "omuz_sag govde",
+     "hedef": "Omuz yuvasi",
+     "bosluk_mm": 104.24,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "grup": "UstKol",
+     "poz": [
+      120.0,
+      5.0
+     ],
+     "parca": "Dirsek catali",
+     "hedef_modul": "omuz_sag govde",
+     "hedef": "Rulman kapagi",
+     "bosluk_mm": 109.28,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "grup": "UstKol",
+     "poz": [
+      120.0,
+      5.0
+     ],
+     "parca": "Dirsek catali",
+     "hedef_modul": "omuz_sag govde",
+     "hedef": "Kapak civatasi M3x12",
+     "bosluk_mm": 113.47,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "grup": "UstKol",
+     "poz": [
+      30.0,
+      5.0
+     ],
+     "parca": "Dirsek catali",
+     "hedef_modul": "omuz_sag govde",
+     "hedef": "S1 servo DS3235 (one-arka)",
+     "bosluk_mm": 114.67,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "grup": "UstKol",
+     "poz": [
+      30.0,
+      5.0
+     ],
+     "parca": "Dirsek catali",
+     "hedef_modul": "omuz_sag govde",
+     "hedef": "S1 kulak civatasi M4x16",
+     "bosluk_mm": 114.82,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    },
+    {
+     "grup": "UstKol",
+     "poz": [
+      120.0,
+      5.0
+     ],
+     "parca": "Dirsek catali",
+     "hedef_modul": "omuz_sag govde",
+     "hedef": "Isil gomme somun M3 (yuvada)",
+     "bosluk_mm": 115.57,
+     "hacim_mm3": 0.0,
+     "aralikta": true
+    }
+   ]
+  },
+  "yakin_aralikta": [],
+  "yakin_aralikta_sayi": 0,
+  "bosluk_notu": "olculmeyen ciftlerin boslugu >= 150 mm (sinir kutusu); YAKIN = 5 mm altindaki her aday tam olculdu",
+  "sure_s": 160.8
+ }
+}

@@ -1,0 +1,23 @@
+bolum: kafa_sag  | moduller: omuz_sag,dirsek_sag,kafa
+modul omuz_sag parca 75 haric 2 2.2s
+modul dirsek_sag parca 57 haric 0 4.2s
+kafa (1,58 m): 161 parca (Govde/Pan 61, adaptor 13, Bas 87), 2081.4 g  6.5s
+modul kafa parca 161 haric 0 16.0s
+==== bolum kafa_sag basladi (bellek 186 MB)
+kafa x kol sag: 40050 kol alt ogesi (5580 zarfa yakin), 15633 kafa ogesi, 891857 aday, dirsegi kafaya 100 mm'den yakin tam kol pozu 323 / 1770 10s
+    1000 tam olcum, 185s
+    2000 tam olcum, 336s
+    3000 tam olcum, 451s
+    4000 tam olcum, 506s
+kafa x kol sag: kaba 4070 tam olcum 520s
+  sag kafa <-> dirsek catali  37.57 mm kol [135.0, 5.0] Dirsek catali / kafa [0.0, -10.0] Yuz kabugu (on) sag
+  sag kafa <-> el             12.55 mm kol [135.0, 5.0, 105.0, -90.0] El / kafa [30.0, 10.0] Yuz kabugu (on) sag
+  sag kafa <-> omuz           36.58 mm kol [135.0, 5.0] Ust kol tupu / kafa [15.0, -10.0] Yuz kabugu (on) sag
+  sag kafa <-> on kol         28.98 mm kol [135.0, 5.0, 105.0] On kol govdesi / kafa [15.0, -10.0] Yuz kabugu (on) sag
+kafa x kol sag: aralikta cakisan cift 0, yasak kol alt pozu 0, 520s
+==== bolum kafa_sag bitti: 520 s, tepe bellek 624 MB
+bitti 536.3s
+FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+

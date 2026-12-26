@@ -1,0 +1,171 @@
+{
+ "tarih": "2026-11-26",
+ "bitis_tarihi": "2026-11-27",
+ "hukum": "GEÇER",
+ "kosu": [
+  "20261126-165510"
+ ],
+ "tek_kosu": true,
+ "toplam_yeni": {
+  "cakisma": 364,
+  "eklem_araliginda": 0,
+  "kafa": {
+   "toplam": 6,
+   "eklem_araliginda": 0
+  },
+  "taban": {
+   "toplam": 0,
+   "eklem_araliginda": 0
+  },
+  "not_": "kol taramasinda eklem araliginda = kaba izgarada cakisan tam poz + cakisan (kaba ve ince) alt poz; kafa taramasinda cakisan kafa alt pozu (sabit hedefler) + cakisan (kol alt pozu, kafa alt pozu) cifti (iki kol); taban taramasinda kol x taban cakisan kol alt pozu (taban statik cakismalari ev pozu sayisinda)"
+ },
+ "toplam_eski_21_11": {
+  "cakisma": 364,
+  "eklem_araliginda": 0,
+  "kafa": {
+   "toplam": 6,
+   "eklem_araliginda": 0
+  },
+  "taban": {
+   "toplam": 0,
+   "eklem_araliginda": 0
+  },
+  "not_": "kol taramasinda eklem araliginda = kaba izgarada cakisan tam poz + cakisan (kaba ve ince) alt poz; kafa taramasinda cakisan kafa alt pozu (sabit hedefler) + cakisan (kol alt pozu, kafa alt pozu) cifti (iki kol); taban taramasinda kol x taban cakisan kol alt pozu (taban statik cakismalari ev pozu sayisinda)"
+ },
+ "eklem_araliginda_cakisma_kayitlari": [],
+ "omni_adi_gecen_cakisma": [],
+ "kontrol": "guncel: izlenen 17 dosyanin ozetleri kayitla ayni",
+ "duvar_suresi_dk": {
+  "gun_26_11_biten_bolumler": 35.3,
+  "gun_27_11_omuz_parcali": 354.3
+ },
+ "kosu_26_11": {
+  "biten": [
+   "statik",
+   "kol_sag",
+   "kol_sol",
+   "kolkol",
+   "kafa_sabit",
+   "kafa_sag",
+   "kafa_sol",
+   "taban"
+  ],
+  "yarim": [
+   "omuz"
+  ],
+  "surucu_baslangic": "2026-11-26T16:55:10",
+  "son_olcum": "2026-11-26T17:55:32",
+  "duvar_dk": 35.3,
+  "ilk": "2026-11-26T16:56:40",
+  "son": "2026-11-26T17:32:00",
+  "omuz_log": "omuz_sag 250/875",
+  "cpu_sonra": {
+   "aralik": "17:03..17:32",
+   "p10": 42.7,
+   "p90": 61.2,
+   "en_cok": 67.4,
+   "n": 348
+  }
+ },
+ "omuz_parcali_27_11": {
+  "baslangic": "2026-11-27T02:28:48",
+  "bitis": "2026-11-27T08:23:06",
+  "duvar_dk": 354.3,
+  "parca": 26,
+  "biten_parca": 26,
+  "poz": 1750,
+  "parca_boylari": [
+   70,
+   35
+  ],
+  "hatali": [],
+  "tekrar": [],
+  "net_dk": 315.0,
+  "mola_dk": 39.0,
+  "mola_sayisi": 25,
+  "mola_en_az_s": 60.0,
+  "bayat_molalar": [
+   [
+    "omuz_sol-0000-0070",
+    900.2
+   ]
+  ],
+  "aski": 0,
+  "tepe_c": [
+   59.1,
+   68.1
+  ],
+  "tepe_bellek_mb": 676,
+  "maske": [
+   "0xff"
+  ],
+  "oncelik": [
+   "BELOW_NORMAL"
+  ],
+  "mola_ayar_en_az_s": 60,
+  "askiya_al_c": 88,
+  "hepsi_bitti": true,
+  "log_cpu_tepe": 43.3
+ },
+ "tepe_toplam_cpu": 90.0,
+ "tepe_surec_cpu": {
+  "omuz": 47.9,
+  "statik": 28.0,
+  "kol_sag": 56.0,
+  "kol_sol": 43.4,
+  "kolkol": 30.7,
+  "kafa_sabit": 42.5,
+  "kafa_sag": 43.5,
+  "kafa_sol": 42.6,
+  "taban": 27.7
+ },
+ "tepe_ws_mb": {
+  "omuz": 458,
+  "statik": 491,
+  "kol_sag": 536,
+  "kol_sol": 520,
+  "kolkol": 182,
+  "kafa_sabit": 542,
+  "kafa_sag": 624,
+  "kafa_sol": 626,
+  "taban": 728
+ },
+ "tepe_cpu_ws_notu": "tepe_toplam_cpu / tepe_surec_cpu / tepe_ws_mb: 26.11 tam_tarama_surucu.py olcumu (ilerleme.json, islemci.csv); omuz degerleri 26.11'de yarim kalan omuz surecine ait, 27.11 parcali kosuya degil",
+ "bolum_sureleri_s": {
+  "statik": 13.7,
+  "omuz": 16948.5,
+  "kol_sag": 222.2,
+  "kol_sol": 209.7,
+  "kolkol": 54.4,
+  "kafa_sabit": 120.8,
+  "kafa_sag": 519.9,
+  "kafa_sol": 509.2,
+  "taban": 34.9
+ },
+ "kutle_toplam_g": 26629.4,
+ "birlestirme_notu": "2026-11-27: birlestirilmemis, tek seferlik tam kosu (kosu 20261126-165510, 2026-11-26T16:57:42 ... 2026-11-27T08:23:03). Dokuz bolum (statik, omuz, kol_sag, kol_sol, kolkol, kafa_sabit, kafa_sag, kafa_sol, taban) ayri freecadcmd sureclerinde sirayla kostu; her bolumun suresi ve tepe bellegi 'bolumler'de. Tum bolumler ayni kaynak dosyalarla (md5 ozetleri 'kaynak') kostu; onceki kosulardan veri alinmadi.",
+ "taban_kol_en_kucuk_bosluk_mm": {
+  "sag/acil stop": 589.95,
+  "sag/ana anahtar dugmesi": 663.66,
+  "sag/etek (kabuk)": 599.5,
+  "sag/sonar": 769.71,
+  "sag/taban diger": 658.34,
+  "sol/acil stop": 653.65,
+  "sol/ana anahtar dugmesi": 597.91,
+  "sol/etek (kabuk)": 599.5,
+  "sol/sonar": 769.71,
+  "sol/taban diger": 622.81
+ },
+ "taban_kol_en_kucuk_bosluk_mm_eski": {
+  "sag/acil stop": 589.95,
+  "sag/ana anahtar dugmesi": 663.66,
+  "sag/etek (kabuk)": 599.5,
+  "sag/sonar": 769.71,
+  "sag/taban diger": 658.34,
+  "sol/acil stop": 653.65,
+  "sol/ana anahtar dugmesi": 597.91,
+  "sol/etek (kabuk)": 599.5,
+  "sol/sonar": 769.71,
+  "sol/taban diger": 622.81
+ }
+}

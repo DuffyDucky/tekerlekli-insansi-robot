@@ -260,7 +260,7 @@ braket0 = tasi(braket_local(T["braket_civata"]["x"] - X_BR, T["braket_civata"]["
 kaplin0 = tasi(kaplin_local(), X_BR + L.BRK["t"] + 2.0, A.AX, Z_WH)
 teker0 = tasi(teker_local(), X_WH, A.AX, Z_WH)
 # On iki teker omni (gecerli tasarim, K75 / Ahmet 23.11.2026; arayuz.OMNI_AKTIF, TABAN_OMNI=0 ile lastik on tekere doner). Aks, motor,
-# braket, kaplin, M4x16 eksenel vida ayni; omni + PETG gobek adaptoru, merkez arayuz.OMNI_X (201,5; lastik 216). Arka tekerler lastik.
+# braket, kaplin, M4x16 eksenel vida ayni; omni + PETG gobek adaptoru, merkez arayuz.OMNI_X (207,25; lastik 216). Arka tekerler lastik.
 OMNI = A.OMNI_AKTIF
 X_OMNI = A.OMNI_X
 OM = T["omni"]
@@ -281,13 +281,13 @@ for sx in (-1, 1):
                  renk="pirinc", patlat=(sx * 120, -40, sz * 40), kutle=L.KAP["kutle_g"])
         omni_k = OMNI and sz > 0
         if omni_k:
-            it = add("Omni teker %.0f x %.0f (%s)" % (OM["cap"], OM["en"], k), "Tahrik", ayna(omni0, sx, sz), "Satin", "Al + kaucuk",
-                     kod="Nexus 14073 omni teker O127 x 29, 22 makara (14075 ayni dis olcu)", renk="lastik",
-                     patlat=(sx * 210, -40, sz * 40), kutle=OM["kutle_g"], not_="on teker (K75, Ahmet 23.11.2026); " + OM["kaynak"])
+            it = add("Omni teker %g x %g (%s)" % (OM["cap"], OM["en"], k), "Tahrik", ayna(omni0, sx, sz), "Satin", "Al + kaucuk",
+                     kod="Nexus 14075 omni teker O127 x 39,5, 22 makara (14073 ayni olcu, rulmanli)", renk="lastik",
+                     patlat=(sx * 210, -40, sz * 40), kutle=OM["kutle_g"], not_="on teker (K75, Ahmet 23.11.2026; model 21.12.2026); " + OM["kaynak"])
             ad_a = "Omni gobek adaptoru (%s)" % k
             ia = add(ad_a, "Tahrik", ayna(adap0, sx, sz), "Baski", OM["adaptor"]["malzeme"],
                      kod="Omni gobek adaptoru: 12 mm altigen kaplin -> omni gobegi, PETG baski", renk="petg", patlat=(sx * 160, -40, sz * 40),
-                     not_="gobek deseni TAHMIN (arayuz.TABAN['omni']['tahmin']); " + OM["adaptor"]["not_"])
+                     not_="gobek deseni uretici ciziminden, parca elde olculmedi (arayuz.TABAN['omni']['tahmin']); " + OM["adaptor"]["not_"])
             if sx > 0:
                 BASKI[ad_a] = dict(yukari=V(1, 0, 0), yon=OM["adaptor"]["yon"] + " (2 adet; sol ayni parca)")
         else:
@@ -356,11 +356,11 @@ for sx in (-1, 1):
             aciklama="O6 D mil kaplina 11,5 mm; kaplinin set vidalari mil duzlugune (cizilmedi)")
         donen = [it, ik, iw, iv]
         if omni_k:
-            # omni -> adaptor: 4x M3x35 + pul, teker dis yuzunden gobek deliklerinden flanstaki M3 isil gomme somunlara (desen TAHMIN)
+            # omni -> adaptor: 3x M3x35 + pul, teker dis plakasindan gobek deliklerinden flanstaki M3 isil gomme somunlara
             Tm, Ad = OM["tahmin"], OM["adaptor"]
             m3d, m3L = Ad["civata"]
-            xi = X_OMNI - OM["en"] / 2                       # teker ic yuzu = flansin teker yuzu (187)
-            xo = X_OMNI + OM["en"] / 2                       # teker dis yuzu (216)
+            xi = X_OMNI - OM["govde_en"] / 2                 # plaka ic yuzu = flansin teker yuzu (193,5)
+            xo = X_OMNI + OM["govde_en"] / 2                 # plaka dis yuzu (221)
             oi = dict(teker=it, adaptor=ia, kaplin=ik, m4=iv, pul4=iw, m3=[], pul3=[], insert=[])
             for j in range(Tm["civata_n"]):
                 a = math.radians(Tm["civata_aci0"] + 360.0 * j / Tm["civata_n"])
@@ -377,7 +377,7 @@ for sx in (-1, 1):
                 bag("Omni teker - adaptor (%s %d)" % (k, j + 1), "insert", dict(vida=iv3, pul=iw3, govde=[it], insert=ii, parca=ia),
                     dict(d=m3d, kavrama=m3L - A.WASH125[m3d][2] - Tm["gobek_t"], insert_boy=A.INSERT[Ad["insert"]][1]),
                     temas=[(iw3, it), (iv3, iw3), (it, ia)], eksen=(po, V(-sx, 0, 0), [(iv3, m3d / 2), (ii, m3d / 2)]),
-                    aciklama="teker dis yuzunden M3, adaptor flansinda isil gomme somun; gobek deseni ve kalinligi TAHMIN")
+                    aciklama="teker dis yuzunden M3, adaptor flansinda isil gomme somun; gobek deseni uretici ciziminden")
                 oi["m3"].append(iv3)
                 oi["pul3"].append(iw3)
                 oi["insert"].append(ii)

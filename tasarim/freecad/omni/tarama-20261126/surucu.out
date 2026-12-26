@@ -1,0 +1,17 @@
+[2026-11-26T16:55:10] omuz basladi
+[2026-11-26T16:56:40] statik basladi
+[2026-11-26T16:57:56] statik bitti rc=0 ok=True 75s
+[2026-11-26T16:57:56] kol_sag basladi
+[2026-11-26T17:02:53] kol_sag bitti rc=0 ok=True 297s
+[2026-11-26T17:02:53] kol_sol basladi
+[2026-11-26T17:07:44] kol_sol bitti rc=0 ok=True 290s
+[2026-11-26T17:07:44] kolkol basladi
+[2026-11-26T17:08:54] kolkol bitti rc=0 ok=True 70s
+[2026-11-26T17:08:54] kafa_sabit basladi
+[2026-11-26T17:12:16] kafa_sabit bitti rc=0 ok=True 201s
+[2026-11-26T17:12:16] kafa_sag basladi
+[2026-11-26T17:21:13] kafa_sag bitti rc=0 ok=True 536s
+[2026-11-26T17:21:13] kafa_sol basladi
+[2026-11-26T17:30:02] kafa_sol bitti rc=0 ok=True 529s
+[2026-11-26T17:30:02] taban basladi
+[2026-11-26T17:32:00] taban bitti rc=0 ok=True 118s

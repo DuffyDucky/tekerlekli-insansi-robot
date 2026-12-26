@@ -1,0 +1,14 @@
+bolum: kolkol  | moduller: omuz_sag,omuz_sol,dirsek_sag,dirsek_sol
+modul omuz_sag parca 75 haric 2 1.9s
+modul omuz_sol parca 75 haric 2 2.0s
+modul dirsek_sag parca 57 haric 0 3.6s
+modul dirsek_sol parca 57 haric 0 3.6s
+kafa (1,58 m): 161 parca (Govde/Pan 61, adaptor 13, Bas 87), 2081.4 g  6.9s
+==== bolum kolkol basladi (bellek 180 MB)
+kol-kol: 227 poz cifti, cakisan 0, en kucuk bosluk 290.0 mm ('S1 horn merkez vidasi M3', 'S1 horn merkez vidasi M3') sag [-45, 5.0, 0, -90] sol [-45, 5.0, 0, -90]; dirsek parcalari arasi 331.2 mm ('El', 'El') sag [-45, 5.0, 105, -90] sol [-45, 5.0, 105, -90] 54s
+==== bolum kolkol bitti: 54 s, tepe bellek 196 MB
+bitti 69.8s
+FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+
