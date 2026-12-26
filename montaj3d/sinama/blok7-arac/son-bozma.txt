@@ -1,0 +1,4 @@
+bellek 3746 MB, başla
+33 bozuktan 33 yakalandı (133 sn)
+bellek 3754 MB, başla
+59 bozuktan 59 yakalandı (306 sn)

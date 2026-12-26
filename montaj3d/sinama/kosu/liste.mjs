@@ -1,0 +1,2 @@
+import { pathToFileURL } from 'node:url'; const P='<robot>/montaj3d/src/bolumler/';
+for (const f of ['iskelet','alt-plaka']) { const m = await import(pathToFileURL(P+f+'.js').href); const T=m.TANIM; const g={}; T.ISLER.forEach(i=>(g[i.asama]??=[]).push(i.id)); console.log(f, T.ISLER.length, 'sokme', T.SOKME?.length); T.ASAMALAR.forEach((a,i)=>console.log(' ', a.ad||a, (g[i]||[]).length, (g[i]||[]).join(' '))); }

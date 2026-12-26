@@ -1,0 +1,45 @@
+hazirlik tur 1280 720
+hazirlik klavye 1280 720
+hazirlik tuzak 1280 720
+hazirlik durum 1280 720
+hazirlik acemi 1280 720
+guc-kati tur 1280 720
+guc-kati klavye 1280 720
+guc-kati tuzak 1280 720
+guc-kati durum 1280 720
+guc-kati acemi 1280 720
+elektronik-kati tur 1280 720
+elektronik-kati klavye 1280 720
+elektronik-kati tuzak 1280 720
+elektronik-kati durum 1280 720
+elektronik-kati acemi 1280 720
+hazirlik tur 1920 1080
+guc-kati tur 1920 1080
+elektronik-kati tur 1920 1080
+eski-kayit
+eski-kayit-b3
+obur-uc tur 1280 720
+obur-uc tuzak 1280 720
+obur-uc durum 1280 720
+obur-uc klavye 1280 720
+obur-uc acemi 1280 720
+alt-kat tur 1280 720
+alt-kat tuzak 1280 720
+alt-kat durum 1280 720
+alt-kat klavye 1280 720
+alt-kat acemi 1280 720
+iskelet tur 1280 720
+iskelet tuzak 1280 720
+iskelet durum 1280 720
+iskelet klavye 1280 720
+iskelet acemi 1280 720
+alt-plaka tur 1280 720
+alt-plaka tuzak 1280 720
+alt-plaka durum 1280 720
+alt-plaka klavye 1280 720
+alt-plaka acemi 1280 720
+arka-sag tur 1280 720
+eski-tur tuzak
+eski-tur acemi
+arka-sag durum 1280 720
+arka-sag klavye 1280 720

@@ -1,0 +1,19 @@
+mantik-arka-sag · 0 kaçtı · 1164 geçti, 0 kaldı
+mantik-hazirlik · 0 kaçtı · 4158520 geçti, 0 kaldı
+mantik-iskelet · 0 kaçtı · 30340041 geçti, 0 kaldı
+mantik-alt-plaka · 0 kaçtı · 12838295 geçti, 0 kaldı
+mantik-obur-uc · 0 kaçtı · 840774 geçti, 0 kaldı
+mantik-alt-kat · 0 kaçtı · 537643 geçti, 0 kaldı
+mantik-guc-kati · 0 kaçtı · 1424765 geçti, 0 kaldı
+mantik-elektronik-kati · 0 kaçtı · 359513 geçti, 0 kaldı
+dunya · 0 kaçtı · 50392 geçti, 0 kaldı
+bozma-arka-sag · 0 kaçtı · 76 bozuktan 76 yakalandı (1350 sn)
+bozma-hazirlik · 0 kaçtı · 35 bozuktan 35 yakalandı (181 sn)
+bozma-iskelet · 0 kaçtı · 76 bozuktan 76 yakalandı (488 sn)
+bozma-alt-plaka · 0 kaçtı · 83 bozuktan 83 yakalandı (455 sn)
+bozma-obur-uc · 0 kaçtı · 46 bozuktan 46 yakalandı (257 sn)
+bozma-alt-kat · 0 kaçtı · 65 bozuktan 65 yakalandı (329 sn)
+bozma-guc-kati · 0 kaçtı · 48 bozuktan 48 yakalandı (284 sn)
+bozma-elektronik-kati · 0 kaçtı · 56 bozuktan 56 yakalandı (310 sn)
+BITTI 04:13
+59 bozuktan 59 yakalandı (306 sn)

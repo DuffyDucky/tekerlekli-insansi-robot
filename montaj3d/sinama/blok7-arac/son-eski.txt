@@ -1,0 +1,342 @@
+c3702ee9dc105735ba6776b5d4de1a28 *index.html
+edaf9ba70899c757e389546db1e62cb6 *../kablaj3d/index.html
+be30a549635bd86434a93c47b6c3127e *sinama/blok3-aday/index.html
+0ea8ba5e2645c664d663c0eb210b7a8a *sinama/blok7-aday/index.html
+982669da517911ad3b63c070c5b70925 *../rehber3d/index.html
+== eski-kayit 01:36
+iskelet +7 svida-kalan false
+iskelet +17 kare-it false
+iskelet +300  true
+alt-plaka +7 burc:4 false
+alt-plaka +17 tv:0 false
+alt-plaka +300  true
+arka-sag +7 ayir-m4 false
+arka-sag +17 deney-5 false
+arka-sag +300  true
+eski kayıt: 20 geçti, 0 kaldı
+== hazirlik tur 1280 720 01:37
+hazirlik 1280×720: 19 iş (listede 19), 67 sn, güvenilir basış 21, betik basışı 0, sanal harekete düşen iş 0
+hazirlik tur 1280×720: 29 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== hazirlik klavye 1280 720 01:38
+hazirlik: 19 iş klavyeyle, 115 tuş, fare basışı 0, en çok tuş isteyen: dene0(35) destek(13) bas0(11) bas1(11)
+hazirlik klavye 1280×720: 23 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== hazirlik tuzak 1280 720 01:39
+yaz: kalem → om:sag · olmadı · Bu, sağ göbek: dosyasının adında “sağ” yazıyor. Yazıyı soldakine yaz.
+somun: gomme → kd · olmadı · Kalın ucu aşağı geldi. Delikten geniş, içine girmez ve havya bastırınca yan yatar. Ters çevir.
+bas0: duz → kz · olmadı · Somun soğuk, metalle itince girmez. Önce havyayla bastır.
+duz0: m3d → kv · olmadı · Somun daha yerinde değil. Önce onu sonuna kadar bastır.
+tutucu: tut → al · olmadı · Somun delikleri alta geldi. Altıgen yuvaların olduğu yüz üste baksın, ters çevir.
+bas1: duz → bz · olmadı · Önce dördünü de havyayla bastır.
+ayir:m616: pk:m616 → ku:tek · olmadı · M6×16 geniş köşeleri direğe ve rayların üstüne bağlar. Yeri iskelet kutusu.
+ayir:m516: pk:m516 → ku:pla · olmadı · M5×16’nın başı yok: kat burcunun altına giren set vida. Yeri alt kat kutusu.
+hazirlik tuzak 1280×720: 19 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== hazirlik durum 1280 720 01:39
+5 iş: destek yaz isit somun bas0 · geri al iki kez → somun
+kaydet, yenile, kaldığın yerden → bas0
+bölümü baştan: bas1 → tutucu
+geçiş → iskelet {"tuval":2,"geo":129,"is":"kesit"}
+geçiş → alt-plaka {"tuval":2,"geo":322,"is":"dondur"}
+geçiş → arka-sag {"tuval":2,"geo":160,"is":"yatir"}
+boşta 4 sn’de çizilen kare 8
+seçim ekranı: Hangi bölümü açalım? | Her bölüm robotun bir parçasını takar. Sırayla git, istediğin yerde bırak; kaldığın yer kayıtlı kalır. | 0 | Hazırlık | Montajdan önce: desteği söker, aynalı parçayı işaretler, ısıl gömme somunu önce kuponda sonra gerçek parçada basar, vidaları kutulara ayırırsın. | Kaldığın yer: Bara tutucuları · 8 / 19 iş | Kaldığın yerden | Baştan başla | 1 | İskelet | Profilleri gizli köşelerle birleştirir, çerçevey
+hazirlik durum 1280×720: 31 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== hazirlik acemi 1280 720 01:40
+hemen bırakma 15: kendiliğinden biten 11, ara durumda kalan ve Geri al denenen 4 · görüntüsü 3–70 px oynayan art arda iş: yok
+hazirlik acemi 1280×720: 37 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== iskelet tur 1280 720 01:42
+iskelet 1280×720: 55 iş (listede 56), 210 sn, güvenilir basış 55, betik basışı 0, sanal harekete düşen iş 0
+iskelet tur 1280×720: 65 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== iskelet klavye 1280 720 01:45
+iskelet: 55 iş klavyeyle, 820 tuş, fare basışı 0, en çok tuş isteyen: hafif(63) sik-kalan(63) svida-kalan(51) dhafif-kalan(43)
+iskelet klavye 1280×720: 59 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== iskelet tuzak 1280 720 01:48
+ayir: on → raf · olmadı · Bunu ölçtün, 190 mm: ara ray. 200 olanı ara.
+kose:0: gizli → dis · olmadı · Bu kanal dışa bakıyor, ara raylar öbür yanda kalır. İçe bakan kanala sok.
+ray:orta: travers → y:orta · olmadı · Bu 200 mm, traversin. Araya girerse çerçeve 280 mm enli olur, plaka tutmaz.
+kare-it: alyan4 → sv:0 · olmadı · Köşegenler 573,5 ve 563 mm: çarpık. Böyle sıkarsan alt plakanın delikleri tutmaz.
+direk-koy: direk → ust:on · olmadı · Bu ön ray. Ağırlık buraya binerse robot öne devrilmeye yatar. Direk orta raya.
+dkose:0: gkose → gk:on · olmadı · Direğin önünde basacağı ray yok, ayağı boşta kalır. Orta ray sağa sola uzanıyor.
+dhazir: m6y → gh · olmadı · Bunun pulu yok. Köşenin deliği 9 mm, cıvatanın başı 10 mm: kenara ancak basar, sıkınca gömülür.
+duz: alyan4 → sv:0 · olmadı · Raylar aynı düzlemde mi, daha bakmadın. Sıkınca düzelmez.
+dolc: alyan5 → dc:0 · olmadı · Önce direğin dibini ortala. Sonradan itersen diklik bozulur.
+tkhafif:0: gkose → tk:sol · olmadı · Öbür köşe daha tutunmadı, elini çekersen kayar. Önce onun cıvatasını hafif sık.
+dsik-ilk: alyan4 → dc:0 · olmadı · Bu 4 mm alyan, M6 cıvatanın yuvasında boşa döner ve köşelerini yuvarlar. Ona 5 mm alyan.
+köşe işleri kose:0 kose:1 kose:2 kose:3 kose:4 kose:5 kose:6 kose:7
+tuzak: Yol kapalı: iki uçtaki köşe de içeride, bu onların üstünden geçemez. Önce birini geri çek.
+tuzaktan sonra gerçek fareyle: sok-kose:3 kose:1 kose:2 kose:3 kose:4 kose:5 kose:6 kose:7 ray:orta ray:arka ray:on ray:usol orta-it hafif capraz:0 capraz:1 kare-it duz sik-ilk sik-kalan son-capraz dhazir direk-koy dkose:0 dkose:1 dhafif-ilk dhafif-kalan cek dolc dorta-it
+iskelet tuzak 1280×720: 60 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== iskelet durum 1280 720 01:51
+5 iş: kesit somun-dene olc:arka olc:on olc:travers · geri al iki kez → olc:on
+kaydet, yenile, kaldığın yerden → olc:travers
+bölümü baştan: ray:on → ray:orta
+geçiş → alt-plaka {"tuval":2,"geo":322,"is":"dondur"}
+geçiş → arka-sag {"tuval":2,"geo":160,"is":"yatir"}
+boşta 4 sn’de çizilen kare 8
+seçim ekranı: Hangi bölümü açalım? | Her bölüm robotun bir parçasını takar. Sırayla git, istediğin yerde bırak; kaldığın yer kayıtlı kalır. | 0 | Hazırlık | Montajdan önce: desteği söker, aynalı parçayı işaretler, ısıl gömme somunu önce kuponda sonra gerçek parçada basar, vidaları kutulara ayırırsın. | 19 iş | Başla | 1 | İskelet | Profilleri gizli köşelerle birleştirir, çerçeveyi kareye alır, direği ve omuz traversini dikersin. | Kaldığın yer
+iskelet durum 1280×720: 27 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== iskelet acemi 1280 720 01:52
+hemen bırakma 45: kendiliğinden biten 22, ara durumda kalan ve Geri al denenen 23 · görüntüsü 3–70 px oynayan art arda iş: yok
+kose:0 6 kez hemen bırak: 0 kendi oturdu, 6 yarıda bekledi
+kose:1 12 kez hemen bırak: 12 kendi oturdu, 0 yarıda bekledi
+kose:4 12 kez hemen bırak: 12 kendi oturdu, 0 yarıda bekledi
+ray:arka 8 kez hemen bırak: 8 kendi oturdu, 0 yarıda bekledi
+ilk köşe tek çekiş 296 px
+ortalama 120 px/sn: tuttu
+ortalama 200 px/sn: tuttu
+ortalama 300 px/sn: tuttu
+köşegen ters sıra 1: 563 mm. Şimdi öbür köşegeni ölç, ikisi eşit çıkmalı. · Köşegeni ölç: metreyi dış köşeye tak, karşı çapraz köşeye çek.
+köşegen ters sıra 2: 573,5 mm, öbürü 563. İkisi eşit değil: çerçeve çarpık.
+sıra dışı kose:1 → a:orta:sol:on: Bu sol uzun rayın ortasıydı, o da tamam. Şimdi sağ uzun rayın ortasına köşe tak. · yazı: Gizli köşeyi sağ rayın ortasına götür. Uçtan kendi kayar.
+sıra dışı ray:arka → y:on: Bu ön ara raydı, o da tamam. Şimdi arka ara ray. · yazı: Şimdi arka ara ray: onu da sağa sür, kanalı köşenin ayağına geçsin.
+sıra dışı dkose:0 → gk:sol: Bu direğin sol yanıydı, o da tamam. Şimdi direğin sağ yanı. · yazı: Geniş köşeyi direğin sağ yanına oturt: iki somunu kanallara girsin.
+sıra dışı tkose:0 → tk:sol: Bu sol köşeydi, o da tamam. Şimdi sol köşenin cıvatasını hafif sık. · yazı: Köşeyi direğin tepesine, sağ yana koy. Üst ayağı direğin ucuyla bir olsun.
+tıkanan köşe geri çekildi: Çıktı.
+sıradaki bölüm → alt-plaka
+iskelet acemi 1280×720: 293 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== alt-plaka tur 1280 720 01:58
+alt-plaka 1280×720: 43 iş (listede 43), 123 sn, güvenilir basış 45, betik basışı 0, sanal harekete düşen iş 0
+alt-plaka tur 1280×720: 53 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== alt-plaka klavye 1280 720 02:00
+alt-plaka: 43 iş klavyeyle, 432 tuş, fare basışı 0, en çok tuş isteyen: sik-kalan(55) tvsik(43) kilit-kalan(43) civ-kalan(41)
+alt-plaka klavye 1280×720: 47 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== alt-plaka tuzak 1280 720 02:02
+on-yaz: kalem → uc:arka · olmadı · Bu uçta akü kayışının yuvaları var, akü arkada durur. Ön, öbür uç.
+burc:0: burc → yd:m6 · olmadı · Bu delik 6,6 mm: plakayı raya bağlayan M6 cıvatanın yeri.
+burc:0: burc → yd:braket · olmadı · Bu delik 4,5 mm: motor braketinin cıvatası buraya gelecek.
+bvida: m38 → bv:0 · olmadı · Bu M3×8, uzun: burca 5 mm girer. Üstten gelen kart vidası ona çarpar, kart sıkışmaz.
+takoz: takoz → tk:kayis · olmadı · Burası kayış yuvaları, akü tam buraya yatacak. Takozun iki deliği daha önde.
+tv:0: m36 → tv:0 · olmadı · Bu M3×6, kısa: pirinç somuna yalnız 3 mm girer, akü zorlayınca sıyırır. M3×8 al.
+hazir: m616 → h6 · olmadı · Bu M6×16, iskeletten kaldı. Kanala 13 mm girer, kanalın dibi de 13 mm’de: dibe değebilir, plakayı sıkmaz. M6×14 al.
+somun-ilk: tsomun → yan · olmadı · Bu kanal içe bakıyor, plaka ona değmez. Somun bize bakan kanala.
+somun-ilk: tsomun → dikey · olmadı · Bu kanal dikey, somun aşağı kayar. Ara rayların somunu plakadaki cıvataların ucunda girecek.
+plaka-tak: plaka → alt · olmadı · Ters yüz: burçlar dışarı bakıyor, kartlar robotun altında kalırdı. Çevir.
+kilit-ilk: alyan25 → kl:0 · olmadı · Bu 2,5 mm alyan, M6 cıvatanın yuvasında boşa döner. Ona 5 mm alyan.
+civ:2: m616 → c:2 · olmadı · Bu M6×16, iskeletten kaldı. Kanala 13 mm girer, kanalın dibi de 13 mm’de: dibe değebilir, plakayı sıkmaz. M6×14 al.
+denk: m614 → c:2 · olmadı · Bu deliğin arkasındaki somun kaçık, cıvata dişe ağızlamaz.
+civ-kalan: alyan5 → sk:0 · olmadı · Önce 14 cıvatanın hepsi elle takılsın. Tek tek sıkarsan kalan delikler somunu ıskalar.
+sik-ilk: alyan5 → sk:kose · olmadı · Köşeden başlarsan plaka o yana çekilir. Ortadaki ara raydan başla.
+yanlış delik m6 · Bu delik 6,6 mm: plakayı raya bağlayan M6 cıvatanın yeri.
+yanlış delik on · Bu büyük delikten motor kabloları geçecek. Boş kalsın.
+yanlış delik kayis · Bu uzun yuva akü kayışının.
+yanlış delik braket · Bu delik 4,5 mm: motor braketinin cıvatası buraya gelecek.
+yanlış delik takoz · Bu ikisi akü takozunun deliği, birazdan dolacak.
+alt-plaka tuzak 1280×720: 39 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== alt-plaka durum 1280 720 02:03
+5 iş: dondur on-yaz burc:0 bvida burc:1 · geri al iki kez → bvida
+kaydet, yenile, kaldığın yerden → burc:1
+bölümü baştan: tv:1 → takoz
+geçiş → iskelet {"tuval":2,"geo":129,"is":"kesit"}
+geçiş → arka-sag {"tuval":2,"geo":160,"is":"yatir"}
+boşta 4 sn’de çizilen kare 8
+seçim ekranı: Hangi bölümü açalım? | Her bölüm robotun bir parçasını takar. Sırayla git, istediğin yerde bırak; kaldığın yer kayıtlı kalır. | 0 | Hazırlık | Montajdan önce: desteği söker, aynalı parçayı işaretler, ısıl gömme somunu önce kuponda sonra gerçek parçada basar, vidaları kutulara ayırırsın. | 19 iş | Başla | 1 | İskelet | Profilleri gizli köşelerle birleştirir, çerçeveyi kareye alır, direği ve omuz traversini dikersin. | 56 iş | Başla
+alt-plaka durum 1280×720: 27 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== alt-plaka acemi 1280 720 02:04
+hemen bırakma 21: kendiliğinden biten 8, ara durumda kalan ve Geri al denenen 13 · görüntüsü 3–70 px oynayan art arda iş: yok
+kenar: 119 px çekince 38 mm. Arkada da aynı çıkmalı.
+sıra dışı kenar:0 → kn:1: 38 mm. Önde de aynı çıkmalı. Şimdi ön uçtaki boşluğu ölç. · yazı: Metreyi rayın dışına daya, plakanın kenarına kadar çek. Önce ön uçta.
+sıra dışı ray:sag → sr:sol: Bu sol uzun raydı, o da tamam. Şimdi sağ uzun ray. · yazı: Sağ uzun raya 3 somun daha: birini götür, öbürleri kendi dizilir.
+sıra dışı tv:0 → tv:1: Bu alttaki vidaydı, o da tamam. Şimdi üstteki vidayı tak. · yazı: Arkadan bak: M3×8 vidayı takozun deliğine götür, daire çizerek çevir.
+çevirince: Çevrildi: burçlar arkada, “ÖN” sağda. Doğruysa raylara götür, değilse yine çevir. mesaj acik notr
+alt-plaka acemi 1280×720: 132 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== obur-uc tur 1280 720 02:07
+obur-uc 1280×720: 44 iş (listede 44), 186 sn, güvenilir basış 54, betik basışı 0, sanal harekete düşen iş 0
+obur-uc tur 1280×720: 54 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== obur-uc klavye 1280 720 02:10
+obur-uc: 44 iş klavyeyle, 842 tuş, fare basışı 0, en çok tuş isteyen: uzun:0(43) uzunsik(43) m4sik:os(43) m3sik:os(43)
+obur-uc klavye 1280×720: 48 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== obur-uc tuzak 1280 720 02:12
+omni-bir: omni → gb · olmadı · Tekerin kendi cıvatası pirinç somunun üstüne geldi, teker tam oturmuyor. Çevir.
+uzun:0: m3 → gv:0 · olmadı · Bu M3×5, kısa: tekerin içinden geçip somuna varmaz. M3×35 al.
+uzunsik: alyan3 → gs · olmadı · 3 mm alyan M3 cıvatanın yuvasına girmez. 2,5 mm olanı al.
+m4sik:os: alyan25 → bs:os · olmadı · 2,5 mm alyan M4 cıvatanın yuvasında boşa döner. 3 mm olanı al.
+m3sik:os: alyan3 → ms:os · olmadı · 3 mm alyan M3 cıvatanın yuvasına girmez. 2,5 mm olanı al.
+teker:os: lastik → uc:os · olmadı · Ön köşelere omni gelir. Lastik burada, robot dönerken yerde sürüklenirdi.
+etiket:os: etk:al → tu:os · olmadı · Bu etikette “ARKA SOL” yazıyor, burası ön sağ. “ÖN SAĞ” yazanı al.
+braket:al: braket → br:al · olmadı · Delikler denk, ama dik yüz içeri bakıyor: mil robotun içine çıkardı. Yarım tur çevir: iki basış.
+motor:al: motor → mt:al · olmadı · Bu, sağdaki motorun duruşu. Solda dört delik böyle denk gelmiyor. Yarım tur çevir: iki basış.
+teker:al: omni → uc:al · olmadı · Arka köşeye lastik gelir. Omni arkada olursa robot eğimde yana kayar.
+braket:ol: braket → br:ol · olmadı · Delikler denk, ama dik yüz içeri bakıyor: mil robotun içine çıkardı. Yarım tur çevir: iki basış.
+motor:ol: motor → mt:ol · olmadı · Bu, sağdaki motorun duruşu. Solda dört delik böyle denk gelmiyor. Yarım tur çevir: iki basış.
+obur-uc tuzak 1280×720: 27 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== obur-uc durum 1280 720 02:13
+5 iş: tanis omni-bir uzun:0 uzun:1 uzunsik · geri al iki kez → uzun:1
+kaydet, yenile, kaldığın yerden → uzunsik
+bölümü baştan: m4sik:os → braket:os
+geçiş → iskelet {"tuval":2,"geo":129,"is":"kesit"}
+geçiş → alt-plaka {"tuval":2,"geo":322,"is":"dondur"}
+geçiş → arka-sag {"tuval":2,"geo":160,"is":"yatir"}
+boşta 4 sn’de çizilen kare 8
+seçim ekranı: Hangi bölümü açalım? | Her bölüm robotun bir parçasını takar. Sırayla git, istediğin yerde bırak; kaldığın yer kayıtlı kalır. | 0 | Hazırlık | Montajdan önce: desteği söker, aynalı parçayı işaretler, ısıl gömme somunu önce kuponda sonra gerçek parçada basar, vidaları kutulara ayırırsın. | 19 iş | Başla | 1 | İskelet | Profilleri gizli köşelerle birleştirir, çerçeveyi kareye alır, direği ve omuz traversini dikersin. | 56 iş | Başla
+obur-uc durum 1280×720: 31 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== obur-uc acemi 1280 720 02:14
+hemen bırakma 37: kendiliğinden biten 17, ara durumda kalan ve Geri al denenen 20 · görüntüsü 3–70 px oynayan art arda iş: yok
+obur-uc acemi 1280×720: 152 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== alt-kat tur 1280 720 02:18
+alt-kat 1280×720: 31 iş (listede 31), 134 sn, güvenilir basış 41, betik basışı 0, sanal harekete düşen iş 0
+alt-kat tur 1280×720: 41 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== alt-kat klavye 1280 720 02:21
+alt-kat: 31 iş klavyeyle, 685 tuş, fare basışı 0, en çok tuş isteyen: burc:kalan(44) uzat:0(43) vida0:sag(43) sik:sag(43)
+alt-kat klavye 1280×720: 35 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== alt-kat tuzak 1280 720 02:22
+takoz: uzat → uy:0 · olmadı · Robot tekerlerinin üstünde kayar. Önce tekerlere takoz koy.
+uzat:0: aku → ay · olmadı · Önce beş kart bitsin, akü sonra gelsin.
+kart:sag: bts → ky:sag · olmadı · Delikler denk, ama yeşil klemens arkaya bakıyor. Oraya kalın kabloyu sokamazsın. Yarım tur çevir: iki basış.
+kart:sag: bts → ky:A · olmadı · Sürücünün delikleri kare dizili, bu burçlara uymaz. Yeri öndeki uzatmalı burçlar.
+kart:sag: xl:A → ky:A · olmadı · Önce iki sürücü kartı bitsin, sonra güç kartları.
+kart:A: xl:A → ky:A · olmadı · Delikler denk, ama giriş ile çıkış yer değiştirdi. IN solda olacak, yarım tur çevir.
+kart:A: xl:C → ky:A · olmadı · Bu kart 5 volt verir, kol servosu 6 volt ister. Burası A’nın yeri: önde, sürücülerin arasında.
+kart:A: xl:B → ky:C · olmadı · Bu kart 6 volt verir, ESP32 ve sensörler 5 volt ister: yanabilirler. Burası ÇEVRE’nin yeri: arka sırada sağda.
+kart:A: xl:B → ky:A · olmadı · Burası A’nın yeri: önde, sürücülerin arasında. Elindeki kart B, sol kolu besler.
+vida:A: m38 → kv:A · olmadı · Bu M3×8, uzun: burca 6,4 mm girer, alttaki vidaya dayanır ve kartı sıkmaz. M3×6 al.
+sik:sag: alyan5 → ks:sag · olmadı · 5 mm alyan bu küçük yuvaya girmez. 2,5 mm olanı al.
+kayis-ek: aku → ay · olmadı · Önce kayışlar. Akü gelince yuvalara el girmez.
+aku: aku → ay · olmadı · Kutuplar arkaya bakıyor, kablosu yetişmez. Takozdan yana gelsinler, yarım tur çevir.
+br:0: braket → br:0 · olmadı · Aşağı dönük uç robotun içine bakıyor. Etek dışarıda duracak, yarım tur çevir.
+br-sik: alyan25 → bs:0 · olmadı · 2,5 mm alyan M6 cıvatanın yuvasında boşa döner. 5 mm olanı al.
+br:1: braket → br:1 · olmadı · Bu, sağ yandaki duruş. Solda aşağı dönük uç robotun içine bakıyor, yarım tur çevir.
+sap: burc → bu:0 · olmadı · Bu burcun altı boş. Geniş pul olmadan 10,2 mm’lik kanala batar, somunsuz da tutunmaz.
+alt-kat tuzak 1280×720: 37 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== alt-kat durum 1280 720 02:24
+5 iş: takoz uzat:0 uzat:kalan kart:sag vida0:sag · geri al iki kez → kart:sag
+kaydet, yenile, kaldığın yerden → vida0:sag
+bölümü baştan: kart:B → kart:A
+geçiş → iskelet {"tuval":2,"geo":129,"is":"kesit"}
+geçiş → alt-plaka {"tuval":2,"geo":322,"is":"dondur"}
+geçiş → arka-sag {"tuval":2,"geo":160,"is":"yatir"}
+boşta 4 sn’de çizilen kare 8
+seçim ekranı: Hangi bölümü açalım? | Her bölüm robotun bir parçasını takar. Sırayla git, istediğin yerde bırak; kaldığın yer kayıtlı kalır. | 0 | Hazırlık | Montajdan önce: desteği söker, aynalı parçayı işaretler, ısıl gömme somunu önce kuponda sonra gerçek parçada basar, vidaları kutulara ayırırsın. | 19 iş | Başla | 1 | İskelet | Profilleri gizli köşelerle birleştirir, çerçeveyi kareye alır, direği ve omuz traversini dikersin. | 56 iş | Başla
+alt-kat durum 1280×720: 31 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== alt-kat acemi 1280 720 02:25
+hemen bırakma 28: kendiliğinden biten 12, ara durumda kalan ve Geri al denenen 16 · görüntüsü 3–70 px oynayan art arda iş: yok
+alt-kat acemi 1280×720: 120 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== guc-kati tur 1280 720 02:28
+guc-kati 1280×720: 33 iş (listede 33), 154 sn, güvenilir basış 35, betik basışı 0, sanal harekete düşen iş 0
+KALDI: tutulacak nesne görünmüyor (32×32’de < %12): m4n %8 | m5:kalan %9
+guc-kati tur 1280×720: 42 geçti, 1 kaldı · sayfa hatası [], konsol 0
+== guc-kati klavye 1280 720 02:31
+guc-kati: 33 iş klavyeyle, 774 tuş, fare basışı 0, en çok tuş isteyen: burc:kalan(47) som:kalan(44) som:0(43) bv:0(43)
+guc-kati klavye 1280×720: 37 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== guc-kati tuzak 1280 720 02:33
+sap: silindir → cep · olmadı · Bunun başı yuvarlak: altıgen yuvada döner, somunu sıkamazsın. Altıgen başlı olanı al.
+burc:0: burc → bd:m5 · olmadı · Bu delik 5 mm, paneli robota bağlayan cıvatanın. Burç küçük kart deliklerine gelir.
+burc:0: burc → bd:m4 · olmadı · Bu delik 4 mm, rölenin. Burç küçük kart deliklerine gelir.
+bv:0: m36 → bv:0 · olmadı · Bu M3×6, kısa: paneli geçince burca 1 mm girer, tutmaz. M3×8 al.
+tut:y: tut:y → tp:a · olmadı · Bu uzun tutucu, 136 mm. Buranın delikleri kısa olana göre açıldı.
+tut:a: kutu → sk · olmadı · Önce iki bara tutucusunu sık. Kutu gelince alt yüzdeki vidalara uzanmak zorlaşır.
+tsik: alyan3 → ts · olmadı · 3 mm alyan bombe başın küçük yuvasına girmez. 2 mm olanı al.
+m4sik: alyan4 → ms:kutu · olmadı · 4 mm alyan M4 cıvatanın yuvasına girmez. 3 mm olanı al.
+yatir: kt:xl → ky:xl · olmadı · Kartlar yatık panele takılır. Önce sıradaki işi bitir.
+kart:xl: kt:xl → ky:xl · olmadı · Delikler denk, ama IN sağa geldi. Alt kattaki üç güç kartı gibi solda olsun, yarım tur çevir.
+kart:xl: kt:dc → ky:xl · olmadı · Bu kartın delikleri bu dört burca denk gelmez. Yeri sağda, C kartının arkasında.
+vida:xl: m38 → kv:xl · olmadı · Bu M3×8, uzun: burca 6,4 mm girer, alttaki vidaya dayanır ve kartı sıkmaz. M3×6 al.
+kart:os: kt:os → ky:os · olmadı · Bu yönde oturmaz: bir delik burçtan 5 mm kaçık. Yarım tur çevir.
+bak: panel → pb · olmadı · Önce altına bak: kayış ya da kablo burçları aşıyor mu?
+m5sik: alyan3 → m5s · olmadı · 3 mm alyan M5 cıvatada boşa döner, yuvayı yuvarlar. 4 mm olanı al.
+guc-kati tuzak 1280×720: 33 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== guc-kati durum 1280 720 02:34
+5 iş: sap tcevir som:0 som:kalan burc:0 · geri al iki kez → som:kalan
+kaydet, yenile, kaldığın yerden → burc:0
+bölümü baştan: tut:a → tut:y
+geçiş → iskelet {"tuval":2,"geo":129,"is":"kesit"}
+geçiş → alt-plaka {"tuval":2,"geo":322,"is":"dondur"}
+geçiş → arka-sag {"tuval":2,"geo":160,"is":"yatir"}
+boşta 4 sn’de çizilen kare 8
+seçim ekranı: Hangi bölümü açalım? | Her bölüm robotun bir parçasını takar. Sırayla git, istediğin yerde bırak; kaldığın yer kayıtlı kalır. | 0 | Hazırlık | Montajdan önce: desteği söker, aynalı parçayı işaretler, ısıl gömme somunu önce kuponda sonra gerçek parçada basar, vidaları kutulara ayırırsın. | 19 iş | Başla | 1 | İskelet | Profilleri gizli köşelerle birleştirir, çerçeveyi kareye alır, direği ve omuz traversini dikersin. | 56 iş | Başla
+guc-kati durum 1280×720: 31 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== guc-kati acemi 1280 720 02:35
+hemen bırakma 30: kendiliğinden biten 11, ara durumda kalan ve Geri al denenen 19 · görüntüsü 3–70 px oynayan art arda iş: yok
+guc-kati acemi 1280×720: 141 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== elektronik-kati tur 1280 720 02:38
+elektronik-kati 1280×720: 33 iş (listede 33), 154 sn, güvenilir basış 41, betik basışı 0, sanal harekete düşen iş 0
+KALDI: tutulacak nesne görünmüyor (32×32’de < %12): burc:kalan %7 | pir:kalan %7
+elektronik-kati tur 1280×720: 42 geçti, 1 kaldı · sayfa hatası [], konsol 0
+== elektronik-kati klavye 1280 720 02:41
+elektronik-kati: 33 iş klavyeyle, 740 tuş, fare basışı 0, en çok tuş isteyen: burc:kalan(47) pir:kalan(44) bv:0(43) pv:0(43)
+elektronik-kati klavye 1280×720: 37 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== elektronik-kati tuzak 1280 720 02:43
+burc:0: burc → bd:25 · olmadı · Bu delik küçük kartların, M3 vida geçmez. Naylon burç büyük kartların deliklerine gelir.
+burc:0: burc → bd:m5 · olmadı · Bu delik katı robota bağlayan cıvatanın. Naylon burç büyük kartların deliklerine gelir.
+bv:0: m36 → bv:0 · olmadı · Bu M3×6, kısa: katı geçince burca 1 mm girer, tutmaz. M3×8 al.
+pir:0: pir → pd:m5 · olmadı · Bu delik katı robota bağlayan cıvatanın. Pirinç burç küçük deliklere gelir.
+pv:0: m255 → pv:0 · olmadı · Bu M2,5×5, kısa: boyu katın kalınlığı kadar, burca hiç girmez. M2,5×8 al.
+kart:ar: kt:ar → ky:ar · olmadı · Delikler denk, ama klemensler sağa, katın ortasına geldi. Kablolar soldan gelecek: yarım tur çevir.
+kart:ar: kt:B → ky:ar · olmadı · Delikler denk, ama burası dağıtım kartının yeri değil. Bu kart sol önde durur.
+vida:ar: m38 → kv:ar · olmadı · Bu M3×8, uzun: burca 6,4 mm girer, alttaki vidaya dayanır ve kartı sıkmaz. M3×6 al.
+kart:esp: kt:esp → ky:esp · olmadı · Delikler denk, ama USB ağzı içeri bakıyor: kablosu takılamaz. Yarım tur çevir.
+kart:A: kt:B → ky:A · olmadı · Delikler denk, ama bu B kartı, sol kolun. Burası sağ kolunki.
+kart:A: kt:A → ky:A · olmadı · Delikler denk, ama servo çıkışları arkada kaldı. Öne, sensör kablolarından uzağa baksınlar: yarım tur çevir.
+kart:pca: kt:pca → ky:pca · olmadı · Delikler denk, ama kanal sırası arkada, ESP32’nin dibinde kaldı. Yarım tur çevir.
+vida:pca: m38 → kv:pca · olmadı · Bu M3 vida bu dar deliğe ve M2,5 dişe girmez. M2,5×5 al.
+kart:bno: kt:bno → ky:bno · olmadı · X oku robotun arkasını gösteriyor. Yarım tur çevir.
+kat: kat → kb · olmadı · Çentikli kenar öne geldi, delikler burçlardan 4 mm kaçık. Katı yarım tur çevir.
+m5sik: alyan3 → m5s · olmadı · 3 mm alyan bu yuvada boşa döner ve köşelerini yuvarlar. 4 mm olanı al.
+sens: sn → sy · olmadı · Pinler üst raya çarpıyor: o ray boydan boya, kesiği yok. Yarım tur çevir.
+son:orta: tu:sol → ty:orta · olmadı · Bu yan tutucu, tek kulaklı. Ortaya iki kulaklı olan gelir.
+sonsik:orta: alyan5 → ts:orta · olmadı · Bombe başlı M6’nın yuvası küçüktür: 5 mm girmez. 4 mm olanı al.
+son:sag: tu:sol → ty:sag · olmadı · Bu öbür yanın tutucusu: kulağı dışta, ortadan 110 mm’de kaldı. Ray 95 mm’de bitiyor, somunun tutunacağı kanal yok. Aynasını al.
+elektronik-kati tuzak 1280×720: 43 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== elektronik-kati durum 1280 720 02:45
+5 iş: burc:0 bv:0 burc:kalan pir:0 pv:0 · geri al iki kez → pir:0
+kaydet, yenile, kaldığın yerden → pv:0
+bölümü baştan: m5:kalan → kat
+geçiş → iskelet {"tuval":2,"geo":129,"is":"kesit"}
+geçiş → alt-plaka {"tuval":2,"geo":322,"is":"dondur"}
+geçiş → arka-sag {"tuval":2,"geo":160,"is":"yatir"}
+boşta 4 sn’de çizilen kare 8
+seçim ekranı: Hangi bölümü açalım? | Her bölüm robotun bir parçasını takar. Sırayla git, istediğin yerde bırak; kaldığın yer kayıtlı kalır. | 0 | Hazırlık | Montajdan önce: desteği söker, aynalı parçayı işaretler, ısıl gömme somunu önce kuponda sonra gerçek parçada basar, vidaları kutulara ayırırsın. | 19 iş | Başla | 1 | İskelet | Profilleri gizli köşelerle birleştirir, çerçeveyi kareye alır, direği ve omuz traversini dikersin. | 56 iş | Başla
+elektronik-kati durum 1280×720: 31 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== elektronik-kati acemi 1280 720 02:46
+hemen bırakma 30: kendiliğinden biten 11, ara durumda kalan ve Geri al denenen 19 · görüntüsü 3–70 px oynayan art arda iş: yok
+elektronik-kati acemi 1280×720: 141 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== arka-sag tur 1280 720 02:50
+arka-sag 1280×720: 48 iş (listede 48), 188 sn, güvenilir basış 56, betik basışı 0, sanal harekete düşen iş 0
+KALDI: tutulacak nesne görünmüyor (32×32’de < %12): m3-koy:0 %11 | m3-koy:3 %11 | m3-koy:1 %11
+arka-sag tur 1280×720: 57 geçti, 1 kaldı · sayfa hatası [], konsol 0
+== eski-tur tuzak 02:53
+kaydi · Kaydı! Kaplin döndü, mil yerinde kaldı. Set vidası yuvarlak yüze basıyor: gevşet, düz yüze çevir.
+sonra sok-set oldu, kaplin-cevir oldu, set-sik oldu, kaplin-dene oldu
+sayfa hatası [] · konsol 104
+  Log.entryAdded {"entry":{"source":"other","level":"warning","text":"The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ","timestamp":1798242811524.246,"url":"file:///<ev>/<bulut>/Masa%C3%BCst%C3%BC/New%20folder/Robot/montaj3d/sinama/blok7-aday/index.html","lineNumber":4378,"stackTrace":{"callFrames":[{"functionName":"MT","scri
+  Log.entryAdded {"entry":{"source":"other","level":"warning","text":"The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ","timestamp":1798242811525.351,"url":"file:///<ev>/<bulut>/Masa%C3%BCst%C3%BC/New%20folder/Robot/montaj3d/sinama/blok7-aday/index.html","lineNumber":4378,"stackTrace":{"callFrames":[{"functionName":"bi","scri
+  Log.entryAdded {"entry":{"source":"other","level":"warning","text":"The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ","timestamp":1798242812167.338,"url":"file:///<ev>/<bulut>/Masa%C3%BCst%C3%BC/New%20folder/Robot/montaj3d/sinama/blok7-aday/index.html","lineNumber":4378,"stackTrace":{"callFrames":[{"functionName":"MT","scri
+  Log.entryAdded {"entry":{"source":"other","level":"warning","text":"The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ","timestamp":1798242812168.052,"url":"file:///<ev>/<bulut>/Masa%C3%BCst%C3%BC/New%20folder/Robot/montaj3d/sinama/blok7-aday/index.html","lineNumber":4378,"stackTrace":{"callFrames":[{"functionName":"bi","scri
+  Log.entryAdded {"entry":{"source":"other","level":"warning","text":"The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ","timestamp":1798242812168.943,"url":"file:///<ev>/<bulut>/Masa%C3%BCst%C3%BC/New%20folder/Robot/montaj3d/sinama/blok7-aday/index.html","lineNumber":4378,"stackTrace":{"callFrames":[{"functionName":"Nr","scri
+  Log.entryAdded {"entry":{"source":"other","level":"warning","text":"The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ","timestamp":1798242812170.01,"url":"file:///<ev>/<bulut>/Masa%C3%BCst%C3%BC/New%20folder/Robot/montaj3d/sinama/blok7-aday/index.html","lineNumber":4378,"stackTrace":{"callFrames":[{"functionName":"MT","scrip
+  Log.entryAdded {"entry":{"source":"other","level":"warning","text":"The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ","timestamp":1798242812170.16,"url":"file:///<ev>/<bulut>/Masa%C3%BCst%C3%BC/New%20folder/Robot/montaj3d/sinama/blok7-aday/index.html","lineNumber":4378,"stackTrace":{"callFrames":[{"functionName":"Nr","scrip
+  Log.entryAdded {"entry":{"source":"other","level":"warning","text":"The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ","timestamp":1798242812170.256,"url":"file:///<ev>/<bulut>/Masa%C3%BCst%C3%BC/New%20folder/Robot/montaj3d/sinama/blok7-aday/index.html","lineNumber":4378,"stackTrace":{"callFrames":[{"functionName":"Nr","scri
+profil silindi true
+== eski-tur acemi 02:57
+Neden açık braket-tak üstten 367 karta 30 | üstten 140 karta 257
+Neden açık m4-sik:0 üstten 347 karta 27 | üstten 130 karta 244
+Neden açık motor-tak üstten 293 karta 30 | üstten 116 karta 207
+Neden açık m3-koy:1 üstten 374 karta 53 | üstten 77 karta 349
+Neden açık m3-sik:0 üstten 368 karta 31 | üstten 78 karta 321
+Neden açık kaplin-tak üstten 322 karta 24 | üstten 71 karta 275
+Neden açık set-sik üstten 354 karta 49 | üstten 99 karta 305
+Neden açık teker-tak üstten 340 karta 29 | üstten 167 karta 203
+Neden açık tc-koy üstten 392 karta 58 | üstten 132 karta 318
+bitişte düğmeler: Geri al | Bu bölümü baştan yap | İşe dön | Ses | Yardım | Bölümler
+sayfa hatası [] · konsol 0
+profil silindi true
+== arka-sag durum 1280 720 02:59
+5 iş: yatir tanis-braket tanis-motor tanis-mil tanis-kaplin · geri al iki kez → tanis-mil
+kaydet, yenile, kaldığın yerden → tanis-kaplin
+bölümü baştan: m4-koy:0 → braket-tak
+geçiş → iskelet {"tuval":2,"geo":129,"is":"kesit"}
+geçiş → alt-plaka {"tuval":2,"geo":322,"is":"dondur"}
+boşta 4 sn’de çizilen kare 8
+seçim ekranı: Hangi bölümü açalım? | Her bölüm robotun bir parçasını takar. Sırayla git, istediğin yerde bırak; kaldığın yer kayıtlı kalır. | 0 | Hazırlık | Montajdan önce: desteği söker, aynalı parçayı işaretler, ısıl gömme somunu önce kuponda sonra gerçek parçada basar, vidaları kutulara ayırırsın. | 19 iş | Başla | 1 | İskelet | Profilleri gizli köşelerle birleştirir, çerçeveyi kareye alır, direği ve omuz traversini dikersin. | 56 iş | Başla
+arka-sag durum 1280×720: 27 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== arka-sag klavye 1280 720 03:00
+arka-sag: 48 iş klavyeyle, 872 tuş, fare basışı 0, en çok tuş isteyen: m4-sik:0(89) kontrol-teker(86) m4-sik:1(74) tanis-motor(39)
+arka-sag klavye 1280×720: 57 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== hazirlik tur 1920 1080 03:03
+hazirlik 1920×1080: 19 iş (listede 19), 72 sn, güvenilir basış 21, betik basışı 0, sanal harekete düşen iş 0
+hazirlik tur 1920×1080: 29 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== guc-kati tur 1920 1080 03:04
+guc-kati 1920×1080: 33 iş (listede 33), 172 sn, güvenilir basış 35, betik basışı 0, sanal harekete düşen iş 0
+guc-kati tur 1920×1080: 43 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== elektronik-kati tur 1920 1080 03:07
+elektronik-kati 1920×1080: 33 iş (listede 33), 172 sn, güvenilir basış 41, betik basışı 0, sanal harekete düşen iş 0
+elektronik-kati tur 1920×1080: 43 geçti, 0 kaldı · sayfa hatası [], konsol 0
+BITTI 03:10

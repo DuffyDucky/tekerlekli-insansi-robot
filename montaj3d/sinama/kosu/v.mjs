@@ -1,0 +1,2 @@
+import { bolumVeri } from 'file:///<ev>/<bulut>/Masa%C3%BCst%C3%BC/New%20folder/Robot/montaj3d/uret.mjs'; import * as O from 'file:///<ev>/<bulut>/Masa%C3%BCst%C3%BC/New%20folder/Robot/montaj3d/src/bolumler/alt-plaka-olcu.js';
+console.time('v'); const v = bolumVeri()['alt-plaka']; console.timeEnd('v'); console.log(v.adet, v.delik.length); for (let y = 0; y < 4; y++) console.log(y, JSON.stringify(O.denklik(v.delik, y))); console.log(O.hesap()); for (const [k, s] of Object.entries(v.sigma)) console.log(k, s.kisa, JSON.stringify(s.yay), s.kisaPencere);

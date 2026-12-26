@@ -1,0 +1,44 @@
+c3702ee9dc105735ba6776b5d4de1a28 *index.html
+edaf9ba70899c757e389546db1e62cb6 *../kablaj3d/index.html
+be30a549635bd86434a93c47b6c3127e *sinama/blok3-aday/index.html
+0ea8ba5e2645c664d663c0eb210b7a8a *sinama/blok7-aday/index.html
+982669da517911ad3b63c070c5b70925 *../rehber3d/index.html
+== boyun klavye 1280 720 01:29
+boyun: 32 iş klavyeyle, 543 tuş, fare basışı 0, en çok tuş isteyen: bsik(43) tm4sik(43) bhaz(41) sap(41)
+boyun klavye 1280×720: 36 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== boyun tuzak 1280 720 01:30
+pan: pan → py · olmadı · Mil rulmanların ekseninden 20 mm kaçık kaldı: boyun mili ona hiç oturmaz. Yarım tur çevir.
+abas: gobek → rb · olmadı · Bu dar halka iç bileziğe basar: kuvvet bilyelerin üstünden geçer, yollarında iz bırakır. Dış bileziğe basan geniş halkayı al.
+ry: ry → ry · olmadı · Öndeki kulaklar arkadakilerden 8 mm daha uzakta: ters durunca vidalar deliği tutmaz. Yarım tur çevir.
+plk: plk → pl · olmadı · Yuvanın önü 19 mm boşta kaldı, boyun öne bel verir. Plakayı yarım tur çevir.
+boy: boyun → ty · olmadı · Kablo çıkışı öne baktı: kablolar kabuğun önüne sıkışır, direğe inemez. Yarım tur çevir.
+bsik: alyan4 → bs · olmadı · 4 mm alyan M6’nın yuvasında boşa döner ve köşelerini yuvarlar. 5 mm olanı al.
+pfis: mil → mi · olmadı · Mil, hornu ve ortasındaki vidayı örter: sonra o vidaya hiçbir alet ulaşmaz. Önce hornu tak ve vidasını sık.
+port: phorn → hp · olmadı · Servo ortada değil: horn rastgele açıda kalır. Önce servoyu ortala.
+phorn: phorn → hp · olmadı · Delikler artı duruyor: boyun milinin deliklerine denk gelmez, 45 derece kaçık kalır. Çarpı dursun: çevir.
+mil: mil → mi · olmadı · Pencere arkada değil: servo kabloları milin içine oradan girecek. Pencereyi arkaya çevir.
+mm3: cat → ca · olmadı · Çatal ve adaptör gelince milin dört vidası 102 mm derinde kalır, alyanın uzun kolu 56 mm. Önce mili horna bağla.
+cat: cat → ca · olmadı · Servo plakası sağda değil: kafa eğme servosuna sağ yanağından bağlanacak. Plakayı sağa çevir.
+somsik: tilt → ti · olmadı · Servo buraya girerse saplama somunlarının üstünde 17 mm kalır, lokma sığmaz. Önce dört somunu sık.
+tilt: tilt → ti · olmadı · Mil çatalın pim deliğinin karşısına gelmiyor, 20 mm kaçık. Kafa iki yanından aynı eksende dönmeli: çevir.
+tm4sik: alyan25 → ts · olmadı · 2,5 mm alyan M4’ün yuvasında boşa döner. 3 mm olanı al.
+thorn: thorn → ht · olmadı · Delikler artı duruyor: kafanın deliklerine denk gelmez, 45 derece kaçık kalır. Çarpı dursun: çevir.
+boyun tuzak 1280×720: 35 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== boyun durum 1280 720 01:32
+5 iş: pan pm3 aru abas uru · geri al iki kez → abas
+kaydet, yenile, kaldığın yerden → uru
+bölümü baştan: phorn → pfis
+geçiş → iskelet {"tuval":2,"geo":129,"is":"kesit"}
+geçiş → alt-plaka {"tuval":2,"geo":322,"is":"dondur"}
+geçiş → arka-sag {"tuval":2,"geo":160,"is":"yatir"}
+boşta 4 sn’de çizilen kare 8
+seçim ekranı: Hangi bölümü açalım? | Her bölüm robotun bir parçasını takar. Sırayla git, istediğin yerde bırak; kaldığın yer kayıtlı kalır. | 0 | Hazırlık | Montajdan önce: desteği söker, aynalı parçayı işaretler, ısıl gömme somunu önce kuponda sonra gerçek parçada basar, vidaları kutulara ayırırsın. | 19 iş | Başla | 1 | İskelet | Profilleri gizli köşelerle birleştirir, çerçeveyi kareye alır, direği ve omuz traversini dikersin. | 56 iş | Başla
+boyun durum 1280×720: 31 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== boyun acemi 1280 720 01:33
+hemen bırakma 27: kendiliğinden biten 13, ara durumda kalan ve Geri al denenen 14 · görüntüsü 3–70 px oynayan art arda iş: yok
+boyun acemi 1280×720: 108 geçti, 0 kaldı · sayfa hatası [], konsol 0
+== boyun cek 1280 720 01:36
+mdene tamam
+son tamam
+boyun cek 1280×720: 7 geçti, 0 kaldı · sayfa hatası [], konsol 0
+BITTI 01:36

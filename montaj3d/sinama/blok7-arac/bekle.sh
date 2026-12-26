@@ -1,0 +1,2 @@
+# bash bekle.sh [MB=3000]: boş bellek eşiğin üstüne çıkana kadar bekler (en çok 60 dk). Her ağır koşunun önünde.
+E=${1:-3000}; for i in $(seq 1 120); do m=$(powershell.exe -NoProfile -Command "[int](Get-Counter '\\Memory\\Available MBytes').CounterSamples[0].CookedValue" 2>/dev/null | tr -d '\r'); [ "${m:-0}" -ge "$E" ] && { echo "bellek $m MB, başla"; exit 0; }; sleep 30; done; echo "bellek $m MB: 60 dakikada açılmadı"; exit 1

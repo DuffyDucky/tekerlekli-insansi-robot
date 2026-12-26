@@ -1,0 +1,5 @@
+boyun klavye 1280 720
+boyun tuzak 1280 720
+boyun durum 1280 720
+boyun acemi 1280 720
+boyun cek 1280 720

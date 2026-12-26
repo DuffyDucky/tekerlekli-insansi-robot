@@ -1,0 +1,5 @@
+// node dokum.mjs <omuz|boyun>: bölümün ekrandaki bütün sözleri (denetçiler için)
+import path from 'node:path'; import { pathToFileURL, fileURLToPath } from 'node:url';
+const k = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), b = process.argv[2], B = await import(pathToFileURL(path.join(k, `src/bolumler/${b}.js`)).href), l = [`# ${b}`]; let i = 0, a = -1;
+for (const x of B.ISLER) { if (x.asama !== a) { a = x.asama; l.push(`\n## Aşama: ${B.ASAMALAR[a]}`); } const m = B.METIN[x.id], v = (t) => (typeof t === 'function' ? t(B.ilk(), {}, x) : t); l.push(`\n${i++}. [${x.id}] ${v(m.t)}\n   uyarı: ${v(m.u) || '-'}\n   neden: ${v(m.n)}\n   oldu: ${v(m.o)}`); }
+l.push('\n## Yanlış yön sebepleri'); for (const [x, y] of Object.entries(B.YON_SOZ)) l.push(`- ${x}: ${y}`); if (B.ZINCIR) for (const [x, y] of Object.entries(B.ZINCIR)) l.push(`- erken ${x}: ${y}`); const s = B.bitis(null, {}); l.push('\n## Bitiş', JSON.stringify(s, null, 1), '\n## Terimler', JSON.stringify(B.TERIM, null, 1)); console.log(l.join('\n'));

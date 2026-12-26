@@ -1,0 +1,5 @@
+import fs from 'node:fs'; const r=JSON.parse(fs.readFileSync('rehber/veri/rehber-veri.json','utf8')), p=JSON.parse(fs.readFileSync('<ev>/Documents/Lale-film/kaynak/model/parts.json','utf8'));
+const ad=new Map(r.parcalar.map(x=>[x.id,x.ad]));
+console.log(Object.keys(r), r.surum); for(const a of r.adimlar) if(+a.no<=5||/^(A|B1)/.test(a.kod)) { console.log('\n###',a.kod,a.no,JSON.stringify({...a,parcalar:0,baglantilar:0,ids:0}).slice(0,2500)); for(const l of ['parcalar','baglantilar']) for(const x of a[l]) console.log(l,x.kod,x.adet,x.ids.slice(0,30).map(i=>ad.get(i)).join(' | ').slice(0,700)); }
+const s=new Set(); for(const a of r.adimlar) if(+a.no<=5) for(const q of [...a.parcalar,...a.baglantilar]) for(const i of q.ids) s.add(ad.get(i).replace(/[şŞıİğĞüÜöÖçÇâ]/g,c=>({ş:'s',Ş:'S',ı:'i',İ:'I',ğ:'g',Ğ:'G',ü:'u',Ü:'U',ö:'o',Ö:'O',ç:'c',Ç:'C',â:'a'}[c])).replace(/[–—]/g,'-').trim());
+console.log('\n--- CAD'); for(const q of p) if(s.has(q.ad)) console.log(q.ad,'|',q.renk,'|',q.modul,'|',q.bb.map(v=>+v.toFixed(2)).join(','),'|',q.ni/3);

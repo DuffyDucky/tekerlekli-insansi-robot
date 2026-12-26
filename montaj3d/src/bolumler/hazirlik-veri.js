@@ -1,0 +1,21 @@
+// "Hazırlık" bölümünün kaydı: adet, boy, ölçü rehber-veri.json + CAD'den; omuz göbeğinin ağı gerçek CAD'den gelir. Uyuşmazsa üretim durur (uret.mjs).
+import { okuyucu } from './iskelet-veri.js';
+import { SOMUN, DENEVIDA, BARA, BARA_EN, BARA_H, BARA_CEP, GOBEK, POSETLER, PROFIL_SAY, PROFIL_BOY, hesap } from './hazirlik-olcu.js';
+const b64 = (a) => Buffer.from(a.buffer, a.byteOffset, a.byteLength).toString('base64');
+/** Ağ, tezgâh duruşunda (ters): a = y − y0, h = 199 − x, b = z − z0; 0,01 mm, aynı noktalar birleşik */
+function gobekAg(a, q) {
+  const { V, I } = a.agOku(), m = new Map(), v = [], ix = []; for (let i = 0; i < q.ni; i++) { const j = (q.v0 + I[q.i0 + i]) * 3, p = [V[j + 1] - GOBEK.y0, GOBEK.x[1] - V[j], V[j + 2] - GOBEK.z0].map((x) => Math.round(x * 100)), k = p.join(); let n = m.get(k); if (n === undefined) { n = v.length / 3; m.set(k, n); v.push(...p); } ix.push(n); }
+  const o = []; for (let i = 0; i < ix.length; i += 3) if (ix[i] !== ix[i + 1] && ix[i + 1] !== ix[i + 2] && ix[i] !== ix[i + 2]) o.push(ix[i], ix[i + 1], ix[i + 2]); a.sart(v.length / 3 < 65536 && v.every((x) => Math.abs(x) < 32767), 'omuz göbeği ağı sığmıyor'); return { v: b64(new Int16Array(v)), i: b64(new Uint16Array(o)), n: o.length / 3 };
+}
+export function hazirlikVeri(a) {
+  const { sart } = a, { cad, ya, kutu, orta, adim, kalem } = okuyucu(a), H = hesap(), s0 = adim('0'), kon = s0.kontrol.join(' ');
+  sart(+s0.no === 0 && s0.parcalar.length === 0 && s0.baglantilar.length === 0, 'kayıttaki hazırlık adımı artık parçasız değil'); for (const [re, m] of [[/destekler temizlendi/, 'destek'], [/Isıl gömme somunlar havyayla/, 'ısıl gömme'], [/2 uzun ray, 3 ara ray, gövde direği, omuz traversi; uçlar çapaksız, dik/, 'profil'], [/adım başına bir kutu/, 'kutular'], [/üstüne 'SOL' yaz/, 'SOL yazısı'], [/Servo kablolarını|servo kabloları/i, null], [/2 \/ 2,5 \/ 3 \/ 4 \/ 5/, 'alyan takımı']]) if (m) sart(re.test(kon), 'hazırlık adımının kontrolü değişmiş: ' + m); sart(PROFIL_SAY === 2 + 3 + 1 + 1, 'profil sayısı');
+  // ısıl somun: CAD'deki boy ve bara tutucularındaki yeri
+  for (const [k, B] of Object.entries(BARA)) { const ad = k === 'yildiz' ? 'Bara tutucusu yildiz barasi (GND) (5 saplama)' : 'Bara tutucusu anahtarli bara (+) (4 saplama)', b = cad(ad); kutu(b, [-B.x, 179.5, B.z - BARA_EN / 2, B.x, 179.5 + BARA_H, B.z + BARA_EN / 2], 'bara tutucusu ' + k); for (const s of [-1, 1]) { const q = cad(`Isil gomme somun M3 (bara tutucusu ${k} x ${s < 0 ? '-' : '+'}${B.vida.toFixed(1)})`), o = orta(q); ya(o[0], s * B.vida, 'ısıl somun x'); ya(o[2], B.z, 'ısıl somun z'); ya(q[1], 179.5, 'ısıl somun alt yüzle aynı hizada'); ya(q[4] - q[1], SOMUN.boy, 'ısıl somun boyu'); } B.sap.forEach((x, i) => { const q = cad(`Bara civatasi M5x25 DIN 933 (${k} ${i + 1})`), o = orta(q); ya(o[0], x, 'saplama x'); ya(o[2], B.z, 'saplama z'); sart(q[1] > 179.5 && q[1] + 3.5 <= 179.5 + BARA_CEP + 0.01, 'saplama başı cepten taşıyor'); }); }
+  kalem('B5a', 'baglantilar', /^M3 isil gomme/, 4); sart(SOMUN.delik < SOMUN.dis && H.derin === 6.7 && H.kalan >= 0.5 && H.kalan <= 0.7, 'ısıl somun hesabı'); sart(DENEVIDA < H.derin && DENEVIDA > SOMUN.boy, 'deneme vidası kör deliğin dibine dayanıyor ya da somunu boydan boya geçmiyor');
+  // omuz göbeği: sağ ve sol ayna
+  const bul = (n) => { const l = a.parts.filter((x) => x.ad === n); sart(l.length === 1, `CAD'de "${n}" ${l.length} tane`); return l[0]; }, sg = bul('Omuz gobegi (sag)'), so = bul('Omuz gobegi (sol)'); ya(sg.bb[0], GOBEK.x[0], 'göbek x'); ya(sg.bb[3], GOBEK.x[1], 'göbek x'); ya(so.bb[3], -GOBEK.x[0], 'sol göbek x'); ya((sg.bb[1] + sg.bb[4]) / 2, GOBEK.y0, 'göbek y'); ya((sg.bb[2] + sg.bb[5]) / 2, GOBEK.z0, 'göbek z'); sart(sg.ni === so.ni, 'sağ ve sol göbek ayrı ağ');
+  // poşetler: her boy söylenen adımda gerçekten var
+  const K = { m616: ['A2', /^M6x16 DIN 912/], m416: ['B2a', /^M4x16 DIN 912/], m38: ['B1a', /^M3x8/], m516: ['B4', /^M5x16 DIN 913/] }; for (const p of POSETLER) { const [k, re] = K[p.kod]; sart(adim(k).baglantilar.some((x) => re.test(a.sade(x.kod))), `${k} adımında ${p.yazi} yok`); } sart(adim('A1').parcalar.some((x) => x.kod.includes(`${PROFIL_BOY} mm`)), 'ara ray boyu');
+  return { kayit: a.rehber.surum || '', adet: { gomme: 5, tutucu: 2, poset: POSETLER.length }, gobek: gobekAg(a, sg) };
+}

@@ -1,0 +1,32 @@
+obur-uc tur 1280 720
+alt-kat tur 1280 720
+obur-uc klavye 1280 720
+alt-kat klavye 1280 720
+obur-uc tuzak 1280 720
+alt-kat tuzak 1280 720
+obur-uc durum 1280 720
+alt-kat durum 1280 720
+obur-uc acemi 1280 720
+alt-kat acemi 1280 720
+obur-uc tur 1920 1080
+alt-kat tur 1920 1080
+obur-uc klavye 1920 1080
+alt-kat klavye 1920 1080
+rehber 1280 720
+rehber 1920 1080
+eski-kayit
+iskelet tur 1280 720
+alt-plaka tur 1280 720
+arka-sag tur 1280 720
+iskelet tuzak 1280 720
+alt-plaka tuzak 1280 720
+eski-tur tuzak
+eski-tur acemi
+iskelet durum 1280 720
+alt-plaka durum 1280 720
+arka-sag durum 1280 720
+iskelet klavye 1280 720
+alt-plaka klavye 1280 720
+arka-sag klavye 1280 720
+iskelet acemi 1280 720
+alt-plaka acemi 1280 720

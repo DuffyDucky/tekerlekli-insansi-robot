@@ -1,0 +1,2 @@
+const l=await (await fetch('http://127.0.0.1:9333/json')).json(); const w=new WebSocket(l.find(x=>x.type==='page').webSocketDebuggerUrl); await new Promise(f=>w.onopen=f);
+for(let i=0;i<3;i++){ w.send(JSON.stringify({id:9e6+i,method:'Runtime.evaluate',params:{expression:'JSON.stringify([window.__hata,__sinama.hatalar,document.hasFocus()])',returnByValue:true}})); const r=await new Promise(f=>w.addEventListener('message',m=>{const d=JSON.parse(m.data); if(d.id===9e6+i)f(d)})); console.log(r.result.result.value); await new Promise(f=>setTimeout(f,2500)); } process.exit()
