@@ -1,0 +1,1877 @@
+{
+ "surum": 1,
+ "olcum": "27.12.2026",
+ "koordinat": "x sag (onden bakana gore), y yukari, z one; mm",
+ "pay": 0.05,
+ "aciklama": {
+  "kala": "o yonden gelirken ilk carptigi parcaya, bandin yerine kalan yol (mm)",
+  "son": "carpma bu kalan yolda biter",
+  "yol": "bandin yerine gore otelemesi",
+  "ters": "robotun icinden gelen yon: daha uzakta baska parcalar da var, yazilan yerine en yakin engel",
+  "p": "vidanin bandin yuzune girdigi agiz",
+  "is": "braket: bastan basa delik; dudak: duz delik, vida simdi takilir; gomme: dibi kapali delik, vida komsu bant gelince takilir",
+  "yaklas": "yanlis yaklasma sozleri; serbest olan yon bandi yerine goturur"
+ },
+ "sira": [
+  "os",
+  "ol",
+  "ns",
+  "nd",
+  "nl",
+  "as",
+  "ad",
+  "al"
+ ],
+ "siraNeden": [
+  {
+   "once": "os",
+   "sonra": "ns",
+   "kala": 9.8,
+   "neden": "kosenin dudagi ortanin diline yandan gelen yolu kapatir"
+  },
+  {
+   "once": "os",
+   "sonra": "as",
+   "kala": 9.8
+  },
+  {
+   "once": "ol",
+   "sonra": "nl",
+   "kala": 9.8
+  },
+  {
+   "once": "ol",
+   "sonra": "al",
+   "kala": 9.8
+  },
+  {
+   "once": "ns",
+   "sonra": "nd",
+   "kala": 8.7,
+   "neden": "dolgunun dudagi on sagin dilini orter"
+  },
+  {
+   "once": "nd",
+   "sonra": "nl",
+   "kala": 8.7,
+   "neden": "on solun dudagi dolgunun dilini orter"
+  },
+  {
+   "once": "as",
+   "sonra": "ad",
+   "kala": 0,
+   "neden": "yandan girerdi, ama dolgunun tutunacagi baska parca yok"
+  },
+  {
+   "once": "ad",
+   "sonra": "al",
+   "kala": 8.7,
+   "neden": "arka solun dudagi dolgunun dilini orter; yukaridan da 143 mm boyunca kapali"
+  }
+ ],
+ "bantlar": {
+  "os": {
+   "kimlik": "p0221",
+   "ad": "Etek orta sağ",
+   "ag": "Etek orta sag",
+   "bb": [38, 35, -99.5, 260, 262, 99.5],
+   "kutle": 206.2,
+   "am": [208.1, 180.8, 0],
+   "braketli": true,
+   "ayni": {
+    "bant": "ol",
+    "donus": "y ekseninde yarim tur",
+    "fark": 0.002
+   },
+   "giris": {
+    "yon": [1, 0, 0],
+    "yol": [
+     {
+      "bas": [150, 0, 0],
+      "son": [0, 0, 0]
+     }
+    ],
+    "serbest": 700,
+    "esneme": 0
+   },
+   "yaklas": {
+    "yukari": [
+     {
+      "parca": "Govde braketi sag y530",
+      "kala": 311.2,
+      "son": 268.3
+     },
+     {
+      "parca": "Govde braketi sag y400",
+      "kala": 181.0,
+      "son": 138.1
+     },
+     {
+      "parca": "Etek braketi sag z+105 ve z-105",
+      "kala": 80.4,
+      "son": 15.9
+     },
+     {
+      "parca": "Percin somun M3 (Etek braketi sag z+0)",
+      "kala": 8.9,
+      "son": 0.35
+     }
+    ],
+    "on": [
+     {
+      "parca": "Percin somun M3 (Etek braketi sag z+105)",
+      "kala": 113.9
+     }
+    ],
+    "arka": [
+     {
+      "parca": "Percin somun M3 (Etek braketi sag z-105)",
+      "kala": 113.9
+     }
+    ],
+    "sag": "serbest",
+    "iceriden": [
+     {
+      "parca": "Etek braketi sag z+0",
+      "kala": 155.0,
+      "son": 0.05,
+      "ters": true,
+      "not": "braketin ucu bandin ic yuzune arkadan degil onden gelir: bant iceriden yerine gecemez"
+     }
+    ]
+   },
+   "once": [],
+   "takoz": [
+    {
+     "kutu": [250, 0, -30, 320, 35, 30],
+     "cek": [1, 0, 0]
+    }
+   ],
+   "takozCek": "komsu kose bandin braket vidasi ve en az iki dikis vidasi sikilinca",
+   "delik": [
+    {
+     "no": 1,
+     "is": "braket",
+     "p": [260.0, 121.0, 0.0],
+     "n": [1, 0, 0],
+     "cap": 3.4,
+     "derinlik": 8.0,
+     "acik": true,
+     "basCebi": {
+      "cap": 6.7,
+      "derin": 0.3
+     },
+     "arkaCep": {
+      "cap": 7.6,
+      "derin": 0.8
+     },
+     "arkasi": "percin somun M3 (brakette)",
+     "vida": "m314",
+     "vidaAd": "M3x14 ISO 7380",
+     "bas": 259.7,
+     "es": {
+      "parca": "Etek braketi sag z+0"
+     }
+    },
+    {
+     "no": 2,
+     "is": "gomme",
+     "p": [258.5, 60.0, 93.5],
+     "n": [1.0, 0.0, 0.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "ns",
+      "no": 2
+     }
+    },
+    {
+     "no": 3,
+     "is": "gomme",
+     "p": [258.5, 85.0, 93.5],
+     "n": [1.0, 0.0, 0.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "ns",
+      "no": 3
+     }
+    },
+    {
+     "no": 4,
+     "is": "gomme",
+     "p": [223.09, 200.0, 93.5],
+     "n": [0.8612, 0.5083, 0.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "ns",
+      "no": 4
+     }
+    },
+    {
+     "no": 5,
+     "is": "gomme",
+     "p": [258.5, 60.0, -93.5],
+     "n": [1.0, 0.0, 0.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "as",
+      "no": 2
+     }
+    },
+    {
+     "no": 6,
+     "is": "gomme",
+     "p": [258.5, 85.0, -93.5],
+     "n": [1.0, 0.0, 0.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "as",
+      "no": 3
+     }
+    },
+    {
+     "no": 7,
+     "is": "gomme",
+     "p": [223.09, 200.0, -93.5],
+     "n": [0.8612, 0.5083, 0.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "as",
+      "no": 4
+     }
+    }
+   ],
+   "duvar": 3.0,
+   "takozGerek": "zorunlu",
+   "kendiDurur": false
+  },
+  "ol": {
+   "kimlik": "p0222",
+   "ad": "Etek orta sol",
+   "ag": "Etek orta sol",
+   "bb": [-260, 35, -99.5, -38, 262, 99.5],
+   "kutle": 206.2,
+   "am": [-208.1, 180.8, 0],
+   "braketli": true,
+   "ayni": {
+    "bant": "os",
+    "donus": "y ekseninde yarim tur",
+    "fark": 0.002
+   },
+   "giris": {
+    "yon": [-1, 0, 0],
+    "yol": [
+     {
+      "bas": [-150, 0, 0],
+      "son": [0, 0, 0]
+     }
+    ],
+    "serbest": 700,
+    "esneme": 0
+   },
+   "yaklas": {
+    "yukari": [
+     {
+      "parca": "Govde braketi sol y530",
+      "kala": 311.2,
+      "son": 268.3
+     },
+     {
+      "parca": "Govde braketi sol y400",
+      "kala": 181.0,
+      "son": 138.1
+     },
+     {
+      "parca": "Etek braketi sol z+105 ve z-105",
+      "kala": 80.4,
+      "son": 15.9
+     },
+     {
+      "parca": "Percin somun M3 (Etek braketi sol z+0)",
+      "kala": 8.9,
+      "son": 0.35
+     }
+    ],
+    "on": [
+     {
+      "parca": "Percin somun M3 (Etek braketi sol z+105)",
+      "kala": 113.9
+     }
+    ],
+    "arka": [
+     {
+      "parca": "Percin somun M3 (Etek braketi sol z-105)",
+      "kala": 113.9
+     }
+    ],
+    "sol": "serbest",
+    "iceriden": [
+     {
+      "parca": "Etek braketi sol z+0",
+      "kala": 155.0,
+      "son": 0.05,
+      "ters": true,
+      "not": "braketin ucu bandin ic yuzune arkadan degil onden gelir: bant iceriden yerine gecemez"
+     }
+    ]
+   },
+   "once": [],
+   "takoz": [
+    {
+     "kutu": [-320, 0, -30, -250, 35, 30],
+     "cek": [-1, 0, 0]
+    }
+   ],
+   "takozCek": "komsu kose bandin braket vidasi ve en az iki dikis vidasi sikilinca",
+   "delik": [
+    {
+     "no": 1,
+     "is": "braket",
+     "p": [-260.0, 121.0, 0.0],
+     "n": [-1, 0, 0],
+     "cap": 3.4,
+     "derinlik": 8.0,
+     "acik": true,
+     "basCebi": {
+      "cap": 6.7,
+      "derin": 0.3
+     },
+     "arkaCep": {
+      "cap": 7.6,
+      "derin": 0.8
+     },
+     "arkasi": "percin somun M3 (brakette)",
+     "vida": "m314",
+     "vidaAd": "M3x14 ISO 7380",
+     "bas": 259.7,
+     "es": {
+      "parca": "Etek braketi sol z+0"
+     }
+    },
+    {
+     "no": 2,
+     "is": "gomme",
+     "p": [-258.5, 60.0, 93.5],
+     "n": [-1.0, 0.0, 0.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "nl",
+      "no": 2
+     }
+    },
+    {
+     "no": 3,
+     "is": "gomme",
+     "p": [-258.5, 85.0, 93.5],
+     "n": [-1.0, 0.0, 0.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "nl",
+      "no": 3
+     }
+    },
+    {
+     "no": 4,
+     "is": "gomme",
+     "p": [-223.09, 200.0, 93.5],
+     "n": [-0.8612, 0.5083, 0.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "nl",
+      "no": 4
+     }
+    },
+    {
+     "no": 5,
+     "is": "gomme",
+     "p": [-258.5, 60.0, -93.5],
+     "n": [-1.0, 0.0, 0.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "al",
+      "no": 2
+     }
+    },
+    {
+     "no": 6,
+     "is": "gomme",
+     "p": [-258.5, 85.0, -93.5],
+     "n": [-1.0, 0.0, 0.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "al",
+      "no": 3
+     }
+    },
+    {
+     "no": 7,
+     "is": "gomme",
+     "p": [-223.09, 200.0, -93.5],
+     "n": [-0.8612, 0.5083, 0.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "al",
+      "no": 4
+     }
+    }
+   ],
+   "duvar": 3.0,
+   "takozGerek": "zorunlu",
+   "kendiDurur": false
+  },
+  "ns": {
+   "kimlik": "p0223",
+   "ad": "Etek ön sağ",
+   "ag": "Etek on sag",
+   "bb": [26, 35, 87.5, 260, 262, 262.5],
+   "kutle": 354.2,
+   "am": [166.2, 168.0, 207.1],
+   "braketli": true,
+   "aynasi": {
+    "bant": "nl",
+    "fark": "sagda x 26-38 dili ve iki isil gomme var, solda yok"
+   },
+   "giris": {
+    "yon": [0, 0, 1],
+    "yol": [
+     {
+      "bas": [0, 0, 150],
+      "son": [0, 0, 10]
+     },
+     {
+      "bas": [0, 0, 10],
+      "son": [0, 0, 0],
+      "esnet": true
+     }
+    ],
+    "secenek": [
+     {
+      "ad": "kayittaki yol",
+      "yol": [
+       {
+        "bas": [150, 0, 10],
+        "son": [0, 0, 10]
+       },
+       {
+        "bas": [0, 0, 10],
+        "son": [0, 0, 0],
+        "esnet": true
+       }
+      ],
+      "enAzOnde": 8.6
+     }
+    ],
+    "serbest": 700,
+    "engel": "Percin somun M3 (Etek braketi sag z+105)",
+    "engelAralik": [0.35, 8.95],
+    "esneme": 0.77,
+    "esnemeKaydirarak": 0.23,
+    "sonarIzni": 0.54,
+    "egerekYol": {
+     "anlam": "[disa mm, one mm, derece]; donme dusey eksende, braket deligi merkezli; braket ucu disa acilir, sonar deligi yerinde kalir",
+     "nokta": [
+      [0, 10, 0],
+      [0.79, 10, 0.092],
+      [0.79, 0.3, 0.092],
+      [0.4, 0.3, 0.046],
+      [0, 0, 0]
+     ],
+     "esneme": 0,
+     "pay": 0.05,
+     "denendi": false
+    }
+   },
+   "yaklas": {
+    "on": [
+     {
+      "parca": "Percin somun M3 (Etek braketi sag z+105)",
+      "kala": 8.9,
+      "son": 0.35
+     }
+    ],
+    "yukari": [
+     {
+      "parca": "Sonar HC-SR04 (sag)",
+      "kala": 82.9,
+      "son": 0.55
+     },
+     {
+      "parca": "Percin somun M3 (Etek braketi sag z+105)",
+      "kala": 8.9,
+      "son": 0.35
+     }
+    ],
+    "sag": [
+     {
+      "parca": "Sonar HC-SR04 (sag)",
+      "kala": 74.4,
+      "son": 0.55
+     }
+    ],
+    "iceriden": [
+     {
+      "parca": "Etek braketi sag z+105",
+      "kala": 155.0,
+      "son": 0.05,
+      "ters": true
+     }
+    ],
+    "arka": [
+     {
+      "parca": "Etek orta sag",
+      "kala": 358.5,
+      "son": 0.05,
+      "ters": true
+     }
+    ]
+   },
+   "once": [
+    "os"
+   ],
+   "takoz": [
+    {
+     "kutu": [250, 0, 150, 320, 35, 210],
+     "cek": [1, 0, 0]
+    },
+    {
+     "kutu": [80, 0, 252, 140, 35, 322],
+     "cek": [0, 0, 1]
+    }
+   ],
+   "takozCek": "kendi braket vidasi ve bir dikis vidasi sikilinca",
+   "delik": [
+    {
+     "no": 1,
+     "is": "braket",
+     "p": [260.0, 121.0, 105.0],
+     "n": [1, 0, 0],
+     "cap": 3.4,
+     "derinlik": 8.0,
+     "acik": true,
+     "basCebi": {
+      "cap": 6.7,
+      "derin": 0.3
+     },
+     "arkaCep": {
+      "cap": 7.6,
+      "derin": 0.8
+     },
+     "arkasi": "percin somun M3 (brakette)",
+     "vida": "m314",
+     "vidaAd": "M3x14 ISO 7380",
+     "bas": 259.7,
+     "es": {
+      "parca": "Etek braketi sag z+105"
+     }
+    },
+    {
+     "no": 2,
+     "is": "dudak",
+     "p": [260.0, 60.0, 93.5],
+     "n": [1.0, 0.0, 0.0],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "os",
+      "no": 2
+     }
+    },
+    {
+     "no": 3,
+     "is": "dudak",
+     "p": [260.0, 85.0, 93.5],
+     "n": [1.0, 0.0, 0.0],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "os",
+      "no": 3
+     }
+    },
+    {
+     "no": 4,
+     "is": "dudak",
+     "p": [224.2, 200.66, 93.5],
+     "n": [0.8612, 0.5083, 0.0],
+     "cap": 3.4,
+     "derinlik": 1.29,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "os",
+      "no": 4
+     }
+    },
+    {
+     "no": 5,
+     "is": "gomme",
+     "p": [32.0, 60.0, 261.0],
+     "n": [0.0, 0.0, 1.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "nd",
+      "no": 2
+     }
+    },
+    {
+     "no": 6,
+     "is": "gomme",
+     "p": [32.0, 200.0, 252.4],
+     "n": [0.0, 0.142, 0.9899],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "nd",
+      "no": 3
+     }
+    }
+   ],
+   "duvar": 3.0,
+   "takozGerek": "gerekli (iki tane)",
+   "kendiDurur": true
+  },
+  "nd": {
+   "kimlik": "p0226",
+   "ad": "Etek dolgu şeridi ön",
+   "ag": "Etek dolgu seridi on",
+   "bb": [-50, 35, 70, 38, 262, 262.5],
+   "kutle": 102.2,
+   "am": [-3.3, 198.2, 212.2],
+   "braketli": false,
+   "giris": {
+    "yon": [0, 0, 1],
+    "yol": [
+     {
+      "bas": [0, 0, 150],
+      "son": [0, 0, 0]
+     }
+    ],
+    "serbest": 700,
+    "esneme": 0,
+    "secenek": [
+     {
+      "ad": "kayittaki yol",
+      "yol": [
+       {
+        "bas": [0, 170, 10],
+        "son": [0, 0, 10]
+       },
+       {
+        "bas": [0, 0, 10],
+        "son": [0, 0, 0]
+       }
+      ],
+      "enAzOnde": 8.4
+     }
+    ]
+   },
+   "yaklas": {
+    "on": "serbest",
+    "yukari": [
+     {
+      "parca": "Sonar HC-SR04 (orta)",
+      "kala": 82.9,
+      "son": 0.55
+     }
+    ],
+    "sag": [
+     {
+      "parca": "Etek on sag",
+      "kala": 306.5,
+      "son": 0.05
+     }
+    ],
+    "sol": [
+     {
+      "parca": "Etek orta sol",
+      "kala": 227.7,
+      "son": 0.05
+     }
+    ],
+    "iceriden": [
+     {
+      "parca": "Etek on sag",
+      "kala": 8.7,
+      "son": 0.05,
+      "ters": true
+     }
+    ]
+   },
+   "once": [
+    "ns"
+   ],
+   "takoz": [
+    {
+     "kutu": [-30, 0, 252, 30, 35, 322],
+     "cek": [0, 0, 1]
+    }
+   ],
+   "takozCek": "2 ve 3 numara sikilinca",
+   "delik": [
+    {
+     "no": 2,
+     "is": "dudak",
+     "p": [32.0, 60.0, 262.5],
+     "n": [0.0, 0.0, 1.0],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "ns",
+      "no": 5
+     }
+    },
+    {
+     "no": 3,
+     "is": "dudak",
+     "p": [32.0, 200.21, 253.87],
+     "n": [0.0, 0.142, 0.9899],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "ns",
+      "no": 6
+     }
+    },
+    {
+     "no": 4,
+     "is": "gomme",
+     "p": [-44.0, 60.0, 261.0],
+     "n": [0.0, 0.0, 1.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "nl",
+      "no": 5
+     }
+    },
+    {
+     "no": 5,
+     "is": "gomme",
+     "p": [-44.0, 200.0, 252.4],
+     "n": [0.0, 0.142, 0.9899],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "nl",
+      "no": 6
+     }
+    }
+   ],
+   "duvar": 3.0,
+   "takozGerek": "zorunlu",
+   "kendiDurur": false
+  },
+  "nl": {
+   "kimlik": "p0224",
+   "ad": "Etek ön sol",
+   "ag": "Etek on sol",
+   "bb": [-260, 35, 87.5, -38, 262, 262.5],
+   "kutle": 345.3,
+   "am": [-169.5, 168.6, 205.8],
+   "braketli": true,
+   "aynasi": {
+    "bant": "ns",
+    "fark": "x -38 kenarinda dil ve gomme yok, dudak ve iki duz delik var"
+   },
+   "giris": {
+    "yon": [0, 0, 1],
+    "yol": [
+     {
+      "bas": [0, 0, 150],
+      "son": [0, 0, 10]
+     },
+     {
+      "bas": [0, 0, 10],
+      "son": [0, 0, 0],
+      "esnet": true
+     }
+    ],
+    "secenek": [
+     {
+      "ad": "kayittaki yol",
+      "yol": [
+       {
+        "bas": [-150, 0, 10],
+        "son": [0, 0, 10]
+       },
+       {
+        "bas": [0, 0, 10],
+        "son": [0, 0, 0],
+        "esnet": true
+       }
+      ],
+      "enAzOnde": 8.6
+     }
+    ],
+    "serbest": 700,
+    "engel": "Percin somun M3 (Etek braketi sol z+105)",
+    "engelAralik": [0.35, 8.95],
+    "esneme": 0.77,
+    "esnemeKaydirarak": 0.23,
+    "sonarIzni": 0.54,
+    "egerekYol": {
+     "anlam": "[disa mm, one mm, derece]; donme dusey eksende, braket deligi merkezli; braket ucu disa acilir, sonar deligi yerinde kalir",
+     "nokta": [
+      [0, 10, 0],
+      [0.79, 10, 0.092],
+      [0.79, 0.3, 0.092],
+      [0.4, 0.3, 0.046],
+      [0, 0, 0]
+     ],
+     "esneme": 0,
+     "pay": 0.05,
+     "denendi": false
+    }
+   },
+   "yaklas": {
+    "on": [
+     {
+      "parca": "Percin somun M3 (Etek braketi sol z+105)",
+      "kala": 8.9,
+      "son": 0.35
+     }
+    ],
+    "yukari": [
+     {
+      "parca": "Sonar HC-SR04 (sol)",
+      "kala": 82.9,
+      "son": 0.55
+     },
+     {
+      "parca": "Percin somun M3 (Etek braketi sol z+105)",
+      "kala": 8.9,
+      "son": 0.35
+     }
+    ],
+    "sol": [
+     {
+      "parca": "Sonar HC-SR04 (sol)",
+      "kala": 62.4,
+      "son": 0.55
+     }
+    ],
+    "iceriden": [
+     {
+      "parca": "Etek braketi sol z+105",
+      "kala": 155.0,
+      "son": 0.05,
+      "ters": true
+     }
+    ],
+    "arka": [
+     {
+      "parca": "Etek orta sol",
+      "kala": 358.5,
+      "son": 0.05,
+      "ters": true
+     }
+    ]
+   },
+   "once": [
+    "ol",
+    "nd"
+   ],
+   "takoz": [
+    {
+     "kutu": [-320, 0, 150, -250, 35, 210],
+     "cek": [-1, 0, 0]
+    },
+    {
+     "kutu": [-140, 0, 252, -80, 35, 322],
+     "cek": [0, 0, 1]
+    }
+   ],
+   "takozCek": "kendi braket vidasi ve bir dikis vidasi sikilinca",
+   "delik": [
+    {
+     "no": 1,
+     "is": "braket",
+     "p": [-260.0, 121.0, 105.0],
+     "n": [-1, 0, 0],
+     "cap": 3.4,
+     "derinlik": 8.0,
+     "acik": true,
+     "basCebi": {
+      "cap": 6.7,
+      "derin": 0.3
+     },
+     "arkaCep": {
+      "cap": 7.6,
+      "derin": 0.8
+     },
+     "arkasi": "percin somun M3 (brakette)",
+     "vida": "m314",
+     "vidaAd": "M3x14 ISO 7380",
+     "bas": 259.7,
+     "es": {
+      "parca": "Etek braketi sol z+105"
+     }
+    },
+    {
+     "no": 2,
+     "is": "dudak",
+     "p": [-260.0, 60.0, 93.5],
+     "n": [-1.0, 0.0, 0.0],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "ol",
+      "no": 2
+     }
+    },
+    {
+     "no": 3,
+     "is": "dudak",
+     "p": [-260.0, 85.0, 93.5],
+     "n": [-1.0, 0.0, 0.0],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "ol",
+      "no": 3
+     }
+    },
+    {
+     "no": 4,
+     "is": "dudak",
+     "p": [-224.2, 200.66, 93.5],
+     "n": [-0.8612, 0.5083, 0.0],
+     "cap": 3.4,
+     "derinlik": 1.29,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "ol",
+      "no": 4
+     }
+    },
+    {
+     "no": 5,
+     "is": "dudak",
+     "p": [-44.0, 60.0, 262.5],
+     "n": [0.0, 0.0, 1.0],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "nd",
+      "no": 4
+     }
+    },
+    {
+     "no": 6,
+     "is": "dudak",
+     "p": [-44.0, 200.21, 253.87],
+     "n": [0.0, 0.142, 0.9899],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "nd",
+      "no": 5
+     }
+    }
+   ],
+   "duvar": 3.0,
+   "takozGerek": "gerekli (iki tane)",
+   "kendiDurur": true
+  },
+  "as": {
+   "kimlik": "p0219",
+   "ad": "Etek arka sağ",
+   "ag": "Etek arka sag",
+   "bb": [26, 35, -262.5, 260, 262, -87.5],
+   "kutle": 348.3,
+   "am": [166.9, 165.6, -208.8],
+   "braketli": true,
+   "aynasi": {
+    "bant": "al",
+    "fark": "sagda x 26-38 dili ve uc isil gomme, H2 acikligi ve dort gommesi var"
+   },
+   "giris": {
+    "yon": [1, 0, 0],
+    "yol": [
+     {
+      "bas": [150, 0, 0],
+      "son": [0, 0, 0]
+     }
+    ],
+    "serbest": 700,
+    "esneme": 0
+   },
+   "yaklas": {
+    "arka": [
+     {
+      "parca": "Percin somun M3 (Etek braketi sag z-105)",
+      "kala": 8.9,
+      "son": 0.35
+     }
+    ],
+    "yukari": [
+     {
+      "parca": "Percin somun M3 (Etek braketi sag z-105)",
+      "kala": 8.9,
+      "son": 0.35
+     }
+    ],
+    "sag": "serbest",
+    "iceriden": [
+     {
+      "parca": "Etek braketi sag z-105",
+      "kala": 155.0,
+      "son": 0.05,
+      "ters": true
+     }
+    ],
+    "on": [
+     {
+      "parca": "Etek orta sag",
+      "kala": 358.4,
+      "son": 0.05,
+      "ters": true
+     }
+    ]
+   },
+   "once": [
+    "os"
+   ],
+   "yuk": [
+    "acil"
+   ],
+   "takoz": [
+    {
+     "kutu": [250, 0, -210, 320, 35, -150],
+     "cek": [1, 0, 0]
+    },
+    {
+     "kutu": [80, 0, -322, 140, 35, -252],
+     "cek": [0, 0, -1]
+    }
+   ],
+   "takozCek": "kendi braket vidasi ve bir dikis vidasi sikilinca",
+   "delik": [
+    {
+     "no": 1,
+     "is": "braket",
+     "p": [260.0, 121.0, -105.0],
+     "n": [1, 0, 0],
+     "cap": 3.4,
+     "derinlik": 8.0,
+     "acik": true,
+     "basCebi": {
+      "cap": 6.7,
+      "derin": 0.3
+     },
+     "arkaCep": {
+      "cap": 7.6,
+      "derin": 0.8
+     },
+     "arkasi": "percin somun M3 (brakette)",
+     "vida": "m314",
+     "vidaAd": "M3x14 ISO 7380",
+     "bas": 259.7,
+     "es": {
+      "parca": "Etek braketi sag z-105"
+     }
+    },
+    {
+     "no": 2,
+     "is": "dudak",
+     "p": [260.0, 60.0, -93.5],
+     "n": [1.0, 0.0, 0.0],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "os",
+      "no": 5
+     }
+    },
+    {
+     "no": 3,
+     "is": "dudak",
+     "p": [260.0, 85.0, -93.5],
+     "n": [1.0, 0.0, 0.0],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "os",
+      "no": 6
+     }
+    },
+    {
+     "no": 4,
+     "is": "dudak",
+     "p": [224.2, 200.66, -93.5],
+     "n": [0.8612, 0.5083, 0.0],
+     "cap": 3.4,
+     "derinlik": 1.29,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "os",
+      "no": 7
+     }
+    },
+    {
+     "no": 5,
+     "is": "gomme",
+     "p": [32.0, 60.0, -261.0],
+     "n": [0.0, 0.0, -1.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "ad",
+      "no": 2
+     }
+    },
+    {
+     "no": 6,
+     "is": "gomme",
+     "p": [32.0, 115.0, -261.0],
+     "n": [0.0, 0.0, -1.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "ad",
+      "no": 3
+     }
+    },
+    {
+     "no": 7,
+     "is": "gomme",
+     "p": [32.0, 200.0, -252.4],
+     "n": [0.0, 0.142, -0.9899],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "ad",
+      "no": 4
+     }
+    }
+   ],
+   "duvar": 3.0,
+   "takozGerek": "gerekli (iki tane)",
+   "kendiDurur": true
+  },
+  "ad": {
+   "kimlik": "p0225",
+   "ad": "Etek dolgu şeridi arka",
+   "ag": "Etek dolgu seridi arka",
+   "bb": [-50, 35, -262.5, 38, 262, -70],
+   "kutle": 93.3,
+   "am": [-3.7, 189.3, -214.2],
+   "braketli": false,
+   "giris": {
+    "yon": [0, 0, -1],
+    "yol": [
+     {
+      "bas": [0, 0, -150],
+      "son": [0, 0, 0]
+     }
+    ],
+    "serbest": 700,
+    "esneme": 0,
+    "secenek": [
+     {
+      "ad": "kayittaki yol",
+      "yol": [
+       {
+        "bas": [0, 170, 0],
+        "son": [0, 0, 0]
+       }
+      ]
+     }
+    ]
+   },
+   "yaklas": {
+    "arka": "serbest",
+    "yukari": "serbest",
+    "sag": [
+     {
+      "parca": "Etek arka sag",
+      "kala": 306.5,
+      "son": 0.05
+     }
+    ],
+    "sol": [
+     {
+      "parca": "Etek orta sol",
+      "kala": 227.7,
+      "son": 0.05
+     }
+    ],
+    "iceriden": [
+     {
+      "parca": "Etek arka sag",
+      "kala": 8.7,
+      "son": 0.05,
+      "ters": true
+     }
+    ]
+   },
+   "once": [
+    "as"
+   ],
+   "takoz": [
+    {
+     "kutu": [-30, 0, -322, 30, 35, -252],
+     "cek": [0, 0, -1]
+    }
+   ],
+   "takozCek": "2, 3 ve 4 numara sikilinca",
+   "delik": [
+    {
+     "no": 2,
+     "is": "dudak",
+     "p": [32.0, 60.0, -262.5],
+     "n": [0.0, 0.0, -1.0],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "as",
+      "no": 5
+     }
+    },
+    {
+     "no": 3,
+     "is": "dudak",
+     "p": [32.0, 115.0, -262.5],
+     "n": [0.0, 0.0, -1.0],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "as",
+      "no": 6
+     }
+    },
+    {
+     "no": 4,
+     "is": "dudak",
+     "p": [32.0, 200.21, -253.87],
+     "n": [0.0, 0.142, -0.9899],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "as",
+      "no": 7
+     }
+    },
+    {
+     "no": 5,
+     "is": "gomme",
+     "p": [-44.0, 60.0, -261.0],
+     "n": [0.0, 0.0, -1.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "al",
+      "no": 5
+     }
+    },
+    {
+     "no": 6,
+     "is": "gomme",
+     "p": [-44.0, 115.0, -261.0],
+     "n": [0.0, 0.0, -1.0],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "al",
+      "no": 6
+     }
+    },
+    {
+     "no": 7,
+     "is": "gomme",
+     "p": [-44.0, 200.0, -252.4],
+     "n": [0.0, 0.142, -0.9899],
+     "cap": 4.0,
+     "derinlik": 6.2,
+     "acik": false,
+     "taban": 1.0,
+     "arkasi": "isil gomme M3 (bu bantta)",
+     "vida": null,
+     "sonraki": "m36",
+     "es": {
+      "bant": "al",
+      "no": 7
+     }
+    }
+   ],
+   "duvar": 3.0,
+   "takozGerek": "zorunlu",
+   "kendiDurur": false
+  },
+  "al": {
+   "kimlik": "p0220",
+   "ad": "Etek arka sol",
+   "ag": "Etek arka sol",
+   "bb": [-260, 35, -262.5, -38, 262, -87.5],
+   "kutle": 344.7,
+   "am": [-169.4, 167.8, -206.1],
+   "braketli": true,
+   "aynasi": {
+    "bant": "as",
+    "fark": "x -38 kenarinda dil yok, dudak ve uc duz delik; anahtar deligi var, H2 yok"
+   },
+   "giris": {
+    "yon": [-1, 0, 0],
+    "yol": [
+     {
+      "bas": [-150, 0, 0],
+      "son": [0, 0, 0]
+     }
+    ],
+    "serbest": 700,
+    "esneme": 0
+   },
+   "yaklas": {
+    "arka": [
+     {
+      "parca": "Etek dolgu seridi arka",
+      "kala": 60.2,
+      "son": 21.5,
+      "siyirma": 0.2,
+      "not": "H1 kabariginin alti dolgunun dilini 0,2 mm siyirir"
+     },
+     {
+      "parca": "Percin somun M3 (Etek braketi sol z-105)",
+      "kala": 8.9,
+      "son": 0.35
+     }
+    ],
+    "yukari": [
+     {
+      "parca": "Percin somun M3 (Etek braketi sol z-105)",
+      "kala": 8.9,
+      "son": 0.35
+     }
+    ],
+    "sol": "serbest",
+    "iceriden": [
+     {
+      "parca": "Etek braketi sol z-105",
+      "kala": 155.0,
+      "son": 0.05,
+      "ters": true
+     }
+    ],
+    "on": [
+     {
+      "parca": "Etek orta sol",
+      "kala": 358.4,
+      "son": 0.05,
+      "ters": true
+     }
+    ]
+   },
+   "once": [
+    "ol",
+    "ad"
+   ],
+   "yuk": [
+    "anahtar"
+   ],
+   "takoz": [
+    {
+     "kutu": [-320, 0, -210, -250, 35, -150],
+     "cek": [-1, 0, 0]
+    },
+    {
+     "kutu": [-140, 0, -322, -80, 35, -252],
+     "cek": [0, 0, -1]
+    }
+   ],
+   "takozCek": "kendi braket vidasi ve bir dikis vidasi sikilinca",
+   "delik": [
+    {
+     "no": 1,
+     "is": "braket",
+     "p": [-260.0, 121.0, -105.0],
+     "n": [-1, 0, 0],
+     "cap": 3.4,
+     "derinlik": 8.0,
+     "acik": true,
+     "basCebi": {
+      "cap": 6.7,
+      "derin": 0.3
+     },
+     "arkaCep": {
+      "cap": 7.6,
+      "derin": 0.8
+     },
+     "arkasi": "percin somun M3 (brakette)",
+     "vida": "m314",
+     "vidaAd": "M3x14 ISO 7380",
+     "bas": 259.7,
+     "es": {
+      "parca": "Etek braketi sol z-105"
+     }
+    },
+    {
+     "no": 2,
+     "is": "dudak",
+     "p": [-260.0, 60.0, -93.5],
+     "n": [-1.0, 0.0, 0.0],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "ol",
+      "no": 5
+     }
+    },
+    {
+     "no": 3,
+     "is": "dudak",
+     "p": [-260.0, 85.0, -93.5],
+     "n": [-1.0, 0.0, 0.0],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "ol",
+      "no": 6
+     }
+    },
+    {
+     "no": 4,
+     "is": "dudak",
+     "p": [-224.2, 200.66, -93.5],
+     "n": [-0.8612, 0.5083, 0.0],
+     "cap": 3.4,
+     "derinlik": 1.29,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "ol",
+      "no": 7
+     }
+    },
+    {
+     "no": 5,
+     "is": "dudak",
+     "p": [-44.0, 60.0, -262.5],
+     "n": [0.0, 0.0, -1.0],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "ad",
+      "no": 5
+     }
+    },
+    {
+     "no": 6,
+     "is": "dudak",
+     "p": [-44.0, 115.0, -262.5],
+     "n": [0.0, 0.0, -1.0],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "ad",
+      "no": 6
+     }
+    },
+    {
+     "no": 7,
+     "is": "dudak",
+     "p": [-44.0, 200.21, -253.87],
+     "n": [0.0, 0.142, -0.9899],
+     "cap": 3.4,
+     "derinlik": 1.5,
+     "acik": true,
+     "arkasi": "komsu bandin dilindeki isil gomme",
+     "vida": "m36",
+     "vidaAd": "M3x6 ISO 7380",
+     "es": {
+      "bant": "ad",
+      "no": 7
+     }
+    }
+   ],
+   "duvar": 3.0,
+   "takozGerek": "gerekli (iki tane)",
+   "kendiDurur": true
+  }
+ },
+ "karisma": [
+  {
+   "eldeki": "os",
+   "yer": "ol",
+   "donus": "yarim tur",
+   "sonuc": "uyar: ayni parca"
+  },
+  {
+   "eldeki": "ns",
+   "yer": "al",
+   "donus": "yarim tur",
+   "sonuc": "uymaz",
+   "parca": "Etek dolgu seridi arka",
+   "kala": 24,
+   "neden": "x -38 ile -26 arasindaki dil dolgunun diliyle ayni yerde"
+  },
+  {
+   "eldeki": "al",
+   "yer": "ns",
+   "donus": "yarim tur",
+   "sonuc": "uymaz",
+   "parca": "Sonar HC-SR04 (sag)",
+   "kala": 8.5,
+   "neden": "on duvarda sonar deligi yok"
+  },
+  {
+   "eldeki": "nl",
+   "yer": "as",
+   "donus": "yarim tur",
+   "sonuc": "yerine girer ve dort vidasi da tutar, sonra belli olur",
+   "neden": "x +38 dili ve uc isil gomme yok: arka dolgunun 2, 3 ve 4 numarasi bosa gelir; arkada iki sonar deligi acik kalir, H2 ve acil stop deligi yok"
+  },
+  {
+   "eldeki": "as",
+   "yer": "nl",
+   "donus": "yarim tur",
+   "sonuc": "uymaz",
+   "parca": "Etek dolgu seridi on, sonra Sonar HC-SR04 (sol)",
+   "kala": 8.7,
+   "neden": "fazla dil dolgunun diline biner; sonar deligi yok"
+  },
+  {
+   "eldeki": "nd",
+   "yer": "ad",
+   "donus": "yarim tur",
+   "sonuc": "uymaz",
+   "parca": "Etek arka sag",
+   "kala": 8.7,
+   "neden": "dil ters yana bakar"
+  },
+  {
+   "eldeki": "ad",
+   "yer": "nd",
+   "donus": "yarim tur",
+   "sonuc": "uymaz",
+   "parca": "Sonar HC-SR04 (orta) ve Etek on sag",
+   "kala": 8.7,
+   "neden": "sonar deligi yok, dil ters yana bakar"
+  },
+  {
+   "eldeki": "ns",
+   "yer": "nl",
+   "donus": "bas asagi",
+   "sonuc": "uymaz",
+   "neden": "braket deligi y 176 olur, somun y 121: 55 mm"
+  }
+ ],
+ "vida": {
+  "alyan": 2,
+  "toplam": {
+   "m314": 6,
+   "m36": 22
+  },
+  "eksendeBos": 300,
+  "gevsekBas": 2,
+  "sira": [
+   "braket elle",
+   "dikis elle",
+   "dikis sik",
+   "braket sik"
+  ],
+  "hepsiKapaliykenUlasilir": true,
+  "uzunKol": {
+   "boy": 80,
+   "y60Serbest": 277,
+   "not": "kisa uc yuvadayken 80 mm kol yere deger; uzun ucu yuvaya sok ya da kolu ileri geri cevir"
+  },
+  "oynama": {
+   "delik": 0.2,
+   "orta": 0.094,
+   "koseYan": 0.144,
+   "koseOn": 0.068
+  }
+ },
+ "panel": {
+  "acil": {
+   "bant": "as",
+   "delik": {
+    "p": [117.41, 262, -200],
+    "cap": 22.4
+   },
+   "plaka": 3.0,
+   "mantar": {
+    "cap": 60,
+    "y": [262, 290]
+   },
+   "kontak": {
+    "bb": [96.41, 214, -215, 138.41, 262, -185]
+   },
+   "altBosluk": 34.5,
+   "plakaAltiBosluk": 79.5,
+   "somunYaricap": 42,
+   "mantarGiris": "ustten",
+   "kontakGiris": "alttan",
+   "somun": "alttan, olcusu kayitta yok",
+   "nezaman": "masada, bant takilmadan; teller bant yerine oturduktan sonra da baglanabilir"
+  },
+  "anahtar": {
+   "bant": "al",
+   "delik": {
+    "p": [-117.41, 262, -200],
+    "cap": 30.0,
+    "tahmin": true
+   },
+   "plaka": 3.0,
+   "cadGovde": [-142.41, 216, -225, -92.41, 256, -175],
+   "gercek": {
+    "cap": 58,
+    "boy": 73,
+    "saplama": 22
+   },
+   "altBosluk": 36.5,
+   "gercekAltBosluk": {
+    "panel": 6.5,
+    "vidaBasi": 0.5,
+    "vida": "Civata M5x12 (kat sol z -230)",
+    "vidaBasiUst": 185.5
+   },
+   "somunYaricap": 42,
+   "giris": "alttan",
+   "somun": "kayitta yok",
+   "nezaman": "masada, teller bant yerine itilmeden"
+  },
+  "tel": [
+   {
+    "kablo": "A01",
+    "duz": 124,
+    "dik": 161,
+    "boy": 200,
+    "gerginEnCokYana": 78,
+    "dikDosemedeYana": 39,
+    "yanda150Gereken": 311
+   },
+   {
+    "kablo": "A02",
+    "duz": 241,
+    "dik": 330,
+    "boy": 450,
+    "gerginEnCokYana": 214,
+    "dikDosemedeYana": 120,
+    "yanda150Gereken": 480
+   },
+   {
+    "kablo": "G03",
+    "duz": 244,
+    "dik": 346,
+    "boy": 450,
+    "gerginEnCokYana": 212,
+    "dikDosemedeYana": 104,
+    "yanda150Gereken": 496
+   },
+   {
+    "kablo": "G04",
+    "duz": 124,
+    "dik": 159,
+    "boy": 200,
+    "gerginEnCokYana": 78,
+    "dikDosemedeYana": 41,
+    "yanda150Gereken": 309
+   },
+   {
+    "kablo": "G07",
+    "duz": 284,
+    "dik": 347,
+    "boy": 450,
+    "gerginEnCokYana": 323,
+    "dikDosemedeYana": 103,
+    "yanda150Gereken": 497
+   }
+  ]
+ }
+}
