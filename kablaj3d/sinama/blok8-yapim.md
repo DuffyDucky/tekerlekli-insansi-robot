@@ -119,7 +119,7 @@ Sınama (aday md5 `a67d3a6bea890f499d4118c42e4f3541`, çıktılar `blok8d-arac/n
 | Ders 10 etiket dört boy; gösteri ve gerçek fare 1280×720 | kalan 0 (bu turlar son kaydırmadan önceki adayla; o kaydırma yalnız ders 11'i değiştirdi) |
 | Ders 9 etiket dört boy, ders 8 etiket yalnız 1280×720 | kalan 0 |
 
-Ders 1–6'nın pin adlarına PIN kuralıyla bakılmadı: bu dersler başka dünya sınıfını kullanıyor, sınama onlarda çalışmıyor.
+Ders 1–6'da PIN kuralı çalışmıyor (başka dünya sınıfı). Ders 1–5'te bu tür pin adı (`yazilar`) hiç yok. Ders 6'nın pin adı yazan 14 adımının ilk karesine 1280×720'de gözle bakıldı: hiçbir ad telin üstünde değil.
 
 ## Denenmedi
 Proje sorumlusu ya da öğrenci denemesi, görünen tarayıcı ve gerçek ekran kartı (koşular başsız Edge), dokunmatik, sesin kulakla dinlenmesi, gerçek parça. Ekrandaki ölçümler devre modelinden geliyor, gerçek devreden değil.
