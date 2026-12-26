@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lale: kurma sırası</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--murekkep:#1e2327;--soluk:#5b656c;--kagit:#fffdf8;--vurgu:#d9480f;--iyi:#1f7a45;--uyari:#8a4b00;--zemin:#dfe3e4;--cizgi:rgba(30,35,39,.16);--montaj:#2b5f86;--kablaj:#8a4b00}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--zemin);color:var(--murekkep);font:17px/1.5 "Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:860px;margin:0 auto;padding:clamp(24px,6vh,60px) 22px 80px}
+h1{margin:0 0 8px;font-size:clamp(28px,4vw,38px);line-height:1.15;text-wrap:balance}
+.giris{margin:0 0 6px;max-width:62ch;color:#3f4a51;text-wrap:pretty}
+.anahtar{margin:0 0 24px;color:#3f4a51;font-size:15.5px}
+.siradaki{display:flex;gap:20px;align-items:center;margin:0 0 34px;padding:20px 24px;background:var(--kagit);border-radius:12px;border:2px solid var(--vurgu);box-shadow:0 2px 12px rgba(20,26,32,.12)}
+.siradaki div{flex:1;min-width:0}
+.siradaki h2{margin:2px 0 2px;font-size:24px;line-height:1.25}
+.siradaki p{margin:0;text-wrap:pretty}
+.siradaki .ust{font-size:15px;color:var(--vurgu);font-weight:600}
+.dug{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;border-radius:8px;background:var(--iyi);color:#fff;font-weight:600;text-decoration:none}
+.dug:hover{background:#17653a}
+a:focus-visible,summary:focus-visible{outline:3px solid #2f7dd1;outline-offset:2px}
+section{margin:0 0 34px}
+section>h2{margin:0 0 2px;font-size:22px;line-height:1.25}
+section>p{margin:0 0 12px;color:#3f4a51;font-size:16px;text-wrap:pretty}
+ol{list-style:none;margin:0;padding:0;background:var(--kagit);border-radius:12px;box-shadow:0 2px 12px rgba(20,26,32,.12);overflow:hidden}
+li+li{border-top:1px solid var(--cizgi)}
+li>a,li>span{display:grid;grid-template-columns:38px 1fr auto;gap:2px 16px;align-items:center;padding:13px 20px;color:inherit;text-decoration:none}
+li>a:hover{background:#fff}
+li>a:hover .is{text-decoration:underline}
+li>a:focus-visible{outline-offset:-4px;border-radius:12px}
+.no{grid-row:span 2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--murekkep);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+.bitti .no{background:var(--iyi);border-color:var(--iyi);color:#fff}
+.yarim .no{border-color:var(--vurgu);color:var(--vurgu)}
+.yok .no{border-color:rgba(30,35,39,.25);color:var(--soluk)}
+.ad{font-size:18.5px;font-weight:600;line-height:1.3}
+.tur{display:inline-block;margin-right:9px;font-size:14px;font-weight:600;color:var(--montaj)}
+.kablaj .tur{color:var(--kablaj)}
+.yok .ad{font-weight:500;color:#4a545b}
+.is{grid-row:span 2;font-size:15.5px;font-weight:600;color:var(--iyi);text-align:right}
+.yarim .is{color:var(--vurgu)}
+.yok .is{font-weight:400;color:var(--soluk)}
+.not{grid-column:2;font-size:15px;color:#3f4a51;text-wrap:pretty}
+.tek .no,.tek .is{grid-row:auto}
+.dikkat{margin:0 0 10px;font-size:16px;font-weight:600;color:var(--uyari)}
+.okunmadi{padding:12px 16px;border-radius:9px;background:#ffe3b0;color:#4a2a00}
+@media (max-width:620px){.siradaki{flex-direction:column;align-items:stretch}li>a,li>span{grid-template-columns:38px 1fr;padding:13px 16px}.is{grid-column:2;grid-row:auto;text-align:left}.no{align-self:start}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main id="sayfa"></main>
+<script id="veri">
+// ------------------------------------------------------------------ BÖLÜM AÇMA
+// Bir bölüm ya da ders CANLI sayfaya (montaj3d/index.html, kablaj3d/index.html) konunca kimliğini buraya ekle. Başka hiçbir yer değişmez.
+//   Bekleyen montaj: yok     Bekleyen kablaj: yok
+const CANLIDA = {
+  montaj: ['hazirlik', 'iskelet', 'alt-plaka', 'arka-sag', 'obur-uc', 'alt-kat', 'guc-kati', 'elektronik-kati', 'omuz', 'boyun'],
+  kablaj: ['arka-sag', 'sag-surucu', 'sol-surucu', 'donusturucu', 'tezgah-ayari', 'kart-yapimi', 'elektronik-kati', 'ana-hat', 'role-acil-stop'],
+};
+// ------------------------------------------------------------------ SAYFALAR
+// ad ve kimlik simülasyonların kendi adlarıyla aynı. surum: kayıt sürümü. son(S): montaj kaydında bölümün bittiği durum. (Hepsini rehber3d/sinama.mjs denetler.)
+const hepsi = (o) => Object.values(o).every(Boolean);
+const SAYFA = {
+  montaj: { yol: '../montaj3d/index.html', ad: 'Montaj', on: 'lale-montaj3d-', no: {
+    0: ['Hazırlık', 'hazirlik', 1, (S) => S.gon && hepsi(S.ay)], 1: ['İskelet', 'iskelet', 2, (S) => S.tsik && hepsi(S.son)], 2: ['Alt plaka', 'alt-plaka', 2, (S) => S.salla && hepsi(S.kenar)], 3: ['Arka sağ tahrik', 'arka-sag', 3, (S) => S.tc === 'siki' && hepsi(S.kontrol)], 4: ['Öbür üç tekerlek', 'obur-uc', 1, (S) => S.yana], 5: ['Alt kat', 'alt-kat', 1, (S) => S.son],
+    6: ['Güç katı', 'guc-kati', 1, (S) => S.son], 7: ['Elektronik katı ve sonarlar', 'elektronik-kati', 1, (S) => S.son], 8: ['Gövde braketleri ve omuzlar', 'omuz', 1, (S) => S.son], 9: ['Boyun', 'boyun', 1, (S) => S.son], 10: ['Kafa'], 11: ['Etek'], 12: ['Gövde bantları'], 13: ['Göğüs ve omuz bantları'], 14: ['Omuz eklemi'], 15: ['Dirsek ve el'], 16: ['Kolu takma ve kapaklar'] } },
+  kablaj: { yol: '../kablaj3d/index.html', ad: 'Kablaj', on: 'lale-kablaj3d-', no: {
+    1: ['Arka sağ motor', 'arka-sag', 4], 2: ['Sağ motor sürücüsü', 'sag-surucu', 3], 3: ['Sol motor sürücüsü', 'sol-surucu', 2], 4: ['Dönüştürücüler', 'donusturucu', 2], 5: ['Tezgâh ayarı', 'tezgah-ayari', 1], 6: ['Kart yapımı', 'kart-yapimi', 1], 7: ['Elektronik katı', 'elektronik-kati', 1],
+    8: ['Ana hat ve şarj', 'ana-hat', 1], 9: ['Röle, ön şarj, acil stop', 'role-acil-stop', 1], 10: ['Panel çıkışları'], 11: ['Sonarlar'], 12: ['Kafa gücü'], 13: ['Kafa veri ve ses'], 14: ['Boyun ve gövde'], 15: ['Göğüs ve USB'], 16: ['Kollar'], 17: ['İlk enerji'], 18: ['Devreye alma'] } },
+};
+// ------------------------------------------------------------------ GERÇEK KURMA SIRASI (montaj3d/PLAN.md, "Gerçek robotu kurma sırası")
+// m: montaj bölümü, k: kablaj dersi, n: bu sırada ona özel not
+const SIRA = [
+  { ad: 'Tezgâhta hazırlık', giris: 'Robota daha dokunmuyorsun. Parçaları ayırır, kartları tek tek ayarlarsın.', isler: [{ m: 0 }, { k: 5 }, { k: 6 }] },
+  { ad: 'İskelet, tekerlekler ve alt kat', giris: 'Robot tekerleklerinin üstüne kalkar, alt kattaki kartlar takılır, kabloların alt uçları bağlanır.', isler: [{ m: 1 }, { m: 2 }, { m: 3 }, { m: 4 }, { m: 5 }, { k: 1, n: 'Şimdilik yalnız sürücüye giden uçlar. ESP32 daha robotta değil.' }, { k: 2, n: 'Şimdilik yalnız alt kattaki uçlar.' }, { k: 3, n: 'Şimdilik yalnız alt kattaki uçlar.' }, { k: 4, n: 'Şimdilik yalnız alt kattaki uçlar.' }] },
+  { ad: 'Güç katı ve elektronik katı', giris: 'Üst katlar oturur, alttan gelen kablolar yukarıda yerini bulur.', isler: [{ m: 6 }, { k: 10, n: 'Yalnız tezgâhta yapılan kısmı. Gerisi bu grubun sonunda.' }, { m: 7 }, { k: 7 }, { k: 8 }, { k: 9 }, { k: 1, n: 'Aynı ders, bu kez telin ESP32’ye giden ucu.', yine: true }, { k: 2, n: 'Aynı ders, bu kez ESP32 ucu.', yine: true }, { k: 3, n: 'Aynı ders, bu kez ESP32 ucu.', yine: true }, { k: 4, n: 'Aynı ders, bu kez üst kattaki uçlar.', yine: true }, { k: 10, n: 'Kalan kısmı, robotun üstünde.', yine: true }, { k: 11 }] },
+  { ad: 'Gövde, boyun ve kafa', giris: 'Kabuk daha takılı değil: bütün kablolara el yetişir.', dikkat: 'İlk enerjiyi kabuğu kapatmadan ver. Sonra kablolara ulaşamazsın.', isler: [{ m: 8 }, { m: 9 }, { m: 10 }, { k: 12 }, { k: 13 }, { k: 14 }, { k: 17, n: 'Acil stop ve ana anahtarı geçici olarak dışarıda bağla. İkisi de bağlı değilse enerji verme.' }] },
+  { ad: 'Kabuk, kollar ve son deneme', giris: 'Robot kapanır, kollar takılır, en son her şey birlikte denenir.', isler: [{ m: 11 }, { m: 12 }, { m: 13 }, { k: 15 }, { m: 14 }, { m: 15 }, { m: 16, n: 'Kolları tak, kapakları aç bırak.' }, { k: 16 }, { k: 18 }, { m: 16, n: 'Yalnız kapaklar. Deneme bittikten sonra.', yine: true }] },
+];
+/** Kayıttan durum: 'bitti' | 'yarim' | '' . oku(anahtar) → metin ya da null */
+function durum(tur, no, oku) {
+  const [, kimlik, surum, son] = SAYFA[tur].no[no]; if (!kimlik) return ''; let k; try { k = JSON.parse(oku(SAYFA[tur].on + kimlik)); } catch { return ''; } if (!k || k.surum !== surum) return '';
+  if (tur === 'kablaj') return k.id === null ? 'bitti' : k.no > 0 || k.no === undefined || k.biten?.length ? 'yarim' : ''; try { return son(k.S) ? 'bitti' : k.gecmis?.length ? 'yarim' : ''; } catch { return ''; }
+}
+</script>
+<script>
+const el = (ad, sinif, yazi, ana) => { const e = document.createElement(ad); if (sinif) e.className = sinif; if (yazi !== undefined) e.textContent = yazi; ana?.appendChild(e); return e; };
+const tur = (x) => ('m' in x ? 'montaj' : 'kablaj'), no = (x) => x.m ?? x.k, bilgi = (x) => SAYFA[tur(x)].no[no(x)], acik = (x) => CANLIDA[tur(x)].includes(bilgi(x)[1]), adres = (x) => `${SAYFA[tur(x)].yol}#${bilgi(x)[1]}`;
+const DUGME = { '': 'Başla', yarim: 'Devam et', bitti: 'Yeniden aç' };
+let okunur = true; const oku = (a) => { try { return localStorage.getItem(a); } catch { okunur = false; return null; } };
+function ciz() {
+  const s = document.getElementById('sayfa'), odak = document.activeElement?.dataset?.yer; s.textContent = ''; const hepsi = SIRA.flatMap((g) => g.isler), D = (x) => (acik(x) && !x.yine ? durum(tur(x), no(x), oku) : ''), tek = hepsi.filter((x) => !x.yine), hazir = tek.filter(acik), biten = hazir.filter((x) => D(x) === 'bitti');
+  el('h1', '', 'Lale’yi kurma sırası', s); el('p', 'giris', 'Robot bu sırayla kurulur. Bir satıra tıkla, o işin alıştırması açılır; önce burada dene, sonra gerçeğini yap. Bu sayfaya tarayıcının geri düğmesiyle dönersin. “Hazır değil” yazanın alıştırması daha yok: o işi robotta yine bu sırada yaparsın.', s);
+  el('p', 'anahtar', `${hazir.length} alıştırma hazır, ${biten.length} tanesini bitirdin. Yeşil tik alıştırmayı bitirdiğini gösterir, robotta yaptığın işi değil. Montaj ve kablaj numaraları karışık gider: sen bu listenin sırasını izle.`, s); if (!okunur) el('p', 'okunmadi', 'Tarayıcı kayıtları okutmuyor: bitirdiklerin burada işaretlenmez.', s);
+  const x = hazir.find((q) => D(q) === 'yarim') || hazir.find((q) => D(q) !== 'bitti'); if (x) { const k = el('div', 'siradaki', undefined, s), o = el('div', '', undefined, k), d = D(x); el('p', 'ust', d === 'yarim' ? 'Yarım kalan alıştırma' : biten.length ? 'Sıradaki hazır alıştırma' : 'Buradan başla', o); el('h2', '', `${SAYFA[tur(x)].ad} ${no(x)}: ${bilgi(x)[0]}`, o); const a = el('a', 'dug', d === 'yarim' ? 'Devam et' : 'Başla', k); a.href = adres(x); a.dataset.yer = 'siradaki'; }
+  let n = 0; SIRA.forEach((g, i) => {
+    const b = el('section', '', undefined, s); el('h2', '', `${i + 1}. ${g.ad}`, b); el('p', '', g.giris, b); if (g.dikkat) el('p', 'dikkat', g.dikkat, b); const ol = el('ol', '', undefined, b);
+    for (const x of g.isler) { n++; const v = acik(x), d = D(x), li = el('li', `${tur(x)} ${v ? d : 'yok'}${x.n ? '' : ' tek'}`, undefined, ol), a = el(v ? 'a' : 'span', '', undefined, li); if (v) { a.href = adres(x); a.dataset.yer = n; } const c = el('span', 'no', d === 'bitti' ? '✓' : String(n), a); c.setAttribute('aria-hidden', 'true'); const ad = el('span', 'ad', undefined, a); el('span', 'tur', `${SAYFA[tur(x)].ad} ${no(x)}`, ad); ad.append(bilgi(x)[0]); el('span', 'is', v ? (x.yine ? 'Dersi aç' : d === 'bitti' ? 'Bitti. Yeniden aç' : DUGME[d]) : 'Hazır değil', a); if (x.n) el('span', 'not', x.n, a); }
+  });
+  if (odak) s.querySelector(`[data-yer="${odak}"]`)?.focus();
+}
+ciz(); addEventListener('pageshow', (e) => { if (e.persisted) ciz(); }); addEventListener('storage', ciz); document.addEventListener('visibilitychange', () => { if (!document.hidden) ciz(); });
+</script>
+</body>
+</html>
