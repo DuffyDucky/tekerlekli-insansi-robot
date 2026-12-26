@@ -1,8 +1,9 @@
 #!/bin/bash
 # bash eski-hat.sh [ders ...] : ikinci hat (port 9418). Eski adayda "yarıda bırak, Bana göster", ders 2–9. gerile-devam.sh ile yan yana koşabilir.
 # Birinci hat koşarken yalnız onun Edge'i açık VE boş bellek 4700 MB üstündeyken başlar (bir Edge ~1,5 GB, sonra 3 GB kalsın). Birinci hat bitince eşik 3000 MB. Path of Exile açılırsa DURUR.
-cd "<robot>/kablaj3d"; D=sinama/blok8-arac; O=$D/n-eski.txt; export PORT=9418 HIZ=1 BOY=1280x720 SURE=595000
-h="<ev>/AppData/Local/Temp/claude/s/461384217887/scratchpad/eski-aday.html"; [ -f "$h" ] || { echo "ATLANDI: eski aday dosyası yok" >> $O; exit 0; }
+cd "$(dirname "$0")/../.."; D=sinama/blok8-arac; O=$D/n-eski.txt; export PORT=9418 HIZ=1 BOY=1280x720 SURE=595000
+h="${ESKI_ADAY:-}"   # eski aday HTML yolu, ortam değişkeniyle
+[ -f "$h" ] || { echo "ATLANDI: eski aday dosyası yok" >> $O; exit 0; }
 declare -A B=([sag-surucu]=57 [sol-surucu]=37 [donusturucu]=33 [tezgah-ayari]=26 [kart-yapimi]=28 [elektronik-kati]=30 [ana-hat]=33 [role-acil-stop]=28)
 echo "== $(date '+%d.%m %H:%M') eski aday $(md5sum < "$h" | cut -c1-8)" >> $O
 for d in ${@:-sag-surucu sol-surucu donusturucu tezgah-ayari kart-yapimi elektronik-kati ana-hat role-acil-stop}; do b=${B[$d]}; a=0; R=$D/n-g2-eski-$d.txt; : > $R

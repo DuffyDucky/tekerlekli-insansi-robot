@@ -81,7 +81,7 @@ Yarıda kalabilen öbür fazlar (tut, kadran, çek, kaydır, ayar, evir, incele,
 | Bilerek bozma 331–371 | 40 / 40 (`n-bozma.txt` bu koşunun çıktısı) |
 | Konsol ve sayfa hatası | 0 |
 
-Aynı yarım iş sınaması eski adayda (`9335a3e6…`) ders 8'de iki yarım somunda kaldı. Eski adayın dokuz derslik karşılaştırma koşusu yapılmadı, Yönetim haber verince koşulacak.
+Aynı yarım iş sınaması eski adayda (`9335a3e6…`) ders 8'de iki yarım somunda kaldı. Eski adayın dokuz derslik karşılaştırması 26.12 23:21'de bitti: 24 iş bitmedi, 8 iş baştan başladı; düzeltilmiş hâlde ikisi de 0 (tablo `blok8-yapim.md`).
 
 **Bu düzeltmede atılan iki ara aday:** `321f62c3…` ders 3 `esp-n01`'de, `3c0270b2…` ders 2 ve 3 `olc-is`'te takılıyordu (ikisi de benim ek düzeltmemden, canlıda yok). Koşu yakaladı.
 **Sınama betiğinin kendi kusurları (derste değil):** ders 5 adım 25'teki `reading 'tut'` hatası ve ders 1'deki `bag/2`; önceki gösteri bitmeden sıradaki işe basıyordu.

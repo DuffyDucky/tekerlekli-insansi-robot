@@ -1,7 +1,7 @@
 // node sinama/vitrin-uret.mjs           → sinama/vitrin.html (tek dosya, çift tıkla açılır)
 // node sinama/vitrin-uret.mjs --sun 8713 → aynı sayfayı yalnız 127.0.0.1'de sunar (her istekte yeniden üretir)
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
-const BU = path.dirname(fileURLToPath(import.meta.url)), NPM = process.env.LALE_NPM || '<ev>/Documents/Araclar/lale-kablaj3d-npm', esbuild = createRequire(path.join(NPM, 'package.json'))('esbuild');
+const BU = path.dirname(fileURLToPath(import.meta.url)), NPM = process.env.LALE_NPM || process.env.USERPROFILE.replaceAll('\\', '/') + '/Documents/Araclar/lale-kablaj3d-npm', esbuild = createRequire(path.join(NPM, 'package.json'))('esbuild');
 async function uret() {
   const p = await esbuild.build({ entryPoints: [path.join(BU, 'vitrin-kaynak.js')], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', charset: 'utf8', nodePaths: [path.join(NPM, 'node_modules')], legalComments: 'none', logLevel: 'silent' });
   return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lale: parça vitrini</title><link rel="icon" href="data:,"><style>

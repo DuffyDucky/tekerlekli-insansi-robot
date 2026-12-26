@@ -1,4 +1,5 @@
-cd "<ev>/AppData/Local/Temp/claude/s/496867673011/scratchpad/ders2"; rm -f dur; H="<robot>/kablaj3d/index.html"
+KOK="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd -W)" YEREL="$(cygpath -m "$LOCALAPPDATA")"   # depo kökü, kullanıcının AppData/Local klasörü
+cd "$YEREL/Temp/claude/s/496867673011/scratchpad/ders2"; rm -f dur; H="$KOK/kablaj3d/index.html"
 bk(){ [ -e dur ] && exit 1; for i in $(seq 1 60); do [ "$(powershell -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)" | tr -d "\r")" -ge 2300 ] && break; sleep 10; done; }
 md5sum "$H"
 echo "### gor4"; for b in 1280x720 1870x861; do BOY=$b bash zincir.sh gor4.cjs sag-surucu 0 57 62; BOY=$b bash zincir.sh gor4.cjs arka-sag 0 48 62; done

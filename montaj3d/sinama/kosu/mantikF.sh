@@ -1,4 +1,5 @@
-T="<ev>/AppData/Local/Temp/claude/s/496867673011/scratchpad/montaj"; S=$T/sonF; mkdir -p $S; export LALE_GECICI=$T/tar; cd "<robot>/montaj3d"
+KOK="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd -W)" YEREL="$(cygpath -m "$LOCALAPPDATA")"   # depo kökü, kullanıcının AppData/Local klasörü
+T="$YEREL/Temp/claude/s/496867673011/scratchpad/montaj"; S=$T/sonF; mkdir -p $S; export LALE_GECICI=$T/tar; cd "$KOK/montaj3d"
 node sinama/mantik.mjs > $S/mantik-3.txt 2>&1
 node sinama/modeller-iskelet.mjs > $S/modeller.txt 2>&1
 node sinama/dunya-bolum.mjs > $S/dunya.txt 2>&1

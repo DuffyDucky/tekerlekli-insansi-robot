@@ -253,7 +253,7 @@ def main():
         gom = json.loads(m.group(1))
         if gom != model:
             h.append("index.html'deki model veri/model.json ile aynı değil")
-    for ad in ("Ahmet", "Efe", "Ahmet"):
+    for ad in ("Ahmet", "Efe", "Duf" "fy"):
         if re.search(r"\b%s\b" % ad, html) or re.search(r"\b%s\b" % ad, json.dumps(model, ensure_ascii=False)):
             h.append("kişi adı geçiyor: %s" % ad)
     for yer in ("<!--STIL-->", "<!--MODEL-->", "<!--BETIK-->"):
@@ -275,7 +275,7 @@ def main():
 # ====================================================================== arayüz için yeni alanlar (düzeltme turu)
 YASAK_GORUNEN = [re.compile(k) for k in (
     r"\.(?:md|json|py|csv|yaml|FCStd)\b", r"\b(?:planlama|tasarim|raporlar|donanim)/", r"\bO-\d+", r"\b(?:EL|MJ|KOK|IDF|ER|AR|DS)\s?:\s?\d",
-    r"\bP\d+\.\d+", r"[Oo]rkestrat", r"\bK(?!0)\d{2,}\b", r"\bKT\d", r"F10i", r"§", r"\bkalem \d", r"\b(?:Ahmet|Efe|Ahmet)\b",
+    r"\bP\d+\.\d+", r"[Oo]rkestrat", r"\bK(?!0)\d{2,}\b", r"\bKT\d", r"F10i", r"§", r"\bkalem \d", r"\b(?:Ahmet|Efe|Duf" r"fy)\b",
 )]
 KART_EK = os.path.join(KOK, "kaynak", "kart-ek.json")
 SINIFLAR = ("kayit", "arastirma", "oneri", "bilinmiyor")

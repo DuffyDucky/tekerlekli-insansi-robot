@@ -89,7 +89,7 @@ AD_KALIPLARI = [
     (r"[Oo]rkestratörü\b", "proje sorumlusunu"), (r"[Oo]rkestratörden\b", "proje sorumlusundan"),
     (r"[Oo]rkestratörle\b", "proje sorumlusuyla"), (r"[Oo]rkestratör\b", "proje sorumlusu"),
 ]
-AD_DENETIM = re.compile(r"\b(Ahmet|Efe|Ahmet)\b")
+AD_DENETIM = re.compile(r"\b(Ahmet|Efe|Duf" r"fy)\b")
 
 
 # ====================================================================== yardımcılar

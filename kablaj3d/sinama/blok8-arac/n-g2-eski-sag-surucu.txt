@@ -1,0 +1,19 @@
+KALDI {"is":"gevset-mp/0","tur":"gevset","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.47815195237090286,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+KALDI {"is":"sik-mp/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.479742784471203,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+BAŞTAN {"is":"sik-mm/0","tur":"sik","faz":"cevir","k":0.29,"bicim":"elde","ters":true,"tus":true,"yarimdaBitti":false,"oldu":true,"sn":2.8,"bastan":1}
+KALDI {"is":"soy-besleme/0","tur":"soy","faz":"soy","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0,"mesaj":"Pense teli kavradı, bekliyor. Tut ve ok yönünde çek."}
+KALDI {"is":"sik-arti/0","tur":"sik","faz":"cevir","k":0.68,"bicim":"birak","ters":true,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.6808657160211733,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+yap da olmadı
+sag-surucu|0|57|520 1280x720 iş 28 KALAN 5 durduğu yer 20/57 191 sn
+  cek      yarıda bırakılan 7, gösterle biten 7, baştan başlayan 0, yarıda kendisi biten 0
+  tasi     yarıda bırakılan 9, gösterle biten 9, baştan başlayan 0, yarıda kendisi biten 5
+  tut      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  cevir    yarıda bırakılan 4, gösterle biten 1, baştan başlayan 1, yarıda kendisi biten 0
+  don      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  soy      yarıda bırakılan 1, gösterle biten 0, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []
+KALDI {"is":"sik-arti/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.4782341370738052,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+yap da olmadı
+sag-surucu|20|57|520 1280x720 iş 1 KALAN 1 durduğu yer 20/57 23 sn
+  cevir    yarıda bırakılan 1, gösterle biten 0, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []

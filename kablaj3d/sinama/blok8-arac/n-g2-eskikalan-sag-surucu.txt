@@ -1,0 +1,19 @@
+KALDI {"is":"sik-eksi2/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.48014094576647576,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+yap da olmadı
+sag-surucu|21|57|520 1280x720 iş 2 KALAN 1 durduğu yer 22/57 26 sn
+  tasi     yarıda bırakılan 0, gösterle biten 0, baştan başlayan 0, yarıda kendisi biten 1
+  cevir    yarıda bırakılan 1, gösterle biten 0, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []
+KALDI {"is":"sik-eksi2/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.48014094576647576,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+yap da olmadı
+sag-surucu|22|57|520 1280x720 iş 1 KALAN 1 durduğu yer 22/57 23 sn
+  cevir    yarıda bırakılan 1, gösterle biten 0, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []
+KALDI {"is":"arti-somun/3","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.47839282507261455,"mesaj":"Anahtar somunda bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+sag-surucu|23|57|520 1280x720 iş 78 KALAN 1 durduğu yer 57/57 396 sn
+  cek      yarıda bırakılan 10, gösterle biten 10, baştan başlayan 0, yarıda kendisi biten 0
+  tasi     yarıda bırakılan 60, gösterle biten 60, baştan başlayan 0, yarıda kendisi biten 4
+  cevir    yarıda bırakılan 1, gösterle biten 0, baştan başlayan 0, yarıda kendisi biten 0
+  kadran   yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  gez      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []

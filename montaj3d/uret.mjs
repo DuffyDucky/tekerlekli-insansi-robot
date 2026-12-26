@@ -22,8 +22,8 @@ import { boyunVeri } from './src/bolumler/boyun-veri.js';
 import { GOVDE } from './src/bolumler/govde-cad.js';
 
 const KOK = path.dirname(fileURLToPath(import.meta.url)), ROBOT = process.env.LALE_ROBOT || path.dirname(KOK);
-const NPM = process.env.LALE_NPM || '<ev>/Documents/Araclar/lale-kablaj3d-npm';
-const CAD = process.env.LALE_CAD || '<ev>/Documents/Lale-film/kaynak/model';
+const NPM = process.env.LALE_NPM || process.env.USERPROFILE.replaceAll('\\', '/') + '/Documents/Araclar/lale-kablaj3d-npm';
+const CAD = process.env.LALE_CAD || process.env.USERPROFILE.replaceAll('\\', '/') + '/Documents/Lale-film/kaynak/model';
 const ONBELLEK = path.join(os.tmpdir(), 'lale-montaj3d');
 const json = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 export class Uyusmazlik extends Error {}

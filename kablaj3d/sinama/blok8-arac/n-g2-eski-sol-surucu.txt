@@ -1,0 +1,12 @@
+KALDI {"is":"sik-motor/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.47877342856366994,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+BAŞTAN {"is":"sik-g12/0","tur":"sik","faz":"cevir","k":0.29,"bicim":"elde","ters":true,"tus":true,"yarimdaBitti":false,"oldu":true,"sn":2.9,"bastan":1}
+KALDI {"is":"olc-ayri/8","tur":"olc","faz":"tasi","k":0,"bicim":"elde","ters":true,"tus":true,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":null,"mesaj":"Beyaz ile yeşil: ses yok, 6/8."}
+sol-surucu|0|37|520 1280x720 iş 94 KALAN 3 durduğu yer 37/37 502 sn
+  tasi     yarıda bırakılan 67, gösterle biten 66, baştan başlayan 0, yarıda kendisi biten 10
+  cevir    yarıda bırakılan 2, gösterle biten 1, baştan başlayan 1, yarıda kendisi biten 0
+  cek      yarıda bırakılan 8, gösterle biten 8, baştan başlayan 0, yarıda kendisi biten 0
+  don      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  kadran   yarıda bırakılan 4, gösterle biten 4, baştan başlayan 0, yarıda kendisi biten 0
+  undefined yarıda bırakılan 0, gösterle biten 0, baştan başlayan 0, yarıda kendisi biten 1
+  gez      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []

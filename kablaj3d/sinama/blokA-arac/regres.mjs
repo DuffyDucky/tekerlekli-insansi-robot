@@ -1,6 +1,6 @@
 // node regres.mjs <eski src> <yeni src> : ders 1 ve 2 iş iş aynı mı (durum, her uca ret sözü, bütün ölçüm çiftleri). Tek izinli fark: ders 2'de E1'in iki notu. Teknik denetçinin betiğinden.
 import path from 'node:path'; import crypto from 'node:crypto'; import { pathToFileURL } from 'node:url';
-const KOK='<robot>/kablaj3d', al=(s,f)=>import(pathToFileURL(path.join(s,f)));
+const KOK=decodeURIComponent(new URL('../..',import.meta.url).pathname.slice(1)).replace(/\/$/,''), al=(s,f)=>import(pathToFileURL(path.join(s,f)));
 const {veriKur,kaynaklariOku}=await import(pathToFileURL(KOK+'/uret.mjs')); const ham=veriKur(kaynaklariOku());
 async function dok(s){const {DERSLER}=await al(s,'dersler/dizin.js'),{AdimMotoru}=await al(s,'motor.js'),dv=await al(s,'devre.js');const cik=[];
  for(const D of DERSLER.slice(0,2)){const v=D.veri?D.veri(ham):ham,m=new AdimMotoru(D,v),L=[];const hed=[...new Set(D.ADIMLAR.flatMap(a=>a.bekle).filter(b=>b.tur==='olc').map(b=>b.hedef))];

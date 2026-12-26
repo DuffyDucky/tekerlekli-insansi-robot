@@ -1,4 +1,4 @@
-import fs from 'node:fs'; import path from 'node:path'; const C='<ev>/Documents/Lale-film/kaynak/model'; const p=JSON.parse(fs.readFileSync(C+'/parts.json','utf8'));
+import fs from 'node:fs'; import path from 'node:path'; const C=process.env.USERPROFILE.replaceAll('\\', '/') + '/Documents/Lale-film/kaynak/model'; const p=JSON.parse(fs.readFileSync(C+'/parts.json','utf8'));
 console.log(p.filter(q=>/plaka, ara ray/.test(q.ad)).map(q=>q.ad+' '+q.bb.map(v=>v.toFixed(1))).join('\n'));
 const oku=(f,T)=>{const b=fs.readFileSync(path.join(C,f));return new T(b.buffer.slice(b.byteOffset,b.byteOffset+b.length))},V=oku('v.bin',Float32Array),I=oku('i.bin',Uint32Array);
 const q=p.find(x=>x.ad==='Alt plaka');

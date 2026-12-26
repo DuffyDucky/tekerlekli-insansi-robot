@@ -1,0 +1,58 @@
+== 26.12 22:17 eski aday 9335a3e6
+   22:42 sag-surucu başladı (5971 MB)
+22:46 eski sag-surucu (hedef 57, geldiği 20)
+   KALDI {"is":"gevset-mp/0","tur":"gevset","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.47815195237090286,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   KALDI {"is":"sik-mp/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.479742784471203,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   KALDI {"is":"soy-besleme/0","tur":"soy","faz":"soy","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0,"mesaj":"Pense teli kavradı, bekliyor. Tut ve ok yönünde çek."}
+   KALDI {"is":"sik-arti/0","tur":"sik","faz":"cevir","k":0.68,"bicim":"birak","ters":true,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.6808657160211733,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   sag-surucu|0|57|520 1280x720 iş 28 KALAN 5 durduğu yer 20/57 191 sn
+   sayfa hatası [] konsol hatası 0 []
+   KALDI {"is":"sik-arti/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.4782341370738052,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   sag-surucu|20|57|520 1280x720 iş 1 KALAN 1 durduğu yer 20/57 23 sn
+   sayfa hatası [] konsol hatası 0 []
+   22:48 sol-surucu başladı (4908 MB)
+22:56 eski sol-surucu (hedef 37, geldiği 37)
+   KALDI {"is":"sik-motor/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.47877342856366994,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   KALDI {"is":"olc-ayri/8","tur":"olc","faz":"tasi","k":0,"bicim":"elde","ters":true,"tus":true,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":null,"mesaj":"Beyaz ile yeşil: ses yok, 6/8."}
+   sol-surucu|0|37|520 1280x720 iş 94 KALAN 3 durduğu yer 37/37 502 sn
+   sayfa hatası [] konsol hatası 0 []
+   22:56 donusturucu başladı (3350 MB)
+23:07 eski donusturucu (hedef 33, geldiği 33)
+   KALDI {"is":"sik-a-giris/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.48056811897585167,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   KALDI {"is":"sik-a-cikis/0","tur":"sik","faz":"cevir","k":0.68,"bicim":"birak","ters":true,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.6832170850090528,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   KALDI {"is":"sik-b/0","tur":"sik","faz":"cevir","k":0.5,"bicim":"blur","ters":false,"tus":true,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.49853513814165556,"mesaj":"B kartının dört ucu da dolu. Kendin denemek istersen Geri al’a bas."}
+   KALDI {"is":"sik-c/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.4803687047249587,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   KALDI {"is":"somun-sik/0","tur":"sik","faz":"cevir","k":0.68,"bicim":"birak","ters":true,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.6817688714879929,"mesaj":"Anahtar somunda bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   KALDI {"is":"somun-sik/1","tur":"sik","faz":"cevir","k":0.5,"bicim":"blur","ters":false,"tus":true,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.49812542153493977,"mesaj":"A1 sıkı."}
+   KALDI {"is":"somun-sik/2","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.48060910712351074,"mesaj":"Anahtar somunda bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   donusturucu|0|33|520 1280x720 iş 87 KALAN 9 durduğu yer 30/33 521 sn
+   sayfa hatası [] konsol hatası 0 []
+   donusturucu|30|33|520 1280x720 iş 13 KALAN 0 durduğu yer 33/33 77 sn
+   sayfa hatası [] konsol hatası 0 []
+   23:07 tezgah-ayari başladı (5477 MB)
+23:09 eski tezgah-ayari (hedef 26, geldiği 26)
+   tezgah-ayari|0|26|520 1280x720 iş 31 KALAN 1 durduğu yer 26/26 144 sn
+   sayfa hatası [] konsol hatası 0 []
+   23:09 kart-yapimi başladı (5649 MB)
+23:13 eski kart-yapimi (hedef 28, geldiği 28)
+   kart-yapimi|0|28|520 1280x720 iş 43 KALAN 0 durduğu yer 28/28 235 sn
+   sayfa hatası [] konsol hatası 0 []
+   23:13 elektronik-kati başladı (5542 MB)
+   23:13 role-acil-stop başladı, B kolu (4306 MB)
+23:17 eski role-acil-stop (hedef 28, geldiği 28)
+   KALDI {"is":"ab-somun/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.479736632113404,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   role-acil-stop|0|28|520 1280x720 iş 39 KALAN 1 durduğu yer 28/28 190 sn
+   sayfa hatası [] konsol hatası 0 []
+   23:17 ana-hat başladı, B kolu (4203 MB)
+23:18 eski elektronik-kati (hedef 30, geldiği 30)
+   KALDI {"is":"v1-vida/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.4792921773643319,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   KALDI {"is":"olc-v1/2","tur":"olc","faz":"tasi","k":0,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":null,"mesaj":"Siyah uç D5 yuvasına değmedi. İğnenin ucunu mavi halkanın ortasına getir."}
+   elektronik-kati|0|30|520 1280x720 iş 41 KALAN 2 durduğu yer 30/30 247 sn
+   sayfa hatası [] konsol hatası 0 []
+   23:18 A kolu ders 7'den sonra durduruldu, ders 8 ve 9 B kolunda
+23:21 eski ana-hat (hedef 33, geldiği 33)
+   KALDI {"is":"sw-somun/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.47937555435711054,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   KALDI {"is":"yb-somun/0","tur":"sik","faz":"cevir","k":0.68,"bicim":"birak","ters":true,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.6823575294231176,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   ana-hat|0|33|520 1280x720 iş 46 KALAN 3 durduğu yer 33/33 246 sn
+   sayfa hatası [] konsol hatası 0 []
+SON 23:21

@@ -1,6 +1,6 @@
 // node sinama/vitrin-ders2.mjs: ikinci dersin modelleri. Uç adları ve yönleri, arayüz kartı ↔ yuzler.json, bara ↔ CAD, hareketler gerçekten geometriyi değiştiriyor mu.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath, pathToFileURL } from 'node:url';
-const KOK = path.dirname(path.dirname(fileURLToPath(import.meta.url))), ROBOT = path.dirname(KOK), NPM = process.env.LALE_NPM || '<ev>/Documents/Araclar/lale-kablaj3d-npm', CAD = process.env.LALE_CAD || '<ev>/Documents/Lale-film/kaynak/model/parts.json';
+const KOK = path.dirname(path.dirname(fileURLToPath(import.meta.url))), ROBOT = path.dirname(KOK), NPM = process.env.LALE_NPM || process.env.USERPROFILE.replaceAll('\\', '/') + '/Documents/Araclar/lale-kablaj3d-npm', CAD = process.env.LALE_CAD || process.env.USERPROFILE.replaceAll('\\', '/') + '/Documents/Lale-film/kaynak/model/parts.json';
 const esbuild = createRequire(path.join(NPM, 'package.json'))('esbuild'), ctx = () => new Proxy({}, { get: (h, k) => (k in h ? h[k] : k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : () => {}), set: (h, k, v) => ((h[k] = v), true) });
 globalThis.document = { createElement: () => { const c = ctx(); return { width: 1, height: 1, getContext: () => c }; } };
 const s = (p) => JSON.stringify(path.join(KOK, p)), cikti = path.join(os.tmpdir(), `vitrin-ders2-${process.pid}.mjs`);

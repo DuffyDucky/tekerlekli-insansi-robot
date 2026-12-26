@@ -1,4 +1,5 @@
-S="<ev>/AppData/Local/Temp/claude/s/496867673011/scratchpad/blokA"; cd $S/arac; O=$S/cikti/d1-sonuc; mkdir -p $O; L=$S/cikti/d1.txt; : > $L; export HTML=$S/cikti/d1.html; K="<robot>/kablaj3d"; echo "yapı $(md5sum $HTML | cut -c1-32) $(date +%H:%M)" >> $L
+KOK="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd -W)" YEREL="$(cygpath -m "$LOCALAPPDATA")"   # depo kökü, kullanıcının AppData/Local klasörü
+S="$YEREL/Temp/claude/s/496867673011/scratchpad/blokA"; cd $S/arac; O=$S/cikti/d1-sonuc; mkdir -p $O; L=$S/cikti/d1.txt; : > $L; export HTML=$S/cikti/d1.html; K="$KOK/kablaj3d"; echo "yapı $(md5sum $HTML | cut -c1-32) $(date +%H:%M)" >> $L
 n(){ case $1 in arka-sag) echo 48;; sag-surucu) echo 57;; sol-surucu) echo 37;; *) echo 33;; esac; }
 k(){ f=$O/$1-$3-$4.txt; HIZ=$5 BOY=$4 bash zincir.sh $2 $3 ${6:-0} $(n $3) 60 > $f 2>&1; echo "$(date +%H:%M) $1 $3 $4 | $(grep -c 'SONA VARDI' $f | sed 's/1/SONA VARDI/;s/^0/VARMADI/') | yapılan $(grep -oE 'yapılan [0-9]+' $f | awk '{s+=$2}END{print s+0}') olmadı $(grep -c 'OLMADI' $f) sorun $(grep -c 'SORUN' $f) konsol $(grep -oE 'konsol hatası [0-9]+' $f | awk '{s+=$3}END{print s+0}') | $(grep -oE 'KALDI [0-9]+|GÖRÜNMÜYOR [0-9]+|örtülü [0-9]+|KESİŞEN ADIM [0-9]+' $f | tr '\n' ' ')" >> $L; }
 d(){ (cd "$K"; node sinama/$1 $2 > $O/$3.txt 2>&1; c=$?; echo "$(date +%H:%M) $3 kod $c | $(tail -1 $O/$3.txt)" >> $L); }

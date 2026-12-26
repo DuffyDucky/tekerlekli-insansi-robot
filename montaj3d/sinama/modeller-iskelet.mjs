@@ -1,7 +1,7 @@
 // İskelet modellerinin ölçü sınaması:  node sinama/modeller-iskelet.mjs
 // Modellerin gerçek ağı (tepe + kenar örnekleri) profilin kesit poligonuna karşı denetlenir; model dosyasındaki "yerine oturur" iddiasına güvenilmez.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath, pathToFileURL } from 'node:url';
-const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), NPM = process.env.LALE_NPM || '<ev>/Documents/Araclar/lale-kablaj3d-npm', esbuild = createRequire(NPM + '/package.json')('esbuild');
+const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), NPM = process.env.LALE_NPM || process.env.USERPROFILE.replaceAll('\\', '/') + '/Documents/Araclar/lale-kablaj3d-npm', esbuild = createRequire(NPM + '/package.json')('esbuild');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lale-modsin-')), cik = path.join(dir, 'm.mjs'), AD = ['profil', 'gizli-kose', 'setvida', 't-somun', 'genis-kose', 'burc', 'gonye', 'serit-metre', 'su-terazisi', 'kalem'];
 await esbuild.build({ stdin: { contents: `export * as THREE from 'three'; export * as D from './src/duzeltme-iskelet.js'; export * as O from './src/modeller/ornek.js';` + AD.map((a) => `export * as ${a.replace(/-/g, '_')} from './src/modeller/${a}.js';`).join(''), resolveDir: process.env.LALE_KAYNAK || KOK }, bundle: true, format: 'esm', platform: 'node', outfile: cik, nodePaths: [NPM + '/node_modules'], logLevel: 'error' });
 const M = await import(pathToFileURL(cik).href), { THREE, D, O } = M; fs.rmSync(dir, { recursive: true, force: true });

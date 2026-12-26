@@ -1,0 +1,12 @@
+== 26.12 22:53
+23:02 eski-kalan sag-surucu (hedef 57, geldiği 57; geçilemeyen adımlar: 20 22)
+   KALDI {"is":"sik-eksi2/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.48014094576647576,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   sag-surucu|21|57|520 1280x720 iş 2 KALAN 1 durduğu yer 22/57 26 sn
+   sayfa hatası [] konsol hatası 0 []
+   KALDI {"is":"sik-eksi2/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.48014094576647576,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   sag-surucu|22|57|520 1280x720 iş 1 KALAN 1 durduğu yer 22/57 23 sn
+   sayfa hatası [] konsol hatası 0 []
+   KALDI {"is":"arti-somun/3","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.47839282507261455,"mesaj":"Anahtar somunda bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+   sag-surucu|23|57|520 1280x720 iş 78 KALAN 1 durduğu yer 57/57 396 sn
+   sayfa hatası [] konsol hatası 0 []
+SON 23:21

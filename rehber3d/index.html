@@ -58,7 +58,7 @@ li>a:focus-visible{outline-offset:-4px;border-radius:12px}
 //   Bekleyen montaj: yok     Bekleyen kablaj: yok
 const CANLIDA = {
   montaj: ['hazirlik', 'iskelet', 'alt-plaka', 'arka-sag', 'obur-uc', 'alt-kat', 'guc-kati', 'elektronik-kati', 'omuz', 'boyun'],
-  kablaj: ['arka-sag', 'sag-surucu', 'sol-surucu', 'donusturucu', 'tezgah-ayari', 'kart-yapimi', 'elektronik-kati', 'ana-hat', 'role-acil-stop'],
+  kablaj: ['arka-sag', 'sag-surucu', 'sol-surucu', 'donusturucu', 'tezgah-ayari', 'kart-yapimi', 'elektronik-kati', 'ana-hat', 'role-acil-stop', 'panel-cikislari', 'sonarlar'],
 };
 // ------------------------------------------------------------------ SAYFALAR
 // ad ve kimlik simülasyonların kendi adlarıyla aynı. surum: kayıt sürümü. son(S): montaj kaydında bölümün bittiği durum. (Hepsini rehber3d/sinama.mjs denetler.)
@@ -69,7 +69,7 @@ const SAYFA = {
     6: ['Güç katı', 'guc-kati', 1, (S) => S.son], 7: ['Elektronik katı ve sonarlar', 'elektronik-kati', 1, (S) => S.son], 8: ['Gövde braketleri ve omuzlar', 'omuz', 1, (S) => S.son], 9: ['Boyun', 'boyun', 1, (S) => S.son], 10: ['Kafa'], 11: ['Etek'], 12: ['Gövde bantları'], 13: ['Göğüs ve omuz bantları'], 14: ['Omuz eklemi'], 15: ['Dirsek ve el'], 16: ['Kolu takma ve kapaklar'] } },
   kablaj: { yol: '../kablaj3d/index.html', ad: 'Kablaj', on: 'lale-kablaj3d-', no: {
     1: ['Arka sağ motor', 'arka-sag', 4], 2: ['Sağ motor sürücüsü', 'sag-surucu', 3], 3: ['Sol motor sürücüsü', 'sol-surucu', 2], 4: ['Dönüştürücüler', 'donusturucu', 2], 5: ['Tezgâh ayarı', 'tezgah-ayari', 1], 6: ['Kart yapımı', 'kart-yapimi', 1], 7: ['Elektronik katı', 'elektronik-kati', 1],
-    8: ['Ana hat ve şarj', 'ana-hat', 1], 9: ['Röle, ön şarj, acil stop', 'role-acil-stop', 1], 10: ['Panel çıkışları'], 11: ['Sonarlar'], 12: ['Kafa gücü'], 13: ['Kafa veri ve ses'], 14: ['Boyun ve gövde'], 15: ['Göğüs ve USB'], 16: ['Kollar'], 17: ['İlk enerji'], 18: ['Devreye alma'] } },
+    8: ['Ana hat ve şarj', 'ana-hat', 1], 9: ['Röle, ön şarj, acil stop', 'role-acil-stop', 1], 10: ['Panel çıkışları', 'panel-cikislari', 1], 11: ['Sonarlar', 'sonarlar', 1], 12: ['Kafa gücü'], 13: ['Kafa veri ve ses'], 14: ['Boyun ve gövde'], 15: ['Göğüs ve USB'], 16: ['Kollar'], 17: ['İlk enerji'], 18: ['Devreye alma'] } },
 };
 // ------------------------------------------------------------------ GERÇEK KURMA SIRASI (montaj3d/PLAN.md, "Gerçek robotu kurma sırası")
 // m: montaj bölümü, k: kablaj dersi, n: bu sırada ona özel not

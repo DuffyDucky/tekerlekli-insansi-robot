@@ -1,0 +1,11 @@
+KALDI {"is":"sw-somun/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.47937555435711054,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+BAŞTAN {"is":"sw-somun/1","tur":"sik","faz":"cevir","k":0.29,"bicim":"elde","ters":true,"tus":true,"yarimdaBitti":false,"oldu":true,"sn":2.8,"bastan":1}
+KALDI {"is":"yb-somun/0","tur":"sik","faz":"cevir","k":0.68,"bicim":"birak","ters":true,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.6823575294231176,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+ana-hat|0|33|520 1280x720 iş 46 KALAN 3 durduğu yer 33/33 246 sn
+  tasi     yarıda bırakılan 28, gösterle biten 28, baştan başlayan 0, yarıda kendisi biten 6
+  cek      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  tut      yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  kadran   yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  don      yarıda bırakılan 4, gösterle biten 4, baştan başlayan 0, yarıda kendisi biten 0
+  cevir    yarıda bırakılan 3, gösterle biten 1, baştan başlayan 1, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []

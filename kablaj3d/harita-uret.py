@@ -4,7 +4,7 @@ uret.mjs kaynakların imzasını denetler: kaynak değiştiyse üretim durur ve 
 import json, os, re, sys, zlib
 sys.dont_write_bytecode = True                                   # kaynak klasörde __pycache__ değişmesin
 KOK = os.path.dirname(os.path.abspath(__file__)); ROBOT = os.path.dirname(KOK); FC = os.path.join(ROBOT, "tasarim", "freecad")
-CAD = os.environ.get("LALE_CAD", "<ev>/Documents/Lale-film/kaynak/model")
+CAD = os.environ.get("LALE_CAD", os.path.expanduser("~").replace(os.sep, "/") + "/Documents/Lale-film/kaynak/model")
 KAYNAK = ["planlama/adim3/kablolar.json", "tasarim/freecad/taban/taban-analiz.json", "tasarim/freecad/arayuz.py", "tasarim/freecad/lale158/kablo_yolu_taban.py",
           "tasarim/freecad/lale158/kablo_yolu_ekran.py", "tasarim/freecad/lale158/kablo_yolu_kafa.py"]
 sys.path[:0] = [FC, os.path.join(FC, "lale158")]

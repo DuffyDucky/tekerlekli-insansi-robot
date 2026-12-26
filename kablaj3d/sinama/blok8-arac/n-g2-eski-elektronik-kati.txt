@@ -1,0 +1,7 @@
+KALDI {"is":"v1-vida/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.4792921773643319,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+KALDI {"is":"olc-v1/2","tur":"olc","faz":"tasi","k":0,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":null,"mesaj":"Siyah uç D5 yuvasına değmedi. İğnenin ucunu mavi halkanın ortasına getir."}
+elektronik-kati|0|30|520 1280x720 iş 41 KALAN 2 durduğu yer 30/30 247 sn
+  tasi     yarıda bırakılan 38, gösterle biten 37, baştan başlayan 0, yarıda kendisi biten 0
+  kadran   yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  cevir    yarıda bırakılan 1, gösterle biten 0, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []

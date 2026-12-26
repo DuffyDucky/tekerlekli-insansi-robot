@@ -1,0 +1,46 @@
+== 26.12 22:05 aday faa012a0
+22:11 f donusturucu (hedef 33, geldiği 33)
+   donusturucu|0|33|520 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 92 {"etiket":6,"koy":3,"lehim":1,"isit":1,"yuva":2,"cek":8,"bagla":17,"sik":9,"gecir":2,"don":1,"cevir":1,"olc":40,"gez":1} şimdi no 33 null 0
+   sayfa hatası [] konsol hatası 0 []
+SON 22:11
+== 26.12 22:11 aday faa012a0
+22:13 goster tezgah-ayari (hedef 26, geldiği 26)
+   tezgah-ayari|0|26|520 gösterle iş 31 KALAN 0 durduğu yer 26/26 108 sn
+   sayfa hatası [] konsol hatası 0 []
+22:15 goster kart-yapimi (hedef 28, geldiği 28)
+   kart-yapimi|0|28|520 gösterle iş 43 KALAN 0 durduğu yer 28/28 155 sn
+   sayfa hatası [] konsol hatası 0 []
+22:18 goster elektronik-kati (hedef 30, geldiği 30)
+   elektronik-kati|0|30|520 gösterle iş 41 KALAN 0 durduğu yer 30/30 128 sn
+   sayfa hatası [] konsol hatası 0 []
+22:20 goster ana-hat (hedef 33, geldiği 33)
+   ana-hat|0|33|520 gösterle iş 46 KALAN 0 durduğu yer 33/33 148 sn
+   sayfa hatası [] konsol hatası 0 []
+22:22 goster role-acil-stop (hedef 28, geldiği 28)
+   role-acil-stop|0|28|520 gösterle iş 39 KALAN 0 durduğu yer 28/28 117 sn
+   sayfa hatası [] konsol hatası 0 []
+22:28 f arka-sag (hedef 48, geldiği 48)
+   arka-sag|0|48|520 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 76 {"don":2,"cek":10,"bul":3,"tak":3,"ayir":6,"gecirMakaron":1,"soy":2,"esle":6,"isitbakir":1,"lehim":1,"kaydir":1,"isit":1,"gecir":3,"bag":2,"gevset":1,"bagla":6,"sik":2,"isaret":5,"cevir":3,"olc":16,"gez":1} şimdi no 48 null 0
+   sayfa hatası [] konsol hatası 0 []
+22:34 f sag-surucu (hedef 57, geldiği 57)
+   sag-surucu|0|57|520 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 108 {"cek":17,"kapak":4,"isit":1,"katla":1,"onbag":1,"esle":2,"tak":3,"gecir":4,"gevset":1,"don":1,"bagla":16,"sik":5,"soy":1,"pabuc":1,"yuva":1,"pul":3,"cevir":2,"olc":42,"etiket":1,"gez":1} şimdi no 57 null 0
+   sayfa hatası [] konsol hatası 0 []
+22:40 f sol-surucu (hedef 37, geldiği 37)
+   sol-surucu|0|37|520 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 91 {"etiket":2,"kapak":1,"gecir":6,"bagla":20,"sik":2,"cek":8,"don":1,"cevir":4,"olc":44,"tak":2,"gez":1} şimdi no 37 null 0
+   sayfa hatası [] konsol hatası 0 []
+22:42 f tezgah-ayari (hedef 26, geldiği 26)
+   tezgah-ayari|0|26|520 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 31 {"evir":1,"ayarla":5,"kiskac":3,"olc":9,"cevir":2,"bas":5,"boya":2,"koy":4} şimdi no 26 null 0
+   sayfa hatası [] konsol hatası 0 []
+22:45 f kart-yapimi (hedef 28, geldiği 28)
+   kart-yapimi|0|28|520 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 43 {"koy":12,"evir":1,"cevir":3,"olc":10,"isitbakir":7,"lehim":6,"cek":2,"bas":1,"kes":1} şimdi no 28 null 0
+   sayfa hatası [] konsol hatası 0 []
+22:48 f elektronik-kati (hedef 30, geldiği 30)
+   elektronik-kati|0|30|520 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 41 {"koy":3,"bagla":20,"cevir":2,"olc":15,"sik":1} şimdi no 30 null 0
+   sayfa hatası [] konsol hatası 0 []
+22:51 f ana-hat (hedef 33, geldiği 33)
+   ana-hat|0|33|520 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 46 {"koy":10,"cek":1,"bagla":11,"isitbakir":1,"lehim":1,"cevir":2,"olc":13,"don":4,"sik":3} şimdi no 33 null 0
+   sayfa hatası [] konsol hatası 0 []
+22:53 f role-acil-stop (hedef 28, geldiği 28)
+   role-acil-stop|0|28|520 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 39 {"cevir":5,"olc":15,"koy":2,"bagla":13,"sik":1,"bas":2,"don":1} şimdi no 28 null 0
+   sayfa hatası [] konsol hatası 0 []
+SON 22:53

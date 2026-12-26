@@ -1,6 +1,6 @@
 // node sinama/vitrin-sozlesme.mjs: modeller sinama/sozlesme.json'daki sözleşmeyi (kimlik, uç ve oynar adları, uç yönleri) karşılıyor mu; üçgen / çizim / boy tablosu
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath, pathToFileURL } from 'node:url';
-const KOK = path.dirname(path.dirname(fileURLToPath(import.meta.url))), NPM = process.env.LALE_NPM || '<ev>/Documents/Araclar/lale-kablaj3d-npm', esbuild = createRequire(path.join(NPM, 'package.json'))('esbuild');
+const KOK = path.dirname(path.dirname(fileURLToPath(import.meta.url))), NPM = process.env.LALE_NPM || process.env.USERPROFILE.replaceAll('\\', '/') + '/Documents/Araclar/lale-kablaj3d-npm', esbuild = createRequire(path.join(NPM, 'package.json'))('esbuild');
 const ctx = () => new Proxy({}, { get: (h, k) => (k in h ? h[k] : k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : () => {}), set: (h, k, v) => ((h[k] = v), true) });
 globalThis.document = { createElement: () => { const c = ctx(); return { width: 1, height: 1, getContext: () => c }; } };
 const SOZLESME = JSON.parse(fs.readFileSync(path.join(KOK, 'sinama/sozlesme.json'), 'utf8')), s = (p) => JSON.stringify(path.join(KOK, p));

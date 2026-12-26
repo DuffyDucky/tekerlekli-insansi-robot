@@ -1,5 +1,5 @@
 // Yarıda bırakılan vida, somun, soyma: söz alete uyuyor mu, iş sürünce ve bitince siliniyor mu. arg: ders|başlangıç|bitiş|saniye. Bitirme sırayla: elle, tekerlekle, "Bana göster".
-const fs=require('fs');module.exports=async({ev,bekle,boyut,sayfa,arg})=>{const [d,a,b,sn]=arg.split('|');await boyut(1280,720);await sayfa(d,'localStorage.clear()');await ev(fs.readFileSync('<robot>/kablaj3d/sinama/yardim-tarayici.js','utf8')+';1');await ev(`__sinama.hiz(2);__sinama.git(${a})`);await bekle(600);
+const fs=require('fs');module.exports=async({ev,bekle,boyut,sayfa,arg})=>{const [d,a,b,sn]=arg.split('|');await boyut(1280,720);await sayfa(d,'localStorage.clear()');await ev(fs.readFileSync(require('path').join(__dirname,'../../..','kablaj3d/sinama/yardim-tarayici.js'),'utf8')+';1');await ev(`__sinama.hiz(2);__sinama.git(${a})`);await bekle(600);
 await ev(`window.GOR=()=>{const m=__sinama.arayuz?.mesajK||document.querySelector('.mesaj');return m&&m.classList.contains('acik')?m.textContent:''};1`);
 const t0=Date.now(),son=Math.min(+b,+await ev('String(__sinama.adimlar.length)'));let n=0,kusur=0,durdu=0,v=0;const sozler={};
 while((Date.now()-t0)/1000<+(sn||500)){const D=JSON.parse(await ev('JSON.stringify([__sinama.motor.no,__sinama.motor.biten.length,__sinama.motor.acik[0]?.tur,__sinama.motor.acik[0]?.nesne,__sinama.durum().id])'));durdu=D[0];if(D[0]>=son||!D[2])break;

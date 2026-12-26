@@ -11,8 +11,8 @@ import { kartDenetle } from './uret-kart.mjs';
 
 const KOK = path.dirname(fileURLToPath(import.meta.url));
 const ROBOT = path.dirname(KOK);
-const NPM = process.env.LALE_NPM || '<ev>/Documents/Araclar/lale-kablaj3d-npm';
-const CAD = process.env.LALE_CAD || '<ev>/Documents/Lale-film/kaynak/model';
+const NPM = process.env.LALE_NPM || process.env.USERPROFILE.replaceAll('\\', '/') + '/Documents/Araclar/lale-kablaj3d-npm';
+const CAD = process.env.LALE_CAD || process.env.USERPROFILE.replaceAll('\\', '/') + '/Documents/Lale-film/kaynak/model';
 const ONBELLEK = path.join(NPM, 'onbellek');            // OneDrive'da ara dosya tutma
 const json = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 class Uyusmazlik extends Error {}

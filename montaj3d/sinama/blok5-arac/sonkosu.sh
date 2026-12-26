@@ -1,7 +1,8 @@
 # bash sonkosu.sh <liste>: listedeki kipleri tek Edge ile sırayla koşar; üretmez. Bellek 3 GB altında ya da pildeyken bekler.
-S=<ev>/AppData/Local/Temp/claude/s/461384217887/scratchpad; SW=<ev>/AppData/Local/Temp/claude/s/461384217887/scratchpad
-cd "<robot>/montaj3d"; export URET=0
-export LALE_HTML="<robot>/montaj3d/sinama/blok5-aday/index.html" LALE_GECICI=$SW/g
+KOK="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd -W)" YEREL="$(cygpath -m "$LOCALAPPDATA")"   # depo kökü, kullanıcının AppData/Local klasörü
+S=$YEREL/Temp/claude/s/461384217887/scratchpad; SW=$YEREL/Temp/claude/s/461384217887/scratchpad
+cd "$KOK/montaj3d"; export URET=0
+export LALE_HTML="$KOK/montaj3d/sinama/blok5-aday/index.html" LALE_GECICI=$SW/g
 md5sum index.html ../kablaj3d/index.html sinama/blok3-aday/index.html sinama/blok5-aday/index.html ../rehber3d/index.html
 bekle() { for i in $(seq 1 200); do B=$(powershell -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)"); P=$(powershell -NoProfile -Command "(Get-CimInstance Win32_Battery).BatteryStatus"); [ "$B" -ge 3000 ] && [ "$P" != 1 ] && return; echo "bellek $B, guc $P, bekliyorum"; sleep 15; done; return 1; }
 grep -v '^#' $1 | while IFS= read -r k; do [ -z "$k" ] && continue; bekle || { echo "ATLANDI $k"; continue; }; echo "== $k $(date +%H:%M)"

@@ -1,0 +1,3 @@
+cevir-kart:0 7s, volt:0 11s, akim:0 15s, a-giris:0 18s, a-giris:1 21s, a-cikis:0 24s, a-cikis:1 27s, a-kademe:0 30s, a-ac:0 33s, a-ayar:0 39s, a-boya:0 44s, a-kapat:0 50s, a-etiket:0 54s, b-karar:0 58s, c-karar:0 62s, c5-ayar:0 69s, c5-kapat:0 75s, c-etiket:0 79s, pc-33:0 82s, pc-bagla:0 85s, pc-bagla:1 88s, pc-ac:0 91s, pc-kapat:0 94s, kucuk-kademe:0 97s, d-sol:0 100s, d-sol:1 103s, d-sag:0 106s, d-sag:1 109s, d-ters:0 114s, d-kutu:0 117s, bc:0 123s, 
+tezgah-ayari|0|26|520 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 31 {"evir":1,"ayarla":5,"kiskac":3,"olc":9,"cevir":2,"bas":5,"boya":2,"koy":4} şimdi no 26 null 0
+sayfa hatası [] konsol hatası 0 []

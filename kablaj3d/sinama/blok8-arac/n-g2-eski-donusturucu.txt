@@ -1,0 +1,21 @@
+KALDI {"is":"sik-a-giris/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.48056811897585167,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+BAŞTAN {"is":"sik-a-giris/1","tur":"sik","faz":"cevir","k":0.3,"bicim":"elde","ters":true,"tus":true,"yarimdaBitti":false,"oldu":true,"sn":3.3,"bastan":1}
+KALDI {"is":"sik-a-cikis/0","tur":"sik","faz":"cevir","k":0.68,"bicim":"birak","ters":true,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.6832170850090528,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+KALDI {"is":"sik-b/0","tur":"sik","faz":"cevir","k":0.5,"bicim":"blur","ters":false,"tus":true,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.49853513814165556,"mesaj":"B kartının dört ucu da dolu. Kendin denemek istersen Geri al’a bas."}
+KALDI {"is":"sik-c/0","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.4803687047249587,"mesaj":"Tornavida vidada bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+BAŞTAN {"is":"sik-c/1","tur":"sik","faz":"cevir","k":0.3,"bicim":"elde","ters":true,"tus":true,"yarimdaBitti":false,"oldu":true,"sn":3.3,"bastan":1}
+KALDI {"is":"somun-sik/0","tur":"sik","faz":"cevir","k":0.68,"bicim":"birak","ters":true,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.6817688714879929,"mesaj":"Anahtar somunda bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+KALDI {"is":"somun-sik/1","tur":"sik","faz":"cevir","k":0.5,"bicim":"blur","ters":false,"tus":true,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.49812542153493977,"mesaj":"A1 sıkı."}
+KALDI {"is":"somun-sik/2","tur":"sik","faz":"cevir","k":0.48,"bicim":"birak","ters":false,"tus":false,"yarimdaBitti":false,"oldu":false,"sn":14,"bastan":0,"k2":0.48060910712351074,"mesaj":"Anahtar somunda bekliyor. Halkadan tut, ok yönünde çevirmeye devam et."}
+donusturucu|0|33|520 1280x720 iş 87 KALAN 9 durduğu yer 30/33 521 sn
+  tasi     yarıda bırakılan 58, gösterle biten 58, baştan başlayan 0, yarıda kendisi biten 8
+  tut      yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  cek      yarıda bırakılan 8, gösterle biten 8, baştan başlayan 0, yarıda kendisi biten 0
+  cevir    yarıda bırakılan 9, gösterle biten 2, baştan başlayan 2, yarıda kendisi biten 0
+  don      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  kadran   yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []
+donusturucu|30|33|520 1280x720 iş 13 KALAN 0 durduğu yer 33/33 77 sn
+  tasi     yarıda bırakılan 12, gösterle biten 12, baştan başlayan 0, yarıda kendisi biten 0
+  gez      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []

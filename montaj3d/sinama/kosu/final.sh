@@ -1,5 +1,6 @@
 #!/bin/bash
-T="<ev>/AppData/Local/Temp/claude/s/496867673011/scratchpad/montaj"; P="<robot>/montaj3d"; S=$T/sonF; rm -rf $S; mkdir -p $S; cd "$P"
+KOK="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd -W)" YEREL="$(cygpath -m "$LOCALAPPDATA")"   # depo kökü, kullanıcının AppData/Local klasörü
+T="$YEREL/Temp/claude/s/496867673011/scratchpad/montaj"; P="$KOK/montaj3d"; S=$T/sonF; rm -rf $S; mkdir -p $S; cd "$P"
 find src uret.mjs sinama -maxdepth 4 -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.css' -o -name '*.html' \) -print0 | sort -z | xargs -0 md5sum > $S/kaynak.md5
 LALE_CIKTI=$T/cikti/index.html node uret.mjs > $S/uretim.txt 2>&1; md5sum $T/cikti/index.html > $S/aday.md5
 eski() {

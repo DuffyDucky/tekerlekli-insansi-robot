@@ -1,7 +1,7 @@
 // node sinama/vitrin-blokB.mjs                → blok B modellerinin denetimi (sözleşme, NaN, açık kenar, ölçü, hareket, kayıt)
 // node sinama/vitrin-blokB.mjs --html <yol>   → aynı modellerin tek dosyalık vitrini (depoya konmaz; yol scratchpad'de olmalı)
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath, pathToFileURL } from 'node:url';
-const KOK = path.dirname(path.dirname(fileURLToPath(import.meta.url))), ROBOT = path.dirname(KOK), NPM = process.env.LALE_NPM || '<ev>/Documents/Araclar/lale-kablaj3d-npm';
+const KOK = path.dirname(path.dirname(fileURLToPath(import.meta.url))), ROBOT = path.dirname(KOK), NPM = process.env.LALE_NPM || process.env.USERPROFILE.replaceAll('\\', '/') + '/Documents/Araclar/lale-kablaj3d-npm';
 const esbuild = createRequire(path.join(NPM, 'package.json'))('esbuild'), s = (p) => JSON.stringify(path.join(KOK, p)), ortak = { bundle: true, nodePaths: [path.join(NPM, 'node_modules')], logLevel: 'error' };
 const ih = process.argv.indexOf('--html');
 if (ih > 0) {

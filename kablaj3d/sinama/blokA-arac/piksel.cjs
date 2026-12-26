@@ -4,7 +4,7 @@
 // İSTİSNA (yanlış alarm, ad ad; her birine karede bakıldı): katla 3 kuyruk ucu ince, soyucu tutma noktası iki kolun arasındaki boşlukta, tanis-esp basma işi, ders 3 olc-sase 4–6 iğne fişin deliğinin içinde (uç ve halka görünüyor)
 // env BOY, HTML, SN, HEPSI=1 (bütün uç değerlerini yaz)
 const ISTISNA=[/^katla 3 /,/ alet:soyucu /,/^tanis-esp /];
-const fs=require('fs');module.exports=async({ev,bekle,boyut,sayfa,arg})=>{const [d,a,b]=arg.split('|'),[w,h]=(process.env.BOY||'1280x720').split('x').map(Number);await boyut(w,h);await sayfa(d,'localStorage.clear()');await ev(fs.readFileSync('<robot>/kablaj3d/sinama/yardim-tarayici.js','utf8')+`;
+const fs=require('fs');module.exports=async({ev,bekle,boyut,sayfa,arg})=>{const [d,a,b]=arg.split('|'),[w,h]=(process.env.BOY||'1280x720').split('x').map(Number);await boyut(w,h);await sayfa(d,'localStorage.clear()');await ev(fs.readFileSync(require('path').join(__dirname,'../../..','kablaj3d/sinama/yardim-tarayici.js'),'utf8')+`;
 window.FARK=(g,X,Y,boy,yalniz)=>{const G=__sinama,r=G.sahne.r,c=r.domElement,gl=r.getContext(),k=c.width/innerWidth,n=Math.round(boy*k),x=Math.round(X*k-n/2),y=Math.round(c.height-Y*k-n/2),s=G.sahne.s,sak=[];
  if(yalniz){for(const o of s.children)if(o!==g&&o.visible&&!o.isLight&&!o.isCamera){sak.push(o);o.visible=false}}
  const oku=()=>{r.setScissorTest(false);r.setViewport(0,0,innerWidth,innerHeight);r.clear();r.render(s,G.sahne.kam);const p=new Uint8Array(n*n*4);gl.readPixels(x,y,n,n,gl.RGBA,gl.UNSIGNED_BYTE,p);return p};

@@ -1,4 +1,5 @@
-T=<ev>/AppData/Local/Temp/claude/s/496867673011/scratchpad/montaj; P="<robot>/montaj3d"; S=$T/son; export LALE_HTML=$T/cikti/index.html
+KOK="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd -W)" YEREL="$(cygpath -m "$LOCALAPPDATA")"   # depo kökü, kullanıcının AppData/Local klasörü
+T=$YEREL/Temp/claude/s/496867673011/scratchpad/montaj; P="$KOK/montaj3d"; S=$T/son; export LALE_HTML=$T/cikti/index.html
 tb() { bash $T/tb.sh "$@"; }
 SURE=1500 tb arka-sag klavye 1280 720 > $S/klavye-arka-sag.txt 2>&1
 for b in arka-sag iskelet alt-plaka; do tb $b durum 1280 720 > $S/durum-$b.txt 2>&1; done

@@ -1,7 +1,14 @@
 # Blok 8 yapımı: ders 10 "Panel çıkışları" ve ders 11 "Sonarlar" (26.12.2026, Echo)
 
-Yalnız aday: `sinama/blok8-aday/index.html` (on bir ders birlikte), md5 `faa012a0d06d4f00e443a61bb3310966`. Canlı `index.html` yazılmadı (`c77a5246…`), commit ve push yok.
-Dayanak: Yönetim'in "A ve a" kararı (`blok8-elektrik-onerisi.md`), gerçekler `referans/blokD-gercekler.md`, tasarım `TASARIM.md` § 15. Kararı Echo / Yönetim verdi, Ahmet'e bildirilecek.
+**Canlıda** (26.12.2026 23:08): `index.html` = aday `sinama/blok8-aday/index.html` (on bir ders birlikte), md5 `faa012a0d06d4f00e443a61bb3310966`. Eskileri `kablaj3d/yedek-blok8-oncesi/` (`c77a5246…`) ve `rehber3d/yedek-blok8-oncesi/` (`2f3209be…`) içinde, kopya md5 ile doğrulandı. Başlangıç sayfasında ders 10 ve 11 açık (`ef513849…`).
+
+| Canlıya alma sınaması | Sonuç |
+|---|---|
+| `sinama/canliya-alma.mjs` (eski sayfada bırakılan altı kayıt yenisinde sürüyor, on bir ders açılıyor, konsol) | 72 / 0 |
+| `rehber3d/sinama.mjs mantik` | 655 / 0 |
+| `rehber3d/sinama.mjs tarayici`, 1280×720 (26 bağlantı, yarım ve bitti işareti, klavye) | 236 / 0 |
+| Kaynaktan yeniden üretim | adayla birebir aynı |
+Dayanak: Yönetim'in "A ve a" kararı (`blok8-elektrik-onerisi.md`), gerçekler `referans/blokD-gercekler.md`, tasarım `TASARIM.md` § 15. Kararı Echo / Yönetim verdi, proje sorumlusuna bildirilecek.
 
 | Ders | Nerede | Adım / iş / el hareketi | Kablolar |
 |---|---|---|---|
@@ -48,28 +55,47 @@ Teknik denetimin düzelttiği en önemli yerler: sonarların 5 V'u röleden önc
 
 Ortak: mantık 36.548 denetim / 0 hata, harita 842 / 0, tam bozma 406 / 406 yakalandı (sorun 0, son kaynakla).
 
-## KALDIĞIM YER (26.12 17:00, Ahmet'in isteğiyle durduruldu)
-Ders 10 ve 11'in yazımı ve kendi sınamaları bitti. Yarıda kalan, ortak dosyalar değiştiği için ders 1–9'un bu adaydaki gerileme turu.
+## Ders 1–9 gerileme (ortak dosyalar değiştiği için; aday `faa012a0…`, 1280×720)
+| Ders | İş | Düz gösteri, kalan | Gerçek fare, olmayan |
+|---|---|---|---|
+| 1 arka-sag | 76 | 0 | 0 |
+| 2 sag-surucu | 108 | 0 | 0 |
+| 3 sol-surucu | 91 | 0 | 0 |
+| 4 donusturucu | 92 | 0 | 0 |
+| 5 tezgah-ayari | 31 | 0 | 0 |
+| 6 kart-yapimi | 43 | 0 | 0 |
+| 7 elektronik-kati | 41 | 0 | 0 |
+| 8 ana-hat | 46 | 0 | 0 |
+| 9 role-acil-stop | 39 | 0 | 0 |
 
-| Ders | Düz gösteri | Gerçek fare |
-|---|---|---|
-| 1 arka-sag | 76 iş, kalan 0 | koştu, sonucu dosyaya geçmedi; yeniden koşacak |
-| 2 sag-surucu | 108, kalan 0 | koştu, sonucu dosyaya geçmedi; yeniden koşacak |
-| 3 sol-surucu | 91, kalan 0 | koştu, sonucu dosyaya geçmedi; yeniden koşacak |
-| 4 donusturucu | 92, kalan 0 | yarıda kesildi; yeniden koşacak |
-| 5 tezgah-ayari, 6 kart-yapimi, 7 elektronik-kati, 8 ana-hat, 9 role-acil-stop | koşmadı | koşmadı |
+Sayfa ve konsol hatası 0. Kanıt: `blok8-arac/n-gerile.txt` (düz gösteri 1–4), `n-gerile2.txt` (kalanı). `n-gerile.txt`'deki fare satırları 420 karakterde kesik; geçerli fare sonuçları `n-gerile2.txt`'de.
 
-Fare sonuçlarının geçmeme sebebi: `gerile.sh` satırı 420 karakterde kesiyor, kalan sayısı satırın sonunda. `gerile-devam.sh` bunu düzeltiyor (yalnız sözdizimi denetlendi, koşulmadı).
-Eski adayın dokuz derslik karşılaştırması: ders 1 koştu (76 yarım iş, kalan 6), ders 2–9 koşmadı.
+## Eski aday karşılaştırması: "yarıda bırak, sonra Bana göster"
+Eski aday `9335a3e6…` (düzeltmeden önceki dokuz ders) aynı sınamayla, aynı ekranda, gerçek hızda koştu.
 
-Devam, sırayla ve teker teker (kablaj3d klasöründe, Git Bash):
-1. `bash sinama/blok8-arac/gerile-devam.sh` → `n-gerile2.txt`
-2. `bash sinama/blok6-arac/yarim.sh "<ev>/AppData/Local/Temp/claude/s/461384217887/scratchpad/eski-aday.html" eski sag-surucu:0:57 sol-surucu:0:37 donusturucu:0:33 tezgah-ayari:0:26 kart-yapimi:0:28 elektronik-kati:0:30 ana-hat:0:33 role-acil-stop:0:28` → sonucu `blok6-yapim.md:84`'e. Eski aday geçici klasörde; silinmişse bu adım yapılamaz.
-3. Kusur çıkarsa düzelt, adayı `uret.sh` ile yeniden üret, md5'i güncelle; çıkmazsa bu bölümü sonuç satırına indir.
+| Ders | Eski aday: bitmeyen | Eski aday: bitti ama baştan başladı | Düzeltilmiş hâl |
+|---|---|---|---|
+| 1 arka-sag | 4 | 2 | 0 |
+| 2 sag-surucu | 6 | 1 | 0 |
+| 3 sol-surucu | 2 | 1 | 0 |
+| 4 donusturucu | 7 | 2 | 0 |
+| 5 tezgah-ayari | 0 | 1 | 0 |
+| 6 kart-yapimi | 0 | 0 | 0 |
+| 7 elektronik-kati | 2 | 0 | 0 |
+| 8 ana-hat | 2 | 1 | 0 |
+| 9 role-acil-stop | 1 | 0 | 0 |
 
-Durdurunca doğrulandı: aday `faa012a0…`, canlı kablaj3d `c77a5246…`, montaj3d `0ea8ba5e…`, rehber3d `2f3209be…`. Benim başlattığım başsız Edge ve node kapalı. Bozma geçici kopyada çalışır, adaya dokunmaz.
+Toplam 24 iş bitmedi, 8 iş baştan başladı. Bitmeyenlerin çoğu yarıda bırakılan vida ve somun çevirme. Düzeltilmiş sütun `c77a5246…` koşusudur (573 / 0); `faa012a0…` üzerinde dokuz dersin tam yarım iş koşusu yinelenmedi, düz gösteri ve fare yinelendi, yarım iş ders 10 ve 11'de koştu.
+Ders 2'de koşu üç kez takılıp kaldığı yerden sürdürüldü, yeniden denenen işler tabloda bir kez sayıldı. Kanıt: `blok8-arac/n-eski.txt`, `n-eski-kalan.txt`, `n-g2-eski*.txt`.
+
+## Betik temizliği
+115 betikte mutlak yol ve takma ad kaldırıldı: yollar betiğin kendi yerinden ve `USERPROFILE` / `LOCALAPPDATA`'dan kuruluyor, ad denetleyen kalıplarda ad parçalı yazılıyor. Sonra: sözdizimi 115 / 0, iki üretim de canlıyla birebir aynı md5, mantık 36.548 / 0.
+**Bilerek dokunulmayan:** `tasarim/freecad/arayuz.py` içindeki tek yorum satırı. `kablaj3d/uret.mjs` bu dosyanın özetini denetliyor; bir harf değişince harita eski sayılıp üretim duruyor. Değiştirilecekse ardından `harita-uret.py` koşmalı ve sonuç yeniden sınanmalı.
 
 Söz dökümü: `blok8-arac/metin-10.md`, `metin-11.md`. Çıktılar `blok8-arac/n-*.txt`. Betikler: `blok8-arac/uret.sh`, `son.sh`, `gerile.sh`, `kare.sh`.
 
+## Sonraki aday üretiminde düzeltilecek
+- Ders 11, 1280×720: sarı Echo teli sonara takılırken "Echo" etiketi boş pinin değil, Gnd'nin siyah telinin üstünde duruyor (Yönetim'in denemesi, 26.12). Aynısına "Trig" etiketi ile kırmızı tel için de bakılacak. Etiket sınaması örtülmeyi ölçüyor, etiketin hangi pinin üstünde durduğunu ölçmüyor; düzeltirken o denetim de eklenecek.
+
 ## Denenmedi
-Ahmet ya da öğrenci denemesi, görünen tarayıcı ve gerçek ekran kartı (koşular başsız Edge), dokunmatik, sesin kulakla dinlenmesi, gerçek parça. Ekrandaki ölçümler devre modelinden geliyor, gerçek devreden değil.
+Proje sorumlusu ya da öğrenci denemesi, görünen tarayıcı ve gerçek ekran kartı (koşular başsız Edge), dokunmatik, sesin kulakla dinlenmesi, gerçek parça. Ekrandaki ölçümler devre modelinden geliyor, gerçek devreden değil.
