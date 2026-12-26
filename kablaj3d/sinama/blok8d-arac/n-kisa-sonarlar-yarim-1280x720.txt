@@ -1,0 +1,5 @@
+sonarlar|0|19|520 1280x720 iş 26 KALAN 0 durduğu yer 19/19 85 sn
+  evir     yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  tasi     yarıda bırakılan 23, gösterle biten 23, baştan başlayan 0, yarıda kendisi biten 0
+  kadran   yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []

@@ -94,8 +94,32 @@ Ders 2'de koşu üç kez takılıp kaldığı yerden sürdürüldü, yeniden den
 
 Söz dökümü: `blok8-arac/metin-10.md`, `metin-11.md`. Çıktılar `blok8-arac/n-*.txt`. Betikler: `blok8-arac/uret.sh`, `son.sh`, `gerile.sh`, `kare.sh`.
 
-## Sonraki aday üretiminde düzeltilecek
-- Ders 11, 1280×720: sarı Echo teli sonara takılırken "Echo" etiketi boş pinin değil, Gnd'nin siyah telinin üstünde duruyor (Yönetim'in denemesi, 26.12). Aynısına "Trig" etiketi ile kırmızı tel için de bakılacak. Etiket sınaması örtülmeyi ölçüyor, etiketin hangi pinin üstünde durduğunu ölçmüyor; düzeltirken o denetim de eklenecek.
+## Düzeltme adayı: pin adları (27.12.2026, `sinama/blok8d-aday/index.html`, canlıda değil)
+Yönetim'in denemesinde ders 11'de "Echo" adı Gnd'nin siyah telinin üstünde duruyordu. Eski etiket sınaması yalnız örtülmeyi ölçüyordu, adın hangi telin üstünde durduğunu ölçmüyordu. `blokB-arac/etiket.cjs` sınamasına **PIN** kuralı eklendi: pin adının ortasında başka bir ucun teli ya da başlığı çizilmişse (yüzde 25'ten çok) kalır. O uca bağlı tel sayılmaz.
+
+| Ders | Bulunan | Düzeltme |
+|---|---|---|
+| 11 | Echo ve Trig adları Gnd ile Vcc telinin üstünde (11 yer) | dört ad pinlerin üstüne alındı, pinine ince çizgiyle bağlandı (`kaliplar/dunya-kat.js`, altıncı öğe) |
+| 10 | siyah tel F5'in önünden geçiyor, F5'ten çıkıyor gibi görünüyordu | telin boştaki yeri ve yönü değişti (`g20n.bekleP`) |
+| 7 | 15, D5, D21, D22, 5 V (VIN), 5 V, ek GND adları başka telin üstünde | hepsi boş yere alındı, çizgiyle bağlandı |
+| 11 | 1254×627'de dört ad üst çubuğun 6 piksel altına giriyordu (bu düzeltmenin ilk hâlinde) | kamera ve adlar kaydırıldı |
+
+Kalıcı sınama: `mantik-guc.mjs` sonar adlarının çizgili ve ayrı durduğunu denetliyor, iki yeni bozma (408 bozmanın son ikisi) bunu yakalıyor.
+
+Sınama (aday md5 `a67d3a6bea890f499d4118c42e4f3541`, çıktılar `blok8d-arac/n-*.txt`):
+
+| Sınama | Sonuç |
+|---|---|
+| Mantık, harita | 36.588 denetim / 0 hata, 842 / 0 |
+| Tam bozma | 408 / 408 yakalandı; son kaydırmadan sonra yalnız yeni iki bozma yinelendi |
+| Yarıda bırak, "Bana göster" ile bitir | ders 1–9: 573 iş, kalan 0, baştan başlayan 0; ders 10: 47 / 0; ders 11: 26 / 0 |
+| Ders 11 gösteri, klavye, gerçek fare (1280×720) | kalan 0 |
+| Ders 11 kırpılma, etiket, örtülme, alet ekranı, tek tek bakış; dört boy | 20 koşu, kalan 0 |
+| Ders 7 kırpılma ve örtülme, dört boy; etiket dört boy | kalan 0; 1280 ve 1870 etiket turu iki parça koştu |
+| Ders 10 etiket dört boy; gösteri ve gerçek fare 1280×720 | kalan 0 (bu turlar son kaydırmadan önceki adayla; o kaydırma yalnız ders 11'i değiştirdi) |
+| Ders 9 etiket dört boy, ders 8 etiket yalnız 1280×720 | kalan 0 |
+
+Ders 1–6'nın pin adlarına PIN kuralıyla bakılmadı: bu dersler başka dünya sınıfını kullanıyor, sınama onlarda çalışmıyor.
 
 ## Denenmedi
 Proje sorumlusu ya da öğrenci denemesi, görünen tarayıcı ve gerçek ekran kartı (koşular başsız Edge), dokunmatik, sesin kulakla dinlenmesi, gerçek parça. Ekrandaki ölçümler devre modelinden geliyor, gerçek devreden değil.

@@ -1,0 +1,12 @@
+== 27.12 00:28 a67d3a6b
+00:28 elektronik-kati kirpik 1254x627 (hedef 30, geldiği 30) | elektronik-kati 1254x627: bakılan etiket 117, KIRPIK 0, durduğu adım no 30 sayfa hatası [] konsol hatası 0 [] 
+00:29 elektronik-kati ortu 1254x627 (hedef 30, geldiği 30) | elektronik-kati 1254x627 45 iş, örtülü 0 durduğu adım no 30 sayfa hatası [] konsol hatası 0 [] 
+00:29 elektronik-kati kirpik 1366x650 (hedef 30, geldiği 30) | elektronik-kati 1366x650: bakılan etiket 117, KIRPIK 0, durduğu adım no 30 sayfa hatası [] konsol hatası 0 [] 
+00:30 elektronik-kati ortu 1366x650 (hedef 30, geldiği 30) | elektronik-kati 1366x650 45 iş, örtülü 0 durduğu adım no 30 sayfa hatası [] konsol hatası 0 [] 
+00:30 elektronik-kati kirpik 1870x861 (hedef 30, geldiği 30) | elektronik-kati 1870x861: bakılan etiket 117, KIRPIK 0, durduğu adım no 30 sayfa hatası [] konsol hatası 0 [] 
+00:31 elektronik-kati ortu 1870x861 (hedef 30, geldiği 30) | elektronik-kati 1870x861 45 iş, örtülü 0 durduğu adım no 30 sayfa hatası [] konsol hatası 0 [] 
+00:32 sonarlar goster 1280x720 (hedef 19, geldiği 19) | sonarlar|0|19|520 gösterle iş 26 KALAN 0 durduğu yer 19/19 80 sn sayfa hatası [] konsol hatası 0 [] 
+00:33 sonarlar klavye 1280x720 (hedef 19, geldiği 19) | sonarlar|0|19|520 1280x720 KLAVYEYLE OLMAYAN 0 yapılan 27 {"evir":1,"bagla":12,"cevir":2,"olc":12} şimdi no 19 hata [] sayfa hatası [] konsol hatası 0 [] 
+00:35 sonarlar f 1280x720 (hedef 19, geldiği 19) | sonarlar|0|19|520 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 26 {"evir":1,"bagla":12,"cevir":2,"olc":11} şimdi no 19 null 0 sayfa hatası [] konsol hatası 0 [] 
+00:37 sonarlar yarim 1280x720 (hedef 19, geldiği 19) | sonarlar|0|19|520 1280x720 iş 26 KALAN 0 durduğu yer 19/19 85 sn sayfa hatası [] konsol hatası 0 [] 
+SON 00:37

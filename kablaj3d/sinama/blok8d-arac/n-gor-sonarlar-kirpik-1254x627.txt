@@ -1,0 +1,22 @@
+  q1-gnd:0 Gnd PANEL ALTINDA 46×6
+  q1-gnd:0 Echo PANEL ALTINDA 51×6
+  q1-gnd:0 Trig PANEL ALTINDA 44×6
+  q1-gnd:0 Vcc PANEL ALTINDA 41×6
+  q1-vcc:0 Gnd PANEL ALTINDA 46×6
+  q1-vcc:0 Echo PANEL ALTINDA 51×6
+  q1-vcc:0 Trig PANEL ALTINDA 44×6
+  q1-vcc:0 Vcc PANEL ALTINDA 41×6
+  q1-ec:0 Gnd PANEL ALTINDA 46×6
+  q1-ec:0 Echo PANEL ALTINDA 51×6
+  q1-ec:0 Trig PANEL ALTINDA 44×6
+  q1-ec:0 Vcc PANEL ALTINDA 41×6
+  q2-vcc:0 Gnd PANEL ALTINDA 46×6
+  q2-vcc:0 Echo PANEL ALTINDA 51×6
+  q2-vcc:0 Trig PANEL ALTINDA 44×6
+  q2-vcc:0 Vcc PANEL ALTINDA 41×6
+  q3-ec:0 Gnd PANEL ALTINDA 46×6
+  q3-ec:0 Echo PANEL ALTINDA 51×6
+  q3-ec:0 Trig PANEL ALTINDA 44×6
+  q3-ec:0 Vcc PANEL ALTINDA 41×6
+sonarlar 1254x627: bakılan etiket 103, KIRPIK 20, durduğu adım no 19
+sayfa hatası [] konsol hatası 0 []

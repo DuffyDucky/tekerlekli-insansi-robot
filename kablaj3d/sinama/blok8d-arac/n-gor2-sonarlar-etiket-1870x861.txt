@@ -1,0 +1,2 @@
+sonarlar 1870x861: iş 27, bakılan kutup yazısı 0, tel 0, etiket 0, pin adı 76, KALDI 0, durduğu adım no 19
+sayfa hatası [] konsol hatası 0 []

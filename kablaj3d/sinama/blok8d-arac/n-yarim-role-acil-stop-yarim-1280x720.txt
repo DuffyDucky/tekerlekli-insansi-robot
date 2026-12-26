@@ -1,0 +1,7 @@
+role-acil-stop|0|28|520 1280x720 iş 39 KALAN 0 durduğu yer 28/28 125 sn
+  kadran   yarıda bırakılan 5, gösterle biten 5, baştan başlayan 0, yarıda kendisi biten 0
+  tasi     yarıda bırakılan 29, gösterle biten 29, baştan başlayan 0, yarıda kendisi biten 1
+  cevir    yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  undefined yarıda bırakılan 0, gösterle biten 0, baştan başlayan 0, yarıda kendisi biten 2
+  don      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []

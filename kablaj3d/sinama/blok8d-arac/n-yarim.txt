@@ -1,0 +1,12 @@
+== 27.12 00:37 a67d3a6b
+00:41 arka-sag yarim 1280x720 (hedef 48, geldiği 48) | arka-sag|0|48|520 1280x720 iş 77 KALAN 0 durduğu yer 48/48 276 sn sayfa hatası [] konsol hatası 0 [] 
+00:48 sag-surucu yarim 1280x720 (hedef 57, geldiği 57) | sag-surucu|0|57|520 1280x720 iş 110 KALAN 0 durduğu yer 57/57 367 sn sayfa hatası [] konsol hatası 0 [] 
+00:53 sol-surucu yarim 1280x720 (hedef 37, geldiği 37) | sol-surucu|0|37|520 1280x720 iş 93 KALAN 0 durduğu yer 37/37 314 sn sayfa hatası [] konsol hatası 0 [] 
+00:58 donusturucu yarim 1280x720 (hedef 33, geldiği 33) | donusturucu|0|33|520 1280x720 iş 93 KALAN 0 durduğu yer 33/33 320 sn sayfa hatası [] konsol hatası 0 [] 
+01:00 tezgah-ayari yarim 1280x720 (hedef 26, geldiği 26) | tezgah-ayari|0|26|520 1280x720 iş 31 KALAN 0 durduğu yer 26/26 102 sn sayfa hatası [] konsol hatası 0 [] 
+01:03 kart-yapimi yarim 1280x720 (hedef 28, geldiği 28) | kart-yapimi|0|28|520 1280x720 iş 43 KALAN 0 durduğu yer 28/28 158 sn sayfa hatası [] konsol hatası 0 [] 
+01:05 elektronik-kati yarim 1280x720 (hedef 30, geldiği 30) | elektronik-kati|0|30|520 1280x720 iş 41 KALAN 0 durduğu yer 30/30 137 sn sayfa hatası [] konsol hatası 0 [] 
+01:08 ana-hat yarim 1280x720 (hedef 33, geldiği 33) | ana-hat|0|33|520 1280x720 iş 46 KALAN 0 durduğu yer 33/33 151 sn sayfa hatası [] konsol hatası 0 [] 
+01:10 role-acil-stop yarim 1280x720 (hedef 28, geldiği 28) | role-acil-stop|0|28|520 1280x720 iş 39 KALAN 0 durduğu yer 28/28 125 sn sayfa hatası [] konsol hatası 0 [] 
+01:13 panel-cikislari yarim 1280x720 (hedef 37, geldiği 37) | panel-cikislari|0|37|520 1280x720 iş 47 KALAN 0 durduğu yer 37/37 164 sn sayfa hatası [] konsol hatası 0 [] 
+SON 01:13

@@ -1,0 +1,2 @@
+sonarlar 1870x861: bakılan etiket 103, KIRPIK 0, durduğu adım no 19
+sayfa hatası [] konsol hatası 0 []

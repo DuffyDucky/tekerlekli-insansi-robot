@@ -1,0 +1,8 @@
+panel-cikislari|0|37|520 1280x720 iş 47 KALAN 0 durduğu yer 37/37 164 sn
+  tasi     yarıda bırakılan 30, gösterle biten 30, baştan başlayan 0, yarıda kendisi biten 3
+  tut      yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  kadran   yarıda bırakılan 5, gösterle biten 5, baştan başlayan 0, yarıda kendisi biten 0
+  ayar     yarıda bırakılan 3, gösterle biten 3, baştan başlayan 0, yarıda kendisi biten 0
+  undefined yarıda bırakılan 0, gösterle biten 0, baştan başlayan 0, yarıda kendisi biten 2
+  cevir    yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []

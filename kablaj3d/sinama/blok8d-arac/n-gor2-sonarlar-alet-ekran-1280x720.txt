@@ -1,0 +1,2 @@
+sonarlar 1280x720: bakılan an 16, KALDI 0, durduğu adım no 19
+sayfa hatası [] konsol hatası 0 []

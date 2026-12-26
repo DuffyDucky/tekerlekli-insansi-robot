@@ -1,0 +1,9 @@
+donusturucu|0|33|520 1280x720 iş 93 KALAN 0 durduğu yer 33/33 320 sn
+  tasi     yarıda bırakılan 62, gösterle biten 62, baştan başlayan 0, yarıda kendisi biten 9
+  tut      yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  cek      yarıda bırakılan 8, gösterle biten 8, baştan başlayan 0, yarıda kendisi biten 0
+  cevir    yarıda bırakılan 9, gösterle biten 9, baştan başlayan 0, yarıda kendisi biten 0
+  don      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  kadran   yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  gez      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []

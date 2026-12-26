@@ -1,0 +1,8 @@
+ana-hat|0|33|520 1280x720 iş 46 KALAN 0 durduğu yer 33/33 151 sn
+  tasi     yarıda bırakılan 28, gösterle biten 28, baştan başlayan 0, yarıda kendisi biten 6
+  cek      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  tut      yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  kadran   yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  don      yarıda bırakılan 4, gösterle biten 4, baştan başlayan 0, yarıda kendisi biten 0
+  cevir    yarıda bırakılan 3, gösterle biten 3, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []

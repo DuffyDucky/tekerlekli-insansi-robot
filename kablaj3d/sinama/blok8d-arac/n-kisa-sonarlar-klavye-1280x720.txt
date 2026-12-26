@@ -1,0 +1,2 @@
+sonarlar|0|19|520 1280x720 KLAVYEYLE OLMAYAN 0 yapılan 27 {"evir":1,"bagla":12,"cevir":2,"olc":12} şimdi no 19 hata []
+sayfa hatası [] konsol hatası 0 []

@@ -1,0 +1,3 @@
+sn-cevir:0 2s, q1-5v:0 6s, q1-echo:0 10s, q1-trig:0 13s, kadran-20k:0 17s, olc-bolucu:0 19s, olc-bolucu:1 24s, q1-gnd:0 27s, q1-vcc:0 31s, q1-ec:0 34s, q2-echo:0 38s, q2-trig:0 42s, q2-vcc:0 45s, q3-echo:0 49s, q3-trig:0 53s, q3-ec:0 56s, kadran-ses11:0 60s, olc-echo:0 62s, olc-echo:1 65s, olc-echo:2 69s, olc-trig:0 72s, olc-trig:1 75s, olc-trig:2 79s, olc-besleme:0 82s, olc-besleme:1 85s, olc-besleme:2 88s, 
+sonarlar|0|19|520 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 26 {"evir":1,"bagla":12,"cevir":2,"olc":11} şimdi no 19 null 0
+sayfa hatası [] konsol hatası 0 []

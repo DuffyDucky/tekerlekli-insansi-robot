@@ -92,8 +92,8 @@ export class DunyaKat extends DunyaTezgah {
     } return l;
   }
   // ------------------------------------------------------------------------------------------------ etiketler
-  etiketle({ a, l, ekle }) {
-    for (const [h, s, dx = 0, dy = 0, sinif = 'kucuk'] of (a.bekle.length > 1 && a.yazilar2?.[this.motor.biten.length]) || a.yazilar || []) { const [t, k] = h.split(':'), p = t === 'P' ? this.P[k].grup.position : t === 'olc' ? this.olcYer(h.slice(4)).konum : this.D.yerler[h] ? this.yerBul(h).konum : this.uc3(h).konum; ekle(s, p, sinif, dx, dy); }
+  etiketle({ a, l, ekle, et, E }) {      // yazilar: [yer, yazı, dx, dy, sınıf, çizgi]. çizgi: dar pin sırasında yazıyı pinine ince çizgi bağlar
+    for (const [h, s, dx = 0, dy = 0, sinif = 'kucuk', cizgi] of (a.bekle.length > 1 && a.yazilar2?.[this.motor.biten.length]) || a.yazilar || []) { const [t, k] = h.split(':'), p = t === 'P' ? this.P[k].grup.position : t === 'olc' ? this.olcYer(h.slice(4)).konum : this.D.yerler[h] ? this.yerBul(h).konum : this.uc3(h).konum, q = cizgi && E(p); if (q) { if (q.z < 1) et.push({ yazi: s, x: q.x + dx, y: q.y + dy, sinif, uc: { x: q.x, y: q.y } }); } else ekle(s, p, sinif, dx, dy); }
     if (l?.tur === 'bagla' && l.h?.yazi && l.h.d < 60) ekle(l.h.yazi, l.h.im || l.h.konum, l.h.dogru ? 'hedef' : '', 0, 36);      // üstüne gelinen pinin sırası ve adı
   }
 }

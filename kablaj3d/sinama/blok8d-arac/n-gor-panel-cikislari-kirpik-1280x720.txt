@@ -1,0 +1,2 @@
+panel-cikislari 1280x720: bakılan etiket 159, KIRPIK 0, durduğu adım no 37
+sayfa hatası [] konsol hatası 0 []

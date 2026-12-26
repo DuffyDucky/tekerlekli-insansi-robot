@@ -1,0 +1,3 @@
+usb:0 2s, vin-a:0 6s, kadran-diyot:0 9s, olc-diyot7:0 12s, olc-diyot7:1 16s, vin-b:0 20s, gnd-b:0 23s, sensor4:0 27s, en13:0 30s, role4:0 34s, role19:0 37s, is-etiket:0 41s, v1-a:0 45s, v1-vida:0 49s, v1-b:0 53s, v2-b:0 57s, og-b:0 60s, vcc:0 64s, sda:0 67s, scl:0 71s, bno:0 74s, bno:1 76s, bno:2 78s, bno:3 80s, sag-kol:0 84s, sol-kol:0 87s, kadran-ses7:0 90s, olc-33:0 93s, olc-33:1 100s, olc-sda:0 103s, olc-sda:1 109s, olc-v1:0 112s, olc-v1:1 115s, olc-v1:2 119s, olc-vp:0 122s, olc-vp:1 126s, olc-kose:0 129s, olc-kose:1 134s, esp-tak:0 138s, olc-son:0 141s, olc-son:1 145s, 
+elektronik-kati|0|30|520 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 41 {"koy":3,"bagla":20,"cevir":2,"olc":15,"sik":1} şimdi no 30 null 0
+sayfa hatası [] konsol hatası 0 []

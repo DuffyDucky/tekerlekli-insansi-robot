@@ -1,0 +1,10 @@
+== 26.12 23:50 441af9b3
+23:51 sonarlar goster 1280x720 (hedef 19, geldiği 19) | sonarlar|0|19|520 gösterle iş 26 KALAN 0 durduğu yer 19/19 81 sn sayfa hatası [] konsol hatası 0 [] 
+23:52 sonarlar klavye 1280x720 (hedef 19, geldiği 19) | sonarlar|0|19|520 1280x720 KLAVYEYLE OLMAYAN 0 yapılan 27 {"evir":1,"bagla":12,"cevir":2,"olc":12} şimdi no 19 hata [] sayfa hatası [] konsol hatası 0 [] 
+23:54 sonarlar yarim 1280x720 (hedef 19, geldiği 19) | sonarlar|0|19|520 1280x720 iş 26 KALAN 0 durduğu yer 19/19 85 sn sayfa hatası [] konsol hatası 0 [] 
+23:56 sonarlar f 1280x720 (hedef 19, geldiği 19) | sonarlar|0|19|520 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 26 {"evir":1,"bagla":12,"cevir":2,"olc":11} şimdi no 19 null 0 sayfa hatası [] konsol hatası 0 [] 
+23:56 sonarlar etiket 1366x650 (hedef 19, geldiği 19) | sonarlar 1366x650: iş 27, bakılan kutup yazısı 0, tel 0, etiket 0, pin adı 76, KALDI 0, durduğu adım no 19 sayfa hatası [] konsol hatası 0 [] 
+23:57 panel-cikislari etiket 1366x650 (hedef 37, geldiği 37) | panel-cikislari 1366x650: iş 52, bakılan kutup yazısı 34, tel 0, etiket 1, pin adı 102, KALDI 0, durduğu adım no 37 sayfa hatası [] konsol hatası 0 [] 
+23:59 elektronik-kati etiket 1366x650 (hedef 30, geldiği 30) | elektronik-kati 1366x650: iş 45, bakılan kutup yazısı 0, tel 0, etiket 2, pin adı 73, KALDI 0, durduğu adım no 30 sayfa hatası [] konsol hatası 0 [] 
+00:00 role-acil-stop etiket 1366x650 (hedef 28, geldiği 28) | role-acil-stop 1366x650: iş 40, bakılan kutup yazısı 0, tel 0, etiket 0, pin adı 51, KALDI 0, durduğu adım no 28 sayfa hatası [] konsol hatası 0 [] 
+SON 00:00

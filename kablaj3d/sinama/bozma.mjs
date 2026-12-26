@@ -427,6 +427,8 @@ let BOZ = [
   ['d10: akım sınırı kartı korur diyor', 'dersler/panel-cikislari.js', 'Kart yine de bozulabilir.', 'Karta bir şey olmaz.'],
   ['d10: son bara ölçümü kalktı', 'dersler/panel-cikislari.js', ", ['ab:S3', 'yb:S3', 0, 'A3 ile Y3, artı ile eksi bara']", ''],
   ['d11: son ölçümde GND atlanıyor', 'dersler/sonarlar.js', "s('ars:GS', 0, { ...git('oA'),", "s('ars:GS', 1, { ...git('oA'),"],
+  ['d11: Echo adı yine altta, Gnd telinin üstünde', 'dersler/sonarlar.js', "'Echo', -17, -48, '', 1]", "'Echo', -11, 34, '']"],
+  ['d11: Trig adı Vcc adına giriyor', 'dersler/sonarlar.js', "'Trig', 16, -48,", "'Trig', 30, -48,"],
 ];
 // Her bozma ayrı süreçte; aynı anda en çok üç süreç (bilgisayar ağır yükte kapanabiliyor)
 async function dene([ad, f, a, b]) {
