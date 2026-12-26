@@ -70,3 +70,27 @@ Web demosu / `robot.glb` (merkez 216, adaptör Ø40, ürün 14075; yeniden üret
 `kod/fizik/omni_teker.json` göbek deliği 6 ve kütle +606 g (CAD +753), `maliyet.json` satır 133, `rehber_metin.py` ≈ 172 (x ±178),
 `lale158/kafa-yerlesim/uygulama_ivme.py` (`XC = _X_WH`), `taban_gorsel.py` (omni kipinde lastik adı arıyor), taban M6 parça adları
 yinelenmiş, `montaj_gui_kontrol.py` sürükleme hatası (GOBEK None), `eklem_dogrulama.py` `Y_CAM`.
+
+## 3. Üretici ölçülerine düzeltme (21.12.2026; commit yok)
+
+Ahmet: "Evet, düzelt". Kaynak: üretici çizimi (vstone `nexus_14075.pdf`, `nexus_14073.pdf`, aynı ölçüde) + ürün fotoğrafı; parça elde ölçülmedi.
+
+| Ölçü | Eski (TAHMİN) | Yeni |
+| --- | --- | --- |
+| Teker toplam eni / plaka dış yüzleri arası | 29 / 29 | 39,5 / 27,5 |
+| Orta delik / pilot | 22,4 / 22,0 | 30 / 29,6 |
+| Cıvata dairesi | 44 | 47,5 |
+| Teker başına M3×35 (tekerdeki delik) | 4 (4) | 3 (6 × Ø5) |
+| Flanş | Ø56 × 8 | Ø56 × 14,5 + 3 boşluk cebi Ø10 × 5 |
+| Teker oturma yüzü / merkez x | 187 / 201,5 | 193,5 / 207,25 (ön iz 414,5) |
+
+- **Merkez neden kaydı:** makaralar plakadan 6 mm taşıyor; eski yüzde kalsa makara iç yüzü 181'e gelirdi. Şimdi 187,5 (eski 187).
+- **Neden 3 cıvata:** üretici çiziminde 6 deliğin 3'ünde tekerin kendi cıvatası var; cepler onların baş / somunu için.
+- **Ölçülen:** geçersiz 0; taban içi çakışma 0 (760 çift), × iskelet 0, × kabuk 0; bölge ihlali 0; bağlantı 154 / 154; teker 0–345° dönerken
+  çakışma 0. Açıklıklar aynı: motor M3 başı 3,5, alt plaka 6,08, braket 6,5, ön etek 11 mm (hedef 12). Yan etek 30 mm.
+- Taban 9.025,8 → 9.056,0 g. Ev pozu devrilme ileri / geri / yan 3,67 / 3,46 / 4,09 m/s². Lastik geri dönüşü 427 parça, birebir.
+- **Baskı analizindeki "destek sorunu 2" sahte:** kesit düzlemi tam 14,5 mm basamağına denk geliyor. Doğrudan kesitte desteksiz tek yer altıgen
+  yuva tavanı (1,1 cm²; eski tasarımda da vardı).
+- **Yapılmadı:** ana montaj ve `robot-bom.csv` (kafa ekranı TD2 geçişi yarım, `arayuz.KAFA` ile karışırdı), 9 bölümlük tam tarama, `omni` /
+  `taban` raporları ve görselleri, web demosu, MuJoCo modeli (`kod/fizik/omni_teker.json`). Bunlar eski ölçüyü gösterir.
+- **Baskıdan önce:** teker gelince `arayuz.TABAN['omni']['olculecek']` listesi kumpasla ölçülecek.

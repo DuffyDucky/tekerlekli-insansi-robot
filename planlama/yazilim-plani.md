@@ -22,7 +22,7 @@ Teslim tarihi 1–2 hafta oynayabilir (Ahmet, 11 Ekim 2026).
  Raspberry Pi 5 — KAFADA (K4; Python asyncio, tek süreç, systemd ile açılışta başlar)
  ├─ ses        bas-konuş düğmesi → ReSpeaker Lite (USB) → STT (bulut) → LLM → TTS → MAX98357A (I2S, kafada)
  ├─ davranis   durum makinesi: BEKLE / DİNLE / DÜŞÜN / KONUŞ / JEST / ACİL
- ├─ yuz        7" HDMI LCD (micro HDMI, kafa içi): göz-ağız animasyonu (pygame), duruma göre ifade
+ ├─ yuz        Raspberry Pi Touch Display 2 10,1" (15.12; MIPI DSI, Pi 5 CAM/DISP 1, kafa içi; eski: 7" / 10,1" QLED HDMI): göz-ağız animasyonu (pygame), duruma göre ifade
  ├─ gorus      Camera Module 3 (CSI, 300 mm FPC): yüz algılama → kafa hedefi, düğmeyle VLM (esnek hedef)
  └─ seri       USB 1,25 m boyundan tabana (ESP32 CP2102), 115200, satır başına bir JSON mesajı; DTR/RTS kapalı açılır (aşağıda)
                     │
@@ -80,7 +80,7 @@ Eklem sınırları ve yasak bölge **tek kaynaktan** gelir: `kod/ortak/eklem_sin
 | Y6 | Çevrimdışı yedek | Vosk small-tr ile sabit komutlar + Piper TTS, internet kesilince otomatik geçiş | Y5 | İnternet kesikken 10 komutun en az 8'i tanınıyor | 8–10 | 11–12 |
 | Y7 | Davranış | Durum makinesi, LLM cevabındaki jest etiketi (`[el_salla]`) → jest, yüz ifadesi eşlemesi | Y5, Y8 | 3 senaryo baştan sona hatasız akıyor | 12–15 | 9–11 |
 | Y8 | Jest kütüphanesi | Jest dosyası (zaman damgalı eklem kareleri, JSON) + kayıt aracı. **Jest önce FreeCAD modelinde** oynatılıp çakışma kontrolünden geçer, sonra robota gider. Bunun için **yeni bir araç yazılır** (jest JSON → eklem açıları → `carpisma.py` / `eklem_dogrulama.py` ile kontrol). `hareket_dongu.py` jest oynatmaz: yalnız montajdaki sabit `Kollari_oynat` simülasyonunu döngüde gösterir | Y2 | 8 jest (selam, el sallama, işaret etme, düşünme, onaylama, hayır, karşılama, veda) FreeCAD'de çakışmasız, robotta düzgün | 15–20 | 8–12 |
-| Y9 | Yüz ekranı | 7" LCD'de göz ve ağız animasyonu, konuşurken ağız hareketi, ifadeler (mutlu, düşünüyor, dinliyor, şaşkın) | Pi + LCD (robot gerekmez) | 30 fps, durum değişince 200 ms içinde ifade değişiyor | 10–12 | 7–10 |
+| Y9 | Yüz ekranı | 7" LCD'de göz ve ağız animasyonu, konuşurken ağız hareketi, ifadeler (mutlu, düşünüyor, dinliyor, şaşkın). 15.12: ekran Raspberry Pi Touch Display 2 10,1" (MIPI DSI, Pi 5 otomatik algılar, `DSI-1`); panel doğal dikey 1200 × 1920 → yatay döndürme (masaüstünde Screens > Orientation ya da Wayland'de `wlr-randr --output DSI-1 --transform 90`; konsolda `cmdline.txt` `video=DSI-1:...,rotate=90` yalnız konsolu döndürür, DRM'e doğrudan yazan uygulama kendi döndürmesini ister); pygame'de 960 × 600 çizip `pygame.SCALED` ile 1920 × 1200'e büyütmek 30 fps'i rahat tutar; dokunmatik yüzde kullanılmıyor (dokunma göğüs ekranında; TD2 dokunması DSI üzerinden I2C, kapatılabilir) | Pi + LCD (robot gerekmez) | 30 fps, durum değişince 200 ms içinde ifade değişiyor | 10–12 | 7–10 |
 | Y10 | Göğüs ekranı | Nextion Editor'da menü (tanıtım, soru sor, jest göster, "devreye al"), durum çubuğu; ESP32 UART2 sürücüsü, dokunmatik olaylar Pi'ye | Nextion (K2), Y0 | Dokunuşla jest tetikleniyor | 8–10 | 10–11 |
 | Y11 | Görüntü (esnek) | MediaPipe yüz algılama → kafa pan/tilt takibi, düğmeyle "ne görüyorsun?" (bulut VLM) | Y2, kamera kablosu | Kafa 1–2 m'deki kişiyi takip ediyor | 20–30 | 12–14 |
 | Y12 | Entegrasyon ve test | Açılışta otomatik başlatma, kayıt (log), demo modu, 3 senaryo × 20 deneme, hata listesi | Hepsi | 60 denemenin en az 55'i başarılı | 15–20 | 13–15 |

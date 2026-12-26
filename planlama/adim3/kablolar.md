@@ -8,12 +8,12 @@ Tablo sürümü 5, tarih 2026-11-16. Robottaki kabloların tek kaynağı. Okunur
 
 ## Özet
 
-- **74 kablo** (çok damarlı demet ve çiftler tek kayıt; damar sayısı 175).
-- Durum: kesin 20, kablajda teyit edilecek 54, karara bağlı 0.
-- Boyu CAD'de tasarlanmış yoldan ya da listeden belli: 17; belli değil: 57 (bunlarda yalnız etiketli kaba üst sınır var, `boy_tahmin`: tahmin, P10.7b'de ölçülecek).
-- Gösterim şeması yolunun uzunluğu yazılı: 27 kablo (`sema_boy`, gösterim şeması yolu; ölçüm değil: boy ve tahminin yerine geçmez, sipariş hesabına girmez).
+- **73 kablo** (çok damarlı demet ve çiftler tek kayıt; damar sayısı 175).
+- Durum: kesin 18, kablajda teyit edilecek 55, karara bağlı 0.
+- Boyu CAD'de tasarlanmış yoldan ya da listeden belli: 14; belli değil: 59 (bunlarda yalnız etiketli kaba üst sınır var, `boy_tahmin`: tahmin, P10.7b'de ölçülecek).
+- Gösterim şeması yolunun uzunluğu yazılı: 24 kablo (`sema_boy`, gösterim şeması yolu; ölçüm değil: boy ve tahminin yerine geçmez, sipariş hesabına girmez).
 - Kesit kuralının kayıtlı istisnası: 25 kablo; kesit ↔ koruma uyuşmazlığı karara bağlı: 0 (-).
-- Acil stopta enerjili kalan: 44; enerjisiz: 30.
+- Acil stopta enerjili kalan: 43; enerjisiz: 30.
 
 | Demet | Kablo | Karara bağlı | Teyit | Kesin |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ Tablo sürümü 5, tarih 2026-11-16. Robottaki kabloların tek kaynağı. Okunur
 | etek (F1) | 4 | 0 | 4 | 0 |
 | gövde (K2) | 3 | 0 | 2 | 1 |
 | boyun | 5 | 0 | 5 | 0 |
-| kafa içi | 11 | 0 | 8 | 3 |
+| kafa içi | 10 | 0 | 9 | 1 |
 | göğüs | 1 | 0 | 1 | 0 |
 | kol sağ | 4 | 0 | 0 | 4 |
 | kol sol | 4 | 0 | 0 | 4 |
@@ -78,7 +78,7 @@ Beklenen sürekli akım (`planlama/adim3/elektrik.md:355`): yoğun 14,6 A; teori
 
 **Kayıtlı istisna `motor-fabrika-kablosu`** (M01, M02, M03, M04; orkestratör kararı, 14.11.2026 (O-16); gerekçe düzeltme turu 1): Motorun fabrika kablosu değiştirilmez: cihazın kendi kablosu (JGB37-520, 6 damarlı, güç ve enkoder ortak). Kesiti belgede yok; motor gelince okunur ve tabloya yazılır. İnce motor kablosunu F1 20 A korumaz. Sürekli akımı motor sargısı sınırlar: durma akımı 2,8 A (tahmini, elektrik.md:157; 9 kg·cm senaryosunda 1,2 A, EL:161). Kablo içi kısa devrede koruma BTS7960 çipinin anahtarlamalı akım sınırlaması ve mandallı ısıl kapatması (Infineon veri sayfası; koruyucular.BTS7960-sol) ile yazılımın IS akım ölçümünde arıza bayrağı görünce EN'i kesmesidir (firmware şartı; Efe'ye bildirilecek, pin-haritasi.md kurallarına yeni numara verilmedi). **Şart:** BTS çıkışı ile motor kablosu arasında uzatma / ara parça gerekirse o parça 12 AWG (F1 20 A); motor kablosunun kesiti 18 AWG'den inceyse orkestratöre. **Kontrol:** motor gelince kablo kesiti okunur ve kesit alanına yazılır; E7 yük testinde motor kablosunun sıcaklığı.
 
-**Kayıtlı istisna `kafa-5v-donusturucu-arkasi`** (K03, K05, K04; orkestratör kararı, 14.11.2026 (düzeltme turu 1), madde 5; K04 orkestratör kararı, 14.11.2026 (O-21)): D24V50F5'in akım sınırı belgelenmemiş ('5 A' tipik en çok sürekli akım, sınır değil); dönüştürücünün aşırı akım + kısa devre koruması ve ısıl kapatması var (Pololu ürün sayfası, 14.11). Pi hattında gerilim düşümü istenmediği için sigorta eklenmez. Kablolar kafa içinde, kısa, 18 AWG. K04 (O-21): SY8205'in akım sınırı da belgelenmemiş (satıcı sayfasında koruma yazmıyor; 3,7 A sürekli anma); kafa ekranı yükü 0,9 A varsayım (elektrik.md:25, üreticide değer yok), hazır micro USB kablo kısa, kafa içi. **Şart:** yalnız kafa içindeki 5 V dönüştürücülerin (D24V50F5, SY8205) çıkışından kafa içi yüklere giden kısa kablolar (K03 Pi USB-C, K05 PAM8403: 18 AWG; K04 kafa ekranı: hazır micro USB kablo); K10 masa testinde (KT1) tam yükte kablo sıcaklığına bakılır; kablo ısınıyorsa istisna düşer, orkestratöre. K04: teslimde kablonun üstündeki kesit yazısı okunur; 24 AWG'den inceyse ya da yazı yoksa 18 AWG + micro B fişle yeniden yapılır (kayıt durumu kablajda teyit). **Kontrol:** KT1 / K10 masa testi: Pi stres + en yüksek ses, D24V50F5 hattı akımı ve K03 / K05 sıcaklığı; K04: teslimde kesit yazısı, ilk açılışta ekran akımı (USB ampermetre) ve kablo sıcaklığı.
+**Kayıtlı istisna `kafa-5v-donusturucu-arkasi`** (K03, K05, K04; orkestratör kararı, 14.11.2026 (düzeltme turu 1), madde 5; K04 orkestratör kararı, 14.11.2026 (O-21)): D24V50F5'in akım sınırı belgelenmemiş ('5 A' tipik en çok sürekli akım, sınır değil); dönüştürücünün aşırı akım + kısa devre koruması ve ısıl kapatması var (Pololu ürün sayfası, 14.11). Pi hattında gerilim düşümü istenmediği için sigorta eklenmez. Kablolar kafa içinde, kısa, 18 AWG. K04 (O-21): SY8205'in akım sınırı da belgelenmemiş (satıcı sayfasında koruma yazmıyor; 3,7 A sürekli anma); kafa ekranı yükü (15.12, Touch Display 2 10,1") 5,1 W ≈ 1,02 A, en kötü 1,14 A (ürün özeti; elektrik.md:25), ekranın kutu güç kablosu kısa, kafa içi. **Şart:** yalnız kafa içindeki 5 V dönüştürücülerin (D24V50F5, SY8205) çıkışından kafa içi yüklere giden kısa kablolar (K03 Pi USB-C, K05 PAM8403: 18 AWG; K04 kafa ekranı: kutu güç kablosu (15.12)); K10 masa testinde (KT1) tam yükte kablo sıcaklığına bakılır; kablo ısınıyorsa istisna düşer, orkestratöre. K04: teslimde kablonun üstündeki kesit yazısı okunur; 24 AWG'den inceyse ya da yazı yoksa 18 AWG + J1 uyumlu fişle yeniden yapılır (kayıt durumu kablajda teyit). **Kontrol:** KT1 / K10 masa testi: Pi stres + en yüksek ses, D24V50F5 hattı akımı ve K03 / K05 sıcaklığı; K04: teslimde kesit yazısı, ilk açılışta ekran akımı (DC pens / seri ampermetre; 15.12 Touch Display 2) ve kablo sıcaklığı.
 
 **Kayıtlı istisna `servo-ana-hat-16awg`** (SV1, SV2, SV3; orkestratör kararı, 14.11.2026 (O-20 c)): XL4016 çıkışından dağıtım kartına giden servo ana hatları (16 AWG). Kaynak akımı XL4016'nın çip sınırıyla (≈ 10 A tipik, koruyucular.XL4016-A) sınırlı. 16 AWG için iki kaynağın biri 10 A (temkinli; ortam düzeltmesiyle etek 8,2 A, kafa 7,5 A), öbürü 20 A (düzeltmeyle ≥ 15 A; kesit_kurali.tablo dayanak). Hat kısa; girişte ayrıca hat sigortası var (A / B 7,5 A, C 5 A, 12 V tarafı). Çıkışa sigorta konmaz: kol servolarının tepe akımında atıp kolu düşürür. Beklenen sürekli ve tepe akım düzeltilmiş sınırın altında (beklenen_akim_a). **Şart:** yalnız XL4016 A / B / C çıkışından dağıtım kartı A / B / C'ye giden 16 AWG ana hatlar; T8 E tezgâh kısa devre denemesi SV hatlarını da kapsar (ölçüt aynı: XL4016 ≤ 10 A'de kesiyor ya da düşürüyor, kablo < 80 °C); P10.7b'de boy ölçülünce gerilim düşümü hesaplanır; E7 yük testinde hat akımı beklenen değerin üstündeyse istisna düşer, orkestratöre. **Kontrol:** T8 E (SV1 / SV2 / SV3 dağıtım kartı ucunda kısa devre, en çok 2 s) + E7 yük testi (hat akımı, kablo sıcaklığı).
 
@@ -172,7 +172,7 @@ Koruması olan güç dalları (aynı tablo `elektrik.md` sonunda üretilmiş blo
 | `modul-vidali` | Modülün kendi vidalı klemensi (XL4016, SY8205, göğüs regülatörü, PC817 modülü, mantar kontak bloğu) | bilinmiyor | `planlama/maliyet.json#kalemler.46` | aldığı kesit satıcı sayfalarında yazmıyor; 12 AWG bu klemense yalnız 'klemens:' teyidiyle Kullanan: A01, A02, A06, G14, G15, G16, G18, G19, G20, G21, G22, K02, K04, SV1, SV2, SV3. |
 | `sigorta-kutusu` | 6 yollu sigorta kutusunun giriş / çıkış ucu | bilinmiyor | `planlama/maliyet.json#kalemler.51` | uç tipi ve aldığı kesit listede / belgede yazılı değil; teslimde bakılır (KT3). 12 AWG yalnız 'klemens:' teyidiyle Kullanan: A01, G04, G08, G10, G17, G18, G20. |
 | `lehim` | Lehim (kuyruk, pim, pad, ek) + makaron | klemens değil | — | klemens değil; kesit sınırı yok Kullanan: A02, A03, A06, AU1, AU2, AU3, G01, G02, G03, G05, G06, G07, G08, G09, G10, G11, K01, K03, K05. |
-| `konnektor` | Hazır fiş / başlık / jumper ucu / cihazın kendi kablosu | klemens değil | — | klemens değil; hazır kablo ya da fiş Kullanan: AU1, B01, B02, C01, G21, H01, H02, I01, I02, K04, M01, M02, M03, M04, N01, N02, P01, P02, P03, Q01, Q02, Q03, S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, U01, U03, U04, U05, U06, X01. |
+| `konnektor` | Hazır fiş / başlık / jumper ucu / cihazın kendi kablosu | klemens değil | — | klemens değil; hazır kablo ya da fiş Kullanan: AU1, B01, B02, C01, G21, H01, H02, I01, I02, K04, M01, M02, M03, M04, N01, N02, P01, P02, P03, Q01, Q02, Q03, S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, U01, U03, U05, U06, X01. |
 
 ### Saplama yerleşimi (bara-pabuc.kopruler; şema 4: iki bara)
 
@@ -196,7 +196,7 @@ Boy belliyse CAD / liste boyu, değilse kaba üst sınır tahmini; toplam × 1,3
 | 16 AWG silikon kablo | siyah | 3,1 m | 4 m | 5 m | 84: Silikon kablo 16 AWG |
 | 18 AWG silikon kablo | kırmızı | 8,25 m | 10,7 m | 11 m | 59: Silikon kablo 18 AWG |
 | 18 AWG silikon kablo | siyah | 7,05 m | 9,2 m | 10 m | 60: Silikon kablo 18 AWG |
-| 22 AWG çok telli sinyal teli | hepsi | 26,35 m | 34,3 m | 3 × 15 m | 157: Sinyal teli 22 AWG (fiyat bekliyor) |
+| 22 AWG çok telli sinyal teli | hepsi | 26,6 m | 34,6 m | 3 × 15 m | 157: Sinyal teli 22 AWG (fiyat bekliyor) |
 
 ## Orkestratör kararları (14.11, 15.11, 16.11)
 
@@ -255,7 +255,7 @@ Dal ve acil stop bayrağı her kablonun `besleme_zinciri`nden türetilir (aküde
 | aku-olcum | `R-aku-olcum` | akü ölçüm bölücüsü | 1 |
 | F1-kontak-oncesi | `F1` | F1 çıkışından K1 / K2 kontak girişine kadarki hat | 2 |
 | anahtarli-bara | `K1-kontak` | röle K1 / K2 kontağından sonraki anahtarlı bara | 25 |
-| F3 | `F3` | F3 kafa dalı | 17 |
+| F3 | `F3` | F3 kafa dalı | 16 |
 | F4 | `F4` | F4 çevre 5 V | 15 |
 | F5-mantar-oncesi | `F5` | F5'ten mantar NC'ye kadarki hat | 1 |
 | mantar-sonrasi | `mantar` | mantar NC çıkışından sonraki hat | 5 |
@@ -331,7 +331,7 @@ Rehber adımı: bugünkü rehber metninde geçen adım; "öneri" yazanlar öneri
 
 - **Devre:** motor (anahtarlı bara) · **dal:** anahtarli-bara · **durum:** kablajda teyit edilecek
 - **Uçlar:** BTS7960 sol (M+ / M−) → JGB37-520 ön sol (motor + / −)
-- **Kesit:** — (motorun kendi kablosu (6 damarlı, enkoderle ortak); kesit motor gelince okunur ve buraya yazılır (O-16)) · **renk:** + kırmızı, − / GND siyah; makaron turuncu
+- **Kesit:** — (motorun kendi kablosu (6 damarlı, enkoderle ortak); kesit motor gelince okunur ve buraya yazılır (O-16)) · **renk:** motorun kendi kablosu: + kırmızı (1), − BEYAZ (2). UYARI: siyah tel (6) enkoder GND'sidir, M−'ye takılmaz; proje kuralındaki '− siyah' bu kabloda geçmez (JGB37-520 veri sayfası, https://pdf.direnc.net/upload/jgb37-520-datasheet.pdf; 14.12.2026 tarama E-14). Teslimde kablodan teyit; makaron turuncu
 - **Koruma:** BTS7960 sol (aşırı akım sınırlama + ısıl kapatma) (`BTS7960-sol`, akım sınırı belgelenmemiş) · **acil stopta:** enerjisiz
 - **Besleme zinciri:** aku-bms → ana-sigorta → ana-anahtar → F1 → (K1-kontak ∥ K2-kontak) → BTS7960-sol
 - **Boy:** **tahmin, P10.7b'de ölçülecek:** ≤ 200 mm; Manhattan 145 mm, `tasarim/freecad/montaj/montaj-analiz.json#parcalar`. P10.7b'de ölçülecek (CAD'de tasarlanmış yol yok)
@@ -352,7 +352,7 @@ Rehber adımı: bugünkü rehber metninde geçen adım; "öneri" yazanlar öneri
 
 - **Devre:** motor (anahtarlı bara) · **dal:** anahtarli-bara · **durum:** kablajda teyit edilecek
 - **Uçlar:** BTS7960 sol (M+ / M−) → JGB37-520 arka sol (motor + / −)
-- **Kesit:** — (motorun kendi kablosu (6 damarlı, enkoderle ortak); kesit motor gelince okunur ve buraya yazılır (O-16)) · **renk:** + kırmızı, − / GND siyah; makaron turuncu
+- **Kesit:** — (motorun kendi kablosu (6 damarlı, enkoderle ortak); kesit motor gelince okunur ve buraya yazılır (O-16)) · **renk:** motorun kendi kablosu: + kırmızı (1), − BEYAZ (2). UYARI: siyah tel (6) enkoder GND'sidir, M−'ye takılmaz; proje kuralındaki '− siyah' bu kabloda geçmez (JGB37-520 veri sayfası, https://pdf.direnc.net/upload/jgb37-520-datasheet.pdf; 14.12.2026 tarama E-14). Teslimde kablodan teyit; makaron turuncu
 - **Koruma:** BTS7960 sol (aşırı akım sınırlama + ısıl kapatma) (`BTS7960-sol`, akım sınırı belgelenmemiş) · **acil stopta:** enerjisiz
 - **Besleme zinciri:** aku-bms → ana-sigorta → ana-anahtar → F1 → (K1-kontak ∥ K2-kontak) → BTS7960-sol
 - **Boy:** **tahmin, P10.7b'de ölçülecek:** ≤ 600 mm; Manhattan 477 mm, `tasarim/freecad/montaj/montaj-analiz.json#parcalar`. P10.7b'de ölçülecek (CAD'de tasarlanmış yol yok) · **Gösterim şeması yolu; ölçüm değil:** ≈ 384 mm (şema `taban:M02`, `tasarim/freecad/lale158/kablo_yolu_taban.py#yollar`)
@@ -373,7 +373,7 @@ Rehber adımı: bugünkü rehber metninde geçen adım; "öneri" yazanlar öneri
 
 - **Devre:** motor (anahtarlı bara) · **dal:** anahtarli-bara · **durum:** kablajda teyit edilecek
 - **Uçlar:** BTS7960 sağ (M+ / M−) → JGB37-520 ön sağ (motor + / −)
-- **Kesit:** — (motorun kendi kablosu (6 damarlı, enkoderle ortak); kesit motor gelince okunur ve buraya yazılır (O-16)) · **renk:** + kırmızı, − / GND siyah; makaron turuncu
+- **Kesit:** — (motorun kendi kablosu (6 damarlı, enkoderle ortak); kesit motor gelince okunur ve buraya yazılır (O-16)) · **renk:** motorun kendi kablosu: + kırmızı (1), − BEYAZ (2). UYARI: siyah tel (6) enkoder GND'sidir, M−'ye takılmaz; proje kuralındaki '− siyah' bu kabloda geçmez (JGB37-520 veri sayfası, https://pdf.direnc.net/upload/jgb37-520-datasheet.pdf; 14.12.2026 tarama E-14). Teslimde kablodan teyit; makaron turuncu
 - **Koruma:** BTS7960 sağ (aşırı akım sınırlama + ısıl kapatma) (`BTS7960-sag`, akım sınırı belgelenmemiş) · **acil stopta:** enerjisiz
 - **Besleme zinciri:** aku-bms → ana-sigorta → ana-anahtar → F1 → (K1-kontak ∥ K2-kontak) → BTS7960-sag
 - **Boy:** **tahmin, P10.7b'de ölçülecek:** ≤ 200 mm; Manhattan 145 mm, `tasarim/freecad/montaj/montaj-analiz.json#parcalar`. P10.7b'de ölçülecek (CAD'de tasarlanmış yol yok)
@@ -394,7 +394,7 @@ Rehber adımı: bugünkü rehber metninde geçen adım; "öneri" yazanlar öneri
 
 - **Devre:** motor (anahtarlı bara) · **dal:** anahtarli-bara · **durum:** kablajda teyit edilecek
 - **Uçlar:** BTS7960 sağ (M+ / M−) → JGB37-520 arka sağ (motor + / −)
-- **Kesit:** — (motorun kendi kablosu (6 damarlı, enkoderle ortak); kesit motor gelince okunur ve buraya yazılır (O-16)) · **renk:** + kırmızı, − / GND siyah; makaron turuncu
+- **Kesit:** — (motorun kendi kablosu (6 damarlı, enkoderle ortak); kesit motor gelince okunur ve buraya yazılır (O-16)) · **renk:** motorun kendi kablosu: + kırmızı (1), − BEYAZ (2). UYARI: siyah tel (6) enkoder GND'sidir, M−'ye takılmaz; proje kuralındaki '− siyah' bu kabloda geçmez (JGB37-520 veri sayfası, https://pdf.direnc.net/upload/jgb37-520-datasheet.pdf; 14.12.2026 tarama E-14). Teslimde kablodan teyit; makaron turuncu
 - **Koruma:** BTS7960 sağ (aşırı akım sınırlama + ısıl kapatma) (`BTS7960-sag`, akım sınırı belgelenmemiş) · **acil stopta:** enerjisiz
 - **Besleme zinciri:** aku-bms → ana-sigorta → ana-anahtar → F1 → (K1-kontak ∥ K2-kontak) → BTS7960-sag
 - **Boy:** **tahmin, P10.7b'de ölçülecek:** ≤ 600 mm; Manhattan 476 mm, `tasarim/freecad/montaj/montaj-analiz.json#parcalar`. P10.7b'de ölçülecek (CAD'de tasarlanmış yol yok)
@@ -921,7 +921,7 @@ Rehber adımı: bugünkü rehber metninde geçen adım; "öneri" yazanlar öneri
 | A | JGB37 arka sol · enkoder A | ESP32 · GPIO18 | GPIO18 `SOL_ENK_A` |
 | B | JGB37 arka sol · enkoder B | ESP32 · GPIO17 | GPIO17 `SOL_ENK_B`; seri direnç (1 kΩ seri, pine yakın) |
 | VCC 3V3 | JGB37 arka sol · enkoder VCC | ESP32 · 3V3 |  |
-| GND | JGB37 arka sol · enkoder GND | ESP32 · GND |  |
+| GND | JGB37 arka sol · enkoder GND | ESP32 · GND | motor kablosunda siyah tel (6); motor − BEYAZ (2) ile karıştırılmaz, beyaz tel BTS M−'ye gider (JGB37-520 veri sayfası, https://pdf.direnc.net/upload/jgb37-520-datasheet.pdf; 14.12.2026 tarama E-14) |
 
 - Teyit: T7 (enkoder çıkış türü), T1 (PSRAM'siz modül; 16 / 17)
 - Kaynak: `planlama/adim3/pin-haritasi.md:100-103`, `planlama/adim3/pin-haritasi.md:299`, `planlama/adim3/elektrik.md:239`, `planlama/adim3/elektrik.md:488-489` · 10.11 dökümü: #46
@@ -942,7 +942,7 @@ Rehber adımı: bugünkü rehber metninde geçen adım; "öneri" yazanlar öneri
 | A | JGB37 arka sağ · enkoder A | ESP32 · GPIO16 | GPIO16 `SAG_ENK_A`; seri direnç (1 kΩ seri, pine yakın) |
 | B | JGB37 arka sağ · enkoder B | ESP32 · GPIO15 | GPIO15 `SAG_ENK_B` |
 | VCC 3V3 | JGB37 arka sağ · enkoder VCC | ESP32 · 3V3 |  |
-| GND | JGB37 arka sağ · enkoder GND | ESP32 · GND |  |
+| GND | JGB37 arka sağ · enkoder GND | ESP32 · GND | motor kablosunda siyah tel (6); motor − BEYAZ (2) ile karıştırılmaz, beyaz tel BTS M−'ye gider (JGB37-520 veri sayfası, https://pdf.direnc.net/upload/jgb37-520-datasheet.pdf; 14.12.2026 tarama E-14) |
 
 - Teyit: T7 (enkoder çıkış türü), T1 (PSRAM'siz modül; 16 / 17)
 - Kaynak: `planlama/adim3/pin-haritasi.md:100-103`, `planlama/adim3/pin-haritasi.md:299`, `planlama/adim3/elektrik.md:239`, `planlama/adim3/elektrik.md:488-489` · 10.11 dökümü: #47
@@ -1055,6 +1055,7 @@ Rehber adımı: bugünkü rehber metninde geçen adım; "öneri" yazanlar öneri
 | bara durumu | PC817 modülü · OUT2 | ESP32 · GPIO5 | GPIO5 `BARA_DURUM` |
 | BTS EN (dört uç ortak) | Arayüz kartı · BTS EN düğümü (10 kΩ → GND) | ESP32 · GPIO13 | GPIO13 `BTS_EN` |
 | PC817 çıkış beslemesi | PC817 modülü · çıkış VCC | ESP32 · 3V3 | yalnız 3V3'e ya da boş (PH D3); 5 V'a bağlanmaz |
+| PC817 çıkış GND | PC817 modülü · çıkış GND | ESP32 · GND | 14.12.2026 tarama E-01: çıkış transistörlerinin emiter tarafı; bağlanmazsa OUT1 / OUT2 LOW'a inemez, GPIO23 / GPIO5 hep HIGH okur ve devreye alma tamamlanmaz. Çıkış tarafı okuyan ESP32'nin toprağına (çıkış VCC ile aynı taraf); modülün pin adları teslimde fotoğrafla teyit |
 | 5 V | Arayüz kartı · çevre 5 V | ESP32 · VIN | seri 1N5819: anot çevre 5 V tarafında, katot ESP32 VIN tarafında (K66, 16.11; tezgâh denemesine bağlı); diyodun yeri ve bağlantı biçimi kayıtta yok |
 | GND | Arayüz kartı · GND | ESP32 · GND |  |
 
@@ -1437,7 +1438,7 @@ Rehber adımı: bugünkü rehber metninde geçen adım; "öneri" yazanlar öneri
 - Not: Listedeki kablo alınır, teslimde çap ölçülür (O-11 b); onaylı satıcı dışı Ahmet'in kararı.
 - Kaynak: `planlama/adim3/elektrik.md:63`, `planlama/adim3/elektrik.md:37`, `planlama/adim3/kablolama-on-kararlar.md:132-143`, `tasarim/freecad/lale158/lale158-kontrol.json#kablo_ozet.kablo.HDMI` · 10.11 dökümü: #59
 
-### kafa içi (11)
+### kafa içi (10)
 
 #### K01 · Kafa girişi (P6KE18A) → D24V50F5 girişi
 
@@ -1497,15 +1498,15 @@ Rehber adımı: bugünkü rehber metninde geçen adım; "öneri" yazanlar öneri
 - Not: Düzeltme turu 1 (orkestratör kararı, madde 4 b): kesit ortam düzeltmeli kurala (kafa 49 °C) ve gerilim düşümüne göre. D24V50F5'in akım sınırı belgelenmediği için kayıtlı istisna kafa-5v-donusturucu-arkasi.
 - Kaynak: `planlama/adim3/elektrik.md:279`, `planlama/adim3/elektrik.md:47`, `planlama/adim3/elektrik.md:282`, `planlama/maliyet.json:102` · 10.11 dökümü: #36
 
-#### AU1 · ReSpeaker 3,5 mm jakı → ses bölücüsü (10 kΩ / 2,2 kΩ)
+#### AU1 · ReSpeaker 2-Mic HAT 3,5 mm jakı → ses bölücüsü (10 kΩ / 2,2 kΩ)
 
 - **Devre:** ses · **dal:** F3 · **durum:** kablajda teyit edilecek
-- **Uçlar:** ReSpeaker Mic Array v2.0 (3,5 mm jak (sol kanal + kılıf)) → Ses bölücüsü (giriş)
+- **Uçlar:** ReSpeaker 2-Mic HAT (3,5 mm jak (sol kanal + kılıf)) → Ses bölücüsü (giriş)
 - **Kesit:** — (hazır 3,5 mm kablo (kalkanlı, iki damar); kısa L fişli) · **renk:** tel türü seçilince (listede sinyal teli yok); makaron beyaz
 - **Koruma:** — · **acil stopta:** enerjili
 - **Besleme zinciri:** aku-bms → ana-sigorta → ana-anahtar → F3 → D24V50F5
 - **Boy:** **tahmin, P10.7b'de ölçülecek:** ≤ 300 mm; Manhattan 201 mm, `tasarim/freecad/montaj/montaj-analiz.json#parcalar`; uç vekili: ses bölücüsü PAM giriş pedlerinin dibinde (O-9). yol ölçülmedi (KOK:340; CAD'deki 36 / 40 mm eski ses kartı ucunundu); P10.7b'de ölçülecek · **Gösterim şeması yolu; ölçüm değil:** ≈ 219 mm (şema `kafa_ici:AU1`, `tasarim/freecad/lale158/kablo_yolu_kafa.py#yollar`; aynı şemada AU2)
-- **Rehber adımı:** 31 E4 · **sonlandırma:** ReSpeaker ucu 3,5 mm (L) fiş; öbür uç kesilip bölücüye lehim
+- **Rehber adımı:** 31 E4 · **sonlandırma:** ReSpeaker 2-Mic HAT ucu 3,5 mm (L) fiş; öbür uç kesilip bölücüye lehim
 - **Uç türü (uc_turu):** a: konnektor · b: lehim
 - **Hazır kablo:** 3,5 mm stereo, bir ucu L fiş, kısa (maliyet.json 'L 3,5 mm fişli kısa kablo' (fiyat bekliyor, K4))
 
@@ -1514,8 +1515,8 @@ Rehber adımı: bugünkü rehber metninde geçen adım; "öneri" yazanlar öneri
 | sol kanal | ReSpeaker · 3,5 mm sol | Ses bölücüsü · 10 kΩ girişi |  |
 | kalkan | ReSpeaker · 3,5 mm kılıf | Ses bölücüsü · GND | kalkan yalnız PAM GND'sine (KOK:182) |
 
-- Teyit: KT2: bağlamadan önce kılıf ↔ USB GND sürekliliği (≤ 1 Ω), seviye ölçümü ve bölücü değeri, jak yönü
-- Not: K4 Ahmet'in kayıtlı kararı: kalem koşullu kalır, sipariş yine verilir (O-10 b).
+- Teyit: KT2: bağlamadan önce kılıf ↔ Pi GND (HAT başlığı) sürekliliği (≤ 1 Ω), seviye ölçümü ve bölücü değeri, jak yönü
+- Not: K4 Ahmet'in kayıtlı kararı: kalem koşullu kalır, sipariş yine verilir (O-10 b). 14.12.2026: kaynak ReSpeaker Lite'ın 3,5 mm kulaklık çıkışı (Mic Array v2.0 yerine); çıkış seviyesi belgede yok, KT2'deki seviye ölçümüyle bölücü değeri teyit edilir. boy_tahmin uçları CAD'deki eski Mic Array v2.0 parçasından (kafa CAD'i güncellenmedi). 15.12.2026: kaynak ReSpeaker 2-Mic HAT'in (WM8960) 3,5 mm kulaklık çıkışı (Lite yerine); WM8960 kulaklık sürücüsü 16–32 Ω'a göre, seviye Lite'tan farklı olabilir: bölücü KT2 ölçümüyle yeniden ayarlanır. HAT'in JST hoparlör çıkışı PAM'a bağlanmaz (BTL). boy_tahmin uçları hâlâ eski Mic Array v2.0 parçası.
 - Kaynak: `planlama/adim3/kablolama-on-kararlar.md:182`, `planlama/adim3/kablolama-on-kararlar.md:190-195`, `planlama/adim3/kablolama-on-kararlar.md:201-202`, `planlama/adim3/kablolama-on-kararlar.md:340`, `planlama/adim3/elektrik.md:28` · 10.11 dökümü: #61 (uç değişti: USB ses kartı → ReSpeaker)
 
 #### AU2 · Ses bölücüsü → PAM8403 sol girişi
@@ -1541,7 +1542,7 @@ Rehber adımı: bugünkü rehber metninde geçen adım; "öneri" yazanlar öneri
 #### C01 · Pi CSI → Camera Module 3 (FPC 300 mm)
 
 - **Devre:** CSI · **dal:** F3 · **durum:** kesin
-- **Uçlar:** Raspberry Pi 5 (CSI (22 pin 0,5 mm)) → Kamera (Camera Module 3) (15 pin 1 mm)
+- **Uçlar:** Raspberry Pi 5 (CSI (CAM/DISP 0, 22 pin 0,5 mm)) → Kamera (Camera Module 3) (15 pin 1 mm)
 - **Kesit:** — (hazır kablo) · **renk:** üreticinin kablosu; makaron yok (hazır kablo)
 - **Koruma:** — · **acil stopta:** enerjili
 - **Besleme zinciri:** aku-bms → ana-sigorta → ana-anahtar → F3 → D24V50F5
@@ -1556,45 +1557,48 @@ Rehber adımı: bugünkü rehber metninde geçen adım; "öneri" yazanlar öneri
 
 - Kaynak: `planlama/adim3/elektrik.md:300`, `planlama/adim3/elektrik.md:335` · 10.11 dökümü: #60
 
-#### H01 · Pi micro HDMI 0 → 10,1" QLED (30 cm şerit)
+#### H01 · Pi CAM/DISP 1 → Touch Display 2 10,1" (22-22 FPC, kutu kablosu)
 
-- **Devre:** HDMI · **dal:** F3 · **durum:** kesin
-- **Uçlar:** Raspberry Pi 5 (micro HDMI 0) → Kafa ekranı 10,1" QLED (HDMI)
+- **Devre:** DSI · **dal:** F3 · **durum:** kablajda teyit edilecek
+- **Uçlar:** Raspberry Pi 5 (CAM/DISP 1 (22 pin 0,5 mm mini)) → Kafa ekranı TD2 (Touch Display 2 10,1") (DSI (22 pin mini))
 - **Kesit:** — (hazır kablo) · **renk:** üreticinin kablosu; makaron yok (hazır kablo)
 - **Koruma:** — · **acil stopta:** enerjili
 - **Besleme zinciri:** aku-bms → ana-sigorta → ana-anahtar → F3 → D24V50F5
-- **Boy:** yol 254 mm / liste boyu 300 mm (`tasarim/freecad/lale158/lale158-kontrol.json#kablo_ozet.kafa_ici_qled.HDMI (serit, 2 lehimsiz fis)`) · **Gösterim şeması yolu; ölçüm değil:** ≈ 254 mm (şema `kafa_ici_qled:HDMI (serit, 2 lehimsiz fis)`, `tasarim/freecad/lale158/kablo_yolu_ekran.py#kafa_ici_qled`)
+- **Boy:** **tahmin, P10.7b'de ölçülecek:** ≤ 200 mm; sabit: VARSAYIM, kutudaki 22-22 şeridin boyu belgede yok; Pi'nin ekran şeritlerinin (200 / 300 / 500 mm) en kısası alındı (`planlama/adim3/elektrik.md:57`). eski yol 254 / 300 mm (HDMI şerit, lale158-kontrol.json kablo_ozet.kafa_ici_qled) geçersiz; DSI şerit yolu CAD'de çizilmedi, yeniden koşulmalı (15.12)
 - **Rehber adımı:** 31 E4 · **sonlandırma:** hazır kablonun kendi fişleri (iki uç fişli, sonlandırma işi yok)
 - **Uç türü (uc_turu):** a: konnektor · b: konnektor
-- **Hazır kablo:** DIY HDMI 30 cm şerit + micro HDMI fiş + HDMI fiş (lehimsiz) (maliyet.json 'Ekran kablosu' satırları)
+- **Hazır kablo:** Touch Display 2 kutusundaki 'Mini – Mini 22-way to 22-way FFC' (boy belgede yok) (maliyet.json 'Yüz ekranı' (kutu içeriği))
 
 | Damar | Uç A | Uç B | Pin / kanal / not |
 |---|---|---|---|
-| HDMI | Raspberry Pi 5 · micro HDMI 0 | QLED · HDMI |  |
+| FPC | Raspberry Pi 5 · CAM/DISP 1 | TD2 · DSI |  |
 
-- Kaynak: `planlama/adim3/elektrik.md:57`, `planlama/adim3/elektrik.md:335`, `tasarim/freecad/lale158/lale158-kontrol.json#kablo_ozet.kafa_ici_qled` · 10.11 dökümü: #58
+- Teyit: boy: kutu şeridinin boyu belgede yok; Pi CAM/DISP 1 → ekran DSI yolu CAD'de çizilmedi (eski yol 254 mm HDMI içindi). Onaylı 4 sitede 22-22 mini-mini ekran şeridi bulunamadı (15.12); kısa gelirse Pi yerleşimi şeride göre
+- Teyit: port: ekran CAM/DISP 1 (resmî belge: Pi 5'te iki DISP portu da olur, otomatik algılanır; DISP1 öntanımlı), kamera C01 CAM/DISP 0; şerit yönü: metal temaslar Pi'de Ethernet/USB tarafına, ekranda ekrandan uzağa
+- Not: 15.12.2026: kafa ekranı Touch Display 2 10,1" (MIPI DSI 4 şerit). Eski H01: Pi micro HDMI 0 → 10,1" QLED, DIY HDMI 30 cm şerit + iki lehimsiz fiş (maliyet.json'da V3'ten çıktı). Dokunmatik de bu şeritten (I2C); eski U04 (Pi USB 4 → QLED Touch) kaldırıldı, Pi USB 4 ve micro HDMI 0 boşaldı. Port, şerit yönü ve otomatik algılama: https://www.raspberrypi.com/documentation/accessories/touch-display-2.html (15.12 okundu).
+- Kaynak: `planlama/adim3/elektrik.md:57`, `planlama/adim3/elektrik.md:335`, `planlama/adim3/elektrik.md:24` · 10.11 dökümü: #55, #58
 
-#### K04 · SY8205 5 V → 10,1" QLED Power (micro USB)
+#### K04 · SY8205 5 V → Touch Display 2 10,1" J1 (kutu güç kablosu)
 
 - **Devre:** 5 V Pi (ekran hattı) · **dal:** F3 · **durum:** kablajda teyit edilecek
-- **Uçlar:** SY8205 (OUT+ / OUT− (P6KE6V8A)) → Kafa ekranı 10,1" QLED (Power micro USB)
-- **Kesit:** — (hazır 30 cm USB-A → micro B kablonun A ucu kesilir (EL:57); damar kesiti ürün sayfasında yok) · **renk:** + kırmızı, − / GND siyah; makaron mavi
+- **Uçlar:** SY8205 (OUT+ / OUT− (P6KE6V8A)) → Kafa ekranı TD2 (Touch Display 2 10,1") (J1 güç girişi (kutu güç kablosunun küçük fişi))
+- **Kesit:** — (ekranın kutusundaki güç kablosu (J1 → 3 pinli GPIO fişi; resmî bağlantı Pi pin 2 = 5 V kırmızı, pin 6 = GND siyah); GPIO fişi kesilir, uçlar SY8205 çıkışına (15.12); damar kesiti belgede yok) · **renk:** + kırmızı, − / GND siyah; makaron mavi
 - **Koruma:** SY8205 düşürücü (kafa ekranı) (`SY8205`, akım sınırı belgelenmemiş) · **acil stopta:** enerjili
 - **Besleme zinciri:** aku-bms → ana-sigorta → ana-anahtar → F3 → SY8205
 - **Boy:** yol 114 mm / liste boyu 300 mm (`tasarim/freecad/lale158/lale158-kontrol.json#kablo_ozet.kafa_ici_qled.Power USB (30 cm, A ucu kesik)`) · **Gösterim şeması yolu; ölçüm değil:** ≈ 114 mm (şema `kafa_ici_qled:Power USB (30 cm, A ucu kesik)`, `tasarim/freecad/lale158/kablo_yolu_ekran.py#kafa_ici_qled`)
-- **Rehber adımı:** 31 E4 · **sonlandırma:** SY8205 klemensine kesik uç; ekran ucu micro B fiş
+- **Rehber adımı:** 31 E4 · **sonlandırma:** SY8205 klemensine kesik uç (kırmızı OUT+, siyah OUT−); ekran ucu kablonun kendi J1 fişi
 - **Uç türü (uc_turu):** a: modul-vidali · b: konnektor
-- **Hazır kablo:** USB-A → micro B, 30 cm (A ucu kesilir) (maliyet.json 'Kafa ekranı 5 V besleme kablosu')
+- **Hazır kablo:** Touch Display 2 kutusundaki güç kablosu (J1 → 3 pin GPIO fişi; GPIO fişi kesilir) (maliyet.json 'Yüz ekranı' (kutu içeriği))
 
 | Damar | Uç A | Uç B | Pin / kanal / not |
 |---|---|---|---|
-| +5 V | SY8205 · OUT+ (P6KE6V8A) | QLED · Power micro USB VBUS |  |
-| GND | SY8205 · OUT− | QLED · Power micro USB GND |  |
+| +5 V | SY8205 · OUT+ (P6KE6V8A) | TD2 · J1 güç +5 V |  |
+| GND | SY8205 · OUT− | TD2 · J1 güç GND |  |
 
-- Teyit: Touch VBUS ile Power arası köprü ölçülecek (EL:56)
-- Teyit: kesit: teslimde hazır micro USB kablonun üstündeki kesit yazısı okunur; 24 AWG'den inceyse ya da yazı yoksa 18 AWG + micro B fişle yeniden yapılır (O-21, kafa-5v-donusturucu-arkasi şartı)
-- Teyit: klemens: SY8205 çıkış klemensinin kesit aralığı ve aldığı iletken türü belgede yok (uç türü modul-vidali); hazır micro USB kablosunun kesik ucu teslimde denenir (P10.7b, dördüncü bakış §2-5)
-- Not: Kafa ekranı (Waveshare 10,1" QLED) akımı: üretici sayfasında güç / akım değeri yok (docs.waveshare.com/10.1HP-CAPQLED-B: yalnız 'Micro USB, 5 V'; kutudan çıkan 5 V adaptörün etiket akımı bir tüketim değeri değil); tasarımda 0,9 A varsayım (planlama/adim3/elektrik.md:25), ölçülmedi. Teslimde ölçülür.
+- Teyit: geri besleme: SY8205 ve Pi ayrı 5 V kaynağı; ekran GND'si DSI şeridinden Pi'ye de bağlı. Pi kapalıyken ekran beslemeli kalırsa DSI hatlarından Pi'ye geri besleme olmamalı: ilk açılışta Pi kapalı / SY8205 açık durumda Pi 5 V'u ölçülür (EL:56)
+- Teyit: kesit: teslimde kutu güç kablosunun üstündeki kesit yazısı okunur; 24 AWG'den inceyse ya da yazı yoksa 18 AWG + J1 uyumlu fişle yeniden yapılır (O-21, kafa-5v-donusturucu-arkasi şartı); J1 fiş tipi belgede yok
+- Teyit: klemens: SY8205 çıkış klemensinin kesit aralığı ve aldığı iletken türü belgede yok (uç türü modul-vidali); kutu güç kablosunun kesik ucu teslimde denenir (P10.7b, dördüncü bakış §2-5). Boy: yol 114 mm QLED micro USB yerine göre; TD2 J1 yeriyle kablo yolu yeniden koşulmalı, kutu kablosunun boyu belgede yok
+- Not: Kafa ekranı Raspberry Pi Touch Display 2 10,1" (15.12; eski: Waveshare 10,1" QLED, micro USB Power). Ekran akımı: ürün özeti RP-010276 5,1 W (arka ışık 5 V 800 mA + TFT 3,3 V 340 mA) → ekran yükü 5 V'ta ≈ 1,02 A, 3,3 V doğrusal düşürülürse ekran yükü en kötü 1,14 A (planlama/adim3/elektrik.md:25); ölçülmedi, ilk açılışta ölçülür. Resmî besleme Pi GPIO pin 2 / 6; Pi başlığı ReSpeaker 2-Mic HAT şeridinde ve Pi hattı yüklü olduğu için ekran SY8205'ten beslenir.
 - Kaynak: `planlama/adim3/elektrik.md:49`, `planlama/adim3/elektrik.md:57`, `tasarim/freecad/lale158/lale158-kontrol.json#kablo_ozet.kafa_ici_qled` · 10.11 dökümü: #37
 
 #### K05 · D24V50F5 5 V → PAM8403 5 V
@@ -1616,43 +1620,25 @@ Rehber adımı: bugünkü rehber metninde geçen adım; "öneri" yazanlar öneri
 - Teyit: KT1: K10 a masa denemesine bağlı; geçmezse kaynak ucu SY8205
 - Kaynak: `planlama/adim3/elektrik.md:48`, `planlama/adim3/elektrik.md:52-54`, `planlama/adim3/kablolama-on-kararlar.md:341`, `tasarim/freecad/lale158/lale158-kontrol.json#kablo_ozet.kablo.PAM 5 V` · 10.11 dökümü: #38
 
-#### U01 · Pi USB 1 → ReSpeaker Mic Array v2.0
+#### U01 · Pi GPIO başlığı → 40 pin şerit → ReSpeaker 2-Mic HAT
 
-- **Devre:** USB · **dal:** F3 · **durum:** kesin
-- **Uçlar:** Raspberry Pi 5 (USB 1) → ReSpeaker Mic Array v2.0 (micro USB)
-- **Kesit:** — (hazır kablo) · **renk:** üreticinin kablosu; makaron yok (hazır kablo)
+- **Devre:** GPIO başlığı (40 pin) · **dal:** F3 · **durum:** kablajda teyit edilecek
+- **Uçlar:** Raspberry Pi 5 (40 pin GPIO başlığı (erkek)) → ReSpeaker 2-Mic HAT (40 pin başlık (dişi; 2x20 erkek header ara parçayla))
+- **Kesit:** — (hazır kablo (40 damarlı şerit, iki ucu dişi IDC)) · **renk:** üreticinin kablosu; makaron yok (hazır kablo)
 - **Koruma:** — · **acil stopta:** enerjili
 - **Besleme zinciri:** aku-bms → ana-sigorta → ana-anahtar → F3 → D24V50F5
-- **Boy:** yol 85 mm / önerilen 110 mm (`tasarim/freecad/lale158/lale158-kontrol.json#kablo_ozet.kablo.Dizi USB`) · **Gösterim şeması yolu; ölçüm değil:** ≈ 85 mm (şema `yollar:Dizi USB`, `tasarim/freecad/lale158/kablo_yolu_ekran.py#yollar`)
-- **Rehber adımı:** 31 E4 · **sonlandırma:** hazır kablonun kendi fişleri (iki uç fişli, sonlandırma işi yok)
+- **Boy:** **tahmin, P10.7b'de ölçülecek:** ≤ 200 mm; sabit: hazır 40 pin şerit 200 mm (liste satırı) (`planlama/maliyet.json#kalemler.165`). liste boyu 200 mm; eski 85 / 110 mm yolu Mic Array v2.0'ın USB yerleşimindendi, geçersiz. HAT kafa tavanında (distansla), yol CAD'de tasarlanmadı, P10.7b'de ölçülecek
+- **Rehber adımı:** 31 E4 · **sonlandırma:** hazır şeridin kendi IDC fişleri; HAT ucunda 2x20 erkek header ara parça (sonlandırma işi yok). Pin 1 (kırmızı tel) iki uçta işaretlenir
 - **Uç türü (uc_turu):** a: konnektor · b: konnektor
-- **Hazır kablo:** USB-A → micro B, kısa (~11 cm) (maliyet.json 'Kısa micro USB kablo (ReSpeaker)' (koşullu, K4))
+- **Hazır kablo:** Raspberry Pi 40'lı GPIO şerit (ribbon), 2 × 20, iki ucu dişi, 20 cm + 2x20 erkek header ara parça (maliyet.json '40 pin GPIO şerit kablo (Pi → 2-Mic HAT)' + '2x20 erkek header (şerit → HAT ara parçası)')
 
 | Damar | Uç A | Uç B | Pin / kanal / not |
 |---|---|---|---|
-| USB | Raspberry Pi 5 · USB 1 | ReSpeaker · micro USB |  |
+| 40 pin şerit | Raspberry Pi 5 · GPIO başlığı | ReSpeaker · 40 pin başlık |  |
 
-- Not: K4 Ahmet'in kayıtlı kararı: kalem koşullu kalır, sipariş yine verilir (O-10 b).
-- Kaynak: `planlama/adim3/elektrik.md:78`, `planlama/adim3/elektrik.md:334`, `tasarim/freecad/lale158/lale158-kontrol.json#kablo_ozet.kablo.Dizi USB` · 10.11 dökümü: #52
-
-#### U04 · Pi USB 4 → 10,1" QLED Touch
-
-- **Devre:** USB · **dal:** F3 · **durum:** kablajda teyit edilecek
-- **Uçlar:** Raspberry Pi 5 (USB 4) → Kafa ekranı 10,1" QLED (Touch micro USB)
-- **Kesit:** — (hazır kablo) · **renk:** üreticinin kablosu; makaron yok (hazır kablo)
-- **Koruma:** — · **acil stopta:** enerjili
-- **Besleme zinciri:** aku-bms → ana-sigorta → ana-anahtar → F3 → D24V50F5
-- **Boy:** yol 217 mm / liste boyu 350 mm (`tasarim/freecad/lale158/lale158-kontrol.json#kablo_ozet.kafa_ici_qled.Touch USB (kutu kablosu)`) · **Gösterim şeması yolu; ölçüm değil:** ≈ 217 mm (şema `kafa_ici_qled:Touch USB (kutu kablosu)`, `tasarim/freecad/lale158/kablo_yolu_ekran.py#kafa_ici_qled`)
-- **Rehber adımı:** 31 E4 · **sonlandırma:** hazır kablonun kendi fişleri (iki uç fişli, sonlandırma işi yok)
-- **Uç türü (uc_turu):** a: konnektor · b: konnektor
-- **Hazır kablo:** ekranın kutusundaki USB kablosu (350 mm)
-
-| Damar | Uç A | Uç B | Pin / kanal / not |
-|---|---|---|---|
-| USB | Raspberry Pi 5 · USB 4 | QLED · Touch micro USB |  |
-
-- Teyit: Touch VBUS ↔ Power köprüsü ölçülecek (EL:56)
-- Kaynak: `planlama/adim3/elektrik.md:81`, `planlama/adim3/elektrik.md:56`, `tasarim/freecad/lale158/lale158-kontrol.json#kablo_ozet.kafa_ici_qled` · 10.11 dökümü: #55
+- Teyit: Masa denemesi (Pi 5): HAT şeritle takılıyken arecord -l, 16 kHz kayıt, aplay 3,5 mm; şerit + ara parça oturuşu ve pin 1 yönü
+- Not: 15.12.2026: mikrofon ReSpeaker Lite (USB-C, Robot Sepeti) yerine ReSpeaker 2-Mic Pi HAT v1 (Robotistan; Ahmet: Robot Sepeti kabul edilmiyor). HAT USB değil, Pi'nin 40 pin başlığına biner; Active Cooler yüzünden doğrudan değil, şerit kablo + 2x20 erkek header ara parçayla, HAT kafa tavanına distansla. HAT'in kullandığı Pi pinleri: I2C GPIO2 / 3 (WM8960 denetimi), I2S GPIO18–21, APA102 LED SPI GPIO10 / 11, kart düğmesi GPIO17, 5 V / 3V3 / GND; Lale'de Pi başlığında başka tel yok (çakışma yok). Pi USB 1 boşaldı. Önceki kayıt: K4 Ahmet'in kayıtlı kararı: kalem koşullu kalır, sipariş yine verilir (O-10 b). 14.12.2026: mikrofon ReSpeaker Mic Array v2.0 (micro USB) yerine ReSpeaker Lite (USB-C); boy Mic Array v2.0'ın CAD yerleşiminden, Lite yerleşimi CAD'e girince yeniden ölçülür.
+- Kaynak: `planlama/adim3/elektrik.md:78`, `planlama/adim3/elektrik.md:334`, `planlama/maliyet.json#kalemler.165` · 10.11 dökümü: #52
 
 ### göğüs (1)
 
@@ -1900,7 +1886,7 @@ Döküm, rehberin 10.11 incelemesindeki kablo listesidir (depo dışı). Bölün
 | 52 | U01 |
 | 53 | çıktı: Pi USB 2 → ses kartı uzatması + L dirsek (14.11 KOK §5; ses kartı yedek olarak siparişte, takılmaz) |
 | 54 | U03 |
-| 55 | U04 |
+| 55 | H01 |
 | 56 | U05 |
 | 57 | U06 |
 | 58 | H01 |

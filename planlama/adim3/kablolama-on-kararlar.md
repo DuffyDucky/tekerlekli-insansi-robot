@@ -32,8 +32,8 @@ kesit %44,8). Ayrıntı §11. Maliyet: genel toplamda **−83,80 TL + üç stand
 
 - **Kaynak:** pano #5 mesaj #23 (Efe'nin tarafı, 13.11): "altıncı USB cihazı yok, sayıyı 5'e düzeltin"; yazılımda da plan yok, kafa düzeni (B) değişmez.
   Aynı mesaj: ses ReSpeaker çıkışından verilirse sayı 4'e iner. KK K1 notu bunu kaydetmişti.
-- **Karar:** kapat. Cihazlar: ReSpeaker Mic Array v2.0, kafa ekranı dokunmatiği, göğüs ekranı dokunmatiği, ESP32 (CP2102). §5 kararıyla USB ses
-  kartı çıkar: **4 cihaz**. Pi portları: 1 ReSpeaker, 2 **boş** (ses yolu denemeyi geçmezse yedek ses kartı buraya), 3 hub, 4 kafa dokunmatiği;
+- **Karar:** kapat. Cihazlar: ReSpeaker Mic Array v2.0 (14.12: Lite'a geçildi, cihaz sayısı aynı; 15.12: 2-Mic HAT'e geçildi, USB'den çıktı, Pi GPIO başlığında: 3 cihaz), kafa ekranı dokunmatiği (15.12: Touch Display 2'de DSI şeridinden I2C, USB'den çıktı: 2 cihaz), göğüs ekranı dokunmatiği, ESP32 (CP2102). §5 kararıyla USB ses
+  kartı çıkar: **4 cihaz**. Pi portları: 1 ReSpeaker (15.12: boş; HAT GPIO başlığında, HAT olmazsa yedek CM108 buraya), 2 **boş** (ses yolu denemeyi geçmezse yedek ses kartı buraya), 3 hub, 4 kafa dokunmatiği;
   hub: 1 göğüs dokunmatiği, 2 ESP32, 3–4 boş.
 - **Sınama:** a ile c arasında 0 TL ve 0 kablo farkı vardı; cevap a'yı doğruladı. Kafa düzeni B ve boyun kanalı değişmez.
 - **Etkilenen:** EL tablo "USB" satırı, "USB" paragrafı ve port tablosu, açık iş 17, blok şema; `KY/uygulama-notu.md:131-132` (C adımında yalnız not).
@@ -46,9 +46,9 @@ kesit %44,8). Ayrıntı §11. Maliyet: genel toplamda **−83,80 TL + üç stand
   | Kalem | Akım @ 5 V | Kaynak |
   |---|---|---|
   | Pi 5 + Active Cooler, tam yük | 2,40 A (12 W) | EL E8 tablosu ("Pi 5 + Active Cooler", yoğun 12,0 W) |
-  | ReSpeaker Mic Array v2.0 | 0,18 A | Seeed wiki ("5V, 180mA with led on") |
+  | ReSpeaker Mic Array v2.0 (14.12: Lite'a, 15.12: 2-Mic HAT'e geçildi; HAT'in akımı belgede yok, ölçülecek, değer korundu; HAT Pi başlığının 5 V pininden beslenir) | 0,18 A | Seeed wiki ("5V, 180mA with led on"; v2.0 değeri) |
   | Hub: göğüs dokunmatiği ~0,08 + hub denetleyicisi ~0,05 | 0,13 A | EL:26 (dokunmatik); hub denetleyicisi **tahmin** |
-  | Kafa ekranı Touch (QLED; besleme SY8205'ten, Touch yalnız veri) | ~0,05 A | **tahmin** |
+  | Kafa ekranı Touch (QLED; besleme SY8205'ten, Touch yalnız veri; 15.12: Touch Display 2'de USB Touch yok → 0) | ~0,05 A | **tahmin** |
   | Kamera Module 3 | 0,14 A (0,7 W) | EL E8 tablosu |
   | PAM8403 tepesi (3 W hoparlör, verim %85 varsayımı) | 0,71 A | `KY/uygulama-notu.md:98` (kontrol %83 ile 0,72 A buldu) |
   | **Toplam** | **≈ 3,61 A (5 A'in %72'si)** | hesap |
@@ -70,7 +70,7 @@ kesit %44,8). Ayrıntı §11. Maliyet: genel toplamda **−83,80 TL + üç stand
   - **Uyarı:** `vcgencmd get_throttled`; belgeye göre bit 0 (0x1) "Undervoltage detected", bit 16 (0x10000) "Undervoltage has occurred".
     Deneme sonunda değer **0x0** olmalı (bit 16 açılıştan beri olanı gösterir).
   - **Geçme ölçütü:** `get_throttled` = 0x0 ve hat akımı ≲ 4 A.
-- **Geçmezse: b (PAM SY8205'ten).** SY8205 yükü 0,9 A (QLED, varsayım) + 0,71 A ≈ **1,61 A (3,7 A'in %44'ü)**. Kablo etkisi: "PAM 5 V"
+- **Geçmezse: b (PAM SY8205'ten).** SY8205 yükü 0,9 A (QLED, varsayım) + 0,71 A ≈ **1,61 A (3,7 A'in %44'ü)** (15.12: Touch Display 2 ≈ 1,02 A ürün özeti → ≈ 1,73 A, %47; en kötü 1,14 A ile ≈ 1,85 A, %50). Kablo etkisi: "PAM 5 V"
   yine tek kablo, yalnız kaynak ucu D24V50F5 çıkışından SY8205 çıkışına (P6KE6V8A sonrası) taşınır; boy CAD'den okunur (SY8205 ve PAM
   kafa içinde, yol ölçülmedi). SY8205'te koruma yazmadığı için PAM 5 V hattına küçük bir sigorta ya da PTC (≈ 1–1,5 A; değer o gün,
   satıcıyla) eklenir. ReSpeaker ve PAM ayrı düşürücülerde olur: KT2 uğultu denemesi b'de yinelenir. b de geçmezse c (+61,20 TL).
@@ -150,7 +150,7 @@ kesit %44,8). Ayrıntı §11. Maliyet: genel toplamda **−83,80 TL + üç stand
        pakette dokunulmadı). Deneme kablolar teslim edilince yapılır; parça basılmadan önce evdeki herhangi bir USB 2.0 A erkek ve micro HDMI
        kabloyla da ön deneme yapılabilir. Kumpas ölçüsü tek başına yetmez (dik dönüşler).
      - **Fiş geçmezse sırasıyla:** (a) kablo fişsiz geçirilir ve yeniden sonlandırılır: USB 2.0'da dört damar, **lehimli (ya da sıkmalı) USB-A
-       fiş**, D+ / D− bükümü ≤ 1 cm açılır; (b) HDMI için **şerit (FPC) HDMI + takılır uç adaptörleri** (kafa ekranında aynı düzen, EL:57); şerit
+       fiş**, D+ / D− bükümü ≤ 1 cm açılır; (b) HDMI için **şerit (FPC) HDMI + takılır uç adaptörleri** (kafa ekranında aynı düzendi, EL:57; 15.12: kafa ekranı DSI şeridine geçti); şerit
        düz geçer, adaptörler sonra takılır; 1080p'yi KT4'ün masa denemesi gösterir. CAD değişikliği (tüneli oluk olarak açmak) önerilmez.
      - Malzeme etkisi: MJ:137 ve MJ:191 "değişecek kalem" (günlük §7 C listesi).
   4. **Demet fiziksel olarak kapatılmadan** (kelepçe / kılıf) önce Efe'nin iki cevabı beklenir (§7). "Tel gerekir" derse bükümlü çift
@@ -171,7 +171,7 @@ değiştirmeden çalışır ama işçilik (lehim) ve şerit HDMI'de 1080p deneme
   ReSpeaker 3,5 mm → PAM8403, USB ses kartı kalksın; elektrik itirazı (gürültü, toprak döngüsü, seviye) varsa yazın.
 - **Üretici (Seeed wiki, ReSpeaker Mic Array v2.0, 14.11.2026 okundu):** "3.5mm Audio jack output socket"; "3.5mm Headphone jack: Output
   audio, We can plug active speakers or Headphones into this port"; codec WM8960; XVF-3000 işlevleri arasında "Acoustic Echo Cancellation
-  (AEC)"; 6 kanallı firmware'de "Channel 5: merged playback"; "Max Sample Rate: 16Khz"; "5V, 180mA with led on and 170mA with led off".
+  (AEC)"; 6 kanallı firmware'de "Channel 5: merged playback"; "Max Sample Rate: 16Khz"; "5V, 180mA with led on and 170mA with led off". **14.12: Lite'a, 15.12: 2-Mic HAT'e geçildi;** bu alıntılar Mic Array v2.0'ındır. ReSpeaker 2-Mic Pi HAT v1: WM8960 codec, 2 mikrofon, I2S + I2C, Pi 40 pin başlığı, 3,5 mm kulaklık çıkışı, donanımda AEC yok (AEC yazılımda: çalma ve kayıt aynı codec saatinde, referans eşzamanlı); akımı ve çıkış seviyesi belgede yok (15.12). [tarihçe] Lite: XMOS XU316, USB-C, kart üstü AEC / NS / AGC.
 - **Çıkarım (doğrulanmadı):** "Yankı giderme kartın kendi çalma akışını referans alır" üreticide açıkça yazmıyor; firmware tablosundaki
   "merged playback" kanalından çıkarım. Efe'nin tarafının söylediğiyle uyumlu.
 - **PAM8403 (Diodes PAM8403 veri sayfası / uygulama notu, 14.11 arama sonucu):** kazanç en çok 24 dB (Rf en çok 142 kΩ, Ri en az 18 kΩ;
@@ -182,7 +182,7 @@ değiştirmeden çalışır ama işçilik (lehim) ve şerit HDMI'de 1080p deneme
     düşürücünün çıkışını paylaşır (§2). Ses kablosu kalkan + iki damar, kalkan yalnız PAM girişi GND'sine.
   - *Kılıf gerçekten toprak mı:* WM8960 gibi kodekler kulaklık çıkışını kondansatörsüz, kılıfı ara gerilimde (toprak değil) sürerek de
     kullanabilir (genel bilgi; bu kartın düzeni belgede yok). Kılıf toprak değilse PAM GND'sine bağlamak o sürücüyü kısa devre eder. Bu
-    yüzden KT2'nin ilk adımı süreklilik ölçümü (aşağıda).
+    yüzden KT2'nin ilk adımı süreklilik ölçümü (aşağıda). 14.12: Lite'a, 15.12: 2-Mic HAT'e geçildi; HAT'in çıkış düzeni de belgede yok (WM8960 kulaklık sürücüsü), ölçüm aynen geçerli.
   - *Gürültü:* dizi güç kablolarından 40,8 mm (SY8205) ile 129,8 mm (PAM 5 V) uzakta (`KY/uygulama-notu.md:61`); değişmez.
   - *Seviye ve ses tavanı (hesap):* hoparlör 4 Ω, 3 W (`robot-bom.csv:133`) → 3 W'ta çıkış √(3 × 4) = 3,46 V rms → 24 dB (× 15,85) ile girişte
     **≈ 0,22 V rms**. ReSpeaker kulaklık çıkışının tam ölçek seviyesi belgede yok; ≈ 1 V rms varsayıldı (doğrulanmadı). Tavan olmadan en yüksek
@@ -198,7 +198,7 @@ değiştirmeden çalışır ama işçilik (lehim) ve şerit HDMI'de 1080p deneme
     ölçüm onu da kapsar).
   - *USB bütçesi:* Pi 5 USB çevre birimlerine 5 A kaynakla 1.600 mA, aksi hâlde 600 mA verir (raspberrypi.com belgeleri; bütçe fan girişiyle
     paylaşılır). Ses kartının kalkması bütçeyi yalnız rahatlatır. Ayar adları §6.
-- **Karar: masa denemesine bağlı kabul.** Yol: Pi USB 1 → ReSpeaker → **ReSpeaker 3,5 mm jakı → 10 kΩ / 2,2 kΩ bölücü → PAM8403 sol girişi**
+- **Karar: masa denemesine bağlı kabul.** Yol: Pi USB 1 → ReSpeaker (15.12: Pi GPIO başlığı → 40 pin şerit → 2-Mic HAT) → **ReSpeaker 3,5 mm jakı → 10 kΩ / 2,2 kΩ bölücü → PAM8403 sol girişi**
   (stereo kablo, bir kanal; hoparlör PAM'ın aynı kanalında). USB ses kartı, ~30 cm USB-A uzatma ve L USB-A dirsek kablajdan çıkar; Pi port 2 boş kalır.
 - **Yedek (açık):** USB ses kartı (91,80 TL, MJ:78) **siparişte kalır, takılmaz**. KT2 geçmezse kart **Pi port 2'ye** takılır (port boş;
   uzatma ve L dirsek o zaman alınır) ve 04.11 düzeni (K16) geri gelir.
@@ -206,7 +206,7 @@ değiştirmeden çalışır ama işçilik (lehim) ve şerit HDMI'de 1080p deneme
   KK K16 girdisine ve EL:145'e "14.11: ses yolu değişti" notu yazıldı. Teknik karar yetkilendirme kapsamında sayıldı; Ahmet itiraz ederse eski
   yol olduğu gibi geri gelir (kart siparişte).
 - **Efe'ye soru (taslak, gönderilmedi):** en yüksek örnekleme hızı 16 kHz; konuşma sesi (TTS) 16 kHz'te kabul mü, hangi firmware. **Cevap (pano #7 mesaj #28, 14.11; kayıt 16.11):** 16 kHz kabul, 1 kanallı (işlenmiş) firmware; mikrofon zinciri zaten 16 kHz mono; ses açısından demet kapanabilir.
-- **Kablajda teyit edilecek (KT2):** (1) **bağlamadan önce** multimetreyle 3,5 mm fişin kılıfı ↔ ReSpeaker USB GND (micro USB kılıfı ya da Pi
+- **Kablajda teyit edilecek (KT2):** (1) **bağlamadan önce** multimetreyle 3,5 mm fişin kılıfı ↔ ReSpeaker GND (15.12: 2-Mic HAT, başlığın GND pini; 14.12: Lite USB-C kılıfı; önce micro USB) ya da Pi
   GND) süreklilik: ≤ 1 Ω ve kılıfta DC gerilim yok olmalı; değilse kılıf PAM GND'sine bağlanmaz, yedek yola geçilir; (2) seviye ölçümü ve bölücü
   değeri (yukarıda); (3) en yüksek seste uğultu, bozulma; (4) jak yönü ve kabuk içinde fiş payı (dizi kabuğun 2,5 mm altında); kablo boyu CAD'den.
 
@@ -216,7 +216,7 @@ değiştirmeden çalışır ama işçilik (lehim) ve şerit HDMI'de 1080p deneme
 - **Hub'daki yük:** göğüs dokunmatiği (~80 mA, EL:26) + hub denetleyicisi (~0,05 A, tahmin) + ESP32'nin VBUS akımı. ESP32 asıl beslemesini çevre
   5 V'tan VIN'e alır; VBUS seri 1N5819 ile ikinci kaynak (EL E4): VIN varken hub'dan kayda değer akım çekmez. Hub yükü **≈ 0,13 A** (hesap).
 - **F4 atarsa (düzeltme turu 1):** çevre 5 V gider, ESP32 tamamen VBUS'tan beslenir: 0,24 A (EL:353) → hub ≈ 0,13 + 0,24 ≈ **0,37 A**. Pi'nin USB
-  toplamı ≈ ReSpeaker 0,18 + hub 0,37 + QLED Touch ~0,05 ≈ **0,6 A**: Pi ayarı yapılmamışsa 600 mA sınırında, yapılmışsa 1,6 A içinde (hesap).
+  toplamı ≈ ReSpeaker 0,18 + hub 0,37 + QLED Touch ~0,05 ≈ **0,6 A** (15.12: ReSpeaker ve QLED Touch USB'den çıktı → ≈ 0,37 A): Pi ayarı yapılmamışsa 600 mA sınırında, yapılmışsa 1,6 A içinde (hesap).
   Bu durumda röleler zaten bırakmıştır (F4 sonar / PCA9685 mantığını da besler); ESP32'nin hub'dan çalışması yalnız durum bildirimi içindir.
 - **Pi USB akım ayarı (raspberrypi.com, "Raspberry Pi hardware" / "Power supply" ve EEPROM sayfaları):** Pi 5 USB çevre birimlerine 5 A kaynakla
   1.600 mA, aksi hâlde 600 mA verir; bütçe fan girişiyle paylaşılır. Kaynak 5 A'i USB-PD ile bildirmezse (D24V50F5 bildirmez) iki yol: EEPROM'da
@@ -344,7 +344,7 @@ bulamadı. Liste P10.7'de yeniden kurulacak. Aşağıdaki fark listeden bağıms
 | Pi → ESP32 reset teli | öneri | **eklenmedi** (Efe'nin cevabına bağlı) | 0 |
 | Hub harici besleme | öneri | **eklenmedi** | 0 |
 | Acil stop alıcı kontağı / köprü | yok | **koşullu** (Ahmet + Efe) | 0 (seçilirse +1 köprü ya da +2) |
-| ESP32 USB, göğüs dokunmatiği, dizi USB, hub uzatması, HDMI'ler, kafa içi QLED kabloları | – | değişmedi (HDMI'ye alınacak kablo şartı, §4) | 0 |
+| ESP32 USB, göğüs dokunmatiği, dizi USB, hub uzatması, HDMI'ler, kafa içi QLED kabloları (15.12: TD2 DSI şeridi + J1 güç kablosu; U04 kalktı) | – | değişmedi (HDMI'ye alınacak kablo şartı, §4) | 0 |
 
 **Sonuç: 62 → 61** (yalnız ses kartı uzatması çıktı). Pi USB 2 ve hub 3–4 boş.
 
@@ -352,7 +352,7 @@ bulamadı. Liste P10.7'de yeniden kurulacak. Aşağıdaki fark listeden bağıms
 
 Ana anahtar devrede (ON), mantar basılı (ya da F5 attı, ya da ESP32 resetlendi):
 
-- **Enerjili:** akü → ana 30 A → ana anahtar → sigorta kutusu baraları; **F3 kafa dalı:** Pi 5, D24V50F5, SY8205, kafa ekranı (QLED),
+- **Enerjili:** akü → ana 30 A → ana anahtar → sigorta kutusu baraları; **F3 kafa dalı:** Pi 5, D24V50F5, SY8205, kafa ekranı (15.12: Touch Display 2; eski QLED),
   kamera, ReSpeaker, **PAM8403 ve hoparlör** (K10), kafa dokunmatiği, USB hub (gövde), göğüs dokunmatiği, ESP32'nin USB VBUS'u;
   **F6 göğüs ekranı dalı** (LM2577 + LM2596, 11,6" ekran; K11 a); **F4 çevre 5 V:** ESP32 (VIN), sonar ×3, enkoderler, PCA9685 ve BNO055
   mantığı, PC817 modülü; F1 çıkışından K1 / K2 kontak girişine kadarki hat; F5'ten mantar NC'ye kadarki hat; akü ölçüm bölücüsü; şarj girişi (ana anahtar öncesi). F2 15 A yedek (yük yok).

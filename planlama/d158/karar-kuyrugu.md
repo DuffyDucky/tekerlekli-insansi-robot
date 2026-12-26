@@ -44,7 +44,7 @@ Sayıların hepsi dosyadan okundu; yanında dosya:satır ya da JSON anahtar yolu
 | K29 | Erken alım: bu hafta mı, okul mu kişisel mi | **açık** (F8a) | Bu hafta, insert 168; okul/kişisel için yok | P9.1 kupon, kritik yol 1 |
 | K30 | Akü zamanlaması: Atakale bu hafta / S'de / Limacell | **açık** (F8a) | a: Atakale bu hafta; biterse Limacell S'de | Dal 2b, taban adım 9 |
 | K31 | Isıl gömme insert A/B/C (M3 ve M5) | **açık** (F8a; teknik yarı 17.11: M3 A, M5 kupon deliği Ø6,7–6,8; alım yarısı Ahmet'te) | M3: A (OD4 L4); M5: yok | K29, kupon C, P4.3 |
-| K32 | Kafa ekranı: hocadan mı, satın alma mı | **açık** (F8a) | Kayıtta yok | `maliyet.json` öneri 8, K28, Parti 3 |
+| K32 | Kafa ekranı: hocadan mı, satın alma mı | kapandı (15.12.2026; Ahmet kararı: satın alma, Raspberry Pi Touch Display 2 10,1" (Robotistan, 5.048,06 TL); 15.600 TL'lik Motorobit QLED reddedildi; hoca ekran verirse geri alınabilir; vault tarama-2026-12-14/11, 12) | — | — |
 | K33 | M6×16: ikinci satıcı / paslanmaz / fosfat şartı | **açık** (F8a; teknik yarı 17.11: a, paslanmaz DIN 912 A2; alım yarısı Ahmet'te) | a: paslanmaz DIN 912 A2 | Taban (aşama 5) |
 | K34 | 3B baskı hizmeti ücretli mi, teklif | **açık** (F8a) | a: teklif S'den önce | K28, `maliyet.json` öneri 10 |
 | K35 | Onaylı olmayan satıcılar (6.063,11 TL) hocaya nasıl | **açık** (F8a) | Kayıtta yok | P8.1 liste biçimi, K29 |
@@ -680,7 +680,7 @@ Y0f (fizik simülasyonu, MuJoCo, 22.11.2026; `0ed416f`; `dongu-158.md` paketi de
 - **Önerilen varsayılan:** kayıtta yok. F8a önerisi: alınacaksa S'nin ilk partisinde; stok 1'e düşerse öne alınsın (`F8a-siparis.md` §9
   madde 5; `F8a-gunluk.md` §5 öneri 8). Yalnız öneri.
 - **Bloke:** `maliyet.json` öneri 8, K28 (bütçe rakamı), Parti 3 kafa ekranı siparişi.
-- **Durum:** açık.
+- **Durum:** **kapandı (15.12.2026, Ahmet kararı): satın alma, Raspberry Pi Touch Display 2 10,1"** (Robotistan 25119, 5.048,06 TL; 1200 × 1920 IPS, MIPI DSI, yalnız Pi 5). 15.600 TL'lik QLED (Motorobit; Direnc 8.749,64 tükendi) reddedildi; hoca ekran verirse geri alınabilir. `maliyet.json` V3 ara 100.197,36 → 92.185,43 (yüz ekranı satırı + HDMI şerit seti / micro USB kablosu çıktı). Kablaj H01 DSI şeridi, U04 kalktı; CAD sabitleri `arayuz.KAFA_EKRAN_TD2` (model yeniden koşulmalı). Ayrıntı: vault `🏰 300-Projects/Lale/tarama-2026-12-14/11-kafa-ekrani-muadil.md`, `12-display2-gunluk.md`.
 
 ## K33 · M6×16 cıvata: ikinci satıcı / paslanmaz / fosfat şartı
 - **Soru:** `maliyet.json` M6×16 fosfat (18 adet, CNC Marketi) satırında CNC'de yalnız 2 adet var. Hangi cıvata alınacak; fosfat şartı gerekli mi?
@@ -1694,6 +1694,14 @@ Efe'nin kararı; sonuç sayfasındaki aciliyet grupları taslak (orkestratör on
   8,03 kg·cm, Model C (motor eğrisi) 3,62 kg·cm, MuJoCo ONERI-ADAY 1,1–1,2× sürekli; merkez kaymasının bedeli küçük, asıl konu motor
   TAHMİN'i (karar değil, tasarım değişmedi). Açık: sipariş öncesi göbek ölçüleri (delik, PCD, cıvata, kalınlık: TAHMİN), teker ↔ etek
   önde 11 mm (hedef 12), `maliyet.json` / rehber / web demosu / GLB / `kod/` parametreleri omniye göre güncellenmedi (dokunulmadı).
+- **Güncelleme (21.12.2026, sipariş kararı):** Ahmet ön omnilerin ithal edilmesini onayladı ("Evet, ithal et"; onaylı 4 site kuralına yalnız bu parça
+  için istisna). `maliyet.json`: omni zorunlu kalem, lastik 4 → 2, kargo satırı eklendi, gümrük fiyat bekliyor. Üretici çizimi okundu
+  (`vstone.co.jp/products/nexusrobot/download/nexus_14073.pdf` ve `nexus_14075.pdf`, ikisi aynı ölçüde): toplam genişlik 39,5 mm, iki sıra
+  arası ölçü 27,5, göbek cıvata dairesi Ø47,5, 6 delik, göbek flanşı Ø57, orta delik Ø30 (çizim + fotoğraftan yorum; belgedeki "mil deliği 18"
+  göbek takılıyken görünen delik olarak okundu). CAD tahminleri (`arayuz.py` `TABAN["omni"]`: genişlik 29, delik 22,4, PCD 44, 4 cıvata) bunlarla
+  uyuşmuyordu; aynı gün düzeltildi (`omni-gunluk.md` § 3): merkez 207,25, ön iz 414,5, 3 × M3, taban çakışması 0. Ana montaj yeniden
+  üretilmedi. Baskı, teker gelip ölçülünce. Model seçildi: 14075, pirinç burçlu
+  (Ahmet, 21.12.2026; 14073 pahalı bulundu). Makara sürtünmesi teker gelince çekme testiyle ölçülecek. Açık: satın alma.
 - **Durum:** açık (22.11.2026, Y0f kayıt eşitlemesinde açıldı; 23.11 Y0f ekiyle güncellendi; 23.11.2026 01:02 yön kararı Ahmet'in:
   ön omni + firmware düzeltmesi; firmware yarısı Efe'de ve teker seçilmediği için K2 gibi açık kalır, sayaç değişmez; 23.11 Y0f
   üçüncü ekiyle güncellendi: arka enkoder düzeltmesi, makaralı model).

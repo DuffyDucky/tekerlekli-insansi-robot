@@ -277,9 +277,9 @@
      "K05",
      "K04"
     ],
-    "gerekce": "D24V50F5'in akım sınırı belgelenmemiş ('5 A' tipik en çok sürekli akım, sınır değil); dönüştürücünün aşırı akım + kısa devre koruması ve ısıl kapatması var (Pololu ürün sayfası, 14.11). Pi hattında gerilim düşümü istenmediği için sigorta eklenmez. Kablolar kafa içinde, kısa, 18 AWG. K04 (O-21): SY8205'in akım sınırı da belgelenmemiş (satıcı sayfasında koruma yazmıyor; 3,7 A sürekli anma); kafa ekranı yükü 0,9 A varsayım (elektrik.md:25, üreticide değer yok), hazır micro USB kablo kısa, kafa içi.",
-    "sart": "yalnız kafa içindeki 5 V dönüştürücülerin (D24V50F5, SY8205) çıkışından kafa içi yüklere giden kısa kablolar (K03 Pi USB-C, K05 PAM8403: 18 AWG; K04 kafa ekranı: hazır micro USB kablo); K10 masa testinde (KT1) tam yükte kablo sıcaklığına bakılır; kablo ısınıyorsa istisna düşer, orkestratöre. K04: teslimde kablonun üstündeki kesit yazısı okunur; 24 AWG'den inceyse ya da yazı yoksa 18 AWG + micro B fişle yeniden yapılır (kayıt durumu kablajda teyit)",
-    "kontrol": "KT1 / K10 masa testi: Pi stres + en yüksek ses, D24V50F5 hattı akımı ve K03 / K05 sıcaklığı; K04: teslimde kesit yazısı, ilk açılışta ekran akımı (USB ampermetre) ve kablo sıcaklığı",
+    "gerekce": "D24V50F5'in akım sınırı belgelenmemiş ('5 A' tipik en çok sürekli akım, sınır değil); dönüştürücünün aşırı akım + kısa devre koruması ve ısıl kapatması var (Pololu ürün sayfası, 14.11). Pi hattında gerilim düşümü istenmediği için sigorta eklenmez. Kablolar kafa içinde, kısa, 18 AWG. K04 (O-21): SY8205'in akım sınırı da belgelenmemiş (satıcı sayfasında koruma yazmıyor; 3,7 A sürekli anma); kafa ekranı yükü (15.12, Touch Display 2 10,1\") 5,1 W ≈ 1,02 A, en kötü 1,14 A (ürün özeti; elektrik.md:25), ekranın kutu güç kablosu kısa, kafa içi.",
+    "sart": "yalnız kafa içindeki 5 V dönüştürücülerin (D24V50F5, SY8205) çıkışından kafa içi yüklere giden kısa kablolar (K03 Pi USB-C, K05 PAM8403: 18 AWG; K04 kafa ekranı: kutu güç kablosu (15.12)); K10 masa testinde (KT1) tam yükte kablo sıcaklığına bakılır; kablo ısınıyorsa istisna düşer, orkestratöre. K04: teslimde kablonun üstündeki kesit yazısı okunur; 24 AWG'den inceyse ya da yazı yoksa 18 AWG + J1 uyumlu fişle yeniden yapılır (kayıt durumu kablajda teyit)",
+    "kontrol": "KT1 / K10 masa testi: Pi stres + en yüksek ses, D24V50F5 hattı akımı ve K03 / K05 sıcaklığı; K04: teslimde kesit yazısı, ilk açılışta ekran akımı (DC pens / seri ampermetre; 15.12 Touch Display 2) ve kablo sıcaklığı",
     "karar": "orkestratör kararı, 14.11.2026 (düzeltme turu 1), madde 5; K04 orkestratör kararı, 14.11.2026 (O-21)",
     "koruyucular": {
      "D24V50F5": {
@@ -289,10 +289,10 @@
       "belgesiz_koruyucu": "D24V50F5'in sınırı belgesiz; üst sınır modülün 5 A anma çıkışı (Pi hattının beklenen tepesi ≈ 4,1–4,5 A, EL:348), 18 AWG'nin kafa sınırının (5,25 A) altında"
      },
      "SY8205": {
-      "ust_sinir_a": 0.9,
+      "ust_sinir_a": 1.14,
       "kaynak": "planlama/adim3/elektrik.md:25",
       "en_ince_awg": 24,
-      "belgesiz_koruyucu": "SY8205'in sınırı belgesiz; üst sınır kafa ekranının varsayılan akımı (0,9 A, ölçülmedi), 24 AWG'nin kafa sınırının (1,5 A) altında; hazır micro USB kablo 24 AWG'den ince olamaz (O-21)"
+      "belgesiz_koruyucu": "SY8205'in sınırı belgesiz; üst sınır kafa ekranının (Touch Display 2 10,1\", 15.12) en kötü akımı (1,14 A: 5,1 W ürün özeti, 3,3 V doğrusal düşürülürse; ölçülmedi), 24 AWG'nin kafa sınırının (1,5 A) altında; kutu güç kablosu 24 AWG'den inceyse yeniden yapılır (O-21)"
      }
     },
     "kesit_bilinmiyorsa": "teyit"
@@ -398,7 +398,7 @@
     "D24V50F5",
     "SY8205",
     "Raspberry Pi 5",
-    "QLED",
+    "TD2",
     "PAM8403",
     "ReSpeaker",
     "Kamera",
@@ -1739,7 +1739,7 @@
    "kesit_not": "motorun kendi kablosu (6 damarlı, enkoderle ortak); kesit motor gelince okunur ve buraya yazılır (O-16)",
    "renk": {
     "sinif": "turuncu",
-    "iletken": "+ kırmızı, − / GND siyah",
+    "iletken": "motorun kendi kablosu: + kırmızı (1), − BEYAZ (2). UYARI: siyah tel (6) enkoder GND'sidir, M−'ye takılmaz; proje kuralındaki '− siyah' bu kabloda geçmez (JGB37-520 veri sayfası, https://pdf.direnc.net/upload/jgb37-520-datasheet.pdf; 14.12.2026 tarama E-14). Teslimde kablodan teyit",
     "makaron": "turuncu",
     "cizim": "#e67e22"
    },
@@ -1839,7 +1839,7 @@
    "kesit_not": "motorun kendi kablosu (6 damarlı, enkoderle ortak); kesit motor gelince okunur ve buraya yazılır (O-16)",
    "renk": {
     "sinif": "turuncu",
-    "iletken": "+ kırmızı, − / GND siyah",
+    "iletken": "motorun kendi kablosu: + kırmızı (1), − BEYAZ (2). UYARI: siyah tel (6) enkoder GND'sidir, M−'ye takılmaz; proje kuralındaki '− siyah' bu kabloda geçmez (JGB37-520 veri sayfası, https://pdf.direnc.net/upload/jgb37-520-datasheet.pdf; 14.12.2026 tarama E-14). Teslimde kablodan teyit",
     "makaron": "turuncu",
     "cizim": "#e67e22"
    },
@@ -1945,7 +1945,7 @@
    "kesit_not": "motorun kendi kablosu (6 damarlı, enkoderle ortak); kesit motor gelince okunur ve buraya yazılır (O-16)",
    "renk": {
     "sinif": "turuncu",
-    "iletken": "+ kırmızı, − / GND siyah",
+    "iletken": "motorun kendi kablosu: + kırmızı (1), − BEYAZ (2). UYARI: siyah tel (6) enkoder GND'sidir, M−'ye takılmaz; proje kuralındaki '− siyah' bu kabloda geçmez (JGB37-520 veri sayfası, https://pdf.direnc.net/upload/jgb37-520-datasheet.pdf; 14.12.2026 tarama E-14). Teslimde kablodan teyit",
     "makaron": "turuncu",
     "cizim": "#e67e22"
    },
@@ -2045,7 +2045,7 @@
    "kesit_not": "motorun kendi kablosu (6 damarlı, enkoderle ortak); kesit motor gelince okunur ve buraya yazılır (O-16)",
    "renk": {
     "sinif": "turuncu",
-    "iletken": "+ kırmızı, − / GND siyah",
+    "iletken": "motorun kendi kablosu: + kırmızı (1), − BEYAZ (2). UYARI: siyah tel (6) enkoder GND'sidir, M−'ye takılmaz; proje kuralındaki '− siyah' bu kabloda geçmez (JGB37-520 veri sayfası, https://pdf.direnc.net/upload/jgb37-520-datasheet.pdf; 14.12.2026 tarama E-14). Teslimde kablodan teyit",
     "makaron": "turuncu",
     "cizim": "#e67e22"
    },
@@ -4061,6 +4061,16 @@
      }
     },
     {
+     "ad": "PC817 çıkış GND",
+     "a": "PC817 modülü · çıkış GND",
+     "b": "ESP32 · GND",
+     "not": "14.12.2026 tarama E-01: çıkış transistörlerinin emiter tarafı; bağlanmazsa OUT1 / OUT2 LOW'a inemez, GPIO23 / GPIO5 hep HIGH okur ve devreye alma tamamlanmaz. Çıkış tarafı okuyan ESP32'nin toprağına (çıkış VCC ile aynı taraf); modülün pin adları teslimde fotoğrafla teyit",
+     "uc_turu": {
+      "a": "konnektor",
+      "b": "konnektor"
+     }
+    },
+    {
      "ad": "5 V",
      "a": "Arayüz kartı · çevre 5 V",
      "b": "ESP32 · VIN",
@@ -4489,6 +4499,7 @@
      "ad": "GND",
      "a": "JGB37 arka sol · enkoder GND",
      "b": "ESP32 · GND",
+     "not": "motor kablosunda siyah tel (6); motor − BEYAZ (2) ile karıştırılmaz, beyaz tel BTS M−'ye gider (JGB37-520 veri sayfası, https://pdf.direnc.net/upload/jgb37-520-datasheet.pdf; 14.12.2026 tarama E-14)",
      "uc_turu": {
       "a": "konnektor",
       "b": "konnektor"
@@ -4623,6 +4634,7 @@
      "ad": "GND",
      "a": "JGB37 arka sağ · enkoder GND",
      "b": "ESP32 · GND",
+     "not": "motor kablosunda siyah tel (6); motor − BEYAZ (2) ile karıştırılmaz, beyaz tel BTS M−'ye gider (JGB37-520 veri sayfası, https://pdf.direnc.net/upload/jgb37-520-datasheet.pdf; 14.12.2026 tarama E-14)",
      "uc_turu": {
       "a": "konnektor",
       "b": "konnektor"
@@ -7080,7 +7092,7 @@
   },
   {
    "kimlik": "K04",
-   "ad": "SY8205 5 V → 10,1\" QLED Power (micro USB)",
+   "ad": "SY8205 5 V → Touch Display 2 10,1\" J1 (kutu güç kablosu)",
    "devre": "5 V Pi (ekran hattı)",
    "demet": "kafa içi",
    "dal": "F3",
@@ -7089,14 +7101,14 @@
     "nokta": "OUT+ / OUT− (P6KE6V8A)"
    },
    "uc_b": {
-    "parca": "Kafa ekranı 10,1\" QLED",
-    "nokta": "Power micro USB"
+    "parca": "Kafa ekranı TD2 (Touch Display 2 10,1\")",
+    "nokta": "J1 güç girişi (kutu güç kablosunun küçük fişi)"
    },
    "damarlar": [
     {
      "ad": "+5 V",
      "a": "SY8205 · OUT+ (P6KE6V8A)",
-     "b": "QLED · Power micro USB VBUS",
+     "b": "TD2 · J1 güç +5 V",
      "uc_turu": {
       "a": "modul-vidali",
       "b": "konnektor"
@@ -7105,7 +7117,7 @@
     {
      "ad": "GND",
      "a": "SY8205 · OUT−",
-     "b": "QLED · Power micro USB GND",
+     "b": "TD2 · J1 güç GND",
      "uc_turu": {
       "a": "modul-vidali",
       "b": "konnektor"
@@ -7113,14 +7125,14 @@
     }
    ],
    "kesit": null,
-   "kesit_not": "hazır 30 cm USB-A → micro B kablonun A ucu kesilir (EL:57); damar kesiti ürün sayfasında yok",
+   "kesit_not": "ekranın kutusundaki güç kablosu (J1 → 3 pinli GPIO fişi; resmî bağlantı Pi pin 2 = 5 V kırmızı, pin 6 = GND siyah); GPIO fişi kesilir, uçlar SY8205 çıkışına (15.12); damar kesiti belgede yok",
    "renk": {
     "sinif": "mavi",
     "iletken": "+ kırmızı, − / GND siyah",
     "makaron": "mavi",
     "cizim": "#2f86d4"
    },
-   "sonlandirma": "SY8205 klemensine kesik uç; ekran ucu micro B fiş",
+   "sonlandirma": "SY8205 klemensine kesik uç (kırmızı OUT+, siyah OUT−); ekran ucu kablonun kendi J1 fişi",
    "koruma": "SY8205",
    "acil_stopta_enerjili": true,
    "boy": {
@@ -7142,14 +7154,14 @@
     }
    ],
    "hazir_kablo": {
-    "tur": "USB-A → micro B, 30 cm (A ucu kesilir)",
-    "liste": "maliyet.json 'Kafa ekranı 5 V besleme kablosu'"
+    "tur": "Touch Display 2 kutusundaki güç kablosu (J1 → 3 pin GPIO fişi; GPIO fişi kesilir)",
+    "liste": "maliyet.json 'Yüz ekranı' (kutu içeriği)"
    },
    "eksik": [],
    "teyit": [
-    "Touch VBUS ile Power arası köprü ölçülecek (EL:56)",
-    "kesit: teslimde hazır micro USB kablonun üstündeki kesit yazısı okunur; 24 AWG'den inceyse ya da yazı yoksa 18 AWG + micro B fişle yeniden yapılır (O-21, kafa-5v-donusturucu-arkasi şartı)",
-    "klemens: SY8205 çıkış klemensinin kesit aralığı ve aldığı iletken türü belgede yok (uç türü modul-vidali); hazır micro USB kablosunun kesik ucu teslimde denenir (P10.7b, dördüncü bakış §2-5)"
+    "geri besleme: SY8205 ve Pi ayrı 5 V kaynağı; ekran GND'si DSI şeridinden Pi'ye de bağlı. Pi kapalıyken ekran beslemeli kalırsa DSI hatlarından Pi'ye geri besleme olmamalı: ilk açılışta Pi kapalı / SY8205 açık durumda Pi 5 V'u ölçülür (EL:56)",
+    "kesit: teslimde kutu güç kablosunun üstündeki kesit yazısı okunur; 24 AWG'den inceyse ya da yazı yoksa 18 AWG + J1 uyumlu fişle yeniden yapılır (O-21, kafa-5v-donusturucu-arkasi şartı); J1 fiş tipi belgede yok",
+    "klemens: SY8205 çıkış klemensinin kesit aralığı ve aldığı iletken türü belgede yok (uç türü modul-vidali); kutu güç kablosunun kesik ucu teslimde denenir (P10.7b, dördüncü bakış §2-5). Boy: yol 114 mm QLED micro USB yerine göre; TD2 J1 yeriyle kablo yolu yeniden koşulmalı, kutu kablosunun boyu belgede yok"
    ],
    "durum": "kablajda teyit edilecek",
    "kaynak": [
@@ -7169,7 +7181,7 @@
     "SY8205"
    ],
    "kesit_istisna": "kafa-5v-donusturucu-arkasi",
-   "not": "Kafa ekranı (Waveshare 10,1\" QLED) akımı: üretici sayfasında güç / akım değeri yok (docs.waveshare.com/10.1HP-CAPQLED-B: yalnız 'Micro USB, 5 V'; kutudan çıkan 5 V adaptörün etiket akımı bir tüketim değeri değil); tasarımda 0,9 A varsayım (planlama/adim3/elektrik.md:25), ölçülmedi. Teslimde ölçülür."
+   "not": "Kafa ekranı Raspberry Pi Touch Display 2 10,1\" (15.12; eski: Waveshare 10,1\" QLED, micro USB Power). Ekran akımı: ürün özeti RP-010276 5,1 W (arka ışık 5 V 800 mA + TFT 3,3 V 340 mA) → ekran yükü 5 V'ta ≈ 1,02 A, 3,3 V doğrusal düşürülürse ekran yükü en kötü 1,14 A (planlama/adim3/elektrik.md:25); ölçülmedi, ilk açılışta ölçülür. Resmî besleme Pi GPIO pin 2 / 6; Pi başlığı ReSpeaker 2-Mic HAT şeridinde ve Pi hattı yüklü olduğu için ekran SY8205'ten beslenir."
   },
   {
    "kimlik": "K05",
@@ -7263,23 +7275,23 @@
   },
   {
    "kimlik": "U01",
-   "ad": "Pi USB 1 → ReSpeaker Mic Array v2.0",
-   "devre": "USB",
+   "ad": "Pi GPIO başlığı → 40 pin şerit → ReSpeaker 2-Mic HAT",
+   "devre": "GPIO başlığı (40 pin)",
    "demet": "kafa içi",
    "dal": "F3",
    "uc_a": {
     "parca": "Raspberry Pi 5",
-    "nokta": "USB 1"
+    "nokta": "40 pin GPIO başlığı (erkek)"
    },
    "uc_b": {
-    "parca": "ReSpeaker Mic Array v2.0",
-    "nokta": "micro USB"
+    "parca": "ReSpeaker 2-Mic HAT",
+    "nokta": "40 pin başlık (dişi; 2x20 erkek header ara parçayla)"
    },
    "damarlar": [
     {
-     "ad": "USB",
-     "a": "Raspberry Pi 5 · USB 1",
-     "b": "ReSpeaker · micro USB",
+     "ad": "40 pin şerit",
+     "a": "Raspberry Pi 5 · GPIO başlığı",
+     "b": "ReSpeaker · 40 pin başlık",
      "uc_turu": {
       "a": "konnektor",
       "b": "konnektor"
@@ -7287,27 +7299,16 @@
     }
    ],
    "kesit": null,
-   "kesit_not": "hazır kablo",
+   "kesit_not": "hazır kablo (40 damarlı şerit, iki ucu dişi IDC)",
    "renk": {
     "sinif": "hazir",
     "iletken": "üreticinin kablosu",
     "makaron": "yok (hazır kablo)",
     "cizim": "#7f8c8d"
    },
-   "sonlandirma": "hazır kablonun kendi fişleri (iki uç fişli, sonlandırma işi yok)",
+   "sonlandirma": "hazır şeridin kendi IDC fişleri; HAT ucunda 2x20 erkek header ara parça (sonlandırma işi yok). Pin 1 (kırmızı tel) iki uçta işaretlenir",
    "koruma": null,
    "acil_stopta_enerjili": true,
-   "boy": {
-    "yol_mm": 85,
-    "onerilen_mm": 110,
-    "kaynak": "tasarim/freecad/lale158/lale158-kontrol.json#kablo_ozet.kablo.Dizi USB"
-   },
-   "sema_boy": {
-    "mm": 85,
-    "sema": "yollar:Dizi USB",
-    "kaynak": "tasarim/freecad/lale158/kablo_yolu_ekran.py#yollar",
-    "etiket": "gösterim şeması yolu; ölçüm değil"
-   },
    "rehber": [
     {
      "no": 31,
@@ -7316,21 +7317,23 @@
     }
    ],
    "hazir_kablo": {
-    "tur": "USB-A → micro B, kısa (~11 cm)",
-    "liste": "maliyet.json 'Kısa micro USB kablo (ReSpeaker)' (koşullu, K4)"
+    "tur": "Raspberry Pi 40'lı GPIO şerit (ribbon), 2 × 20, iki ucu dişi, 20 cm + 2x20 erkek header ara parça",
+    "liste": "maliyet.json '40 pin GPIO şerit kablo (Pi → 2-Mic HAT)' + '2x20 erkek header (şerit → HAT ara parçası)'"
    },
    "eksik": [],
-   "teyit": [],
-   "durum": "kesin",
+   "teyit": [
+    "Masa denemesi (Pi 5): HAT şeritle takılıyken arecord -l, 16 kHz kayıt, aplay 3,5 mm; şerit + ara parça oturuşu ve pin 1 yönü"
+   ],
+   "durum": "kablajda teyit edilecek",
    "kaynak": [
     "planlama/adim3/elektrik.md:78",
     "planlama/adim3/elektrik.md:334",
-    "tasarim/freecad/lale158/lale158-kontrol.json#kablo_ozet.kablo.Dizi USB"
+    "planlama/maliyet.json#kalemler.165"
    ],
    "denetim_62": [
     "#52"
    ],
-   "not": "K4 Ahmet'in kayıtlı kararı: kalem koşullu kalır, sipariş yine verilir (O-10 b).",
+   "not": "15.12.2026: mikrofon ReSpeaker Lite (USB-C, Robot Sepeti) yerine ReSpeaker 2-Mic Pi HAT v1 (Robotistan; Ahmet: Robot Sepeti kabul edilmiyor). HAT USB değil, Pi'nin 40 pin başlığına biner; Active Cooler yüzünden doğrudan değil, şerit kablo + 2x20 erkek header ara parçayla, HAT kafa tavanına distansla. HAT'in kullandığı Pi pinleri: I2C GPIO2 / 3 (WM8960 denetimi), I2S GPIO18–21, APA102 LED SPI GPIO10 / 11, kart düğmesi GPIO17, 5 V / 3V3 / GND; Lale'de Pi başlığında başka tel yok (çakışma yok). Pi USB 1 boşaldı. Önceki kayıt: K4 Ahmet'in kayıtlı kararı: kalem koşullu kalır, sipariş yine verilir (O-10 b). 14.12.2026: mikrofon ReSpeaker Mic Array v2.0 (micro USB) yerine ReSpeaker Lite (USB-C); boy Mic Array v2.0'ın CAD yerleşiminden, Lite yerleşimi CAD'e girince yeniden ölçülür.",
    "malzeme": "hazir",
    "besleme_zinciri": [
     "aku-bms",
@@ -7338,7 +7341,15 @@
     "ana-anahtar",
     "F3",
     "D24V50F5"
-   ]
+   ],
+   "boy": null,
+   "boy_not": "liste boyu 200 mm; eski 85 / 110 mm yolu Mic Array v2.0'ın USB yerleşimindendi, geçersiz. HAT kafa tavanında (distansla), yol CAD'de tasarlanmadı, P10.7b'de ölçülecek",
+   "boy_tahmin": {
+    "mm": 200,
+    "kaynak": "planlama/maliyet.json#kalemler.165",
+    "yontem": "sabit: hazır 40 pin şerit 200 mm (liste satırı)",
+    "etiket": "tahmin, P10.7b'de ölçülecek"
+   }
   },
   {
    "kimlik": "U03",
@@ -7433,85 +7444,6 @@
     "#54"
    ],
    "not": "K4 Ahmet'in kayıtlı kararı: kalem koşullu kalır, sipariş yine verilir (O-10 b).",
-   "malzeme": "hazir",
-   "besleme_zinciri": [
-    "aku-bms",
-    "ana-sigorta",
-    "ana-anahtar",
-    "F3",
-    "D24V50F5"
-   ]
-  },
-  {
-   "kimlik": "U04",
-   "ad": "Pi USB 4 → 10,1\" QLED Touch",
-   "devre": "USB",
-   "demet": "kafa içi",
-   "dal": "F3",
-   "uc_a": {
-    "parca": "Raspberry Pi 5",
-    "nokta": "USB 4"
-   },
-   "uc_b": {
-    "parca": "Kafa ekranı 10,1\" QLED",
-    "nokta": "Touch micro USB"
-   },
-   "damarlar": [
-    {
-     "ad": "USB",
-     "a": "Raspberry Pi 5 · USB 4",
-     "b": "QLED · Touch micro USB",
-     "uc_turu": {
-      "a": "konnektor",
-      "b": "konnektor"
-     }
-    }
-   ],
-   "kesit": null,
-   "kesit_not": "hazır kablo",
-   "renk": {
-    "sinif": "hazir",
-    "iletken": "üreticinin kablosu",
-    "makaron": "yok (hazır kablo)",
-    "cizim": "#7f8c8d"
-   },
-   "sonlandirma": "hazır kablonun kendi fişleri (iki uç fişli, sonlandırma işi yok)",
-   "koruma": null,
-   "acil_stopta_enerjili": true,
-   "boy": {
-    "yol_mm": 217,
-    "liste_mm": 350,
-    "kaynak": "tasarim/freecad/lale158/lale158-kontrol.json#kablo_ozet.kafa_ici_qled.Touch USB (kutu kablosu)"
-   },
-   "sema_boy": {
-    "mm": 217,
-    "sema": "kafa_ici_qled:Touch USB (kutu kablosu)",
-    "kaynak": "tasarim/freecad/lale158/kablo_yolu_ekran.py#kafa_ici_qled",
-    "etiket": "gösterim şeması yolu; ölçüm değil"
-   },
-   "rehber": [
-    {
-     "no": 31,
-     "kod": "E4",
-     "tur": "bugün"
-    }
-   ],
-   "hazir_kablo": {
-    "tur": "ekranın kutusundaki USB kablosu (350 mm)"
-   },
-   "eksik": [],
-   "teyit": [
-    "Touch VBUS ↔ Power köprüsü ölçülecek (EL:56)"
-   ],
-   "durum": "kablajda teyit edilecek",
-   "kaynak": [
-    "planlama/adim3/elektrik.md:81",
-    "planlama/adim3/elektrik.md:56",
-    "tasarim/freecad/lale158/lale158-kontrol.json#kablo_ozet.kafa_ici_qled"
-   ],
-   "denetim_62": [
-    "#55"
-   ],
    "malzeme": "hazir",
    "besleme_zinciri": [
     "aku-bms",
@@ -7700,23 +7632,23 @@
   },
   {
    "kimlik": "H01",
-   "ad": "Pi micro HDMI 0 → 10,1\" QLED (30 cm şerit)",
-   "devre": "HDMI",
+   "ad": "Pi CAM/DISP 1 → Touch Display 2 10,1\" (22-22 FPC, kutu kablosu)",
+   "devre": "DSI",
    "demet": "kafa içi",
    "dal": "F3",
    "uc_a": {
     "parca": "Raspberry Pi 5",
-    "nokta": "micro HDMI 0"
+    "nokta": "CAM/DISP 1 (22 pin 0,5 mm mini)"
    },
    "uc_b": {
-    "parca": "Kafa ekranı 10,1\" QLED",
-    "nokta": "HDMI"
+    "parca": "Kafa ekranı TD2 (Touch Display 2 10,1\")",
+    "nokta": "DSI (22 pin mini)"
    },
    "damarlar": [
     {
-     "ad": "HDMI",
-     "a": "Raspberry Pi 5 · micro HDMI 0",
-     "b": "QLED · HDMI",
+     "ad": "FPC",
+     "a": "Raspberry Pi 5 · CAM/DISP 1",
+     "b": "TD2 · DSI",
      "uc_turu": {
       "a": "konnektor",
       "b": "konnektor"
@@ -7734,17 +7666,7 @@
    "sonlandirma": "hazır kablonun kendi fişleri (iki uç fişli, sonlandırma işi yok)",
    "koruma": null,
    "acil_stopta_enerjili": true,
-   "boy": {
-    "yol_mm": 254,
-    "liste_mm": 300,
-    "kaynak": "tasarim/freecad/lale158/lale158-kontrol.json#kablo_ozet.kafa_ici_qled.HDMI (serit, 2 lehimsiz fis)"
-   },
-   "sema_boy": {
-    "mm": 254,
-    "sema": "kafa_ici_qled:HDMI (serit, 2 lehimsiz fis)",
-    "kaynak": "tasarim/freecad/lale158/kablo_yolu_ekran.py#kafa_ici_qled",
-    "etiket": "gösterim şeması yolu; ölçüm değil"
-   },
+   "boy": null,
    "rehber": [
     {
      "no": 31,
@@ -7753,18 +7675,22 @@
     }
    ],
    "hazir_kablo": {
-    "tur": "DIY HDMI 30 cm şerit + micro HDMI fiş + HDMI fiş (lehimsiz)",
-    "liste": "maliyet.json 'Ekran kablosu' satırları"
+    "tur": "Touch Display 2 kutusundaki 'Mini – Mini 22-way to 22-way FFC' (boy belgede yok)",
+    "liste": "maliyet.json 'Yüz ekranı' (kutu içeriği)"
    },
    "eksik": [],
-   "teyit": [],
-   "durum": "kesin",
+   "teyit": [
+    "boy: kutu şeridinin boyu belgede yok; Pi CAM/DISP 1 → ekran DSI yolu CAD'de çizilmedi (eski yol 254 mm HDMI içindi). Onaylı 4 sitede 22-22 mini-mini ekran şeridi bulunamadı (15.12); kısa gelirse Pi yerleşimi şeride göre",
+    "port: ekran CAM/DISP 1 (resmî belge: Pi 5'te iki DISP portu da olur, otomatik algılanır; DISP1 öntanımlı), kamera C01 CAM/DISP 0; şerit yönü: metal temaslar Pi'de Ethernet/USB tarafına, ekranda ekrandan uzağa"
+   ],
+   "durum": "kablajda teyit edilecek",
    "kaynak": [
     "planlama/adim3/elektrik.md:57",
     "planlama/adim3/elektrik.md:335",
-    "tasarim/freecad/lale158/lale158-kontrol.json#kablo_ozet.kafa_ici_qled"
+    "planlama/adim3/elektrik.md:24"
    ],
    "denetim_62": [
+    "#55",
     "#58"
    ],
    "malzeme": "hazir",
@@ -7774,7 +7700,15 @@
     "ana-anahtar",
     "F3",
     "D24V50F5"
-   ]
+   ],
+   "boy_not": "eski yol 254 / 300 mm (HDMI şerit, lale158-kontrol.json kablo_ozet.kafa_ici_qled) geçersiz; DSI şerit yolu CAD'de çizilmedi, yeniden koşulmalı (15.12)",
+   "boy_tahmin": {
+    "mm": 200,
+    "kaynak": "planlama/adim3/elektrik.md:57",
+    "yontem": "sabit: VARSAYIM, kutudaki 22-22 şeridin boyu belgede yok; Pi'nin ekran şeritlerinin (200 / 300 / 500 mm) en kısası alındı",
+    "etiket": "tahmin, P10.7b'de ölçülecek"
+   },
+   "not": "15.12.2026: kafa ekranı Touch Display 2 10,1\" (MIPI DSI 4 şerit). Eski H01: Pi micro HDMI 0 → 10,1\" QLED, DIY HDMI 30 cm şerit + iki lehimsiz fiş (maliyet.json'da V3'ten çıktı). Dokunmatik de bu şeritten (I2C); eski U04 (Pi USB 4 → QLED Touch) kaldırıldı, Pi USB 4 ve micro HDMI 0 boşaldı. Port, şerit yönü ve otomatik algılama: https://www.raspberrypi.com/documentation/accessories/touch-display-2.html (15.12 okundu)."
   },
   {
    "kimlik": "H02",
@@ -7879,7 +7813,7 @@
    "dal": "F3",
    "uc_a": {
     "parca": "Raspberry Pi 5",
-    "nokta": "CSI (22 pin 0,5 mm)"
+    "nokta": "CSI (CAM/DISP 0, 22 pin 0,5 mm)"
    },
    "uc_b": {
     "parca": "Kamera (Camera Module 3)",
@@ -7953,12 +7887,12 @@
   },
   {
    "kimlik": "AU1",
-   "ad": "ReSpeaker 3,5 mm jakı → ses bölücüsü (10 kΩ / 2,2 kΩ)",
+   "ad": "ReSpeaker 2-Mic HAT 3,5 mm jakı → ses bölücüsü (10 kΩ / 2,2 kΩ)",
    "devre": "ses",
    "demet": "kafa içi",
    "dal": "F3",
    "uc_a": {
-    "parca": "ReSpeaker Mic Array v2.0",
+    "parca": "ReSpeaker 2-Mic HAT",
     "nokta": "3,5 mm jak (sol kanal + kılıf)"
    },
    "uc_b": {
@@ -7994,7 +7928,7 @@
     "makaron": "beyaz",
     "cizim": "#b2bec3"
    },
-   "sonlandirma": "ReSpeaker ucu 3,5 mm (L) fiş; öbür uç kesilip bölücüye lehim",
+   "sonlandirma": "ReSpeaker 2-Mic HAT ucu 3,5 mm (L) fiş; öbür uç kesilip bölücüye lehim",
    "koruma": null,
    "acil_stopta_enerjili": true,
    "boy": null,
@@ -8012,7 +7946,7 @@
    },
    "eksik": [],
    "teyit": [
-    "KT2: bağlamadan önce kılıf ↔ USB GND sürekliliği (≤ 1 Ω), seviye ölçümü ve bölücü değeri, jak yönü"
+    "KT2: bağlamadan önce kılıf ↔ Pi GND (HAT başlığı) sürekliliği (≤ 1 Ω), seviye ölçümü ve bölücü değeri, jak yönü"
    ],
    "durum": "kablajda teyit edilecek",
    "kaynak": [
@@ -8025,7 +7959,7 @@
    "denetim_62": [
     "#61 (uç değişti: USB ses kartı → ReSpeaker)"
    ],
-   "not": "K4 Ahmet'in kayıtlı kararı: kalem koşullu kalır, sipariş yine verilir (O-10 b).",
+   "not": "K4 Ahmet'in kayıtlı kararı: kalem koşullu kalır, sipariş yine verilir (O-10 b). 14.12.2026: kaynak ReSpeaker Lite'ın 3,5 mm kulaklık çıkışı (Mic Array v2.0 yerine); çıkış seviyesi belgede yok, KT2'deki seviye ölçümüyle bölücü değeri teyit edilir. boy_tahmin uçları CAD'deki eski Mic Array v2.0 parçasından (kafa CAD'i güncellenmedi). 15.12.2026: kaynak ReSpeaker 2-Mic HAT'in (WM8960) 3,5 mm kulaklık çıkışı (Lite yerine); WM8960 kulaklık sürücüsü 16–32 Ω'a göre, seviye Lite'tan farklı olabilir: bölücü KT2 ölçümüyle yeniden ayarlanır. HAT'in JST hoparlör çıkışı PAM'a bağlanmaz (BTL). boy_tahmin uçları hâlâ eski Mic Array v2.0 parçası.",
    "malzeme": "hazir",
    "boy_tahmin": {
     "mm": 300,
@@ -8755,6 +8689,8 @@
   "5 V Pi (ekran hattı)",
   "5 V çevre",
   "CSI",
+  "DSI",
+  "GPIO başlığı (40 pin)",
   "HDMI",
   "I2C",
   "USB",
@@ -9731,6 +9667,10 @@
    "parca": "PC817 modülü",
    "ag": "3v3"
   },
+  "PC817 modülü · çıkış GND": {
+   "parca": "PC817 modülü",
+   "ag": "GND"
+  },
   "PCA9685 · GND (giriş)": {
    "parca": "PCA9685",
    "ag": "GND"
@@ -9828,23 +9768,23 @@
    "parca": "PCA9685",
    "ag": "3v3"
   },
-  "QLED · HDMI": {
-   "parca": "QLED",
+  "TD2 · DSI": {
+   "parca": "TD2",
    "ag": null
   },
-  "QLED · Power micro USB GND": {
-   "parca": "QLED",
+  "TD2 · J1 güç GND": {
+   "parca": "TD2",
    "ag": "GND"
   },
-  "QLED · Power micro USB VBUS": {
-   "parca": "QLED",
+  "TD2 · J1 güç +5 V": {
+   "parca": "TD2",
    "ag": "5v-ekran"
   },
-  "QLED · Touch micro USB": {
-   "parca": "QLED",
+  "Raspberry Pi 5 · CSI": {
+   "parca": "Raspberry Pi 5",
    "ag": null
   },
-  "Raspberry Pi 5 · CSI": {
+  "Raspberry Pi 5 · GPIO başlığı": {
    "parca": "Raspberry Pi 5",
    "ag": null
   },
@@ -9856,10 +9796,6 @@
    "parca": "Raspberry Pi 5",
    "ag": null
   },
-  "Raspberry Pi 5 · USB 4": {
-   "parca": "Raspberry Pi 5",
-   "ag": null
-  },
   "Raspberry Pi 5 · USB-C GND": {
    "parca": "Raspberry Pi 5",
    "ag": "GND"
@@ -9868,7 +9804,7 @@
    "parca": "Raspberry Pi 5",
    "ag": "5v-pi"
   },
-  "Raspberry Pi 5 · micro HDMI 0": {
+  "Raspberry Pi 5 · CAM/DISP 1": {
    "parca": "Raspberry Pi 5",
    "ag": null
   },
@@ -9884,7 +9820,7 @@
    "parca": "ReSpeaker",
    "ag": null
   },
-  "ReSpeaker · micro USB": {
+  "ReSpeaker · 40 pin başlık": {
    "parca": "ReSpeaker",
    "ag": null
   },
