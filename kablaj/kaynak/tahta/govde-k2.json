@@ -1,0 +1,102 @@
+{
+ "kimlik": "govde-k2",
+ "bolge": "gövde (K2)",
+ "hazir": true,
+ "sinif": "oneri",
+ "aciklama": "gövde: arkadan bakış, tek bant. Kayda göre USB hub gövde içinde, göğüs hizasında arka tarafta, arka kapağın içindedir (konum.json: \"Gövde içi, göğüs yüksekliğinde arka tarafta (kapak içi)\", CAD adı \"USB Hub 4 lu (kapak ici)\"; uzatmanın boy notunda kapak payı var); bu yüzden tahta robotun arkasından çizildi (karar K2: gövde hub'ı arkadan). Hangi taraftan çalışıldığı aşama 13 kaydında açıkça yazmıyor (\"robot üstü · gövde (hub)\"): arkadan bakış rehberin önerisidir. Hub'ın yeri konum.json merkezinden (x 47,5, y 1121; CAD, yalnız merkez, kutu yok); takılış yönü kayıtta yok: sabit kablo ile portların yeri temsilî (yüz kaydındaki tutuş: sabit kablo sağ uçta, üst yüzde portlar). Port numarası kartta yazmaz: port 1 / port 2 yüz kaydının önerisidir. Görünüş kitaplığında hub yok: kart görünüşüyle (modul) çizildi; sade kutu (role) uçları kenarına göre değil tek sırada dizdiği için seçilmedi. Boyu ölçekli değil (veri sayfası 72 × 25 mm; çizimde portlar okunsun diye büyük). Çerçeve gövde içinin göğüs hizası: x −150…150 (gövde yan duvarları, konum.json omuz duvarı deliği x ±147…152), y 1050…1215 (direk koşusunun üst ucu 1215); gövde direği x 0'da (40 × 40), çizilmedi. Geçit 1 kayıtlı: gövde direği boyunca dikey koşu (konum.json; gövde ↔ boyun): sinyal / USB telleri direğin ön yüzünde y 1215'e kadar çıkar; U03 boyun demetinde (kablolar.json demet) ve kart ekine göre boyundan geçer; kafaya geçiş gövde üst kapağındaki boyun deliğinden (R62; kayıtta boyun ↔ kafa içi, bu bölgenin dışında, çizilmedi). Geçidin yeri çizimde hub'ın sabit kablo ucunun üstünde (x −45, y 1185), temsilî: direk x 0'da, ama hub ölçekli değil, büyük çizildi ve direği örtüyor. Geçit 2 kayıtlı: etek üst plakası gövde açıklığı (konum.json; taban ↔ gövde: taban üst yüzünden, güç paneli ve elektronik katından gövdeye çıkan bütün kablolar direkle birlikte bu açıklıktan geçer); açıklık y 262'de, çizimde çerçevenin altında, temsilî. Geçit 3: hub'dan göğüs ekranının dokunmatik portuna geçiş yeri kayıtta yok (göğüs ekranı gövde ön yüzünde, hub arkada; ekranın port kenarı doğrulanmadı). Yerleşim, geçitler ve bu bölgeye özgü sözler rehberin önerisidir. Sıra: aşama 13 kaydı (sira_gerekcesi ve tamamlanacak_uclar): U03 (Pi'den), U05 (göğüs dokunmatiği), U06 (ESP32). uc_sonra bu sırayı kurar (motorun varsayılan sırası kabloların ilk kartının aşamasına göre U06'yı öne alıyordu).",
+ "bakis": "arkadan",
+ "metinler": {
+  "giris": "Robotun arkasına geç: ekranda gövdenin içi var, arka kapağın içindeki USB hub. Hub'ın yeri kayıttan (göğüs hizası, ortanın biraz sağında; arkadan bakınca ekranın solunda); takılış yönü ve portların yeri temsilî. Kayda göre Pi'den gelen uzatma direk boyunca yukarı, boyna gider (geçit 1); ESP32 teli direk boyunca aşağı, etek açıklığına iner (geçit 2); göğüs ekranına geçiş yeri kayıtta yok (geçit 3). Her adımda tek tel parlar: o fişi al, adımın talimatını oku, yanıp sönen halkadaki uca tak, büyük Taktım düğmesine bas.",
+  "kat_hub": "Gövde içi, göğüs hizası (arkadan, yer temsilî)",
+  "olcek": "Ölçekli değil, yer temsilî."
+ },
+ "katlar": [
+  {
+   "kimlik": "hub",
+   "ad_anahtar": "kat_hub",
+   "bakis": "arkadan",
+   "sinir_mm": {
+    "x0": -150,
+    "x1": 150,
+    "y0": 1050,
+    "y1": 1215
+   }
+  }
+ ],
+ "parcalar": {
+  "USB hub": {
+   "gorunus": "modul",
+   "kat": "hub",
+   "boyut": [
+    560,
+    160
+   ]
+  }
+ },
+ "gecitler": [
+  {
+   "kimlik": "direk",
+   "no": 1,
+   "ad": "yukarı: direk boyunca boyna",
+   "kayit_gecis": "Gövde direği boyunca dikey koşu",
+   "yer": {
+    "hub": {
+     "x": -45,
+     "y": 1185
+    }
+   },
+   "hedef_bolgeler": [
+    "kafa içi"
+   ],
+   "kablolar": [
+    "U03"
+   ],
+   "dayanak": "tasarim/freecad/taban/taban-analiz.json kablo_yolu (konum.json gecisler: Gövde direği boyunca dikey koşu; gövde (K2) ↔ boyun): kablolar 40 × 40 direğe bağlanarak yukarı çıkar, sinyal / USB direğin ön yüzünde; kablolar.json U03 demet boyun; kart ekinde U03 boyundan HDMI'den (H02) önce geçer; kafaya geçiş gövde üst kapağındaki boyun deliğinden (R62, konum.json, boyun ↔ kafa içi)",
+   "not": "direk x 0, ön yüz z +26, y ≈ 230 → 1215 (kayıt); çizimde hub'ın sabit kablo ucunun üstünde (x −45, y 1185), temsilî. Boyun deliği (R62) bu bölgenin dışında"
+  },
+  {
+   "kimlik": "etek",
+   "no": 2,
+   "ad": "aşağı: etek açıklığından tabana",
+   "kayit_gecis": "Etek üst plakası gövde açıklığı",
+   "yer": {
+    "hub": {
+     "x": 0,
+     "y": 1062
+    }
+   },
+   "hedef_bolgeler": [
+    "taban elektronik katı"
+   ],
+   "kablolar": [
+    "U06"
+   ],
+   "dayanak": "tasarim/freecad/arayuz.py:449 (konum.json gecisler: Etek üst plakası gövde açıklığı; taban (K1) ↔ gövde (K2)): taban üst yüzünden (güç paneli ve elektronik katı) gövdeye çıkan bütün kablolar direkle birlikte bu açıklıktan geçer",
+   "not": "açıklık 100 × 70 mm, etek üst plakasında y 262 (kayıt); çizimde çerçevenin altında, direk hizasında, temsilî"
+  },
+  {
+   "kimlik": "gogus",
+   "no": 3,
+   "ad": "göğüs ekranına",
+   "kayit_gecis": null,
+   "sinif": "bilinmiyor",
+   "yer": {
+    "hub": {
+     "x": -120,
+     "y": 1085
+    }
+   },
+   "hedef_bolgeler": [
+    "göğüs"
+   ],
+   "kablolar": [
+    "U05"
+   ],
+   "not": "hub'dan göğüs ekranının dokunmatik portuna geçiş yeri kayıtta yok; göğüs ekranı gövde ön yüzünde (konum.json, x 0, y 1115), port kenarı doğrulanmadı. Çizimde hub'ın altında, robotun soluna doğru (arkadan bakınca ekranın sağ altı), temsilî"
+  }
+ ],
+ "uc_sonra": {
+  "u:U05.1a": "u:U03.1b",
+  "u:U06.1a": "u:U05.1a"
+ }
+}

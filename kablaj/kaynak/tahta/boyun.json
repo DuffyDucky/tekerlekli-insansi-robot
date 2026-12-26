@@ -1,0 +1,77 @@
+{
+ "kimlik": "boyun",
+ "bolge": "boyun",
+ "hazir": true,
+ "sinif": "oneri",
+ "aciklama": "boyun: önden bakış, tek bant. Hangi taraftan çalışıldığı kayıtta yok (aşama 9: robot üstü · gövde, boyun, göğüs): tahta önden çizildi, yer temsilî. Bölgede tek parça var: kafa pan servosu; yeri konum.json merkezinden (x 0, y 1313,5; CAD, yalnız merkez, kutu yok), yönü kayıtta yok, fiş pinlerinin yeri temsilî. Konum.json'da parçanın katı yok (kat null): konum_kat yazılmadı, parçaya kat yazıldı. Bant sınırı x −80…80, y 1205…1350: servo (önden ≈ 44 × 24 mm), altındaki boyun deliği (gövde üst kapağı y 1300) ve gövde direğinin üst ucu (y 1215) sığar; bölgenin kayıttaki yüksekliği omuz bandı y 1220–1300, kafa altı y 1365. Bölgenin tek kablosu S09 (kafa pan servo uzatması); A ucu taban güç panelinde dağıtım kartı C'nin pan çıkışında (aynı aşama 9). Kayda göre yol: dağıtım kartı C → etek üst plakası gövde açıklığı → gövde direği boyunca yukarı → direk üstü R62 halkası → pan servosu (tasarim/freecad/rehber/rehber_metin.py:1051-1052 'kafa pan uzatmasını (S09) dağıtım kartı C'nin pan çıkışına ... tak → direk üstü R62 halkası'; tasarim/freecad/taban/taban-analiz.json kablo_yolu[5] 'Servo uzatmalari kafaya: pan + tilt (... direk ustu, R62 halkasindan)', noktalar [0, 1215, −26] → [0, 1290, −30] → [0, 1325, −10]). Geçit 1 kayıtlı, yol noktası: gövde üst kapağı boyun deliği (R62) (konum.json geçişi; delik pan ekseninde, x 0, y 1300). Çizimde x 0, y 1280: servo pinlerinin ve pin yazılarının altında (deliğin kayıtlı yeri servonun tam altı; yükseklik temsilî). Konum.json bu geçişi 'boyun ↔ kafa içi' diye yazar ve tarifinde 'kafaya giden kablolar' der; S09'un bu halkadan geçtiği montaj rehberi metninden ve kablo yolundan (yukarıda). Geçit 2 kayıtlı, bölge dışına: gövde direği boyunca dikey koşu (konum.json geçişi, gövde (K2) ↔ boyun; direk y ≈ 230 → 1215, kol / kafa servo hatları arka yüzde z −26). Çizimde direğin üst ucu, x 0, y 1222. Tel oradan gövde içinde aşağı iner, etek üst plakası gövde açıklığından taban güç paneline geçer (güç panelinin tahtasında geçit 2). tel_gecitleri: servo ucundan güç paneline sırası kablo yolundan (R62 → direk). Pan servosunun kendi kablosu servo yuvasının arka kanalından iner (rehber_metin.py:1073-1074); uzatmanın fişinin servo kablosuyla buluştuğu yükseklik kayıtta yok. Yerleşim, geçitler ve bu bölgeye özgü sözler rehberin önerisidir. Bu bölgede aşama 9'da tek uç adımı var (S09'un B ucundaki 3 damarlı hazır fiş; kart eki: fabrika fişi ikisi, fişli uçlar kesilmez): uc_sonra, fis_grubu, once_adimi, olcum_adimi gerekmez.",
+ "bakis": "onden",
+ "metinler": {
+  "giris": "Ekranda boyun var: gövde üst kapağının hemen üstünde, ortada kafa pan servosu. Hangi taraftan çalışıldığı kayıtta yok: tahta önden çizildi, yer temsilî. Kayda göre servo uzatması gövde direği boyunca yukarı çıkar (geçit 2), gövde üst kapağındaki yuvarlak boyun deliğinden (geçit 1) servoya gelir; ikisinin yeri tahtada temsilî. Bu tahtada tek uç adımı var: uzatmanın 3 damarlı fişini al, yanıp sönen halkadaki servo fişine talimattaki gibi tak, büyük Taktım düğmesine bas.",
+  "kat_boyun": "Boyun: kafa pan servosu (önden, yer temsilî)",
+  "olcek": "Ölçekli değil, yer temsilî."
+ },
+ "katlar": [
+  {
+   "kimlik": "boyun",
+   "ad_anahtar": "kat_boyun",
+   "sinir_mm": {
+    "x0": -80,
+    "x1": 80,
+    "y0": 1205,
+    "y1": 1350
+   }
+  }
+ ],
+ "parcalar": {
+  "kafa pan servosu": {
+   "gorunus": "servo",
+   "kat": "boyun"
+  }
+ },
+ "gecitler": [
+  {
+   "kimlik": "r62",
+   "no": 1,
+   "ad": "boyun deliği (gövde üst kapağı)",
+   "kayit_gecis": "Gövde üst kapağı boyun deliği (R62)",
+   "ara": true,
+   "yer": {
+    "boyun": {
+     "x": 0,
+     "y": 1280
+    }
+   },
+   "kablolar": [
+    "S09"
+   ],
+   "dayanak": "tasarim/freecad/arayuz.py:430 (konum.json gecisler: Gövde üst kapağı boyun deliği (R62); boyun ↔ kafa içi): üst kapakta pan ekseni çevresinde r 62 delik. S09 bu halkadan geçer: tasarim/freecad/rehber/rehber_metin.py:1051-1052 ('→ direk üstü R62 halkası') ve tasarim/freecad/taban/taban-analiz.json kablo_yolu[5] ('direk ustu, R62 halkasindan')",
+   "not": "delik r 62, pan ekseninde (x 0), gövde üst kapağı y 1300 (kayıt). Çizimde x 0, y 1280: servo pinlerinin altında (yükseklik temsilî). Konum.json bu geçişi kafaya giden kablolar için yazar; S09'un geçişi montaj rehberi metninden ve kablo yolundan"
+  },
+  {
+   "kimlik": "direk",
+   "no": 2,
+   "ad": "gövdeye: direk boyunca aşağı",
+   "kayit_gecis": "Gövde direği boyunca dikey koşu",
+   "yer": {
+    "boyun": {
+     "x": 0,
+     "y": 1222
+    }
+   },
+   "hedef_bolgeler": [
+    "taban (K1)"
+   ],
+   "kablolar": [
+    "S09"
+   ],
+   "dayanak": "tasarim/freecad/taban/taban-analiz.json kablo_yolu[4,5,7,11] (konum.json gecisler: Gövde direği boyunca dikey koşu; gövde (K2) ↔ boyun): kablolar 40 × 40 direğe bağlanarak y ≈ 230 → 1215 yukarı çıkar; kablo_yolu[5] S09 / S10'u direğin üst ucundan (0, 1215, −26) R62 halkasına götürür",
+   "not": "direğin üst ucu y ≈ 1215 (kayıt), çizimde y 1222. Tel gövde içinde direk boyunca iner, etek üst plakası gövde açıklığından taban güç paneline geçer (güç panelinin tahtasında geçit 2)"
+  }
+ ],
+ "tel_gecitleri": {
+  "S09": [
+   "r62",
+   "direk"
+  ]
+ }
+}

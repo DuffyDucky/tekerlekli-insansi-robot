@@ -1,0 +1,239 @@
+{
+ "kimlik": "taban-alt-kat",
+ "bolge": "taban alt kat",
+ "hazir": true,
+ "sinif": "oneri",
+ "aciklama": "taban alt kat: üstten bakış, robotun önü aşağıda. Üst bantta alt plakanın üstündeki kartlar (BTS7960 ve XL4016), alt bantta plakanın altındaki dört motor. Yerleşim, geçitler ve bu bölgeye özgü sözler rehberin önerisidir. uc_sonra: aynı yandaki iki motorun aynı damarı art arda takılır (aşama 2 notu: aynı yandaki iki motorun telleri aynı klemense birlikte girer; kart: birlikte bükerek sok). Üst kat çerçevesi x ±135 mm (alt plaka 346 mm genişliğinde, kayıt): ±120 mm çerçevede iki BTS7960 ile XL4016 A arasına 50 birim aralık sığmıyor, komşu kartların uçları birbirine yaklaşıyordu.",
+ "bakis": "ustten",
+ "metinler": {
+  "giris": "Ekranda robotun alt katı var. Üst bantta alt plakanın üstündeki kartlar, alt bantta plakanın altındaki dört motor. Her adımda tek tel parlar: o teli al, yanıp sönen halkadaki uca tak, büyük Taktım düğmesine bas.",
+  "kat_ust": "Alt plakanın üstü: sürücüler, regülatörler",
+  "kat_motor": "Alt plakanın altında (üstten görünmez): motorlar"
+ },
+ "katlar": [
+  {
+   "kimlik": "ust",
+   "konum_kat": "alt kat",
+   "ad_anahtar": "kat_ust",
+   "sinir_mm": {
+    "x0": -135,
+    "z0": 20,
+    "x1": 135,
+    "z1": 215
+   }
+  },
+  {
+   "kimlik": "motor",
+   "konum_kat": "alt kat",
+   "ad_anahtar": "kat_motor",
+   "sinir_mm": {
+    "x0": -195,
+    "z0": -215,
+    "x1": 195,
+    "z1": 215
+   }
+  }
+ ],
+ "parcalar": {
+  "BTS7960 sol": {
+   "gorunus": "modul",
+   "kat": "ust",
+   "boyut": [
+    280,
+    150
+   ]
+  },
+  "BTS7960 sağ": {
+   "gorunus": "modul",
+   "kat": "ust",
+   "boyut": [
+    280,
+    150
+   ]
+  },
+  "XL4016 A": {
+   "gorunus": "modul",
+   "kat": "ust",
+   "boyut": [
+    200,
+    130
+   ]
+  },
+  "XL4016 B": {
+   "gorunus": "modul",
+   "kat": "ust",
+   "boyut": [
+    200,
+    130
+   ]
+  },
+  "XL4016 çevre": {
+   "gorunus": "modul",
+   "kat": "ust",
+   "boyut": [
+    200,
+    130
+   ]
+  },
+  "JGB37 ön sol": {
+   "gorunus": "motor",
+   "kat": "motor"
+  },
+  "JGB37 ön sağ": {
+   "gorunus": "motor",
+   "kat": "motor"
+  },
+  "JGB37 arka sol": {
+   "gorunus": "motor",
+   "kat": "motor"
+  },
+  "JGB37 arka sağ": {
+   "gorunus": "motor",
+   "kat": "motor"
+  }
+ },
+ "gecitler": [
+  {
+   "kimlik": "delik-on-sol",
+   "no": 1,
+   "ad": "motor deliği ön sol",
+   "kayit_gecis": "Alt plaka motor kablo delikleri",
+   "yer": {
+    "ust": {
+     "x": -80,
+     "z": 200
+    },
+    "motor": {
+     "x": -80,
+     "z": 200
+    }
+   },
+   "katlar_arasi": true,
+   "kablolar": [
+    "M01"
+   ],
+   "dayanak": "tasarim/freecad/arayuz.py:633-634 (konum.json gecisler: Alt plaka motor kablo delikleri); delik yeri kayıttan; ön motorun kablosu z 200 deliğinden geçer (konum.json motor parça notu); sağ / sol seçimi öneri: aynı yandaki delik",
+   "not": "Ø16, x −80, z 200 (kayıt)"
+  },
+  {
+   "kimlik": "delik-on-sag",
+   "no": 2,
+   "ad": "motor deliği ön sağ",
+   "kayit_gecis": "Alt plaka motor kablo delikleri",
+   "yer": {
+    "ust": {
+     "x": 80,
+     "z": 200
+    },
+    "motor": {
+     "x": 80,
+     "z": 200
+    }
+   },
+   "katlar_arasi": true,
+   "kablolar": [
+    "M03"
+   ],
+   "dayanak": "tasarim/freecad/arayuz.py:633-634 (konum.json gecisler: Alt plaka motor kablo delikleri); delik yeri kayıttan; ön motorun kablosu z 200 deliğinden geçer (konum.json motor parça notu); sağ / sol seçimi öneri: aynı yandaki delik",
+   "not": "Ø16, x +80, z 200 (kayıt)"
+  },
+  {
+   "kimlik": "delik-arka-sol",
+   "no": 3,
+   "ad": "motor deliği arka sol",
+   "kayit_gecis": "Alt plaka motor kablo delikleri",
+   "yer": {
+    "ust": {
+     "x": -80,
+     "z": 36
+    },
+    "motor": {
+     "x": -80,
+     "z": 36
+    }
+   },
+   "katlar_arasi": true,
+   "kablolar": [
+    "M02",
+    "N01"
+   ],
+   "dayanak": "tasarim/freecad/arayuz.py:633-634 (konum.json gecisler: Alt plaka motor kablo delikleri); delik yeri kayıttan; arka motorun kablosu z 36 deliğinden geçer (konum.json motor parça notu); sağ / sol seçimi öneri: aynı yandaki delik. N01 arka sol motorun kendi kablosundaki enkoder damarlarına eklenir (aşama 7 notu): motor kablosuyla aynı delik",
+   "not": "Ø16, x −80, z 36 (kayıt)"
+  },
+  {
+   "kimlik": "delik-arka-sag",
+   "no": 4,
+   "ad": "motor deliği arka sağ",
+   "kayit_gecis": "Alt plaka motor kablo delikleri",
+   "yer": {
+    "ust": {
+     "x": 80,
+     "z": 36
+    },
+    "motor": {
+     "x": 80,
+     "z": 36
+    }
+   },
+   "katlar_arasi": true,
+   "kablolar": [
+    "M04",
+    "N02"
+   ],
+   "dayanak": "tasarim/freecad/arayuz.py:633-634 (konum.json gecisler: Alt plaka motor kablo delikleri); delik yeri kayıttan; arka motorun kablosu z 36 deliğinden geçer (konum.json motor parça notu); sağ / sol seçimi öneri: aynı yandaki delik. N02 arka sağ motorun kendi kablosundaki enkoder damarlarına eklenir (aşama 7 notu): motor kablosuyla aynı delik",
+   "not": "Ø16, x +80, z 36 (kayıt)"
+  },
+  {
+   "kimlik": "elektronik",
+   "no": 5,
+   "ad": "elektronik katına: ön kesik",
+   "kayit_gecis": "Elektronik katı ön kesiği",
+   "yer": {
+    "ust": {
+     "x": 0,
+     "z": 150
+    }
+   },
+   "hedef_bolgeler": [
+    "taban elektronik katı"
+   ],
+   "dayanak": "tasarim/freecad/arayuz.py:637 (konum.json gecisler: Elektronik katı ön kesiği; x −60…60, z 150…175): alt kattaki XL4016 / BTS7960 kabloları bu kesikten yukarı çıkar",
+   "not": "kesik x −60…60, z 150…175 (kayıt); çizimde kesiğin arka kenarının ortası (x 0, z 150)"
+  },
+  {
+   "kimlik": "guc-paneli",
+   "no": 6,
+   "ad": "güç paneline",
+   "kayit_gecis": null,
+   "sinif": "bilinmiyor",
+   "yer": {
+    "ust": {
+     "x": 0,
+     "z": 48
+    }
+   },
+   "hedef_bolgeler": [
+    "taban (K1)"
+   ],
+   "not": "alt kattan güç paneline geçiş yeri kayıtta yok; çizimde arka kenara yakın, kat adının altında (güç paneli arkada, z < 24, konum.json taban_plani)"
+  }
+ ],
+ "kaydir": {
+  "XL4016 A": [
+   0,
+   40
+  ],
+  "BTS7960 sol": [
+   0,
+   -30
+  ]
+ },
+ "uc_sonra": {
+  "u:M02.1a": "u:M01.1a",
+  "u:M01.2a": "u:M02.1a",
+  "u:M02.2a": "u:M01.2a",
+  "u:M04.1a": "u:M03.1a",
+  "u:M03.2a": "u:M04.1a",
+  "u:M04.2a": "u:M03.2a"
+ }
+}

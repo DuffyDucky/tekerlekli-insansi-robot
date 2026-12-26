@@ -1,0 +1,110 @@
+{
+ "kimlik": "etek-f1",
+ "bolge": "etek (F1)",
+ "hazir": true,
+ "sinif": "oneri",
+ "aciklama": "etek (F1): mantar, ana anahtar ve şarj girişi; önden bakış. Hangi taraftan çalışıldığı kayıtta yok: tahta önden çizildi, yer temsilî. Mantar ile ana anahtarın yeri konum.json'dan (x, y); şarj girişinin yeri kayıtta yok (rafta). Yerleşim, geçitler ve bu bölgeye özgü sözler rehberin önerisidir. uc_sonra: aşama 10'un kayıttaki sırası (sira_gerekcesi): A01 mantar NC 1. vida, A02 NC 2. vida; ana anahtar giriş saplamasına G03 sonra G06, çıkış saplamasına G04 sonra G07; en son G06'nın öbür ucu şarj girişine (+, sonra −). Saplamada alttaki pabuç önce (kart: G03 altta, G06 üstte; G04 altta, G07 üstte).",
+ "bakis": "onden",
+ "metinler": {
+  "giris": "Ekranda etek üst plakasının altı var: solda ana anahtar, sağda mantarın kontak gövdesi, rafta şarj girişi. Hangi taraftan çalışıldığı kayıtta yok: tahta önden çizildi, yer temsilî. Her adımda tek tel parlar: o teli al, yanıp sönen halkadaki uca tak, büyük Taktım düğmesine bas.",
+  "kat_etek": "Etek üst plakasının altı (önden, yer temsilî)",
+  "olcek": "Ölçekli değil, yer temsilî.",
+  "once_baslik": "Bu tahtanın uçları bitti",
+  "once_giris": "Kayda göre sırada kapı {kapi} ölçümleri var, akü pabuçları en son; ikisi de güç panelinin tahtasında. Burada dur, sonra {olcum}.",
+  "once_eksik": "Bu tahtada ya da başka bölgede işaretlenmemiş uç var: {n}. Yine de kapıya geç?"
+ },
+ "katlar": [
+  {
+   "kimlik": "etek",
+   "konum_kat": "etek üst plakası (arka)",
+   "ad_anahtar": "kat_etek",
+   "sinir_mm": {
+    "x0": -165,
+    "x1": 165,
+    "y0": 185,
+    "y1": 300
+   },
+   "raf_w": 200
+  }
+ ],
+ "parcalar": {
+  "Ana anahtar": {
+   "gorunus": "role",
+   "boyut": [
+    150,
+    150
+   ]
+  },
+  "Acil stop mantarı": {
+   "gorunus": "role",
+   "boyut": [
+    130,
+    140
+   ]
+  },
+  "XT60E-F şarj girişi": {
+   "gorunus": "xt60",
+   "kat": "etek",
+   "raf": 1
+  }
+ },
+ "gecitler": [
+  {
+   "kimlik": "panel",
+   "no": 1,
+   "ad": "alta: güç paneli (ana anahtar yanı)",
+   "kayit_gecis": null,
+   "sinif": "bilinmiyor",
+   "yer": {
+    "etek": {
+     "x": -50,
+     "y": 192
+    }
+   },
+   "hedef_bolgeler": [
+    "taban (K1)",
+    "taban elektronik katı"
+   ],
+   "not": "etekten güç paneline ve elektronik katına geçiş yeri kayıtta yok; çizimde ana anahtarın sağ altında (güç paneli etek plakasının altında, konum.json taban_plani)"
+  },
+  {
+   "kimlik": "mantar",
+   "no": 2,
+   "ad": "acil stop plaka deliği",
+   "kayit_gecis": "Acil stop plaka deliği",
+   "yer": {
+    "etek": {
+     "x": 117,
+     "y": 192
+    }
+   },
+   "hedef_bolgeler": [
+    "taban (K1)"
+   ],
+   "kablolar": [
+    "A01",
+    "A02"
+   ],
+   "dayanak": "tasarim/freecad/arayuz.py:451 (konum.json gecisler: Acil stop plaka deliği; etek ↔ taban (K1)): mantar plakanın üstünde, kontak gövdesi altında; kontak uçları plakanın altında, güç paneli tarafında. Güç panelinin tahtası aynı uçları bu geçitten çiziyor.",
+   "not": "delik Ø22,4, x ≈ +117, z −200 (kayıt); çizimde kontak gövdesinin altında, güç paneli yönünde (yükseklik temsilî)"
+  }
+ ],
+ "uc_sonra": {
+  "u:G03.1b": "u:A02.1a",
+  "u:G06.1a": "u:G03.1b",
+  "u:G04.1a": "u:G06.1a",
+  "u:G07.1a": "u:G04.1a",
+  "u:G06.1b": "u:G07.1a",
+  "u:G06.2a": "u:G06.1b"
+ },
+ "once_adimi": {
+  "10": {
+   "not_basi": "Sıra, kapı",
+   "yer": {
+    "uc": "u:G06.2a",
+    "konum": "sonra"
+   },
+   "dayanak": "aşama 10 sira_gerekcesi ve aşama notu (sıra kapı 10'daki alt adımlarla aynı): bu tahtanın uçlarından sonra kapı 10 alt adım 1 ve 2, G01'in akü pabuçları en son; ilk kapı bu aşamada: durak kapı adımından önce"
+  }
+ }
+}

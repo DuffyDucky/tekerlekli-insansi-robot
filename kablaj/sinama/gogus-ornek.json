@@ -1,0 +1,90 @@
+{
+ "kimlik": "gogus",
+ "bolge": "göğüs",
+ "hazir": true,
+ "sinif": "oneri",
+ "aciklama": "Sınama örneği (kapı sırası eki): gerçek göğüs tahtası değildir. kaynak/tahta içine konmaz, rehbere girmez; denetim.py T12 geçici bir kopyada kaynak/tahta/gogus.json olarak koyup üretir ve tahta_sina.js --bolge gogus ile sınar. Ölçüm adımının ve kapı adımının yerini motor verir (ilk ekran ucundan hemen önce); once_adimi ve uc_sonra yok. Parça yerleri kaba ve temsilî.",
+ "bakis": "onden",
+ "metinler": {
+  "giris": "Sınama örneği: göğüs ön yüzü. Her adımda tek tel parlar: o teli al, halkadaki uca tak, Taktım düğmesine bas.",
+  "kat_gogus": "Göğüs ön yüzü (önden, yer temsilî)",
+  "olcek": "Ölçekli değil, yer temsilî."
+ },
+ "katlar": [
+  {
+   "kimlik": "gogus",
+   "konum_kat": "göğüs ön yüzü",
+   "ad_anahtar": "kat_gogus",
+   "sinir_mm": {
+    "x0": -200,
+    "x1": 200,
+    "y0": 900,
+    "y1": 1200
+   },
+   "raf_w": 200
+  }
+ ],
+ "parcalar": {
+  "Göğüs ekranı": {
+   "gorunus": "role",
+   "boyut": [
+    220,
+    140
+   ],
+   "kat": "gogus",
+   "raf": 1
+  },
+  "Hoparlör": {
+   "gorunus": "role",
+   "boyut": [
+    120,
+    80
+   ],
+   "kat": "gogus",
+   "raf": 1
+  }
+ },
+ "gecitler": [
+  {
+   "kimlik": "boyun",
+   "no": 1,
+   "ad": "alta: gövde / boyun",
+   "kayit_gecis": null,
+   "sinif": "bilinmiyor",
+   "yer": {
+    "gogus": {
+     "x": 0,
+     "y": 905
+    }
+   },
+   "hedef_bolgeler": [
+    "gövde (K2)",
+    "boyun",
+    "kafa içi",
+    "taban elektronik katı",
+    "taban (K1)"
+   ],
+   "not": "sınama örneği"
+  }
+ ],
+ "olcum_adimi": {
+  "11": [
+   {
+    "olcumler": [
+     "K11-4",
+     "K11-1",
+     "K11-2",
+     "K11-3"
+    ],
+    "dayanak": "kapı 11'in dört ölçümü kayıt sırasıyla (alt adımı yok); aşama 11 sıra gerekçesi: regülatör çıkışı ölçülür, sonra ekran uçları"
+   }
+  ]
+ },
+ "fis_grubu": [
+  {
+   "kablo": "G21",
+   "taraf": "B",
+   "dayanak": "K3: G21'in ekran ucu iki damar tek fiş"
+  }
+ ]
+}

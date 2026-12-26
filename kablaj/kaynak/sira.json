@@ -1,0 +1,3063 @@
+{
+ "aciklama": "Aşamalar, kontrol kapıları, genel kurallar, uç türü tarifleri ve sözlük (28.11.2026, düzeltme turu). Görünen metinde dosya yolu ve iç kod yok; kaynaklar ayrı 'kaynak' alanlarında. Kaynağı 'mühendislik çıkarımı' olan ölçüm ve 'oneri' damgalı not öneridir.",
+ "asamalar": [
+  {
+   "no": 1,
+   "ad": "Tezgâh hazırlığı: modül ayarı ve teslim kontrolleri (kablo yok)",
+   "amac": "Robota hiçbir kablo girmeden önce gerilim ayarlı modülleri ayarlamak, etiketlemek, yönlü parçaları sınamak ve teslimde bakılacakları kapatmak.",
+   "nerede": "tezgâh · akım sınırlı tezgâh kaynağı, modüller robotun dışında",
+   "kablolar": [],
+   "sira_gerekcesi": "Ayarsız XL4016 servoları yakar. Montaj rehberinin kontrol listesi XL4016 ayarını ve PC817 sınamasını kartlar takılmadan, alt kat ve güç paneli işinden (aşama 2 ve 3) önce istiyor. BC337 ayak sırası ve sigorta kutusunun ortak barası lehimden ve kablodan önce bilinmeli.",
+   "adim_notlari": [
+    "XL4016 A, B ve C: 12 V giriş, akım sınırlı, yüksüz; çıkışı 6,00 V'a ayarla. XL4016 çevre: aynı yolla 5,0 V'a ayarla.",
+    "Tezgâh kaynağının akım sınırını XL4016 ayarında ≈ 0,5 A yap. Ayardan sonra her modüle etiket yapıştır: 'A 6 V', 'B 6 V', 'C 6 V', 'ÇEVRE 5 V'; trimpotun üstüne bir damla boya sür. Dört modül birbirinin aynısı: etiketsiz modül robota takılmaz.",
+    "Göğüs ekranı regülatörü: 12,8 V girişte, 2,0 A akım sınırıyla çıkışı 12,0 V'a ayarla, trimpotu boyayla işaretle. Girişinde ters kutup koruması yok: IN+ ile IN−'yi bağlamadan önce pedlerin yanındaki baskıyı oku.",
+    "Göğüs ekranının 12 V jakının kutbunu ekranın kendi adaptör fişinden ölç: kırmızı uç fişin içine, siyah uç dışına. Gösterge + okuyorsa iç kontak artıdır. Sonucu kâğıda yaz; G21'in jak ucu buna göre yapılır.",
+    "PC817 modülünü 3,3 V ile besleyip tezgâhta sına (kapı 1), arayüz kartına takmadan önce.",
+    "PC817 sınamasındaki 3,3 V'u ikinci bir akım sınırlı kaynaktan (≈ 0,1 A) ya da USB'den beslenen bir ESP32'nin 3V3 pininden al; 5 V kullanma.",
+    "BC337-40: gövde yazısı \"337-40\"; düz yüz önde, ayaklar aşağıda, soldan sağa C-B-E.",
+    "Kondansatörlerin − şeridini, TVS'lerin bandını ve parça kodunun A ile bittiğini gözle kontrol et; şerit okunmuyorsa ya da TVS kodu CA ile bitiyorsa ya da bantsızsa takma.",
+    "Enkoder çıkış türü: enkoderi 3V3 ile besle, mili elle çevir, A ve B çıkışını ölç. Motoru BTS'ye bağlamadan, bu aşamada yap.",
+    "Malzeme teslim bakışları: sarı pabuçla bir deneme sıkması yap, çekerek dene. 5,08 mm klemenslerin ve BTS / modül klemenslerinin hangi kesiti aldığı kayıtta yok: 16 ve 18 AWG bir uçla dene.",
+    "DUR: ana anahtarın saplama çapını ölç. Proje M5 varsayıyor, satıcı 3/8\" (≈ M10) yazıyor. M5 değilse G03, G04, G06 ve G07'nin pabuçları uymaz: proje sorumlusuna sor.",
+    "DUR: SY8205 ve göğüs regülatöründe vidalı klemens yok, lehim pedi var (satıcı fotoğrafı). Teslimde bak: ped ise K02, K04, G20 ve G21'in o uçları lehim + makaronla yapılır.",
+    "DUR: şarj girişinin erkek mi dişi mi olacağı kayıtta çelişkili (parça kodu XT60E-F = dişi; kaydın notu 'erkek'; satın alma listesi XT60E-M = erkek). Bu uç akü gerilimindedir. Karar verilmeden bu konnektörü lehimleme: proje sorumlusuna sor.",
+    "DUR: akünün XT60 çiftinde hangi ucun erkek, hangisinin dişi olacağı kayıtta yok. Öneri: sürekli gerilimli akü ucu dişi (XT60H-F), robot ucu erkek (XT60H-M). Proje sorumlusu onaylamadan lehimleme.",
+    "Kayıtlı istisna denemesi (servo hatlarının kısa devre denemesi) bu aşamada yapılmaz: XL4016'lar enerjili, hat sigortaları takılı ve servolar sökülüyken yapılır. Bu rehberde kapı 13'ün 3. alt adımındadır; yöntem ve ölçüt orada.",
+    "Kısa devre denemesini akımı ≈ 0,5 A ile sınırlı bir tezgâh kaynağıyla yaparsan akımı kaynak sınırlar, XL4016'nın kendi sınırı denenmez: böyle bir deneme 'yapıldı' sayılmaz.",
+    "1N4007'leri (K1 ve K2 rölesinin bobin diyodu) lehimlemeden önce tek başına diyot kademesinde ölç: kırmızı uç bantsız uçta, siyah uç bantlı uçta ≈ 0,5–0,7 V; ters yönde OL. Lehimden sonra bu ölçüm bobini de okur: yönüne yalnız gözle ve kapı 6'daki diyot bacağı satırıyla bakılır."
+   ],
+   "kapi": {
+    "ad": "Kapı 1: Tezgâh ayarları",
+    "enerji": "var",
+    "olcumler": [
+     {
+      "ne": "XL4016 A / B / C çıkış gerilimi (yüksüz, 12 V akım sınırlı giriş)",
+      "nereden": "OUT+",
+      "nereye": "OUT−",
+      "beklenen": "6,00 V (±0,05 V)",
+      "kaynak": "planlama/d158/testler/T8-servo-hatlari.md:69; tasarim/freecad/rehber/rehber_metin.py:616; tolerans mühendislik çıkarımı",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "id": "K1-1"
+     },
+     {
+      "ne": "XL4016 çevre çıkış gerilimi (yüksüz)",
+      "nereden": "OUT+",
+      "nereye": "OUT−",
+      "beklenen": "5,0 V (4,90–5,10 V)",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:616; tolerans mühendislik çıkarımı",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "id": "K1-2"
+     },
+     {
+      "ne": "Dört XL4016'nın etiketi ve boyası (gözle)",
+      "nereden": "her modül",
+      "nereye": "—",
+      "beklenen": "A 6 V, B 6 V, C 6 V, ÇEVRE 5 V yazılı; trimpotlar boyalı",
+      "kaynak": "mühendislik çıkarımı",
+      "id": "K1-3"
+     },
+     {
+      "ne": "Göğüs regülatörü çıkışı, 24 Ω / en az 10 W yükle",
+      "nereden": "çıkış +",
+      "nereye": "çıkış −",
+      "beklenen": "11,4–12,6 V (12 V ±%5, kaynakta varsayım)",
+      "kaynak": "planlama/d158/testler/T7-gogus-ekrani-12v.md:66, 117",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "id": "K1-4",
+      "not": "Yük direnci 6 W ısı verir: dokunma, ısıya dayanıklı yüzeye koy."
+     },
+     {
+      "id": "K1-10",
+      "ne": "Göğüs regülatörü giriş akımı, aynı 24 Ω yükle",
+      "nereden": "tezgâh kaynağının akım göstergesi",
+      "nereye": "—",
+      "beklenen": "≈ 0,5–0,8 A (hesap: 12 V × 12 V / 24 Ω = 6 W; verim %80 varsayımıyla 12,8 V girişte ≈ 0,59 A)",
+      "kaynak": "mühendislik çıkarımı; yük T7 kâğıdından",
+      "kademe": "tezgâh kaynağının akım göstergesi"
+     },
+     {
+      "ne": "Göğüs ekranı jak kutbu, ekranın adaptör fişinde",
+      "nereden": "fişin içi (kırmızı uç)",
+      "nereye": "fişin dışı (siyah uç)",
+      "beklenen": "+ okunur: iç kontak artı; sonucu yaz",
+      "kaynak": "planlama/d158/testler/T7-gogus-ekrani-12v.md:55, 120",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "id": "K1-5"
+     },
+     {
+      "ne": "PC817 #1 ve #2 çıkışı, modül 3,3 V ile beslenirken girişe 12 V ver / kes",
+      "nereden": "çıkış pini",
+      "nereye": "GND",
+      "beklenen": "12 V verilince LOW < 0,4 V; kesilince HIGH > 2,5 V; hiçbir durumda > 3,6 V değil",
+      "kaynak": "planlama/adim3/pin-haritasi.md:386",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "id": "K1-6"
+     },
+     {
+      "ne": "BC337-40 diyot testi",
+      "nereden": "baz (B, kırmızı uç)",
+      "nereye": "kollektör ve emetör (siyah uç, sırayla)",
+      "beklenen": "her birinde ≈ 0,6–0,7 V",
+      "kaynak": "planlama/adim3/pin-haritasi.md:382",
+      "kademe": "diyot kademesi, enerjisiz",
+      "id": "K1-7"
+     },
+     {
+      "ne": "Mantar NC kontağı sürekliliği",
+      "nereden": "NC 1. vida",
+      "nereye": "NC 2. vida",
+      "beklenen": "mantar serbestken öter, basılıyken ötmez",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:1144, 1276",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K1-8"
+     },
+     {
+      "ne": "Sigorta kutusu ortak bara mı",
+      "nereden": "kutunun giriş ucu",
+      "nereye": "her yuvanın giriş tarafı (6 yuva)",
+      "beklenen": "altısı da öter: ortak bara",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:657-660; planlama/adim3/kablolama-on-kararlar.md:371",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K1-9"
+     }
+    ],
+    "gecmezse": "XL4016 ya da regülatör değeri tutmazsa trimpotu yeniden ayarla; tutmuyorsa modülü takma. PC817 tutmazsa yedek devre rehberde yok: dur, proje sorumlusuna sor. BC337 değeri tutmazsa o transistörü lehimleme. Sigorta kutusunda bir yuva ötmezse her yuvaya G04 kesitinde kısa ara kablo, hepsi tek giriş klemensinden. Mantar ters çıkarsa NO / NC bloğunu kontrol et, bağlama.",
+    "gecmezse_kaynak": "tasarim/freecad/rehber/rehber_metin.py:657-662; mühendislik çıkarımı",
+    "enerji_yeri": "tezgâh",
+    "tehlike": "Tezgâhta mantar devrede değil: biri tezgâh kaynağının çıkış düğmesinin başında durur, bir terslikte çıkışı hemen kapatır."
+   },
+   "sira_gerekcesi_kaynak": "tasarim/freecad/rehber/rehber_metin.py:187-224, 616-617, 657-662",
+   "adim_notlari_kaynak": [
+    "tasarim/freecad/rehber/rehber_metin.py:616-617",
+    "mühendislik çıkarımı",
+    "planlama/d158/testler/T7-gogus-ekrani-12v.md:50, 66; tasarim/freecad/rehber/rehber_metin.py:236-301",
+    "planlama/d158/testler/T7-gogus-ekrani-12v.md:55, 120",
+    "tasarim/freecad/rehber/rehber_metin.py:662; planlama/adim3/pin-haritasi.md:386",
+    "mühendislik çıkarımı",
+    "planlama/adim3/kablolama-on-kararlar.md:292; planlama/adim3/pin-haritasi.md:382",
+    "planlama/adim3/kablolar.json#kondansatorler, #tvs",
+    "planlama/adim3/pin-haritasi.md:388; mühendislik çıkarımı",
+    "planlama/adim3/kablolar.json#klemens_turleri",
+    "kaynak/yuzler.json Ana anahtar; planlama/adim3/kablolar.json G03 teyit",
+    "kaynak/yuzler.json SY8205, Göğüs regülatörü",
+    "planlama/maliyet.json#kalemler.74; planlama/adim3/kablolar.json G06",
+    "planlama/adim3/kablolar.json G01 teyit; mühendislik çıkarımı",
+    "planlama/d158/testler/T8-servo-hatlari.md:147-160, 172; denemenin yeri mühendislik çıkarımı",
+    "mühendislik çıkarımı",
+    "planlama/adim3/kablolar.json A03, A05 sonlandirma; ileri gerilim mühendislik çıkarımı"
+   ],
+   "adim_notlari_sinif": [
+    "kayit",
+    "oneri",
+    "kayit",
+    "kayit",
+    "kayit",
+    "oneri",
+    "kayit",
+    "kayit",
+    "oneri",
+    "kayit",
+    "arastirma",
+    "arastirma",
+    "bilinmiyor",
+    "oneri",
+    "oneri",
+    "oneri",
+    "oneri"
+   ],
+   "tamamlanacak_uclar": [],
+   "bosta_birakilacak_uclar": []
+  },
+  {
+   "no": 2,
+   "ad": "Alt kat kartlarının uçları",
+   "amac": "Elin zor girdiği alt kat kartlarının (BTS7960, XL4016 A / B / çevre) klemens uçlarını elektronik katı kapanmadan bağlamak.",
+   "nerede": "robot üstü · taban alt kat",
+   "kablolar": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "G12",
+    "G13",
+    "G14",
+    "G15",
+    "SV1",
+    "SV2",
+    "G18",
+    "G19"
+   ],
+   "sira_gerekcesi": "Montaj rehberinin sırası: önce motor uçları M01–M04, sonra BTS güç girişleri G12 / G13, sonra XL4016 A / B girişleri G14 / G15 ve çıkışları SV1 / SV2, en son XL4016 çevre G18 / G19. Alt kat klemenslerine kart üstünden el dar (69 mm, yanda 40–150 mm); bu uçlar yalnız şimdi bağlanabilir. Öbür uçlar aşama 5'te baraya, sigorta kutusuna ve karta gider.",
+   "adim_notlari": [
+    "Akü XT60'tan ayrık, kutupları bantlı (kural 4). XL4016'lar aşama 1'de ayarlanmış ve etiketlenmiş olmalı.",
+    "Bu aşamada her kablonun yalnız alt kat kartındaki ucu bağlanır. Bara, sigorta kutusu ve kart uçları etiketlenir, bantlanır, boşta bırakılır; aşama 5'te bağlanır. Hangi ucun boşta kalacağı aşağıdaki listede ve her kablo kartında yazılı.",
+    "Motor kabloları motorun kendi kablosudur: boyu kesilmez, motor fişine dokunulmaz. BTS ucunda M+ ve M− damarları soyulup klemense girer; aynı yandaki iki motorun telleri aynı klemense birlikte girer.",
+    "Ön motorların (M01, M03) enkoder damarları kullanılmaz: kesme, her birinin ucunu ayrı makaronla yalıt, katla, kablo bağıyla bağla. Arka motorların (M02, M04) enkoder damarlarına aşama 7'de N01 / N02 eklenir: kesme, etiketle.",
+    "G12 / G13 (12 AWG) BTS güç klemensine: girdiğini dene; girmiyorsa çatal pabuç.",
+    "G19'un çevre 5 V hattındaki 2 A mini sigorta bu aşamada takılmaz; aşama 10'da takılır.",
+    "Renk: + damar kırmızı, − damar siyah. Makaron: turuncu motor / anahtarlı bara, sarı servo, mavi 5 V; turuncu sette yok: o kablolarda makaron yerine uç etiketi (kural 18).",
+    "Boşta kalacak bara ve sigorta kutusu uçlarını (G12–G15, G18) şimdi yapma: kabloyu tahminden uzun bırak, ucu aşama 5'te parça yerindeyken kısalt ve pabuçla. Bu aşamada o ucun yolu ölçülemez, çünkü baralar ve güç paneli henüz robotta değil."
+   ],
+   "kapi": {
+    "ad": "Kapı 2: Alt kat uçları",
+    "enerji": "yok",
+    "olcumler": [
+     {
+      "ne": "Her damarın uçtan uca sürekliliği ve etiket eşleşmesi",
+      "nereden": "kart ucundaki damar",
+      "nereye": "aynı etiketli boştaki uç",
+      "beklenen": "öter, ≈ 0 Ω. G14 / G15'in + damarında hat sigortası yuvası var: sigorta takılı değilken açık devre normal, yuvanın iki yanını ayrı ölç",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K2-1"
+     },
+     {
+      "ne": "BTS7960 sol / sağ güç girişinde kısa devre yok",
+      "nereden": "B+",
+      "nereye": "B−",
+      "beklenen": "ötmez",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K2-2"
+     },
+     {
+      "ne": "XL4016 A / B / çevre giriş ve çıkışında kısa devre yok",
+      "nereden": "IN+ (sonra OUT+)",
+      "nereye": "IN− (sonra OUT−)",
+      "beklenen": "ötmez; çıkışta kısa bip normal (kondansatör dolar), sürekli bip kısa devre",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K2-3"
+     },
+     {
+      "ne": "SV1 / SV2 kutbu",
+      "nereden": "XL4016 OUT+",
+      "nereye": "SV1 / SV2'nin boştaki V+ ucu (sonra GND ucu)",
+      "beklenen": "V+ ile öter, GND ile ötmez",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K2-4"
+     }
+    ],
+    "gecmezse": "Ucu sök, yeniden sık ya da lehimle, ölçümü tekrarla. Ters kutup varsa enerjiden önce düzelt. Kapı geçmeden elektronik katını kapatma.",
+    "gecmezse_kaynak": "mühendislik çıkarımı"
+   },
+   "sira_gerekcesi_kaynak": "tasarim/freecad/rehber/rehber_metin.py:175-224, 615",
+   "adim_notlari_kaynak": [
+    "tasarim/freecad/rehber/rehber_metin.py:187-224, 205",
+    "tasarim/freecad/rehber/rehber_metin.py:615",
+    "tasarim/freecad/rehber/rehber_metin.py:175-181; planlama/adim3/kablolar.json M01–M04 sonlandirma",
+    "ek.json celiskiler (enkoderli motorlar); mühendislik çıkarımı",
+    "planlama/adim3/kablolar.json#klemens_turleri.bts-guc",
+    "tasarim/freecad/rehber/rehber_metin.py:200",
+    "planlama/adim3/kablolar.json#renk_kurali"
+   ],
+   "adim_notlari_sinif": [
+    "kayit",
+    "kayit",
+    "kayit",
+    "oneri",
+    "kayit",
+    "kayit",
+    "kayit",
+    "oneri"
+   ],
+   "tamamlanacak_uclar": [],
+   "bosta_birakilacak_uclar": [
+    {
+     "kablo": "G12",
+     "taraf": "A",
+     "parca": "Anahtarlı bara",
+     "takilacagi_asama": 5,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "G12",
+     "taraf": "A",
+     "parca": "Yıldız barası",
+     "takilacagi_asama": 5,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "G13",
+     "taraf": "A",
+     "parca": "Anahtarlı bara",
+     "takilacagi_asama": 5,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "G13",
+     "taraf": "A",
+     "parca": "Yıldız barası",
+     "takilacagi_asama": 5,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "G14",
+     "taraf": "A",
+     "parca": "Anahtarlı bara",
+     "takilacagi_asama": 5,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "G14",
+     "taraf": "A",
+     "parca": "Yıldız barası",
+     "takilacagi_asama": 5,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "G15",
+     "taraf": "A",
+     "parca": "Anahtarlı bara",
+     "takilacagi_asama": 5,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "G15",
+     "taraf": "A",
+     "parca": "Yıldız barası",
+     "takilacagi_asama": 5,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "SV1",
+     "taraf": "B",
+     "parca": "Dağıtım kartı A",
+     "takilacagi_asama": 5,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "SV2",
+     "taraf": "B",
+     "parca": "Dağıtım kartı B",
+     "takilacagi_asama": 5,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "G18",
+     "taraf": "A",
+     "parca": "Sigorta kutusu",
+     "takilacagi_asama": 5,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "G18",
+     "taraf": "A",
+     "parca": "Yıldız barası",
+     "takilacagi_asama": 5,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "G19",
+     "taraf": "B",
+     "parca": "Arayüz kartı",
+     "takilacagi_asama": 5,
+     "sinif": "kayit"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "ad": "Güç paneli tezgâh işi",
+   "amac": "Bara tutucularını, dağıtım kartı C'yi ve kafa servo hattını (SV3) panel robota girmeden hazırlamak.",
+   "nerede": "tezgâh · güç paneli (arka kat)",
+   "kablolar": [
+    "SV3"
+   ],
+   "sira_gerekcesi": "Montaj rehberinin sırası: bara tutucuları, dağıtım kartı C'nin kondansatörü, sonra SV3. Göğüs regülatörü bu panele takılır; ayarı aşama 1'de boyayla işaretlendi. Sigortalar takılmaz.",
+   "adim_notlari": [
+    "Bara saplamaları önden bakınca soldan sağa 1, 2, 3… diye numaralanır (yıldız barası Y1–Y5, anahtarlı bara A1–A4).",
+    "Dağıtım kartı C'nin 2200 µF kondansatörü: − şeridi GND'ye.",
+    "Sigortaları takma.",
+    "Göğüs regülatörünün paneldeki yeri kayıtta yok: G20 ve G21'in boyunu panelde ölç."
+   ],
+   "kapi": {
+    "ad": "Kapı 3: Güç paneli",
+    "enerji": "yok",
+    "olcumler": [
+     {
+      "ne": "Dağıtım kartı C'de kısa devre yok",
+      "nereden": "V+",
+      "nereye": "GND",
+      "beklenen": "direnç sıfırda kalmıyor: kondansatör dolarken yükselir",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:277",
+      "kademe": "direnç (Ω), enerjisiz",
+      "id": "K3-1"
+     },
+     {
+      "ne": "Kondansatör yönü (gözle)",
+      "nereden": "− şeridi",
+      "nereye": "GND barası",
+      "beklenen": "şerit GND tarafında",
+      "kaynak": "planlama/adim3/kablolar.json#kondansatorler",
+      "id": "K3-2"
+     },
+     {
+      "ne": "SV3 kutbu",
+      "nereden": "XL4016 C OUT+",
+      "nereye": "dağıtım kartı C V+ (sonra GND)",
+      "beklenen": "V+ ile öter, GND ile ötmez",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K3-3"
+     }
+    ],
+    "gecmezse": "V+–GND sıfırda kalıyorsa kondansatör ters ya da lehim köprüsü var: bul, düzelt, yeniden ölç. Şerit okunmuyorsa kondansatörü takma.",
+    "gecmezse_kaynak": "planlama/adim3/kablolar.json#kondansatorler"
+   },
+   "sira_gerekcesi_kaynak": "tasarim/freecad/rehber/rehber_metin.py:236-301",
+   "adim_notlari_kaynak": [
+    "tasarim/freecad/rehber/rehber_metin.py:424",
+    "planlama/adim3/kablolar.json#kondansatorler",
+    "tasarim/freecad/rehber/rehber_metin.py:236-301",
+    "planlama/adim3/kablolar.json G20 teyit"
+   ],
+   "adim_notlari_sinif": [
+    "kayit",
+    "kayit",
+    "kayit",
+    "kayit"
+   ],
+   "tamamlanacak_uclar": [],
+   "bosta_birakilacak_uclar": []
+  },
+  {
+   "no": 4,
+   "ad": "Elektronik katı tezgâh işi",
+   "amac": "Arayüz kartı, ESP32, PCA9685 ve BNO055 arasındaki kart üstü sinyal kablolarını tezgâhta bitirmek.",
+   "nerede": "tezgâh · taban elektronik katı (arayüz kartı, ESP32, PCA9685, BNO055)",
+   "kablolar": [
+    "X01",
+    "I01",
+    "I02",
+    "P01",
+    "P02"
+   ],
+   "sira_gerekcesi": "Montaj rehberinin sırası: ESP32 yönü, dağıtım kartı A / B kondansatörleri, X01 (1N5819 yönü dahil), I01 / I02, P01 / P02 (yalnız sinyal). Kat robota girmeden ölçmek kolay; PCA9685 V+ boş kalmalı.",
+   "adim_notlari": [
+    "ESP32 yönü: USB önden bakınca sağda.",
+    "Sinyal uçları: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır (krimp pensesi yok). Ayrıntı: uç türleri › kendi yaptığın uç.",
+    "X01'in 14 damarı tek kablodur ama A ucu iki yere gider: 9., 10. ve 12. damar PC817 modülüne, öbürleri arayüz kartına. B uçlarının hepsi ESP32'de.",
+    "DUR: X01.12 (PC817 çıkış beslemesi) yalnız ESP32 3V3 pinine bağlanır, 5 V'a asla. Modülde çıkış tarafının ayrı VCC pini yoksa bu damar yapılmaz; ne yapılacağı karar bekliyor: proje sorumlusuna sor.",
+    "DUR: ESP32 VIN'e seri 1N5819 (X01.13): anot çevre 5 V tarafında, katot ESP32 VIN tarafında. Diyodun yeri (kart üstü mü, damar üstü mü) kayıtta yok: proje sorumlusuna sor, X01.13'ü o zamana kadar bağlama.",
+    "P01 / P02 yalnız sinyal; PCA9685 V+ klemensi ve kanal başlıklarının V+ pini boş kalır.",
+    "BNO055 X ekseni öne bakar."
+   ],
+   "kapi": {
+    "ad": "Kapı 4: Elektronik katı",
+    "enerji": "yok",
+    "olcumler": [
+     {
+      "ne": "1N5819 yönü (yalnız X01.13 bağlandıysa; karar bekliyorsa okunan yerine 'bağlanmadı' yaz)",
+      "nereden": "çevre 5 V (kırmızı uç)",
+      "nereye": "ESP32 VIN (siyah uç)",
+      "beklenen": "bu yönde iletir (≈ 0,15–0,45 V), ters yönde OL",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:352; okunacak değer mühendislik çıkarımı",
+      "kademe": "diyot kademesi, enerjisiz",
+      "id": "K4-1"
+     },
+     {
+      "ne": "PC817 çıkış VCC bağlantısı",
+      "nereden": "PC817 modülü çıkış VCC",
+      "nereye": "ESP32 3V3 (sonra 5 V)",
+      "beklenen": "3V3 ile öter, 5 V ile ötmez",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:307-378",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K4-2"
+     },
+     {
+      "ne": "X01'de iki farklı artı ayrık (X01.13 bağlanmadıysa yalnız X01.12'yi ölç)",
+      "nereden": "X01.12 (3V3)",
+      "nereye": "X01.13 (5 V)",
+      "beklenen": "ötmez",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K4-3"
+     },
+     {
+      "ne": "PCA9685 V+ boş",
+      "nereden": "PCA9685 kanal başlığının V+ pini",
+      "nereye": "dağıtım kartı A ve B V+ barası",
+      "beklenen": "ötmez (ölçü ucu klemense değil başlık pinine)",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:360",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K4-4"
+     },
+     {
+      "ne": "I2C hatlarında karışma yok",
+      "nereden": "SDA",
+      "nereye": "SCL (sonra GND)",
+      "beklenen": "ötmez",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K4-5"
+     },
+     {
+      "ne": "Dağıtım kartı A / B kondansatör yönü (gözle)",
+      "nereden": "− şeridi",
+      "nereye": "GND",
+      "beklenen": "şerit GND tarafında",
+      "kaynak": "planlama/adim3/kablolar.json#kondansatorler",
+      "id": "K4-6"
+     }
+    ],
+    "gecmezse": "1N5819 ters ise sök, çevir (bant ESP32 VIN tarafında olmalı). PCA9685 V+ öterse P01 / P02'de V+ damarı bağlı: çıkar. PC817 VCC 5 V'ta ise 3V3'e al (ESP32 girişine 5 V gider). Düzeltmeden kat robota girmez.",
+    "gecmezse_kaynak": "tasarim/freecad/rehber/rehber_metin.py:307-378"
+   },
+   "sira_gerekcesi_kaynak": "tasarim/freecad/rehber/rehber_metin.py:307-378",
+   "adim_notlari_kaynak": [
+    "tasarim/freecad/rehber/rehber_metin.py:307-378",
+    "planlama/adim3/kablolar.json X01 sonlandirma; planlama/adim3/kablolar.json#klemens_turleri.konnektor",
+    "planlama/adim3/kablolar.json X01 damarlar",
+    "tasarim/freecad/rehber/rehber_metin.py:307-378; planlama/adim3/elektrik.md:242; planlama/adim3/pin-haritasi.md D3",
+    "tasarim/freecad/rehber/rehber_metin.py:325; planlama/adim3/kablolar.json X01 teyit",
+    "planlama/adim3/elektrik.md:226",
+    "tasarim/freecad/rehber/rehber_metin.py:307-378"
+   ],
+   "adim_notlari_sinif": [
+    "kayit",
+    "kayit",
+    "kayit",
+    "kayit",
+    "kayit",
+    "kayit",
+    "kayit"
+   ],
+   "tamamlanacak_uclar": [],
+   "bosta_birakilacak_uclar": []
+  },
+  {
+   "no": 5,
+   "ad": "Taban kablolaması (1/3): ana hat, baralar, sigorta kutusu çıkışları",
+   "amac": "Akü dönüşünden sigorta kutusuna, rölelere ve iki baraya kadar bütün güç yolunu enerjisiz kurmak.",
+   "nerede": "robot üstü · taban elektronik katı ve güç paneli (arka kat)",
+   "kablolar": [
+    "G05",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G16",
+    "G22",
+    "G17",
+    "G20"
+   ],
+   "sira_gerekcesi": "Montaj rehberinin taban kablolaması kontrol listesine göre: önce bara köprüleri ve G05 (dönüş yolu), sonra ana hat G01–G04, şarj kolu G06 ve ölçüm teli G07 (ana anahtar uçları bantlı kalır), sonra röle yolu G08–G11 (K2 rölesinin pim kontrolüyle), sonra bara uçları (G12–G15'in bara uçları ve G16) ve G22, en son F3, F4 ve F6 sigortalarının dalları G17, G18, G20. Ağır 12 AWG pabuçlar yığının altına önce oturur. G18 aşama 2'de listelendi (XL4016 ucu orada); sigorta kutusu ve yıldız ucu burada bağlanır. G12–G15, SV1, SV2 ve G19'un aşama 2'de boşta bırakılan uçları da bu aşamada bağlanır.",
+   "adim_notlari": [
+    "Akü XT60'tan ayrık, kutupları bantlı. Mantar ve ana anahtar uçları köprülenmez; boştaki ana hat uçları bantlı.",
+    "G01'i XT60 ucundan lehimle ama akü pabuçlarını kutuplara takma: aşama 10'da, ilk enerjiden hemen önce takılır. Böylece aşama 6–9 boyunca XT60'ın akü tarafı canlı olmaz.",
+    "DUR: akü ile ana sigorta arası sigortasız yol en çok 15 cm. G01 (≈ 100 mm) ile G02'nin (≈ 150 mm) tahmini toplamı 250 mm: yerinde ölç; 15 cm'yi aşıyorsa kesme, proje sorumlusuna sor (sigorta aküye yaklaştırılmalı).",
+    "DUR: ana anahtarın saplama çapı ölçülmeden (aşama 1) G03, G04, G06, G07'nin pabucunu sıkma.",
+    "DUR: K2 rölesinin pimlerini G10'u lehimlemeden önce enerjisiz ölçerek bul: bobin boşta COM–NC öter, COM–NO ötmez. G10 COM'a, 5,6 Ω direnç NO'ya; NC boş kalır. Direnç NC'ye giderse anahtarlı bara acil stopta da direnç üzerinden beslenir.",
+    "DUR: göğüs regülatöründe ters kutup koruması yok ve uçları lehim pedi: G20'nin + ve − damarını pede lehimlemeden önce süreklilikle doğrula.",
+    "Yıldız barası 5 saplama: 1 G12 / G14 / G15, 2 G13 / G16, 3 G05 / G06, 4 G17 / G18, 5 G20 / G22; 4 siyah 12 AWG köprü. Anahtarlı bara 4 saplama: 1 G12 / G14 / G15, 2 G13 / G16, 3 G09 / G11, 4 G22; 3 kırmızı 12 AWG köprü. Köprüler ≈ 50 mm, iki ucu sarı pabuç.",
+    "Saplamada en çok 4 pabuç, köprü uçları dahil; 12 AWG pabuçlar (köprüler dahil) altta. Somunu yaylı pul düzleşene kadar sık (≈ 2–2,5 N·m, tahmin).",
+    "G07: 100 kΩ direnç kaynak ucunda; direnç, bacaklar ve pabuç kovanı makaronla tümüyle örtülü, tel G04'e kablo bağıyla tutturulu, pabuç bantlı. Pabuç aşama 10'da ana anahtarın çıkış saplamasına takılır.",
+    "G06 ve G07'nin ana anahtar uçları ve G06'nın şarj girişi ucu aşama 10'da bağlanır; şarj sigortası takılmaz (kural 16).",
+    "G06, G14, G15, G16 ve G22'nin hat sigortası yuvaları kendi uçlarının dibinde; sigortaları takılı değil.",
+    "G17'nin kafa ucu aşama 9'da boyundan geçirilir; burada yalnız F3 sigortası ucu, yıldız ucu ve direk içi yol."
+   ],
+   "kapi": {
+    "ad": "Kapı 5: Güç yolu",
+    "enerji": "yok",
+    "olcumler": [
+     {
+      "ne": "Artı ile eksi arasında kısa devre yok (akü ayrık)",
+      "nereden": "anahtarlı bara (+)",
+      "nereye": "yıldız barası (GND)",
+      "beklenen": "ötmez; kısa bip normal (BTS giriş kondansatörleri dolar), sürekli bip kısa devre",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:614",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K5-1"
+     },
+     {
+      "ne": "Bara köprüleri",
+      "nereden": "her baranın ilk saplaması",
+      "nereye": "aynı baranın son saplaması",
+      "beklenen": "öter, direnç sıfıra yakın",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:619-621",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K5-2"
+     },
+     {
+      "ne": "G07 ölçüm direnci (pabuç saplamada değilken)",
+      "nereden": "G07 pabucu",
+      "nereye": "arayüz kartı akü bölücüsünün orta noktası",
+      "beklenen": "≈ 100 kΩ (±%5)",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:628-632; tolerans mühendislik çıkarımı",
+      "kademe": "direnç (Ω), enerjisiz",
+      "id": "K5-3"
+     },
+     {
+      "ne": "K2 rölesinin pimleri (bobin boşta; G10 kartındaki ölçümü yinele, G10 lehimli kalabilir)",
+      "nereden": "COM pimi",
+      "nereye": "NC pimi (sonra NO pimi)",
+      "beklenen": "COM–NC öter, COM–NO ötmez. G10 COM'a, 5,6 Ω direnç NO'ya, NC boş",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:633-636",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K5-4"
+     },
+     {
+      "ne": "G22 kutbu (PC817 modülü henüz bağlanmadıysa okunan yerine 'yapılmadı' yaz)",
+      "nereden": "PC817 klemensinin − ucu (sonra + ucu)",
+      "nereye": "yıldız barası",
+      "beklenen": "− ucu öter, + ucu ötmez",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:638-641",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K5-5"
+     },
+     {
+      "ne": "Bara kapasitesi (akü ayrık)",
+      "nereden": "anahtarlı bara",
+      "nereye": "yıldız barası",
+      "beklenen": "değeri kâğıda yaz; ≈ 2 mF'a kadar beklenir, çok büyükse proje sorumlusuna bildir",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:663; planlama/adim3/elektrik.md:463",
+      "kademe": "kapasite (F), enerjisiz",
+      "id": "K5-6",
+      "not": "Multimetrende kapasite kademesi yoksa okunan yerine 'ölçülemedi' yaz ve proje sorumlusuna bildir."
+     },
+     {
+      "id": "K5-8",
+      "ne": "BTS7960 sol ve sağ B+ kutbu",
+      "nereden": "BTS7960 sol B+ klemensi (sonra sağ)",
+      "nereye": "anahtarlı bara",
+      "beklenen": "öter (≈ 0 Ω); ötmezse G12 / G13'ün damarları yer değiştirmiş olabilir: enerji verme",
+      "kaynak": "planlama/adim3/kablolar.json G12, G13; ölçüm mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz"
+     },
+     {
+      "id": "K5-9",
+      "ne": "BTS7960 sol ve sağ B− kutbu",
+      "nereden": "BTS7960 sol B− klemensi (sonra sağ)",
+      "nereye": "yıldız barası",
+      "beklenen": "öter (≈ 0 Ω)",
+      "kaynak": "planlama/adim3/kablolar.json G12, G13; ölçüm mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz"
+     },
+     {
+      "id": "K5-10",
+      "ne": "XL4016 çevre IN+ beslemesi",
+      "nereden": "XL4016 çevre IN+ klemensi",
+      "nereye": "sigorta kutusunun F4 çıkış ucu (G18'in sigorta kutusu ucu)",
+      "beklenen": "öter (≈ 0 Ω)",
+      "kaynak": "planlama/adim3/kablolar.json G18; ölçüm mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz"
+     },
+     {
+      "id": "K5-11",
+      "ne": "XL4016 A / B / C IN+ beslemesi (hat sigortaları çıkık)",
+      "nereden": "XL4016 A IN+ klemensi (sonra B, C)",
+      "nereye": "o hattın sigorta yuvasının iki ağzı, sırayla (sigorta takma; ölçü ucunu ağızdaki metale yalnız değdir, içine itme: yaylı kontak açılırsa sigorta gevşek oturur, ısınır)",
+      "beklenen": "ağızlardan biri öter (XL4016 tarafı), öbürü ötmez; ötmeyen ağız anahtarlı baraya öter",
+      "kaynak": "planlama/adim3/kablolar.json G14, G15, G16; ölçüm mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz"
+     },
+     {
+      "id": "K5-12",
+      "ne": "XL4016 IN− dönüşleri",
+      "nereden": "XL4016 A, B, C ve çevre IN− klemensi (sırayla)",
+      "nereye": "yıldız barası",
+      "beklenen": "dördü de öter (≈ 0 Ω)",
+      "kaynak": "planlama/adim3/kablolar.json G14, G15, G16, G18; ölçüm mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz"
+     },
+     {
+      "id": "K5-13",
+      "ne": "XL4016 IN+ ile yıldız barası ayrık",
+      "nereden": "XL4016 A, B, C ve çevre IN+ klemensi (sırayla)",
+      "nereye": "yıldız barası",
+      "beklenen": "ötmez; kısa bip normal (giriş kondansatörü dolar), sürekli bip: IN+ ile IN− yer değiştirmiş ya da kısa devre",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz"
+     },
+     {
+      "ne": "Saplama başına pabuç sayısı (gözle)",
+      "nereden": "her saplama",
+      "nereye": "—",
+      "beklenen": "en çok 4 pabuç (köprü uçları dahil), 12 AWG pabuçlar ve köprüler altta",
+      "kaynak": "planlama/adim3/kablolar.json#klemens_turleri.bara-pabuc",
+      "id": "K5-7"
+     }
+    ],
+    "gecmezse": "Kısa devre varsa son takılan uçtan geriye doğru sök ve ölç. Köprü ötmezse köprü eksik ya da gevşek. G07 100 kΩ'dan çok uzaksa direnç ya da bölücü yanlış: enerji verme. K2 pimi ters çıkarsa G10'u sök, doğru pime lehimle. BTS ya da XL4016 kutup satırı tutmazsa o modülün kablosunu karttaki uçlara göre düzeltmeden enerji verme: + ve − damarı yer değiştirmiş olabilir.",
+    "gecmezse_kaynak": "tasarim/freecad/rehber/rehber_metin.py:614-636"
+   },
+   "sira_gerekcesi_kaynak": "tasarim/freecad/rehber/rehber_metin.py:596-663",
+   "adim_notlari_kaynak": [
+    "tasarim/freecad/rehber/rehber_metin.py:205, 405, 618",
+    "mühendislik çıkarımı",
+    "planlama/adim3/kablolar.json G01 not; ek.json boy_kurali (7)",
+    "kaynak/yuzler.json Ana anahtar",
+    "tasarim/freecad/rehber/rehber_metin.py:633-636; planlama/adim3/kablolar.json G10 sonlandirma",
+    "kaynak/yuzler.json Göğüs regülatörü; planlama/d158/testler/T7-gogus-ekrani-12v.md:50",
+    "planlama/adim3/kablolar.json#klemens_turleri.bara-pabuc",
+    "tasarim/freecad/rehber/rehber_metin.py:424; planlama/adim3/kablolar.json#klemens_turleri.bara-pabuc",
+    "tasarim/freecad/rehber/rehber_metin.py:628-632",
+    "tasarim/freecad/rehber/rehber_metin.py:448",
+    "tasarim/freecad/rehber/rehber_metin.py:646-648",
+    "tasarim/freecad/rehber/rehber_metin.py:395-691"
+   ],
+   "adim_notlari_sinif": [
+    "kayit",
+    "oneri",
+    "kayit",
+    "arastirma",
+    "kayit",
+    "arastirma",
+    "kayit",
+    "kayit",
+    "kayit",
+    "kayit",
+    "kayit",
+    "kayit"
+   ],
+   "tamamlanacak_uclar": [
+    {
+     "kablo": "G12",
+     "taraf": "A",
+     "parca": "Anahtarlı bara",
+     "sinif": "kayit",
+     "not": "bara ucu etiketli, bantlı"
+    },
+    {
+     "kablo": "G12",
+     "taraf": "A",
+     "parca": "Yıldız barası",
+     "sinif": "kayit",
+     "not": "bara ucu etiketli, bantlı"
+    },
+    {
+     "kablo": "G13",
+     "taraf": "A",
+     "parca": "Anahtarlı bara",
+     "sinif": "kayit",
+     "not": "bara ucu etiketli, bantlı"
+    },
+    {
+     "kablo": "G13",
+     "taraf": "A",
+     "parca": "Yıldız barası",
+     "sinif": "kayit",
+     "not": "bara ucu etiketli, bantlı"
+    },
+    {
+     "kablo": "G14",
+     "taraf": "A",
+     "parca": "Anahtarlı bara",
+     "sinif": "kayit",
+     "not": "bara ucu etiketli, bantlı"
+    },
+    {
+     "kablo": "G14",
+     "taraf": "A",
+     "parca": "Yıldız barası",
+     "sinif": "kayit",
+     "not": "bara ucu etiketli, bantlı"
+    },
+    {
+     "kablo": "G15",
+     "taraf": "A",
+     "parca": "Anahtarlı bara",
+     "sinif": "kayit",
+     "not": "bara ucu etiketli, bantlı"
+    },
+    {
+     "kablo": "G15",
+     "taraf": "A",
+     "parca": "Yıldız barası",
+     "sinif": "kayit",
+     "not": "bara ucu etiketli, bantlı"
+    },
+    {
+     "kablo": "SV1",
+     "taraf": "B",
+     "parca": "Dağıtım kartı A",
+     "sinif": "kayit",
+     "not": "kart ucu etiketli, bantlı"
+    },
+    {
+     "kablo": "SV2",
+     "taraf": "B",
+     "parca": "Dağıtım kartı B",
+     "sinif": "kayit",
+     "not": "kart ucu etiketli, bantlı"
+    },
+    {
+     "kablo": "G18",
+     "taraf": "A",
+     "parca": "Sigorta kutusu",
+     "sinif": "kayit",
+     "not": "sigorta kutusu ucu etiketli, bantlı"
+    },
+    {
+     "kablo": "G18",
+     "taraf": "A",
+     "parca": "Yıldız barası",
+     "sinif": "kayit",
+     "not": "bara ucu etiketli, bantlı"
+    },
+    {
+     "kablo": "G19",
+     "taraf": "B",
+     "parca": "Arayüz kartı",
+     "sinif": "kayit",
+     "not": "kart ucu etiketli, bantlı"
+    }
+   ],
+   "bosta_birakilacak_uclar": [
+    {
+     "kablo": "G01",
+     "taraf": "A",
+     "parca": "Akü",
+     "takilacagi_asama": 10,
+     "sinif": "oneri"
+    },
+    {
+     "kablo": "G03",
+     "taraf": "B",
+     "parca": "Ana anahtar",
+     "takilacagi_asama": 10,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "G04",
+     "taraf": "A",
+     "parca": "Ana anahtar",
+     "takilacagi_asama": 10,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "G06",
+     "taraf": "A",
+     "parca": "Ana anahtar",
+     "takilacagi_asama": 10,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "G06",
+     "taraf": "B",
+     "parca": "XT60E-F şarj girişi",
+     "takilacagi_asama": 10,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "G07",
+     "taraf": "A",
+     "parca": "Ana anahtar",
+     "takilacagi_asama": 10,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "G17",
+     "taraf": "B",
+     "parca": "Kafa giriş klemensi",
+     "takilacagi_asama": 9,
+     "sinif": "kayit"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "ad": "Taban kablolaması (2/3): acil stop zinciri",
+   "amac": "F5 sigortasından mantara, mantardan iki röle bobinine ve PC817 #1'e giden acil stop zincirini kurmak.",
+   "nerede": "robot üstü · taban elektronik katı (arayüz kartı, acil stop düğüm kartı) ve güç paneli",
+   "kablolar": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "sira_gerekcesi": "Kontrol listesine göre önce A01 (F5 sigortası ucu), sonra A02–A06 ve el acil stopu köprüsü. Güç yolu (aşama 5) kurulu olmalı ki bobin + ve − uçlarının gideceği yer hazır olsun. Mantar etekte; A01 ve A02'nin mantar uçları aşama 10'da bağlanır.",
+   "adim_notlari": [
+    "El acil stopu köprüsü: mantar ile düğüm arasındaki 2 pin 5,08 mm klemensin iki ucu kısa telle (A01 / A02 kesitinde) köprülenir; köprü yoksa K1 rölesi çekmez. El acil stopu yok, köprü kalıcı.",
+    "A01 ve A02'nin mantar uçları etiketli ve bantlı kalır; aşama 10'da mantarın iki ayrı NC vidasına bağlanır.",
+    "Her bobine ters paralel 1N4007: K1 rölesinde katot 86'ya, K2 rölesinde katot bobin + ucuna.",
+    "BC337-40 #1 (K1 rölesi) ve #2 (K2 rölesi) arayüz kartında; her birinde 270 Ω seri ve 2,2 kΩ baz → GND.",
+    "A06'nın − ucu arayüz kartının GND pedine lehimli.",
+    "22 AWG (A06) vidalı klemense girmez: lehim + makaron."
+   ],
+   "kapi": {
+    "ad": "Kapı 6: Acil stop zinciri",
+    "enerji": "yok",
+    "olcumler": [
+     {
+      "ne": "K1 rölesi bobin direnci",
+      "nereden": "86 (bobin +, kırmızı uç)",
+      "nereye": "85 (bobin −)",
+      "beklenen": "85 Ω ±%10 (76,5–93,5 Ω)",
+      "kaynak": "planlama/adim3/elektrik.md:268; planlama/adim3/pin-haritasi.md:383; ölçüm yönü öneri (not)",
+      "kademe": "direnç (Ω), enerjisiz",
+      "id": "K6-1",
+      "not": "Kırmızı uç + tarafta (86): paralel diyot bu yönde iletmez, yalnız bobini okursun (ölçüm yönü bu rehberin önerisi)."
+     },
+     {
+      "ne": "K2 rölesi bobin direnci",
+      "nereden": "bobin + (kırmızı uç)",
+      "nereye": "bobin −",
+      "beklenen": "400 Ω ±%10",
+      "kaynak": "planlama/adim3/pin-haritasi.md:383",
+      "kademe": "direnç (Ω), enerjisiz",
+      "id": "K6-2"
+     },
+     {
+      "id": "K6-7",
+      "ne": "K1 rölesi: A02 ve A03 bobin bacaklarına gitmiş (kontak pimine değil)",
+      "nereden": "acil stop düğüm kartının + klemensi (A02'nin düğüm ucu, kırmızı uç)",
+      "nereye": "arayüz kartında BC337-40 #1 kollektör pedi (A03'ün arayüz ucu, siyah uç)",
+      "beklenen": "≈ 85 Ω (77–94 Ω: K1 bobini). OL ya da kΩ düzeyinde bir değer okursan A02 ya da A03 bobin bacağında değil (30 ya da 87'de): acil stop röleyi bırakamaz. 86 ile 85'in yer değişimini bu satır ayırt etmez: diyot bacağı satırına bak",
+      "kaynak": "planlama/adim3/pin-haritasi.md:383; ölçüm yolu mühendislik çıkarımı",
+      "kademe": "direnç (Ω), enerjisiz",
+      "not": "Kırmızı uç düğüm tarafında olsun: 1N4007 bu yönde iletmez, yalnız bobini okursun."
+     },
+     {
+      "id": "K6-8",
+      "ne": "K2 rölesi: A04 ve A05 bobin klemensine gitmiş (kontak pimine değil)",
+      "nereden": "acil stop düğüm kartının + klemensi (kırmızı uç)",
+      "nereye": "arayüz kartında BC337-40 #2 kollektör pedi (A05'in arayüz ucu, siyah uç)",
+      "beklenen": "≈ 400 Ω (360–440 Ω: K2 bobini). OL ya da kΩ düzeyinde bir değer okursan A04 ya da A05 bobin klemensinde değil. A04 ile A05'in yer değişimini bu satır ayırt etmez: diyot bacağı satırına bak",
+      "kaynak": "planlama/adim3/pin-haritasi.md:383; ölçüm yolu mühendislik çıkarımı",
+      "kademe": "direnç (Ω), enerjisiz"
+     },
+     {
+      "id": "K6-10",
+      "ne": "K1 rölesi diyot bacağı: A02 diyodun bantlı bacağıyla aynı kuyrukta (86)",
+      "nereden": "K1 soketinin 86 kuyruğundaki 1N4007'nin bantlı bacağı (kırmızı uç)",
+      "nereye": "acil stop düğüm kartının + klemensi (A02'nin düğüm ucu, siyah uç)",
+      "beklenen": "≈ 0 Ω. ≈ 85 Ω (77–94 Ω) okursan A02 ile A03 yer değiştirmiş ya da diyot ters: bantlı bacak A02'nin lehimlendiği kuyrukta olmalı. Düzeltmeden devam etme: ters bağlıyken röle sürülünce diyot kısa devre olur",
+      "kademe": "direnç (Ω), enerjisiz",
+      "kaynak": "planlama/adim3/kablolar.json A02, A03 (1N4007 86 / 85 kuyruklarının üstünde, katot 86'ya); planlama/adim3/elektrik.md:443; beklenen değer mühendislik çıkarımı",
+      "zaman": "A02 ve A03'ü lehimledikten hemen sonra, 86 / 85 kuyruklarındaki makaronu ısıtıp büzmeden ÖNCE ölç ve sonucu buraya yaz; makaronu ölçümden sonra büz. Makaron büzüldüyse ve diyodun bandı görünmüyorsa bu satırı 'ölçülemedi' yaz",
+      "zaman_sinif": "oneri"
+     },
+     {
+      "id": "K6-11",
+      "ne": "K2 rölesi diyot bacağı: A04 diyodun bantlı bacağıyla aynı uçta (bobin +)",
+      "nereden": "ön şarj kartında K2 bobin klemensinin dibindeki 1N4007'nin bantlı bacağı (kırmızı uç)",
+      "nereye": "acil stop düğüm kartının + klemensi (A04'ün düğüm ucu, siyah uç)",
+      "beklenen": "≈ 0 Ω. ≈ 400 Ω (360–440 Ω) okursan A04 ile A05 bobin klemensinde yer değiştirmiş ya da diyot ters: bantlı bacak A04'ün girdiği uçta olmalı. Düzeltmeden devam etme: ters bağlıyken K2 çekmez, BC337 #2 yanar ya da F5 atar",
+      "kademe": "direnç (Ω), enerjisiz",
+      "kaynak": "planlama/adim3/kablolar.json A04, A05 (1N4007 K2 bobin uçlarının dibinde, katot bobin + ucuna); planlama/adim3/elektrik.md:443; beklenen değer mühendislik çıkarımı",
+      "zaman": "A04 ve A05 klemense takıldıktan sonra ölç; diyodun bandı görünmüyorsa bu satırı 'ölçülemedi' yaz",
+      "zaman_sinif": "oneri"
+     },
+     {
+      "id": "K6-9",
+      "ne": "K1 rölesi soket kuyrukları (gözle)",
+      "nereden": "rölenin bacak numaraları",
+      "nereye": "soketteki kuyruklar",
+      "beklenen": "30'da G08, 87'de G09, 86'da A02, 85'te A03 (numaralar rölenin gövdesinde yazılı; soket yuvasını rölenin bacağıyla eşleştir)",
+      "kaynak": "planlama/adim3/kablolar.json G08, G09, A02, A03; numaraların yeri mühendislik çıkarımı"
+     },
+     {
+      "ne": "1N4007 yönü (gözle)",
+      "nereden": "diyot bandı",
+      "nereye": "bobin + ucu",
+      "beklenen": "çizgili uç (katot) bobinin + tarafında (86 / bobin +). Röle yerindeyken (diyot lehimliyken) diyot kademesi bobini okur, ters yönde OL çıkmaz: yönü gözle ve diyot bacağı satırıyla doğrula; diyodu tek başına ölçmek yalnız lehimlemeden önce (aşama 1)",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:624-625",
+      "id": "K6-4"
+     },
+     {
+      "ne": "El acil stopu köprüsü",
+      "nereden": "köprülü klemens uç 1",
+      "nereye": "köprülü klemens uç 2",
+      "beklenen": "öter",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:622",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K6-5"
+     },
+     {
+      "ne": "A03 / A05 yolu",
+      "nereden": "K1 rölesi 85 / K2 rölesi bobin −",
+      "nereye": "BC337 #1 / #2 kollektör pedi",
+      "beklenen": "öter",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K6-6"
+     }
+    ],
+    "gecmezse": "Bobin direnci ±%10 dışındaysa röle ya da soket bağlantısı yanlış. Diyot ters ise sök, çevir (ters diyot bobin sürüldüğünde kısa devre olur). Köprü ötmezse röle çekmez: köprüyü yenile. Düğüm ↔ BC337 kollektör ölçümü OL ya da aralık dışıysa röle kabloları yanlış bacakta: soket kuyruklarını numaralarıyla karşılaştır, düzeltmeden devam etme. Diyot bacağı satırında bobin direnci okursan bobin uçları yer değiştirmiş ya da diyot ters: bantlı bacak düğümden gelen telin ucunda olmalı.",
+    "gecmezse_kaynak": "tasarim/freecad/rehber/rehber_metin.py:622-626; mühendislik çıkarımı"
+   },
+   "sira_gerekcesi_kaynak": "tasarim/freecad/rehber/rehber_metin.py:547, 622-651",
+   "adim_notlari_kaynak": [
+    "tasarim/freecad/rehber/rehber_metin.py:547, 622",
+    "tasarim/freecad/rehber/rehber_metin.py:618, 1144",
+    "tasarim/freecad/rehber/rehber_metin.py:624-625",
+    "tasarim/freecad/rehber/rehber_metin.py:626",
+    "tasarim/freecad/rehber/rehber_metin.py:547, 651",
+    "planlama/adim3/kablolar.json#klemens_turleri.klemens-508"
+   ],
+   "adim_notlari_sinif": [
+    "kayit",
+    "kayit",
+    "kayit",
+    "kayit",
+    "kayit",
+    "kayit"
+   ],
+   "tamamlanacak_uclar": [],
+   "bosta_birakilacak_uclar": [
+    {
+     "kablo": "A01",
+     "taraf": "B",
+     "parca": "Acil stop mantarı",
+     "takilacagi_asama": 10,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "A02",
+     "taraf": "A",
+     "parca": "Acil stop mantarı",
+     "takilacagi_asama": 10,
+     "sinif": "kayit"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "ad": "Taban kablolaması (3/3): motor sürücü sinyali, enkoder, sonar, kafa servo sinyali",
+   "amac": "Taban içindeki sinyal kablolarını bitirmek ve ESP32 USB kablosunun taban ucunu bırakmak.",
+   "nerede": "robot üstü · taban elektronik katı ve taban sonar bölgesi",
+   "kablolar": [
+    "B01",
+    "B02",
+    "N01",
+    "N02",
+    "Q01",
+    "Q02",
+    "Q03",
+    "P03",
+    "U06"
+   ],
+   "sira_gerekcesi": "Kontrol listesine göre önce B01 / B02 / N01 / N02 / Q01–Q03, sonra P03 ve U06'nın taban ucu. Güç kabloları yerleştikten sonra ince sinyal telleri üstten geçer ve ezilmez; U06'nın hub ucu aşama 13'te takılır.",
+   "adim_notlari": [
+    "BTS7960B kartının pin adları şemadakinden farklı olabilir: kart üstü yazıya göre bağla.",
+    "BTS kartında R_EN ile L_EN aynı uçtur (B01.3 / B02.3), R_IS ile L_IS de (B01.4 / B02.4); kayıt bunları kart üstünde kısa köprüyle birleştirir. Yapılış: iki kısa dişi jumper ucunu telin ucuna birlikte lehimle (Y ek), makaronla kapat; biri R_ pinine, öbürü L_ pinine.",
+    "DUR: BTS IS uçlarını (B01.4, B02.4) kapı 7'deki IS direnci ölçülüp değer proje sorumlusuna bildirilmeden arayüz kartına takma.",
+    "N01 / N02 arka motorların kablosundaki enkoder damarlarına eklenir. Uzatma teli rengi motor damarının rengiyle aynı değil: sarı tel motorun sarı (3, A), mavi tel motorun yeşil (4, B), kırmızı tel motorun mavi (5, VCC), siyah tel motorun siyah (6, GND) damarına. Uç adındaki renk motor telinin rengidir.",
+    "Sonar echo bölücüsü arayüz kartında: 4,7 kΩ seri, 10 kΩ toprağa (ESP32'ye 3,40 V).",
+    "U06'nın VBUS teline seri 1N5819: anot hub (Pi) tarafında; yönü aşama 9'da ölçülür. ESP32 kartında VBUS→VIN diyodu varsa bu diyot eklenmez: kartın üstüne bak.",
+    "ESP32 USB ile çalışırken iki ayrı sınama var: BTS EN kilidi (GPIO13 < 0,3 V) ve BTS IN HIGH ≥ 2,6 V. Yazılımla yapılır; nasıl çalıştırılacağı rehberde yok: proje sorumlusuna sor."
+   ],
+   "kapi": {
+    "ad": "Kapı 7: Taban kablolaması sonu",
+    "enerji": "yok",
+    "olcumler": [
+     {
+      "ne": "PCA9685 V+ boş (P03 sonrası)",
+      "nereden": "PCA9685 kanal başlığının V+ pini",
+      "nereye": "dağıtım kartı C'nin V+ barası",
+      "beklenen": "ötmez",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:642-645",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K7-1"
+     },
+     {
+      "ne": "Uç eşleşmesi",
+      "nereden": "X01, B01, B02, N01, N02, Q01–Q03, P03 uçları",
+      "nereye": "bu rehberin kablo kartında yazan parça ve nokta (kart üstü yazı)",
+      "beklenen": "her uç kartında yazan yere gitmiş; eşleşmeyen uç varsa dur, düzelt",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:651-652",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K7-2"
+     },
+     {
+      "ne": "BTS IS direnci (kart enerjisiz)",
+      "nereden": "IS1 (sonra IS2)",
+      "nereye": "GND",
+      "beklenen": "değeri yaz; IS1 ile IS2 kart üstünde birleşik mi not al. Beklenen değer rehberde yok: dur, proje sorumlusuna sor; değer bildirilmeden IS uçları takılmaz",
+      "kaynak": "planlama/adim3/pin-haritasi.md:387",
+      "kademe": "direnç (Ω), enerjisiz",
+      "id": "K7-3"
+     },
+     {
+      "ne": "Aşama 2'de boşta bırakılan uçlar",
+      "nereden": "alt kat uçlarının etiketleri",
+      "nereye": "aşama 5'te bağlanan öbür uçlar",
+      "beklenen": "her biri bağlandı, boşta uç yok",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:615",
+      "id": "K7-4"
+     },
+     {
+      "ne": "Artı ile eksi arasında kısa devre yok (son tekrar)",
+      "nereden": "anahtarlı bara (+)",
+      "nereye": "yıldız barası (GND)",
+      "beklenen": "ötmez",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:614",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K7-6"
+     }
+    ],
+    "gecmezse": "PCA9685 V+ öterse servo gücü PCA'ya gidiyor: P03'te V+ damarını çıkar. Eşleşmeyen uç düzeltilmeden aşama 8'e geçilmez. Bu aşamada enerji verilmez.",
+    "gecmezse_kaynak": "tasarim/freecad/rehber/rehber_metin.py:596"
+   },
+   "sira_gerekcesi_kaynak": "tasarim/freecad/rehber/rehber_metin.py:642-661, 1056",
+   "adim_notlari_kaynak": [
+    "tasarim/freecad/rehber/rehber_metin.py:661",
+    "kaynak/yuzler.json BTS7960; mühendislik çıkarımı",
+    "planlama/adim3/pin-haritasi.md:387",
+    "kaynak/yuzler.json JGB37-520; ek.json damar_renk_onerisi",
+    "planlama/adim3/elektrik.md:233",
+    "tasarim/freecad/rehber/rehber_metin.py:1056; planlama/adim3/elektrik.md:285",
+    "planlama/adim3/pin-haritasi.md:384-385"
+   ],
+   "adim_notlari_sinif": [
+    "kayit",
+    "oneri",
+    "kayit",
+    "arastirma",
+    "kayit",
+    "kayit",
+    "kayit"
+   ],
+   "tamamlanacak_uclar": [],
+   "bosta_birakilacak_uclar": [
+    {
+     "kablo": "U06",
+     "taraf": "A",
+     "parca": "USB hub",
+     "takilacagi_asama": 13,
+     "sinif": "kayit"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "ad": "Kafa tezgâh işi",
+   "amac": "Kafa giriş kartını, iki 5 V düşürücüyü ve kafa içi kabloları kafa robota takılmadan bitirip ölçmek.",
+   "nerede": "tezgâh · kafa içi (giriş kartı, D24V50F5, SY8205, Pi 5, PAM8403, ReSpeaker, QLED)",
+   "kablolar": [
+    "K01",
+    "K02",
+    "K03",
+    "U01",
+    "AU1",
+    "AU2",
+    "K05",
+    "C01",
+    "H01",
+    "K04",
+    "U04"
+   ],
+   "sira_gerekcesi": "Montaj rehberinin sırası: önce kafa giriş kartı (P6KE18A), K01, K02 ve K03; sonra iki düşürücünün çıkışı akım sınırlı 12 V / 1 A girişle, Pi ve ekran takılmadan ölçülür; sonra U01, ses kabloları AU1 / AU2 (önce ses sürekliliği denemesi), K05, C01, H01, K04 ve en son U04. Ekranın Touch kablosu (U04) en son: ekranın Power–Touch VBUS ölçümü geçmeden bağlanmaz.",
+   "adim_notlari": [
+    "TVS'ler: girişte P6KE18A, iki 5 V çıkışında P6KE6V8A; bant (katot) + tarafa.",
+    "D24V50F5'in çıkışı sabit (5 V ±%4), ayarlanmaz; yalnız ölçülür.",
+    "DUR: SY8205'te vidalı klemens yok, lehim pedi var (satıcı fotoğrafı): K02'nin ve K04'ün SY8205 uçları lehim + makaronla yapılır; pedlerin yanındaki IN / OUT baskısını oku.",
+    "DUR: ara ölçüm. K03'ün USB-C ucunu Pi'ye takmadan, K04 ve K05'i lehimlemeden önce kafa giriş kartına tezgâh kaynağından 12 V ver (akım sınırı 1 A), Pi ve ekran takılı değilken iki düşürücünün çıkışını ölç (kapı 8'in ilk iki satırı). Aralık dışındaysa Pi'yi ve ekranı bağlama.",
+    "K04'ün üstündeki kesit yazısı 24 AWG'den inceyse ya da yoksa kablo 18 AWG ve micro B fişle yeniden yapılır; micro B fiş listede yok: proje sorumlusuna sor.",
+    "Ses kablosunu (AU1) bağlamadan önce 3,5 mm fiş kılıfı ↔ ReSpeaker USB GND ≤ 1 Ω olmalı (kapı 8).",
+    "İki 5 V kaynağı köprülenmez (kural 15)."
+   ],
+   "kapi": {
+    "ad": "Kapı 8: Kafa tezgâhı",
+    "enerji": "var",
+    "olcumler": [
+     {
+      "ne": "SY8205 çıkışı, yüksüz, 12 V / 1 A akım sınırlı giriş",
+      "nereden": "SY8205 OUT+",
+      "nereye": "OUT−",
+      "beklenen": "4,75–5,25 V",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:804-862; planlama/d158/testler/T3-kafa-5v-akim.md:104",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "zaman": "K04 lehimlenmeden, ekran takılı değilken",
+      "id": "K8-1"
+     },
+     {
+      "ne": "D24V50F5 çıkışı, yüksüz, 12 V / 1 A akım sınırlı giriş",
+      "nereden": "VOUT",
+      "nereye": "GND",
+      "beklenen": "4,80–5,20 V (5 V ±%4)",
+      "kaynak": "planlama/adim3/elektrik.md:23; planlama/d158/testler/T3-kafa-5v-akim.md:102",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "zaman": "K03 Pi'ye takılmadan, K05 lehimlenmeden",
+      "id": "K8-2"
+     },
+     {
+      "id": "K8-7",
+      "ne": "Pi USB-C ucu, Pi'ye takılmadan (K03 lehimlendikten sonra)",
+      "nereden": "USB-C kartının VBUS pedi",
+      "nereye": "USB-C kartının GND pedi",
+      "beklenen": "4,80–5,20 V, D24V50F5 çıkışıyla aynı; 0 V ya da eksi okursan VBUS / GND yanlış pede gitmiş: Pi'ye takma",
+      "kaynak": "planlama/d158/testler/T3-kafa-5v-akim.md:102; ölçüm yeri mühendislik çıkarımı",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "not": "Pedler küçük: bir ölçü ucu iki pede birden değmesin."
+     },
+     {
+      "ne": "Ses sürekliliği (enerjisiz, ses kablosu bağlanmadan)",
+      "nereden": "3,5 mm fiş kılıfı",
+      "nereye": "ReSpeaker USB GND",
+      "beklenen": "≤ 1 Ω",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:908; planlama/adim3/kablolama-on-kararlar.md:370",
+      "kademe": "direnç (Ω), enerjisiz",
+      "id": "K8-3"
+     },
+     {
+      "ne": "QLED GND kontrolü (enerjisiz, ekranda yalnız iki kablo)",
+      "nereden": "Power kablosu GND",
+      "nereye": "Touch kablosu GND",
+      "beklenen": "< 1 Ω (kaynakta varsayım)",
+      "kaynak": "planlama/d158/testler/T2-qled-vbus.md:49, 79",
+      "kademe": "direnç (Ω), enerjisiz",
+      "id": "K8-4"
+     },
+     {
+      "ne": "QLED VBUS ayrık mı (direnç ve diyot kademesi)",
+      "nereden": "Power kablosu VBUS",
+      "nereye": "Touch kablosu VBUS",
+      "beklenen": "OL; diyot kademesinde iki yönde de OL",
+      "kaynak": "planlama/d158/testler/T2-qled-vbus.md:51-52, 80-81",
+      "kademe": "direnç (Ω), enerjisiz; diyot kademesi, enerjisiz",
+      "id": "K8-5"
+     },
+     {
+      "ne": "TVS yönü (gözle)",
+      "nereden": "TVS bandı",
+      "nereye": "+ hattı",
+      "beklenen": "bant + tarafta, kod A ile bitiyor",
+      "kaynak": "planlama/adim3/kablolar.json#tvs",
+      "id": "K8-6"
+     }
+    ],
+    "gecmezse": "QLED VBUS bağlı çıkarsa Touch kablosu (U04) Pi'ye takılmaz. Ses sürekliliği tutmazsa yedek USB ses kartı Pi'nin USB 2 portuna takılır; karar proje sorumlusunun. Düşürücü aralık dışındaysa Pi'yi ve ekranı bağlama: girişi (12 V / 1 A akım sınırlı) yeniden ölç; yine tutmazsa modülü kullanma, proje sorumlusuna bildir.",
+    "gecmezse_kaynak": "planlama/d158/testler/T3-kafa-5v-akim.md:44; planlama/adim3/elektrik.md:56; planlama/adim3/kablolama-on-kararlar.md:203",
+    "enerji_yeri": "tezgâh",
+    "tehlike": "Tezgâhta mantar devrede değil: biri tezgâh kaynağının çıkış düğmesinin başında durur, bir terslikte çıkışı hemen kapatır."
+   },
+   "sira_gerekcesi_kaynak": "tasarim/freecad/rehber/rehber_metin.py:804-908",
+   "adim_notlari_kaynak": [
+    "planlama/adim3/elektrik.md:282; planlama/adim3/kablolar.json#tvs",
+    "planlama/adim3/elektrik.md:23",
+    "kaynak/yuzler.json SY8205",
+    "tasarim/freecad/rehber/rehber_metin.py:804-862; planlama/d158/testler/T3-kafa-5v-akim.md:102-104",
+    "tasarim/freecad/rehber/rehber_metin.py:655; planlama/adim3/kablolar.json K04 teyit",
+    "tasarim/freecad/rehber/rehber_metin.py:908",
+    "planlama/adim3/elektrik.md:56"
+   ],
+   "adim_notlari_sinif": [
+    "kayit",
+    "kayit",
+    "arastirma",
+    "kayit",
+    "kayit",
+    "kayit",
+    "kayit"
+   ],
+   "tamamlanacak_uclar": [],
+   "bosta_birakilacak_uclar": []
+  },
+  {
+   "no": 9,
+   "ad": "Gövde ve boyun kablolaması",
+   "amac": "Gövde ve boyundan geçen servo uzatmalarını, boyun demetini ve göğüs ekranı besleme kablosunu enerjisiz kurmak.",
+   "nerede": "robot üstü · gövde, boyun, göğüs",
+   "kablolar": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "U03",
+    "H02",
+    "AU3",
+    "G21"
+   ],
+   "sira_gerekcesi": "Montaj rehberinin gövde ve boyun kontrol listesine göre: kol servo uzatmaları S01–S08 (gövde içi yol; kol uçları aşama 12'de), kafa servoları S09 / S10, G17'nin boyun yolu (aşama 5'te başlatılan kablo), U06'nın 1N5819 yönü, boyun demeti U03 → H02 → S10 → AU3 → G17 sırasıyla, en son G21. Boyun tüneli dar (≈ 34 mm, iki dik dönüş): demet kurulmadan önce deneme parçasında fiş denemesi.",
+   "adim_notlari": [
+    "F3 sigortası (5 A) takılı değil; bu aşamada enerji yok.",
+    "Fiş denemesi: önce hub uzatması (U03), sonra HDMI (H02); fişleri basılmış tünel deneme parçasından elle geçir, sonucu yaz.",
+    "Servo uzatmaları iki 1 m uzatmanın eklenmesiyle olur. Ek yolun sabit kısmında, eklemden ve boyun tünelinden uzak, U kasetinin içinde değil (kartın EK kutusuna bak).",
+    "AU3'ün kutbunu süreklilikle işaretle, PAM8403'e lehimle; hoparlör ucu aşama 11'de.",
+    "AU3 kordonunda çizgili ya da yazılı damarı + say; iki ucu süreklilikle eşleştir.",
+    "G21: regülatör ucu lehim pedi; jak ucu aşama 1'de ölçülen kutba göre yapılır, ekrana aşama 11'de takılır.",
+    "Bu aşamada boşta kalan uçlar: S01–S08'in servo ucu (aşama 12), U03'ün hub ucu (aşama 13), H02 ve G21'in ekran ucu, AU3'ün hoparlör ucu (aşama 11).",
+    "Her hat iki ucundan etiketlenir."
+   ],
+   "kapi": {
+    "ad": "Kapı 9: Gövde ve boyun sonu",
+    "enerji": "yok",
+    "olcumler": [
+     {
+      "ne": "Kesilip yapılan her hattın uçtan uca sürekliliği (hazır USB / HDMI hariç)",
+      "nereden": "her kablonun A ucu",
+      "nereye": "aynı etiketli B ucu",
+      "beklenen": "öter, ≈ 0 Ω",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:1036-1137; değer mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K9-1"
+     },
+     {
+      "ne": "Servo uzatması ekleri",
+      "nereden": "dağıtım kartı ucundaki fiş",
+      "nereye": "servo ucundaki fiş, aynı damar",
+      "beklenen": "öter; komşu damarlar arası ötmez",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K9-2"
+     },
+     {
+      "ne": "U06 1N5819 yönü",
+      "nereden": "hub tarafı VBUS (kırmızı uç)",
+      "nereye": "ESP32 tarafı VBUS (siyah uç)",
+      "beklenen": "bu yönde iletir (≈ 0,15–0,45 V), ters yönde OL",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:1056; planlama/adim3/elektrik.md:285",
+      "kademe": "diyot kademesi, enerjisiz",
+      "id": "K9-3"
+     },
+     {
+      "ne": "G17 kutbu ve kısa devre",
+      "nereden": "F3 sigortası ucunun + damarı",
+      "nereye": "kafa giriş klemensi + (sonra −)",
+      "beklenen": "+ ile öter, − ile ötmez",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K9-4"
+     },
+     {
+      "ne": "Boyun fiş denemesi",
+      "nereden": "deneme parçası",
+      "nereye": "—",
+      "beklenen": "fişler geçti, sonuç yazıldı",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:1111",
+      "id": "K9-5"
+     }
+    ],
+    "gecmezse": "Süreklilik yoksa demeti kapatmadan önce o hattı yenile. Fiş deneme parçasından geçmiyorsa demeti kurma, sonucu yaz: dur, proje sorumlusuna sor.",
+    "gecmezse_kaynak": "tasarim/freecad/rehber/rehber_metin.py:1111; planlama/adim3/kablolama-on-kararlar.md"
+   },
+   "sira_gerekcesi_kaynak": "tasarim/freecad/rehber/rehber_metin.py:1036-1137",
+   "adim_notlari_kaynak": [
+    "tasarim/freecad/rehber/rehber_metin.py:1036-1137",
+    "tasarim/freecad/rehber/rehber_metin.py:1065-1070, 1111",
+    "tasarim/freecad/rehber/rehber_metin.py:1108; ek.json boy_kurali (8)",
+    "tasarim/freecad/rehber/rehber_metin.py:1036-1137",
+    "mühendislik çıkarımı",
+    "planlama/d158/testler/T7-gogus-ekrani-12v.md:55; kaynak/yuzler.json Göğüs regülatörü",
+    "tasarim/freecad/rehber/rehber_metin.py:1036-1137, 1401-1411, 1869",
+    "tasarim/freecad/rehber/rehber_metin.py:1036-1137"
+   ],
+   "adim_notlari_sinif": [
+    "kayit",
+    "kayit",
+    "oneri",
+    "kayit",
+    "oneri",
+    "kayit",
+    "kayit",
+    "kayit"
+   ],
+   "tamamlanacak_uclar": [
+    {
+     "kablo": "G17",
+     "taraf": "B",
+     "parca": "Kafa giriş klemensi",
+     "sinif": "kayit",
+     "not": "kafa ucu boyundan geçirilir"
+    }
+   ],
+   "bosta_birakilacak_uclar": [
+    {
+     "kablo": "G21",
+     "taraf": "B",
+     "parca": "Göğüs ekranı",
+     "takilacagi_asama": 11,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "S01",
+     "taraf": "B",
+     "parca": "sağ S1 (omuz öne-arka) servosu",
+     "takilacagi_asama": 12,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "S02",
+     "taraf": "B",
+     "parca": "sağ S2 (omuz yana) servosu",
+     "takilacagi_asama": 12,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "S03",
+     "taraf": "B",
+     "parca": "sağ dirsek servosu",
+     "takilacagi_asama": 12,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "S04",
+     "taraf": "B",
+     "parca": "sağ bilek servosu",
+     "takilacagi_asama": 12,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "S05",
+     "taraf": "B",
+     "parca": "sol S1 (omuz öne-arka) servosu",
+     "takilacagi_asama": 12,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "S06",
+     "taraf": "B",
+     "parca": "sol S2 (omuz yana) servosu",
+     "takilacagi_asama": 12,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "S07",
+     "taraf": "B",
+     "parca": "sol dirsek servosu",
+     "takilacagi_asama": 12,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "S08",
+     "taraf": "B",
+     "parca": "sol bilek servosu",
+     "takilacagi_asama": 12,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "U03",
+     "taraf": "B",
+     "parca": "USB hub",
+     "takilacagi_asama": 13,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "H02",
+     "taraf": "B",
+     "parca": "Göğüs ekranı",
+     "takilacagi_asama": 11,
+     "sinif": "kayit"
+    },
+    {
+     "kablo": "AU3",
+     "taraf": "B",
+     "parca": "Hoparlör",
+     "takilacagi_asama": 11,
+     "sinif": "kayit"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "ad": "Etek ve ilk enerji 1",
+   "amac": "Mantarı ve ana anahtarı bağlamak, kısa devre bloğunu enerjisiz geçmek, sonra anahtarlı bara enerjisizken ilk enerjiyi vermek.",
+   "nerede": "robot üstü · etek (mantar, ana anahtar, XT60E-F şarj girişi)",
+   "kablolar": [],
+   "sira_gerekcesi": "Bu aşamada yeni kablo yok: aşama 5 ve 6'da etiketli bırakılan uçlar bağlanır (A01 → mantar NC 1. vida, A02 → NC 2. vida; ana anahtar giriş saplamasına G03 ve G06, çıkış saplamasına G04 ve G07; G06'nın öbür ucu XT60E-F'ye; G01'in akü pabuçları en son, ilk enerjiden hemen önce). Mantar ve ana anahtar bağlanmadan enerji verilemez. İlk enerji 1 yalnız F4 ve F5 sigortalarının dallarını açar.",
+   "adim_notlari": [
+    "Bağlamadan önce mantarı yeniden dene: NC uçları serbestken öter, basılıyken ötmez.",
+    "Mantarın iki NC vidası ayrı uçtur: A01 birine, A02 öbürüne. Ana anahtarın giriş saplaması akü tarafıdır (G03, G06), çıkış saplaması yük tarafı (G04, G07). İki teli aynı vidaya ya da saplamaya bağlama: eleman devre dışı kalır.",
+    "Enerjiden önce: ESP32 kartının yönüne bak (micro USB portu robota önden bakınca sağda, WROOM modülü solda); bara somunlarını yeniden sık.",
+    "Takılan sigortalar: ana sigorta (30 A), F4 sigortası (5 A), F5 sigortası (2 A) ve çevre 5 V hattının 2 A mini sigortası. Takılmayanlar: F1 sigortası (20 A), F3 sigortası (5 A), F6 sigortası (3 A), XL4016 A / B / C hat sigortaları, bara durumu hattının 2 A mini sigortası ve şarj sigortası.",
+    "Çevre 5 V hattının 2 A mini sigortasını, çevre çıkışını yüksüz ölçtükten sonra tak (kapı 10).",
+    "Tekerlekler yerden kesik (şasi takozda); motor sürücüleri kapalı kalır: BTS EN = 0, yani ESP32'nin GPIO13 çıkışı LOW (arayüz kartındaki 10 kΩ direnç bunu sağlar). Saat, yüzük, bileklik çıkar.",
+    "Multimetre DC V'de, 20 V aralığı ya da otomatik; kırmızı uç V soketinde: 10 A soketinde kalırsa ölçü aleti aküyü kısa devre eder (kıvılcım, yanık). Bir ölçü ucu iki kontağa birden değmesin, iki uç birbirine değmesin; ölçü kıskacını mantar uçlarına takma.",
+    "Sıra, kapı 10'daki alt adımlarla aynı: 1) Kısa devre bloğu, enerjisiz: akü ve tezgâh kaynağı ayrık, ana anahtar OFF. 2) Tezgâh kaynağıyla deneme: kaynağı 13,0 V'a, akım sınırını 0,5–1 A'ya ayarla; kablonun kutbunu ölç; kaynağın çıkışı OFF iken kabloyu robotun XT60'ına tak, ölçü uçlarını kıskaçla bağla, kaynağın çıkışını ON yap, sonra ana anahtarı ON yap. Bitince ana anahtarı OFF yap, kaynağın çıkışını OFF yap, kabloyu ayır. 3) Aküyle: G01'in akü pabuçlarını tak (önce +, sonra −), akünün kendi gerilimini ölç; ana anahtar OFF iken aküyü XT60'tan tak, ölçü uçlarını kıskaçla bağla, ana anahtarı ON yap. Bitince ana anahtarı OFF yap, aküyü XT60'tan ayır, sonra ölçü uçlarını sök. G01 bundan sonra da canlıdır: akünün pabuçları takılı kaldıkça XT60'ın akü tarafı akü gerilimindedir.",
+    "Tezgâh kaynağının kablosu: kaynağın çıkış klemenslerinden robotun XT60'ına uyan fişe giden kablo (akü tarafındaki XT60 fişinin aynısı). Kaynak açılışta kısa süre akım sınırına dayanabilir (kondansatörler dolar); sürekli dayanıyorsa bir yerde kısa devre var: çıkışı OFF yap, kısa devre bloğuna dön. Röle sürücüsü ölçümü yalnız bu kaynakla yapılır.",
+    "Bu aşamanın sigorta sırası, ölçü noktaları ve 'yerden kesik' düzeni kayıtta doğrulanmamış olarak geçer.",
+    "Şarj sigortası takılmaz; ne zaman takılacağı kayıtta yok: proje sorumlusuna sor."
+   ],
+   "kapi": {
+    "ad": "Kapı 10: İlk enerji 1",
+    "enerji": "var",
+    "olcumler": [
+     {
+      "ne": "Kısa devre bloğu (alt adım 1, enerjisiz): XT60 robot tarafı",
+      "nereden": "+ kontağı",
+      "nereye": "− kontağı",
+      "beklenen": "ötmez; kısa bip normal (kondansatör dolar), sürekli bip kısa devre",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "zaman": "akü ve tezgâh kaynağı ayrık; ana anahtar OFF; takılı sigortalar: ana sigorta (30 A), F4 (5 A), F5 (2 A); çevre 5 V hattının 2 A mini sigortası takılı değil",
+      "id": "K10-1"
+     },
+     {
+      "id": "K10-17",
+      "ne": "XT60 robot tarafı: − kontağı yıldız barasında",
+      "nereden": "robotun XT60'ının − işaretli kontağı",
+      "nereye": "yıldız barası",
+      "beklenen": "öter (≈ 0 Ω). Ötmezse G02 (+) ile G05 (−) XT60'ta yer değiştirmiş olabilir: aküyü takma",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "kaynak": "planlama/adim3/kablolar.json G02, G05; ölçüm mühendislik çıkarımı"
+     },
+     {
+      "id": "K10-18",
+      "ne": "XT60 robot tarafı: + kontağı yıldız barasına değmiyor",
+      "nereden": "robotun XT60'ının + işaretli kontağı",
+      "nereye": "yıldız barası",
+      "beklenen": "ötmez. Öterse G02 ile G05 XT60'ta yer değiştirmiş ya da kısa devre var: aküyü takma",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "kaynak": "planlama/adim3/kablolar.json G02, G05; ölçüm mühendislik çıkarımı"
+     },
+     {
+      "id": "K10-19",
+      "ne": "XT60 robot tarafı: + kontağı ana sigortadan ana anahtara gidiyor (ana sigorta takılı)",
+      "nereden": "robotun XT60'ının + işaretli kontağı",
+      "nereye": "ana anahtarın giriş saplaması",
+      "beklenen": "öter (≈ 0 Ω: G02, ana sigorta, G03). Ötmezse ana sigorta oturmamış ya da G02 / G03 kopuk",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "kaynak": "planlama/adim3/kablolar.json G02, G03; ölçüm mühendislik çıkarımı"
+     },
+     {
+      "ne": "Kısa devre bloğu: çevre 5 V",
+      "nereden": "arayüz kartı çevre 5 V",
+      "nereye": "arayüz kartı GND",
+      "beklenen": "ötmez; kısa bip normal, sürekli bip kısa devre",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "zaman": "enerji vermeden önce",
+      "id": "K10-2"
+     },
+     {
+      "ne": "Kısa devre bloğu: F4 ve F5 sigortası dalları",
+      "nereden": "sigorta kutusu F4 çıkışı (sonra F5 çıkışı)",
+      "nereye": "yıldız barası",
+      "beklenen": "ötmez; kısa bip normal (kondansatör dolar), sürekli bip kısa devre",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "zaman": "enerji vermeden önce",
+      "id": "K10-3"
+     },
+     {
+      "ne": "Kısa devre bloğu: ana anahtar",
+      "nereden": "giriş saplaması",
+      "nereye": "çıkış saplaması",
+      "beklenen": "ana anahtar OFF konumunda OL (açık devre), ON konumunda öter; ölçtükten sonra OFF konumuna al",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "zaman": "enerji vermeden önce",
+      "id": "K10-4"
+     },
+     {
+      "ne": "Kısa devre bloğu: anahtarlı bara",
+      "nereden": "anahtarlı bara (+)",
+      "nereye": "yıldız barası (GND)",
+      "beklenen": "ötmez; kısa bip normal (kondansatör dolar), sürekli bip kısa devre",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:614",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "zaman": "enerji vermeden önce",
+      "id": "K10-5"
+     },
+     {
+      "id": "K10-13",
+      "ne": "Tezgâh kaynağının kutbu (alt adım 2: tezgâh kaynağıyla; robota takmadan)",
+      "nereden": "tezgâh kablosunun XT60 fişi, + kontağı",
+      "nereye": "aynı fişin − kontağı",
+      "beklenen": "kaynağın gösterdiği gerilim, artı işaretli (13,0 V'a ayarlıysa ≈ 13,0 V); eksi okursan kablonun kutbu ters: düzeltmeden robota takma",
+      "kaynak": "mühendislik çıkarımı (tezgâh kaynağı adımı bu rehberin önerisi)",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "zaman": "kaynak 13,0 V, akım sınırı 0,5–1 A, çıkışı ON; ölçtükten sonra çıkışı OFF yap, ana anahtar OFF iken fişi robotun XT60'ına tak",
+      "not": "Bir ölçü ucu iki kontağa birden değmesin. Bu adımda enerjili dallar (F4, F5) acil stop mantarıyla kesilmez: ikinci kişi bu adımda mantarın değil ana anahtarın başında durur, bir terslikte ana anahtarı OFF yapar. X01.13 bağlanmadıysa (karar bekliyor) ESP32 beslenmez: bölücü ve röle sürücüsü satırlarını 'ölçülmedi' diye yaz, bu satırlar açık kalır."
+     },
+     {
+      "ne": "Çevre 5 V yüksüz, tezgâh kaynağıyla (çevre hattının 2 A mini sigortası takılı değil)",
+      "nereden": "XL4016 çevre OUT+",
+      "nereye": "OUT−",
+      "beklenen": "4,90–5,10 V; sonra ana anahtarı ve kaynağın çıkışını OFF yap, 2 A mini sigortayı tak, kaynağın çıkışını ve ana anahtarı yeniden ON yap",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "id": "K10-7",
+      "zaman": "kaynağın çıkışı ON, ana anahtar ON"
+     },
+     {
+      "id": "K10-14",
+      "ne": "Mantar algısı, tezgâh kaynağıyla: PC817 #1 girişi",
+      "nereden": "PC817 modülünün IN1 + klemensi (A06'nın + damarı)",
+      "nereye": "yıldız barası 3 numaralı saplama",
+      "beklenen": "mantar basılıyken 0 V; serbestken kaynak gerilimi (13,0 V'ta ≈ 13,0 V)",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:1179-1185; kaynak gerilimine göre değer mühendislik çıkarımı; planlama/adim3/kablolar.json A06",
+      "kademe": "DC V, 20 V aralığı ya da otomatik"
+     },
+     {
+      "id": "K10-15",
+      "ne": "Akü ölçüm bölücüsü, tezgâh kaynağıyla (G07)",
+      "nereden": "bölücünün orta noktası",
+      "nereye": "GND",
+      "beklenen": "kaynak gerilimi × 0,1525: 13,0 V'ta ≈ 1,98 V (1,93–2,03 V)",
+      "kaynak": "planlama/adim3/elektrik.md:234; kaynak gerilimine göre değer mühendislik çıkarımı",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "zaman": "çevre 5 V hattının 2 A mini sigortası takılıyken (ESP32 beslenirken); X01.13 bağlanmadıysa ölçme, 'ölçülmedi' yaz"
+     },
+     {
+      "ne": "Anahtarlı bara enerjisiz (tezgâh kaynağıyla)",
+      "nereden": "anahtarlı bara",
+      "nereye": "yıldız barası",
+      "beklenen": "≈ 0 V (F1 sigortası takılı değil, K1 rölesi bırakık)",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "id": "K10-11"
+     },
+     {
+      "ne": "Röle sürücüsü (yalnız tezgâh kaynağıyla; XL4016 A / B / C hat sigortaları çıkık)",
+      "nereden": "bobin + / BC337 kollektörü",
+      "nereye": "bobin − / emetör (GND)",
+      "beklenen": "bırakıkken bobin gerilimi ≤ 0,12 V; çekiliyken VCE ≤ 0,3 V. Tek röleyi çektirecek komut kayıtta yok: dur, proje sorumlusuna sor",
+      "kaynak": "mühendislik çıkarımı (aşamaya yerleştirme); planlama/adim3/pin-haritasi.md:383",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "id": "K10-12",
+      "zaman": "X01.13 bağlanmadıysa ölçme, 'ölçülmedi' yaz"
+     },
+     {
+      "id": "K10-16",
+      "ne": "Tezgâh kaynağını ayır (alt adım 2'nin sonu, gözle)",
+      "nereden": "kaynak ve robotun XT60'ı",
+      "nereye": "—",
+      "beklenen": "ana anahtar OFF, kaynağın çıkışı OFF, tezgâh kablosu robotun XT60'ından çıkarıldı",
+      "kaynak": "mühendislik çıkarımı"
+     },
+     {
+      "ne": "Akünün kendi gerilimi (alt adım 3: aküyle; G01'in pabuçları takılı, akü XT60'tan ayrık)",
+      "nereden": "akü tarafı XT60'ın + işaretli kontağı (kırmızı uç)",
+      "nereye": "akü tarafı XT60'ın − kontağı (siyah uç)",
+      "beklenen": "artı 12,8–14,4 V. Eksi okursan G01'in kutbu ters (pabuçlar ya da XT60 lehimi): aküyü robota takma; önce akünün − kutbundaki pabucu, sonra + kutbundakini sök, sonra düzelt",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:1196-1200; eksi okuma yorumu mühendislik çıkarımı",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "not": "Ölçmeden önce kırmızı ucun V soketinde olduğuna bak: 10 A soketindeyse ölçü aleti aküyü kısa devre eder. Bir ölçü ucu iki kontağa birden değmesin. Bu adımda enerjili dallar (F4, F5) acil stop mantarıyla kesilmez: ikinci kişi bu adımda mantarın değil ana anahtarın başında durur, bir terslikte ana anahtarı OFF yapar.",
+      "id": "K10-6"
+     },
+     {
+      "ne": "BMS davranışı (gözle)",
+      "nereden": "ana anahtar ON yapılırken (akü XT60'ta takılı)",
+      "nereye": "—",
+      "beklenen": "BMS kesmiyor; K1 rölesi bırakık, anahtarlı bara enerjisiz",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:1183-1184",
+      "id": "K10-10"
+     },
+     {
+      "ne": "Mantar algısı, aküyle: PC817 #1 girişi",
+      "nereden": "PC817 modülünün IN1 + klemensi (A06'nın + damarı)",
+      "nereye": "yıldız barası 3 numaralı saplama",
+      "beklenen": "mantar basılıyken 0 V, serbestken akü gerilimi (12,8–14,4 V)",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:1179-1185; planlama/adim3/kablolar.json A06",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "id": "K10-8"
+     },
+     {
+      "ne": "Akü ölçüm bölücüsü, aküyle (G07)",
+      "nereden": "bölücünün orta noktası",
+      "nereye": "GND",
+      "beklenen": "akünün kendi gerilimi satırında (bu alt adımın başı) okuduğun değer × 0,1525 (±%2,5); ör. 13,2 V'ta 1,96–2,06 V",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:1196-1218; planlama/adim3/elektrik.md:234; tolerans mühendislik çıkarımı",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "id": "K10-9",
+      "zaman": "X01.13 bağlanmadıysa ölçme, 'ölçülmedi' yaz"
+     }
+    ],
+    "gecmezse": "Kısa devre bloğunda sürekli öten çift varsa enerji verme: son bağlanan uçtan geriye doğru sök, ölç. XT60 robot tarafının kutup satırları tutmazsa enerji verme: G02 / G05'in XT60 lehimini düzelt. Tezgâh kaynağı sürekli akım sınırında kalıyorsa (açılışta kısa süre normal) çıkışını OFF yap, kısa devre bloğuna dön. Akü 12,8–14,4 V dışındaysa dur: aküyü XT60'a takma, ana anahtarı ON yapma; akü aralığa gelince alt adım 3'ü baştan yinele. Bölücü aralık dışındaysa düzeltmeden ana anahtarı yeniden ON yapma. X01.13 bağlanmadıysa bölücü ve röle sürücüsü satırları 'ölçülmedi' kalır: kapı bu satırlar için açık kalır, karar gelince yinele. Çevre 5 V aralık dışındaysa çevre hattının 2 A mini sigortasını takma, XL4016 çevreyi yeniden ayarla. Mantar ölçümü tutmazsa A01 / A02 / köprü zincirine dön (aşama 6).",
+    "gecmezse_kaynak": "tasarim/freecad/rehber/rehber_metin.py:1196-1218; mühendislik çıkarımı",
+    "enerji_yeri": "robot",
+    "tehlike": "Robotta en az iki kişi: biri yalnız mantarın başında durur, başka iş yapmaz (kural 2).",
+    "enerji_yazi": "önce tezgâh kaynağından, sonra aküden"
+   },
+   "sira_gerekcesi_kaynak": "tasarim/freecad/rehber/rehber_metin.py:1144-1218",
+   "adim_notlari_kaynak": [
+    "tasarim/freecad/rehber/rehber_metin.py:1144",
+    "planlama/adim3/kablolar.json A01, A02, G03, G04 düğümleri; kaynak/yuzler.json Ana anahtar",
+    "tasarim/freecad/rehber/rehber_metin.py:422-426",
+    "tasarim/freecad/rehber/rehber_metin.py:1169-1175",
+    "mühendislik çıkarımı",
+    "tasarim/freecad/rehber/rehber_metin.py:1169-1178",
+    "tasarim/freecad/rehber/rehber_metin.py:1179-1200",
+    "tasarim/freecad/rehber/rehber_metin.py:1183-1186; mühendislik çıkarımı",
+    "planlama/adim3/pin-haritasi.md:383; mühendislik çıkarımı",
+    "tasarim/freecad/rehber/rehber_metin.py:1186-1187",
+    "tasarim/freecad/rehber/rehber_metin.py:1155, 1300, 1872"
+   ],
+   "adim_notlari_sinif": [
+    "kayit",
+    "kayit",
+    "kayit",
+    "kayit",
+    "oneri",
+    "kayit",
+    "kayit",
+    "oneri",
+    "oneri",
+    "kayit",
+    "kayit"
+   ],
+   "tamamlanacak_uclar": [
+    {
+     "kablo": "G01",
+     "taraf": "A",
+     "parca": "Akü",
+     "sinif": "oneri",
+     "not": "akü pabuçları ilk enerjiden hemen önce takılır; o zamana kadar kutuplar bantlı"
+    },
+    {
+     "kablo": "G03",
+     "taraf": "B",
+     "parca": "Ana anahtar",
+     "sinif": "kayit",
+     "not": "anahtar ucu bantlı kalır"
+    },
+    {
+     "kablo": "G04",
+     "taraf": "A",
+     "parca": "Ana anahtar",
+     "sinif": "kayit",
+     "not": "anahtar ucu bantlı kalır"
+    },
+    {
+     "kablo": "G06",
+     "taraf": "A",
+     "parca": "Ana anahtar",
+     "sinif": "kayit",
+     "not": "anahtar ucu bantlı kalır"
+    },
+    {
+     "kablo": "G06",
+     "taraf": "B",
+     "parca": "XT60E-F şarj girişi",
+     "sinif": "kayit",
+     "not": "şarj girişi ucu etekte bağlanır"
+    },
+    {
+     "kablo": "G07",
+     "taraf": "A",
+     "parca": "Ana anahtar",
+     "sinif": "kayit",
+     "not": "pabuç bantlı kalır"
+    },
+    {
+     "kablo": "A01",
+     "taraf": "B",
+     "parca": "Acil stop mantarı",
+     "sinif": "kayit",
+     "not": "mantar ucu etiketli, bantlı"
+    },
+    {
+     "kablo": "A02",
+     "taraf": "A",
+     "parca": "Acil stop mantarı",
+     "sinif": "kayit",
+     "not": "mantar ucu etiketli, bantlı"
+    }
+   ],
+   "bosta_birakilacak_uclar": []
+  },
+  {
+   "no": 11,
+   "ad": "Göğüs ve ses",
+   "amac": "Hoparlörü bağlamak, göğüs ekranı dalını (F6 sigortası, 3 A) açıp regülatörü robot üstünde ölçmek ve ekranı enerjisizken takmak.",
+   "nerede": "robot üstü · göğüs ve gövde orta bandı",
+   "kablolar": [
+    "U05"
+   ],
+   "sira_gerekcesi": "Önce AU3'ün hoparlör ucu kutbuyla bağlanır. Sonra F6 sigortası takılır, regülatör çıkışı ölçülür; enerji kesilip H02 ve G21 ekrana takılır. U05'in dokunmatik ucu karar bekliyor (bağlama); hub ucu aşama 13'e kadar boşta kalır.",
+   "adim_notlari": [
+    "F6 sigortasının dalı ana anahtardan sonra, rölelerden önce: ana anahtar ON iken gerilimlidir, mantara basmak bu dalı kesmez. Enerjiyi kes = ana anahtarı OFF yap, sonra aküyü XT60'tan ayır (akü kutbundan XT60'a giden G01 bundan sonra da canlıdır: üstünde çalışacaksan pabuçlarını sök).",
+    "Ekran fişleri 90°; ekranlı ilk açılışta F6 sigortası atmamalı (aşama 13'te bakılır).",
+    "Ölçüm sırası: ekran bağlı değilken, akü XT60'tan ayrık ve ana anahtar OFF iken önce F6 dalının kısa devre ölçümünü yap (kapı 11), sonra F6 sigortasını tak; aküyü XT60'a tak, ana anahtarı ON yap, regülatör çıkışını ölç; enerjiyi kes, sonra ekranı tak. Montaj rehberi bu adımda sırayı ve ölçü noktasını vermiyor.",
+    "G21 jak kutbu aşama 1'de ekranın adaptör fişinden ölçtüğün kutupla aynı olmalı."
+   ],
+   "kapi": {
+    "ad": "Kapı 11: Göğüs dalı",
+    "enerji": "var",
+    "olcumler": [
+     {
+      "id": "K11-4",
+      "ne": "F6 dalında kısa devre yok (F6 sigortası takılmadan, enerjisiz)",
+      "nereden": "sigorta kutusunun F6 çıkış ucu (G20'nin sigorta kutusu ucu)",
+      "nereye": "yıldız barası",
+      "beklenen": "ötmez; kısa bip normal (regülatör giriş kondansatörü dolar), sürekli bip kısa devre: F6'yı takma",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "kaynak": "planlama/adim3/kablolar.json G20; ölçüm mühendislik çıkarımı"
+     },
+     {
+      "ne": "Göğüs regülatörü çıkışı (F6 sigortası takılı, ekran bağlı değil)",
+      "nereden": "regülatör çıkış +",
+      "nereye": "çıkış −",
+      "beklenen": "12,0 V'a ayarlı; kabul 11,4–12,6 V (kaynakta varsayım)",
+      "kaynak": "planlama/adim3/elektrik.md:67; planlama/d158/testler/T7-gogus-ekrani-12v.md:117",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "id": "K11-1",
+      "not": "Bu adımda enerjili dallar (F4, F5, F6) acil stop mantarıyla kesilmez: ikinci kişi bu adımda mantarın değil ana anahtarın başında durur, bir terslikte ana anahtarı OFF yapar."
+     },
+     {
+      "ne": "G21 jak kutbu (enerjisiz)",
+      "nereden": "G21 + damarı",
+      "nereye": "jak fişinin iç kontağı (aşama 1'de + çıktıysa)",
+      "beklenen": "öter: kutup aşama 1'de adaptör fişinden ölçülenle aynı",
+      "kaynak": "planlama/d158/testler/T7-gogus-ekrani-12v.md:55, 120",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K11-2"
+     },
+     {
+      "ne": "AU3 hoparlör kutbu (enerjisiz)",
+      "nereden": "PAM8403 L çıkış +",
+      "nereye": "hoparlör +",
+      "beklenen": "öter",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K11-3"
+     }
+    ],
+    "gecmezse": "Regülatör aralık dışındaysa ekranı bağlama, trimpotu yeniden ayarla. Kutup ters ise G21'in jak ucunu düzelt; ekran bağlıyken enerjiyle deneme yapma.",
+    "gecmezse_kaynak": "planlama/d158/testler/T7-gogus-ekrani-12v.md:66",
+    "enerji_yeri": "robot",
+    "tehlike": "Robotta en az iki kişi: biri yalnız mantarın başında durur, başka iş yapmaz (kural 2)."
+   },
+   "sira_gerekcesi_kaynak": "tasarim/freecad/rehber/rehber_metin.py:1401-1411",
+   "adim_notlari_kaynak": [
+    "tasarim/freecad/rehber/rehber_metin.py:1401",
+    "tasarim/freecad/rehber/rehber_metin.py:1411",
+    "tasarim/freecad/rehber/rehber_metin.py:1411; mühendislik çıkarımı",
+    "planlama/d158/testler/T7-gogus-ekrani-12v.md:55, 120"
+   ],
+   "adim_notlari_sinif": [
+    "kayit",
+    "kayit",
+    "oneri",
+    "kayit"
+   ],
+   "tamamlanacak_uclar": [
+    {
+     "kablo": "G21",
+     "taraf": "B",
+     "parca": "Göğüs ekranı",
+     "sinif": "kayit",
+     "not": "ekran ucu enerjisizken takılır"
+    },
+    {
+     "kablo": "H02",
+     "taraf": "B",
+     "parca": "Göğüs ekranı",
+     "sinif": "kayit",
+     "not": "ekran ucu enerjisizken takılır"
+    },
+    {
+     "kablo": "AU3",
+     "taraf": "B",
+     "parca": "Hoparlör",
+     "sinif": "kayit",
+     "not": "hoparlör ucu kutbuyla bağlanır"
+    }
+   ],
+   "bosta_birakilacak_uclar": [
+    {
+     "kablo": "U05",
+     "taraf": "A",
+     "parca": "USB hub",
+     "takilacagi_asama": 13,
+     "sinif": "kayit"
+    }
+   ]
+  },
+  {
+   "no": 12,
+   "ad": "Kollar: servo uzatmalarının kol uçları",
+   "amac": "Aşama 9'da gövdeye döşenen S01–S08'i kolların içinden servolara ulaştırmak, ekleri yapmak ve servo hatlarının ayrık olduğunu enerjisiz doğrulamak.",
+   "nerede": "robot üstü · kol sağ ve kol sol (sağ / sol önden bakana göre)",
+   "kablolar": [],
+   "sira_gerekcesi": "Yeni kablo yok: S01–S08 aşama 9'da döşendi. Kol mekaniği takıldıkça uçlar bağlanır (montaj rehberi adım 36, 39, 40, 41 ve 48): omuz yana servosunun kablosu kısaltılıp lehimle eklenir, dirsek servosu JR fişiyle takılır, bilek servosunun kablosu lehimle eklenir.",
+   "adim_notlari": [
+    "Bu rehberde sağ / sol, robota ÖNDEN bakan kişinin sağı / soludur (robotun kendi sağı / solu değildir). Kablo adları, etiketler ve kart üstü yazılar da böyledir. Kabloyu kart üstündeki / etiketteki ada göre bağla (kural 7).",
+    "Ekler lehim + makaron.",
+    "Ek yaparken makaronu önce tele geçir; üç damarın eklerini 10 mm arayla kaydır, sonra hepsinin üstüne geniş makaron.",
+    "Servo fişinde kahverengi ya da siyah tel GND, kırmızı V+, turuncu, sarı ya da beyaz tel sinyaldir (üretici; teslimde bak).",
+    "Dağıtım kartındaki 3 pinli çıkışların pin sırası her çıkışta aynı; öneri sırası sinyal, V+, GND ve GND tarafı kart üstünde işaretli. Fişi koyu tel GND pinine gelecek yönde tak.",
+    "Omuz öne-arka servosu 0…135°, omuz yana servosu ≥ 30° hareket aralığı; kablonun bu aralıkta gerilmediğine bak."
+   ],
+   "kapi": {
+    "ad": "Kapı 12: Servo hatları ayrık",
+    "enerji": "yok",
+    "olcumler": [
+     {
+      "ne": "Servo hatları arası V+ ayrık: A–B",
+      "nereden": "dağıtım kartı A V+",
+      "nereye": "dağıtım kartı B V+",
+      "beklenen": "OL",
+      "kaynak": "planlama/d158/testler/T8-servo-hatlari.md:63, 100-102",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K12-1"
+     },
+     {
+      "ne": "Servo hatları arası V+ ayrık: A–C",
+      "nereden": "dağıtım kartı A V+",
+      "nereye": "dağıtım kartı C V+",
+      "beklenen": "OL",
+      "kaynak": "planlama/d158/testler/T8-servo-hatlari.md:63, 100-102",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K12-2"
+     },
+     {
+      "ne": "Servo hatları arası V+ ayrık: B–C",
+      "nereden": "dağıtım kartı B V+",
+      "nereye": "dağıtım kartı C V+",
+      "beklenen": "OL",
+      "kaynak": "planlama/d158/testler/T8-servo-hatlari.md:63, 100-102",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K12-3"
+     },
+     {
+      "ne": "Servo hatları arası GND ortak",
+      "nereden": "dağıtım kartı A GND",
+      "nereye": "B GND, sonra C GND",
+      "beklenen": "≈ 0 Ω",
+      "kaynak": "planlama/d158/testler/T8-servo-hatlari.md:166",
+      "kademe": "direnç (Ω), enerjisiz",
+      "id": "K12-4"
+     },
+     {
+      "ne": "Hat sigortaları (gözle)",
+      "nereden": "A / B / C hat sigortası yuvası",
+      "nereye": "—",
+      "beklenen": "7,5 / 7,5 / 5 A; henüz takılı değil",
+      "kaynak": "planlama/d158/testler/T8-servo-hatlari.md:28, 65",
+      "id": "K12-5"
+     },
+     {
+      "ne": "Her servo uzatmasının damar sürekliliği",
+      "nereden": "dağıtım kartı 3 pinli çıkış (sinyal / V+ / GND)",
+      "nereye": "servo fişi, aynı damar",
+      "beklenen": "öter; komşu damarlar arası ötmez",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "id": "K12-6"
+     }
+    ],
+    "gecmezse": "V+ hatları arasında süreklilik varsa iki XL4016 çıkışı köprülenmiş: bulup ayır. Kopuk damar varsa eki yenile.",
+    "gecmezse_kaynak": "planlama/d158/testler/T8-servo-hatlari.md"
+   },
+   "sira_gerekcesi_kaynak": "tasarim/freecad/rehber/rehber_metin.py:118, 1651",
+   "adim_notlari_kaynak": [
+    "tasarim/freecad/rehber/rehber_metin.py:102-104; ek.json celiskiler (sağ / sol)",
+    "planlama/adim3/kablolar.json#klemens_turleri.lehim",
+    "mühendislik çıkarımı",
+    "yaygın düzen",
+    "kaynak/yuzler.json Dağıtım kartı A",
+    "tasarim/freecad/rehber/rehber_metin.py:1651"
+   ],
+   "adim_notlari_sinif": [
+    "kayit",
+    "kayit",
+    "oneri",
+    "arastirma",
+    "oneri",
+    "kayit"
+   ],
+   "tamamlanacak_uclar": [
+    {
+     "kablo": "S01",
+     "taraf": "B",
+     "parca": "sağ S1 (omuz öne-arka) servosu",
+     "sinif": "kayit",
+     "not": "servo ucu kol takılınca bağlanır"
+    },
+    {
+     "kablo": "S02",
+     "taraf": "B",
+     "parca": "sağ S2 (omuz yana) servosu",
+     "sinif": "kayit",
+     "not": "servo ucu kol takılınca bağlanır"
+    },
+    {
+     "kablo": "S03",
+     "taraf": "B",
+     "parca": "sağ dirsek servosu",
+     "sinif": "kayit",
+     "not": "servo ucu kol takılınca bağlanır"
+    },
+    {
+     "kablo": "S04",
+     "taraf": "B",
+     "parca": "sağ bilek servosu",
+     "sinif": "kayit",
+     "not": "servo ucu kol takılınca bağlanır"
+    },
+    {
+     "kablo": "S05",
+     "taraf": "B",
+     "parca": "sol S1 (omuz öne-arka) servosu",
+     "sinif": "kayit",
+     "not": "servo ucu kol takılınca bağlanır"
+    },
+    {
+     "kablo": "S06",
+     "taraf": "B",
+     "parca": "sol S2 (omuz yana) servosu",
+     "sinif": "kayit",
+     "not": "servo ucu kol takılınca bağlanır"
+    },
+    {
+     "kablo": "S07",
+     "taraf": "B",
+     "parca": "sol dirsek servosu",
+     "sinif": "kayit",
+     "not": "servo ucu kol takılınca bağlanır"
+    },
+    {
+     "kablo": "S08",
+     "taraf": "B",
+     "parca": "sol bilek servosu",
+     "sinif": "kayit",
+     "not": "servo ucu kol takılınca bağlanır"
+    }
+   ],
+   "bosta_birakilacak_uclar": []
+  },
+  {
+   "no": 13,
+   "ad": "Hub ve ilk enerji 2: devreye alma",
+   "amac": "USB hub uçlarını takmak, dalları tek tek açmak, ön şarj dizisini, acil stopu, servo ve kafa beslemelerini ve motor yönlerini sınamak.",
+   "nerede": "robot üstü · gövde (hub) ve bütün robot",
+   "kablolar": [],
+   "sira_gerekcesi": "Yeni kablo yok: hub uçları U03 (Pi'den), U05 (göğüs dokunmatiği) ve U06 (ESP32) takılır. Devreye alma Pi ile ESP32 arasındaki haberleşmeye (hub) muhtaç; anahtarlı bara ancak ön şarjla açılır, bu yüzden en sonda.",
+   "adim_notlari": [
+    "Sigortalar akü XT60'tan ayrık, ana anahtar OFF iken takılır; şarj sigortası bu aşamada da takılmaz.",
+    "Alt adım 1: F3 sigortasını (5 A) tak (öncekiler takılı kalır), enerji ver, kafayı ölç (kafa Pi hattı ve ekran hattı); F6 sigortası aşama 11'de takıldı, ekranlı ilk açılış bu alt adımdadır. Alt adım 2: enerjiyi kes; F1 dalının kısa devre ölçümünü yap, sonra F1 sigortasını ve bara durumu hattının 2 A mini sigortasını tak, servo fişleri dağıtım kartlarından çıkık; ön şarj dizisiyle anahtarlı barayı aç, acil stopu enerji varken sına. Alt adım 3: enerjiyi kes; XL4016 hat sigortalarını tek tek tak (A ve B hattı 7,5 A, C hattı 5 A); her hatta önce yüksüz 6,00 V ölç, sonra o hatta kısa devre denemesini yap (A hattında önce tek uzatmayla, sonra dağıtım kartında), enerjiyi kes, o hattın servolarını tak, sonra yükte ölç. Her enerji verişten ve her acil stoptan sonra anahtarlı barada gerilim yoktur: yazılım tarafındaki kişi {\"k\":\"arm\"} komutunu yeniden göndersin; barada akü gerilimini görünce ölç. Ölçüm boyunca yazılım düzenli komut göndermeli (≈ 1 s'de bir ping): 5 s komut gelmezse güç kendiliğinden bırakılır.",
+    "Tekerlekler yerden kesik, BTS EN = 0; kollar aşağıda başlar (mantara basınca servo gücü kesilir, kollar düşer); erişim alanında kimse yok, bir kişi yalnız mantarda; alt adım 1'de mantar enerjili dalları kesmez: o adımda bu kişi mantarın değil ana anahtarın başında durur (öneri).",
+    "Ön şarj dizisi: GPIO19 = 1 (K2 rölesi) → en az 300 ms bekle (boş aküde 500 ms) → PC817 #2 LOW teyidi → GPIO4 = 1 (K1 rölesi) → 100 ms sonra GPIO19 = 0; K2 rölesi en çok 1 s tutulur. Dizi, Pi'den ESP32'ye seri hattan gönderilen {\"k\":\"arm\"} komutuyla başlar; bırakmak için {\"k\":\"birak\"}. ESP32 açılışta gücü bırakık başlatır, kendiliğinden devreye almaz; acil stoptan sonraki arıza kilidini yalnız yeni bir {\"k\":\"arm\"} çözer. Komutu yazılım tarafındaki kişi gönderir; yazılım hazır değilse bu kapı açık kalır. Güç devredeyken ESP32'ye 5 s hiç geçerli komut gelmezse ESP32 gücü kendiliğinden bırakır (bara düşer).",
+    "Acil stop sınaması, enerji varken: K1 rölesi çekiliyken mantara bas: K1 düşer, anahtarlı bara kesilir (bara durumu HIGH). Mantarı bırak: röle kendiliğinden çekmez; yeniden devreye alma yalnız Pi komutuyla olur.",
+    "Kayıtlı istisna bakışı: yük denemesinde ana hat (G01–G05) kılıfı ve XL4016 soğutucuları 80 °C'nin altında kalmalı. Ölçerken uca dokunma, temassız termometre kullan.",
+    "Ölçü uçlarını enerji vermeden önce kıskaçla bağla; enerji varken servo hattına ya da ölçü ucuna el uzatma (kural 3). Kısa devre denemesi bu kuralın bilinçli istisnasıdır (kısa devre notu).",
+    "Sağ / sol kurulum testi devreye alma ve motor / enkoder yön testinden sonra.",
+    "Kısa devre denemesi (alt adım 3): yanmaz zeminde, söndürücü yanında, iki kişiyle. Köprü kısa, en az 16 AWG bir tel; pens ampermetre bu telin çevresinde, temas termometresi denenen kablonun ortasına bantlı. Köprünün bir ucunu enerji yokken GND ucuna sağlam bağla, öbür ucu yalıtımlı kıskaçta kalsın. Enerji varken yalnız yalıtımlı kıskaçtan tut, V+ ucuna değdir, en çok 2 s say, çek; köprüyü tutan kişiden başka kimse hatta el uzatmaz. Her denemeyi bir kez yap; sonra hattı yeniden yüksüz ölç: 6,00 V'a dönmeli. Uzatma denemesinde uzatmayı enerji yokken takıp çıkar. Bu deneme kural 1 ve kural 3'ün bu kapıya özel, bilinçli istisnasıdır; başka hiçbir adımda enerjili hatta köprü değdirilmez."
+   ],
+   "kapi": {
+    "ad": "Kapı 13: Devreye alma",
+    "enerji": "var",
+    "olcumler": [
+     {
+      "ne": "Kafa Pi hattı (alt adım 1: bu alt adımda yeni takılan yalnız F3; öncekiler takılı kalır)",
+      "nereden": "D24V50F5 çıkışı",
+      "nereye": "GND",
+      "beklenen": "4,80–5,20 V",
+      "kaynak": "planlama/d158/testler/T3-kafa-5v-akim.md:58, 102",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "id": "K13-1",
+      "not": "Bu adımda enerjili dallar (F3, F4, F5, F6) acil stop mantarıyla kesilmez: ikinci kişi bu adımda mantarın değil ana anahtarın başında durur, bir terslikte ana anahtarı OFF yapar."
+     },
+     {
+      "ne": "Kafa ekran hattı (alt adım 1)",
+      "nereden": "SY8205 çıkışı",
+      "nereye": "GND",
+      "beklenen": "4,75–5,25 V",
+      "kaynak": "planlama/d158/testler/T3-kafa-5v-akim.md:104",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "id": "K13-2"
+     },
+     {
+      "ne": "F6 sigortası, ekranlı ilk açılış (alt adım 1, gözle)",
+      "nereden": "sigorta kutusu F6 yuvası",
+      "nereye": "—",
+      "beklenen": "atmıyor",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:1878, 1910; planlama/adim3/kablolama-on-kararlar.md:371",
+      "id": "K13-8"
+     },
+     {
+      "ne": "ESP32 reset (alt adım 1, gözle)",
+      "nereden": "Pi seri portu açılınca",
+      "nereye": "—",
+      "beklenen": "ESP32 resetlenmiyor (boot mesajı yok)",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:1878",
+      "id": "K13-9"
+     },
+     {
+      "id": "K13-10",
+      "ne": "F1 dalında kısa devre yok (alt adım 2'nin başı, enerjiyi aküyle vermeden önce; F1 sigortası takılmadan)",
+      "nereden": "sigorta kutusunun F1 çıkış ucu (G08 ve G10'un sigorta kutusu ucu)",
+      "nereye": "yıldız barası",
+      "beklenen": "ötmez; sürekli bip kısa devre: F1'i takma",
+      "kademe": "süreklilik (bip), enerjisiz",
+      "kaynak": "planlama/adim3/kablolar.json G08, G10; ölçüm mühendislik çıkarımı"
+     },
+     {
+      "ne": "Bara durumu (alt adım 2, ön şarj dizisi bittikten sonra, K1 rölesi çekiliyken)",
+      "nereden": "PC817 #2 çıkışı (ESP32 girişi)",
+      "nereye": "GND",
+      "beklenen": "LOW (< 0,4 V). Dizi sırasındaki LOW teyidini yazılım yapar; o an elle ölçülmez (K2 rölesi en çok 1 s çekili). LOW değilse ön şarj kolu çalışmıyor",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:1878-1880; planlama/adim3/pin-haritasi.md:386; ölçüm zamanı mühendislik çıkarımı",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "id": "K13-3"
+     },
+     {
+      "ne": "Acil stop, enerji varken (alt adım 2, K1 rölesi çekili)",
+      "nereden": "anahtarlı bara",
+      "nereye": "yıldız barası",
+      "beklenen": "mantara basınca K1 tık sesiyle bırakır, PC817 #1 çıkışı HIGH olur; bara akü geriliminde kalmaz, düşmeye başlar: ≈ 15 s içinde 2 V'un altına iner, ≈ 1 V'ta kalabilir (normal). 10 s sonra hâlâ akü geriliminin yakınındaysa K1 kontağı yapışık: robotu yeniden enerjilendirme. Mantarı bırakınca bara kendiliğinden geri gelmez",
+      "kaynak": "tasarim/freecad/rehber/rehber_metin.py:1883-1884; planlama/adim3/elektrik.md:255; boşalma süresi mühendislik çıkarımı (bara kapasitesi kapı 5)",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "id": "K13-4",
+      "not": "Bastıktan sonra 15 s bekle, sonra oku: bara kondansatörleri yavaş boşalır. Bırakınca baranın geri gelmemesini yazılım sağlar; yeniden devreye alma yalnız Pi komutuyla."
+     },
+     {
+      "ne": "Servo hattı yüksüz (alt adım 3, servo fişleri çıkık, hat sigortası takılı)",
+      "nereden": "dağıtım kartı V+",
+      "nereye": "GND",
+      "beklenen": "6,00 V (±0,05 V)",
+      "kaynak": "mühendislik çıkarımı",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "id": "K13-5",
+      "zaman": "anahtarlı barada akü gerilimi varken: bu alt adımda her enerji verişten sonra yazılım tarafındaki kişi {\"k\":\"arm\"} komutunu yeniden gönderir; ölçüm boyunca yazılım düzenli komut gönderir (5 s komut gelmezse güç bırakılır)",
+      "zaman_sinif": "oneri"
+     },
+     {
+      "id": "K13-11",
+      "ne": "Servo uzatması kısa devre denemesi (yalnız A hattında, bir kez; servo takılı değil)",
+      "nereden": "robotta döşenmemiş, yedek bir 1 m servo uzatması dağıtım kartı A'nın 1. çıkışına takılı; uzatmanın servo ucunda V+",
+      "nereye": "aynı uçta GND (pens ampermetreli kalın köprüyle, en çok 2 s)",
+      "beklenen": "XL4016 akımı ilk 0,5 s'de ≤ 10 A; XL4016 akımı kesiyor ya da düşürüyor (sürdürmüyor); 2 s sonra uzatmanın ortası 80 °C'nin altında, yalıtımı bozulmamış",
+      "kademe": "DC akım ölçen pens ampermetre (köprünün çevresinde) ve temas termometresi (uzatmanın ortasında)",
+      "not": "Kayıtta 'tezgâh kısa devre denemesi' adıyla geçer; bu rehberde burada yapılır (öneri). Nasıl yapılacağı aşama 13'ün kısa devre notunda. Yanmaz zemin, söndürücü yanında. Köprü değdiği anda kısa bir kıvılcım normaldir (çıkış kondansatörü boşalır): bu ilk darbeyi sayma. ≤ 10 A ölçütü, köprü değdikten sonra ekranda süren akımdır; pensi tepe tutma kipine alma, normal DC akım kipinde oku (öneri).",
+      "kaynak": "planlama/d158/testler/T8-servo-hatlari.md:149, 155-157, 172, 184",
+      "zaman": "anahtarlı barada akü gerilimi varken: bu alt adımda her enerji verişten sonra yazılım tarafındaki kişi {\"k\":\"arm\"} komutunu yeniden gönderir; ölçüm boyunca yazılım düzenli komut gönderir (5 s komut gelmezse güç bırakılır)",
+      "zaman_sinif": "oneri"
+     },
+     {
+      "id": "K13-12",
+      "ne": "Servo ana hattı kısa devre denemesi (A, B, C hattında birer kez; servolar ve uzatmalar sökülü)",
+      "nereden": "dağıtım kartının V+ klemensi",
+      "nereye": "aynı kartın GND klemensi (pens ampermetreli kalın köprüyle, en çok 2 s)",
+      "beklenen": "XL4016 akımı ilk 0,5 s'de ≤ 10 A; XL4016 akımı kesiyor ya da düşürüyor (sürdürmüyor); 2 s sonra XL4016'dan dağıtım kartına giden hattın ortası 80 °C'nin altında",
+      "kademe": "DC akım ölçen pens ampermetre (köprünün çevresinde) ve temas termometresi (hattın ortasında)",
+      "not": "Kayıtta 'tezgâh kısa devre denemesi' adıyla geçer; bu rehberde burada yapılır (öneri). Nasıl yapılacağı aşama 13'ün kısa devre notunda. Yanmaz zemin, söndürücü yanında. Köprü değdiği anda kısa bir kıvılcım normaldir (çıkış kondansatörü boşalır): bu ilk darbeyi sayma. ≤ 10 A ölçütü, köprü değdikten sonra ekranda süren akımdır; pensi tepe tutma kipine alma, normal DC akım kipinde oku (öneri).",
+      "kaynak": "planlama/d158/testler/T8-servo-hatlari.md:151, 158-160, 172, 184",
+      "zaman": "anahtarlı barada akü gerilimi varken: bu alt adımda her enerji verişten sonra yazılım tarafındaki kişi {\"k\":\"arm\"} komutunu yeniden gönderir; ölçüm boyunca yazılım düzenli komut gönderir (5 s komut gelmezse güç bırakılır)",
+      "zaman_sinif": "oneri"
+     },
+     {
+      "ne": "Servo hattı yükte (A / B / C)",
+      "nereden": "dağıtım kartı V+",
+      "nereye": "GND",
+      "beklenen": "≥ 5,85 V (kaynakta varsayım)",
+      "kaynak": "planlama/d158/testler/T8-servo-hatlari.md:30, 162-172",
+      "kademe": "DC V, 20 V aralığı ya da otomatik",
+      "not": "ölçü uçlarını enerji vermeden önce kıskaçla bağla",
+      "id": "K13-6",
+      "zaman": "anahtarlı barada akü gerilimi varken: bu alt adımda her enerji verişten sonra yazılım tarafındaki kişi {\"k\":\"arm\"} komutunu yeniden gönderir; ölçüm boyunca yazılım düzenli komut gönderir (5 s komut gelmezse güç bırakılır)",
+      "zaman_sinif": "oneri"
+     },
+     {
+      "ne": "Sıcaklık (kayıtlı istisna şartı)",
+      "nereden": "XL4016 soğutucuları ve ana hat (G01–G05) kılıfı",
+      "nereye": "—",
+      "beklenen": "80 °C'nin altında",
+      "kaynak": "planlama/d158/testler/T8-servo-hatlari.md:30, 162-172; planlama/adim3/kablolar.json#kesit_kurali.istisnalar",
+      "kademe": "temassız termometre",
+      "id": "K13-7"
+     }
+    ],
+    "gecmezse": "Herhangi bir terslikte mantara bas, sonra enerjiyi kes (ana anahtarı OFF yap, aküyü XT60'tan ayır; G01 bununla kesilmez, akünün pabuçları takılıyken canlıdır); alt adım 1'de mantar kesmez: doğrudan ana anahtarı OFF yap. PC817 #2 LOW gelmezse ön şarj dizisi durur, K1 rölesi çekilmez. Acil stop sınaması tutmazsa (10 s sonra bara hâlâ akü geriliminin yakınında ya da kendiliğinden geri geliyor) robotu yeniden enerjilendirme: dur, proje sorumlusuna sor. Alt adım 3'te bir ölçüm tutmazsa (servo hattında gerilim yok ya da çok düşük, kısa devre denemesinde akım görülmüyor) önce anahtarlı barada akü gerilimi var mı bak; yoksa arm gönderilmemiştir ya da güç bırakılmıştır: modülü sökme, yazılım tarafındaki kişi {\"k\":\"arm\"} komutunu yeniden göndersin. Barada gerilim varsa önce o hattın hat sigortası yuvasına oturmuş ve sağlam mı bak. Kısa devre denemesinde XL4016 kesmiyorsa, akım 10 A'yı aşıyorsa ya da kablo 80 °C'ye varıyorsa o hattın servolarını takma: hat sigortasını çıkar, dur, proje sorumlusuna sor (kayıtlı istisna düşer). Servo hattı 5,85 V'un altında ya da soğutucu veya ana hat 80 °C'nin üstünde ise dur, proje sorumlusuna sor. Yüksüz servo hattı 5,95–6,05 V dışındaysa servo fişlerini takma, hat sigortasını çıkar, yüksüz ayara dön: modülü tezgâhta aşama 1'deki gibi yeniden ayarla, trimpotu yeniden boya; modülü yeniden takınca o hat için kapı 5'in XL4016 IN+ ve IN− satırlarını yinele.",
+    "gecmezse_kaynak": "tasarim/freecad/rehber/rehber_metin.py:1880-1884; planlama/d158/testler/T8-servo-hatlari.md; planlama/d158/testler/T8-servo-hatlari.md:184 (kısa devre denemesi kalırsa); kod/ortak/PROTOKOL.md §4 (açılışta güç bırakık, arıza kilidi), §2 sessizlik 5000 ms; bara bakışı mühendislik çıkarımı",
+    "enerji_yeri": "robot",
+    "tehlike": "Robotta en az iki kişi: biri yalnız mantarın başında durur, başka iş yapmaz (kural 2)."
+   },
+   "sira_gerekcesi_kaynak": "tasarim/freecad/rehber/rehber_metin.py:1869-1910",
+   "adim_notlari_kaynak": [
+    "tasarim/freecad/rehber/rehber_metin.py:1869-1873",
+    "tasarim/freecad/rehber/rehber_metin.py:1869-1880; mühendislik çıkarımı",
+    "tasarim/freecad/rehber/rehber_metin.py:1873-1876",
+    "tasarim/freecad/rehber/rehber_metin.py:1878-1880; planlama/adim3/elektrik.md:426-464; kod/ortak/PROTOKOL.md §5 komut tablosu (arm, birak), §2 sessizlik, §4 güç durumları, hazir olayı",
+    "tasarim/freecad/rehber/rehber_metin.py:1883-1884; planlama/adim3/elektrik.md:255",
+    "planlama/adim3/kablolar.json#kesit_kurali.istisnalar; planlama/d158/testler/T8-servo-hatlari.md:162-172; ölçüm yolu mühendislik çıkarımı",
+    "mühendislik çıkarımı",
+    "tasarim/freecad/rehber/rehber_metin.py:672-673",
+    "planlama/d158/testler/T8-servo-hatlari.md:46-56, 149-151 (yöntem); köprünün tutuluşu mühendislik çıkarımı"
+   ],
+   "adim_notlari_sinif": [
+    "kayit",
+    "oneri",
+    "kayit",
+    "kayit",
+    "kayit",
+    "oneri",
+    "oneri",
+    "kayit",
+    "oneri"
+   ],
+   "tamamlanacak_uclar": [
+    {
+     "kablo": "U03",
+     "taraf": "B",
+     "parca": "USB hub",
+     "sinif": "kayit",
+     "not": "hub ucu boşta"
+    },
+    {
+     "kablo": "U05",
+     "taraf": "A",
+     "parca": "USB hub",
+     "sinif": "kayit",
+     "not": "hub ucu boşta"
+    },
+    {
+     "kablo": "U06",
+     "taraf": "A",
+     "parca": "USB hub",
+     "sinif": "kayit",
+     "not": "hub ucu boşta"
+    }
+   ],
+   "bosta_birakilacak_uclar": []
+  }
+ ],
+ "genel_kurallar": [
+  {
+   "kural": "Bağlantı, sökme ve süreklilik ölçümü enerjisizken yapılır: ana anahtar OFF (devre dışı), akü XT60'tan ayrık. Taban kablolamasında (aşama 5–7) ve gövde ve boyun kablolamasında (aşama 9) enerji verilmez. 'Enerjiyi kes' her yerde şu demektir: ana anahtarı OFF yap, sonra aküyü XT60'tan ayır (akü kutbundan XT60'a giden G01 bundan sonra da canlıdır). Ana anahtarda ON = devrede, OFF = devre dışı; 'açık' sözcüğü bu rehberde yalnız açık devre (OL) anlamındadır.",
+   "kaynak": "tasarim/freecad/rehber/rehber_metin.py:596, 614, 1036-1137, 1183-1186"
+  },
+  {
+   "kural": "Robotta enerjili her denemede en az iki kişi bulunur: biri yalnız mantarın başında durur, başka iş yapmaz.",
+   "kaynak": "planlama/d158/testler/00-genel.md:32; tasarim/freecad/rehber/rehber_metin.py:1874-1876",
+   "oneri": "Tezgâhta (kapı 1 ve 8) mantar devrede değildir: biri tezgâh kaynağının çıkış düğmesinin başında durur, bir terslikte çıkışı kapatır. Mantarın kesmediği dallar enerjiliyken (kapı 10, kapı 11, kapı 13'ün 1. alt adımı) bu kişi ana anahtarın başında durur, bir terslikte ana anahtarı OFF yapar.",
+   "oneri_sinif": "oneri"
+  },
+  {
+   "kural": "Motor, servo, kol, kafa ya da teker enerjiliyken kimse ona, konnektörüne ya da ölçü ucuna el uzatmaz.",
+   "kaynak": "planlama/d158/testler/00-genel.md:49"
+  },
+  {
+   "kural": "Saat, yüzük ve bileklik çıkarılır: akü ve 12 V baraları kısa devrede çok yüksek akım verir. Akü kutupları pabuç takılana kadar bantlı kalır; pabucu takarken önce + ucunu bağla, iki kutba aynı anda değen metal alet kullanma.",
+   "kaynak": "planlama/d158/testler/00-genel.md:52; tasarim/freecad/rehber/rehber_metin.py:205, 405; kaynak/yuzler.json Akü",
+   "oneri": "Akü pabuçlarını sökerken önce − ucunu sök.",
+   "oneri_sinif": "oneri"
+  },
+  {
+   "kural": "Akım ölçümü: bu rehberde multimetreyle akım ölçülmez; akımı tezgâh kaynağının göstergesinden ya da pens ampermetreden oku. Multimetreyle ölçmen gerekirse kırmızı uç 10 A soketinde, multimetre yalnız seri, bağlantı enerjisizken kurulur; iş bitince kırmızı uç hemen V soketine. 10 A kademesinin süre sınırına uy; uzun ölçümde akım pensi.",
+   "kaynak": "planlama/d158/testler/00-genel.md:58-67"
+  },
+  {
+   "kural": "Her gerilim ölçümünden önce kırmızı ucun V soketinde olduğuna bak: 10 A soketinde kalırsa ölçü aleti aküyü kısa devre eder (kıvılcım, yanık). Kademe DC V, 20 V aralığı ya da otomatik; bir ölçü ucu iki kontağa birden değmesin, iki uç birbirine değmesin; ölçü kıskacını mantar uçlarına takma.",
+   "kaynak": "tasarim/freecad/rehber/rehber_metin.py:1179-1200",
+   "oneri": "Enerjili ölçümde ölçü uçlarını enerji vermeden önce kıskaçla bağla; enerji varken uca el uzatma.",
+   "oneri_sinif": "oneri"
+  },
+  {
+   "kural": "Bu rehberde sağ / sol, robota ÖNDEN bakan kişinin sağı / soludur (robotun kendi sağı / solu değildir). Kablo adları, etiketler ve kart üstü yazılar da böyledir. Bağlarken kart üstündeki / etiketteki ada göre bağla.",
+   "kaynak": "tasarim/freecad/rehber/rehber_metin.py:102-104; ek.json celiskiler (sağ / sol)"
+  },
+  {
+   "kural": "Bara saplamasında en çok 4 pabuç, köprü uçları dahil; 12 AWG pabuçlar (köprüler dahil) altta, üstte düz pul + yaylı pul + somun. Akım pabuçların yüz yüze temasından geçer.",
+   "kaynak": "planlama/adim3/kablolar.json#klemens_turleri.bara-pabuc"
+  },
+  {
+   "kural": "Bara somunu yaylı pul düzleşene kadar sıkılır (≈ 2–2,5 N·m, tahmin); ilk enerjiden önce ve ilk haftanın sonunda ana anahtar OFF iken yeniden sıkılır.",
+   "kaynak": "tasarim/freecad/rehber/rehber_metin.py:424-426"
+  },
+  {
+   "kural": "12 AWG kablo 5,08 mm vidalı klemense bağlanmaz; 22 AWG ve inceyi de almaz (lehim + makaron). Kesiti bilinmeyen klemense 12 AWG yalnız teyitle.",
+   "kaynak": "planlama/adim3/kablolar.json#klemens_turleri.klemens-508, .modul-vidali, .sigorta-kutusu"
+  },
+  {
+   "kural": "İnce telli uç vidalı klemense kalaylanmadan, bükülerek girer (yüksük varsa yüksük; satın alma listesinde yüksük yok).",
+   "kaynak": "tasarim/freecad/rehber/rehber_metin.py:627-629; planlama/adim3/kablolar.json#klemens_turleri.klemens-508; planlama/maliyet.json"
+  },
+  {
+   "kural": "Kondansatörün − şeridi GND'ye; şerit okunmuyorsa kondansatör takılmaz.",
+   "kaynak": "planlama/adim3/kablolar.json#kondansatorler"
+  },
+  {
+   "kural": "TVS'nin bandı katottur, + tarafa gelir; kodu yalnız A ile biten parça takılır (CA ile biten ya da bantsız takılmaz).",
+   "kaynak": "planlama/adim3/kablolar.json#tvs; planlama/adim3/elektrik.md:282"
+  },
+  {
+   "kural": "XL4016'lar servolar takılı değilken ayarlanır: A, B, C 6,00 V, çevre 5 V; ayarsız XL4016 servo yakar.",
+   "kaynak": "planlama/d158/testler/T8-servo-hatlari.md:69; tasarim/freecad/rehber/rehber_metin.py:616-617",
+   "oneri": "Ayardan sonra her modül etiketlenir (A 6 V / B 6 V / C 6 V / ÇEVRE 5 V), trimpotu boyanır; robota takıldıktan sonra yük bağlanmadan yeniden ölçülür.",
+   "oneri_sinif": "oneri"
+  },
+  {
+   "kural": "İki 5 V kaynağı köprülenmez: ekranın Power ile Touch VBUS'u ölçülüp ayrık bulunmadan Touch kablosu Pi'ye takılmaz.",
+   "kaynak": "planlama/adim3/elektrik.md:56; planlama/d158/testler/T3-kafa-5v-akim.md:44"
+  },
+  {
+   "kural": "Şarj sigortası ilk enerji 1 ve 2'de (aşama 10 ve 13) takılmaz; ne zaman takılacağı kayıtta yok: proje sorumlusuna sor. Takıldıktan sonra şarj girişi konnektörünün pinleri ana anahtar ve mantardan bağımsız hep gerilimlidir.",
+   "kaynak": "tasarim/freecad/rehber/rehber_metin.py:1155, 1300, 1872"
+  },
+  {
+   "kural": "Her hat iki ucundan etiketlenir; bağlanmadan bırakılan uç etiketli ve bantlı kalır, kartında yazan aşamada bağlanır.",
+   "kaynak": "tasarim/freecad/rehber/rehber_metin.py:175-181, 618, 1036-1137"
+  },
+  {
+   "kural": "Damar rengi: + kırmızı, − siyah (motorun kendi kablosunda motor − beyazdır). Makaron devre sınıfını gösterir: kırmızı doğrudan 12 V, turuncu anahtarlı bara / motor, sarı servo, mavi 5 V, yeşil acil stop, mor sinyal, beyaz ses; hazır kablolarda makaron yok. Sette olmayan renkte (turuncu, mor, beyaz, gri) makaron yerine uç etiketi kullanılır.",
+   "kaynak": "planlama/adim3/kablolar.json#renk_kurali; kaynak/yuzler.json JGB37-520"
+  },
+  {
+   "kural": "BTS7960B kartında pin adları kart üstü yazıya göre bağlanır. K1 ve K2 yalnız röle adıdır (K1 rölesi, K2 rölesi); F1–F6 yalnız sigorta adıdır; aşama numaraları bu rehberin iş sırasıdır.",
+   "kaynak": "tasarim/freecad/rehber/rehber_metin.py:661-662"
+  },
+  {
+   "kural": "Enerji vermeden önce ana sigorta (30 A) takılı olmalı; sigortalar akü ayrık, ana anahtar OFF iken takılır ve sökülür.",
+   "kaynak": "tasarim/freecad/rehber/rehber_metin.py:1169-1171"
+  }
+ ],
+ "uc_turleri": {
+  "bara-pabuc": {
+   "ad": "M5 bara saplamasına halka pabuç yığını (yıldız barası ve anahtarlı bara)",
+   "nasil": [
+    "Pabucu iletkenin kesitine göre seç: 12 AWG için sarı RV5.5-5, 16 AWG için mavi RV2-5, 18 AWG için kırmızı RV1.25-5. Pabuç hangi iletkene sıkılıyorsa (sigorta yuvası kuyruğu, ara parça) onun kesitine bak.",
+    "Sarı pabuç satıcıda 4–6 mm² yazar, 12 AWG 3,31 mm²'dir: sarı pabuç yaygın olarak 12–10 AWG için satılır. Teslimde bir deneme sıkması yap, çekerek dene.",
+    "Teli pabucun kovan boyu kadar soy (≈ 6–8 mm); tel kovanın ucundan 1 mm taşsın, yalıtım kovana girmesin. Penseyi pabucun rengindeki kalıba koy, kovanı tek seferde sık. Sıktıktan sonra pabucu tutup teli sertçe çek: kaymamalı.",
+    "Saplamaya önce büyük akımlı 12 AWG pabuçları (köprüler dahil), üste incelerini diz; en çok 4 pabuç, köprü uçları dahil.",
+    "Üste düz pul, yaylı pul, somun; yaylı pul düzleşene kadar sık (≈ 2–2,5 N·m, tahmin). İlk enerjiden önce ve ilk haftanın sonunda yeniden sık."
+   ],
+   "nasil_sinif": [
+    "kayit",
+    "arastirma",
+    "oneri",
+    "kayit",
+    "kayit"
+   ],
+   "malzeme": "M5 saplama, düz pul, yaylı pul, somun, sarı RV5.5-5 / mavi RV2-5 / kırmızı RV1.25-5 halka pabuç, pabuç sıkma pensesi; köprüler: yıldızda 4 siyah, anahtarlı barada 3 kırmızı 12 AWG, ≈ 50 mm",
+   "kaynak": "planlama/adim3/kablolar.json#klemens_turleri.bara-pabuc; tasarim/freecad/rehber/rehber_metin.py:424-426; planlama/maliyet.json#kalemler.154, 155, 162"
+  },
+  "pabuc": {
+   "ad": "Cihaz saplamasına halka pabuç (akü kutbu, ana anahtar)",
+   "nasil": [
+    "12 AWG uca sarı RV5.5-5 pabuç sık (deneme sıkması ve çekme denemesi bara pabucundaki gibi).",
+    "Akü kutbu dişli burçtur (M5): pabucu M5 cıvata + yaylı pulla burca bağla. Takarken önce + ucunu bağla, iki kutba aynı anda değen metal alet kullanma.",
+    "Akü pabuçlarını sökerken önce − ucunu sök.",
+    "Ana anahtar saplamasının ölçüsü kayıtlı değil: proje M5 varsayıyor, satıcı 3/8\" (≈ M10) yazıyor. Pabucu sıkmadan önce saplamayı ölç; uymuyorsa proje sorumlusuna sor.",
+    "Soyma boyu ≈ 6–8 mm (kovan boyu kadar), kalıp pabucun renginde, sıktıktan sonra çekme denemesi."
+   ],
+   "nasil_sinif": [
+    "kayit",
+    "kayit",
+    "oneri",
+    "arastirma",
+    "oneri"
+   ],
+   "malzeme": "Sarı RV5.5-5 halka pabuç (G06 ve G07'de mavi / kırmızı), M5 cıvata + yaylı pul (akü), pabuç sıkma pensesi",
+   "kaynak": "planlama/adim3/kablolar.json#klemens_turleri.pabuc; kaynak/yuzler.json Akü, Ana anahtar"
+  },
+  "klemens-508": {
+   "ad": "2 pin 5,08 mm vidalı klemens (kartlarda, kafa giriş kartı ve acil stop düğüm kartı dahil)",
+   "nasil": [
+    "İnce telli ucu kalaylamadan kullan: telleri bük, yüksük varsa yüksük tak (satın alma listesinde yüksük yok).",
+    "Teli ≈ 6 mm soy; klemense sok, vidayı sık, teli çekerek dene. Telin yalıtımı klemensin ağzına kadar gelsin, açıkta bakır kalmasın.",
+    "22 AWG ve daha ince tel bu klemense girmez: kartta klemensin kuyruğuna ya da pede lehimle, makaronla ört.",
+    "12 AWG asla bu klemense bağlanmaz (lehim ya da pabuç).",
+    "Aldığı kesit aralığı satıcı sayfasında yok: 16 / 18 AWG uçlarda teslimde dene."
+   ],
+   "nasil_sinif": [
+    "kayit",
+    "oneri",
+    "kayit",
+    "kayit",
+    "kayit"
+   ],
+   "malzeme": "Küçük düz tornavida, lehim + makaron (22 AWG için)",
+   "kaynak": "planlama/adim3/kablolar.json#klemens_turleri.klemens-508; tasarim/freecad/rehber/rehber_metin.py:627-629"
+  },
+  "bts-guc": {
+   "ad": "BTS7960 modülünün güç vidalı klemensi (B+ / B− / M+ / M−)",
+   "nasil": [
+    "Aldığı kesit bilinmiyor: 12 AWG ucun girdiğini kablajda dene.",
+    "Girmiyorsa çatal pabuç kullan; denemenin sonucunu kartın teyit satırına yaz.",
+    "Çatal pabucun klemens vidasının altına sığıp sığmadığı doğrulanmadı: sığmıyorsa dur, proje sorumlusuna sor.",
+    "Teli ≈ 7 mm soy, bük, kalaylamadan sok; vidayı sık, çekerek dene. M+ / M− klemensine aynı yandaki iki motorun teli birlikte girer.",
+    "Pin adlarını kart üstü yazıya göre bağla."
+   ],
+   "nasil_sinif": [
+    "kayit",
+    "kayit",
+    "oneri",
+    "oneri",
+    "kayit"
+   ],
+   "malzeme": "Tornavida, çatal pabuç (girmezse)",
+   "kaynak": "planlama/adim3/kablolar.json#klemens_turleri.bts-guc; tasarim/freecad/rehber/rehber_metin.py:661"
+  },
+  "modul-vidali": {
+   "ad": "Modülün kendi vidalı klemensi (XL4016, PC817 modülü, mantar kontak bloğu)",
+   "nasil": [
+    "Aldığı kesit bilinmiyor: teslimde, takacağın kablonun kendisiyle dene (12 AWG ise yalnız teyitle); girmiyorsa dur, proje sorumlusuna sor.",
+    "İnce telli ucu kalaylamadan, bükerek sok (yüksük varsa yüksük).",
+    "Teli ≈ 6 mm soy; sok, vidayı sık, çekerek dene.",
+    "SY8205 ve göğüs regülatöründe vidalı klemens yok, lehim pedi var (satıcı fotoğrafı): o uçlar lehim + makaronla yapılır, bu tarif onlara uymaz."
+   ],
+   "nasil_sinif": [
+    "kayit",
+    "kayit",
+    "oneri",
+    "arastirma"
+   ],
+   "malzeme": "Tornavida",
+   "kaynak": "planlama/adim3/kablolar.json#klemens_turleri.modul-vidali; tasarim/freecad/rehber/rehber_metin.py:627-629; kaynak/yuzler.json SY8205, Göğüs regülatörü"
+  },
+  "sigorta-kutusu": {
+   "ad": "6 yollu sigorta kutusunun giriş / çıkış ucu",
+   "nasil": [
+    "DUR: sigorta kutusunun çıkış ucunun tipi (vida / faston / saplama) ve aldığı kesit kayıtta yok: kutu elindeyken bak, tabloya yaz, sonra pabucu seç.",
+    "Vida (vidalı klemens): teli ≈ 6 mm soy, bük, kalay sürmeden sok, vidayı sık, çekerek dene.",
+    "Faston (yassı dil): kesite uygun dişi faston gerekir; listede yoksa dur, proje sorumlusuna sor.",
+    "Saplama (vida dişli pim): saplama çapına ve kesite uygun halka pabuç sık (12 AWG sarı, 16 AWG mavi), üste pul, yaylı pul, somun.",
+    "F1 çıkışına iki 12 AWG (G08 ve G10) girer: uç ikisini birlikte almıyorsa dur, proje sorumlusuna sor.",
+    "Teslimde yuvaların ortak giriş barasında olduğunu süreklilikle doğrula (kapı 1); biri ötmezse her yuvaya G04 kesitinde kısa ara kablo, hepsi tek giriş klemensinden."
+   ],
+   "nasil_sinif": [
+    "bilinmiyor",
+    "oneri",
+    "oneri",
+    "oneri",
+    "kayit",
+    "kayit"
+   ],
+   "malzeme": "Uç tipine göre: tornavida (vida), dişi faston (faston; listede yok), halka pabuç (saplama); pabuç sıkma pensesi",
+   "kaynak": "planlama/adim3/kablolar.json#klemens_turleri.sigorta-kutusu; tasarim/freecad/rehber/rehber_metin.py:657-660"
+  },
+  "lehim": {
+   "ad": "Lehim (kuyruk, pim, ped, ek) + makaron",
+   "nasil": [
+    "Lehimle, açıkta iletken kalmayacak şekilde makaronla ört (örnek: G07'de direnç, bacaklar ve pabuç kovanı tümüyle makaron altında).",
+    "Makaronu lehimden önce tele geçir ve sıcaktan uzağa kaydır; lehimden sonra eklemin üstüne çekip ısıt.",
+    "İki teli uç uca ekliyorsan önce mekanik bağla: telleri yan yana bük ya da birbirine geçir, sonra lehimle. Lehim yalnız tutturucu değil, iletkendir.",
+    "Çok damarlı kabloda (servo uzatması, enkoder) damarların eklerini 10 mm arayla kaydır; en sonda hepsinin üstüne geniş makaron.",
+    "Lehim sıcaklığı, lehim türü ve makaron boyu kayıtta yok.",
+    "Öneri: havya ucu ≈ 330–350 °C, 0,8 mm reçine özlü lehim teli; makaron telden 2–3 mm geniş, eklemin iki yanından ≈ 5 mm taşacak boyda."
+   ],
+   "nasil_sinif": [
+    "kayit",
+    "oneri",
+    "oneri",
+    "oneri",
+    "kayit",
+    "oneri"
+   ],
+   "malzeme": "Havya ve sehpası, 0,8 mm lehim teli, makaron seti, ısı tabancası",
+   "kaynak": "planlama/adim3/kablolar.json#klemens_turleri.lehim; tasarim/freecad/rehber/rehber_metin.py:628-632"
+  },
+  "konnektor": {
+   "ad": "Fiş / başlık ucu: hazır fiş ya da senin yaptığın uç",
+   "nasil": [
+    "Hazır fiş (hazır kablonun, servo uzatmasının ya da motorun kendi fişi): yalnız yuvasına takılır; fişe dokunma.",
+    "Senin yaptığın uç (22 AWG sinyal teli, pin başlığına): dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır; krimp pensesi yok.",
+    "Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle, makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+    "Boyundan geçen fişler (hub uzatması, HDMI) önce tünel deneme parçasında elle denenir. Göğüs ekranına 90° fişler enerjisizken takılır."
+   ],
+   "nasil_sinif": [
+    "kayit",
+    "kayit",
+    "oneri",
+    "kayit"
+   ],
+   "malzeme": "Hazır kablolar; dişi-dişi jumper seti (26 AWG, 20 cm), 22 AWG tel, makaron",
+   "kaynak": "planlama/adim3/kablolar.json#klemens_turleri.konnektor; planlama/adim3/kablolar.json X01 sonlandirma; tasarim/freecad/rehber/rehber_metin.py:1065-1070, 1411; planlama/maliyet.json#kalemler.158",
+   "hazir": {
+    "ad": "hazır fiş",
+    "nasil": [
+     "Yalnız yuvasına takılır; fişe dokunma."
+    ],
+    "nasil_sinif": [
+     "kayit"
+    ]
+   },
+   "yapilan": {
+    "ad": "senin yaptığın uç (jumper dişi ucu + 22 AWG)",
+    "nasil": [
+     "Dişi-dişi jumper'ı ortadan kes, kesik ucu 22 AWG tele lehimle, makaronla kapat; dişi ucu pine tak.",
+     "Makaron önce tele geçer; jumper kuyruğu en çok 5 cm."
+    ],
+    "nasil_sinif": [
+     "kayit",
+     "oneri"
+    ]
+   }
+  },
+  "wago-2273": {
+   "ad": "WAGO 2273-203 itmeli klemens",
+   "nasil": [
+    "Bu robotta kullanılmaz: yalnız tek telli iletken alır, bu rehberdeki kablolar ince telli. Kartta WAGO geçmez; yerine kartın yazdığı uç türünü kullan."
+   ],
+   "nasil_sinif": [
+    "kayit"
+   ],
+   "malzeme": "Yok",
+   "kaynak": "planlama/adim3/kablolar.json#klemens_turleri.wago-2273"
+  }
+ },
+ "sozluk": [
+  {
+   "terim": "sağ / sol",
+   "tanim": "Bu rehberde sağ / sol, robota ÖNDEN bakan kişinin sağı / soludur (robotun kendi sağı / solu değildir). Kablo adları, etiketler ve kart üstü yazılar da böyledir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "aşama",
+   "tanim": "Bu rehberin 13 iş aşaması (1–13). Montaj rehberinin adımları ayrıdır, gerekirse 'montaj rehberi adım N' diye geçer.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "kapı",
+   "tanim": "Her aşamanın sonundaki kontrol listesi; geçmeden sonraki aşamaya geçilmez.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "ilk enerji 1 / ilk enerji 2",
+   "tanim": "Robota ilk kez enerji verilen iki aşama: aşama 10 (yalnız F4 ve F5 sigortalarının dalları) ve aşama 13 (devreye alma).",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "F1–F6",
+   "tanim": "Sigorta kutusundaki altı sigortanın adı: F1 20 A, F2 15 A yedek, F3 5 A, F4 5 A, F5 2 A, F6 3 A. Aşama ya da adım adı değildir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "K1 rölesi / K2 rölesi",
+   "tanim": "K1 anahtarlı barayı açan ana röle, K2 ön şarj rölesi. Başka bir anlamı yoktur.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "ana sigorta",
+   "tanim": "Akünün hemen yanındaki 30 A sigorta; bütün robotu korur.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "hat sigortası",
+   "tanim": "Tek bir kablonun üstündeki küçük sigorta yuvası (mini bıçak sigorta); sigortası ilgili aşamada takılır.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "şarj sigortası",
+   "tanim": "Şarj kolundaki (G06) 7,5 A hat sigortası; ne zaman takılacağı kayıtta yok.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "ana anahtar",
+   "tanim": "Akü ile sigorta kutusu arasındaki anahtar. ON = devrede, OFF = devre dışı. Giriş saplaması anahtar OFF iken de canlıdır.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "mantar (acil stop)",
+   "tanim": "Etekteki kırmızı acil stop düğmesi; basınca K1 ve K2 rölelerinin bobini kesilir, anahtarlı bara düşer (motorlar ve servolar). Kesmediği yerler: ana hat (G01–G06), F1'den rölelere giden G08 ve G10, F3 (kafa), F4 (çevre 5 V) ve F6 (göğüs ekranı) dalları, F5'ten mantara giden A01 ve akü ölçüm hattı (G07). Bunlar kartlarda 'ACİL STOPTA ENERJİLİ' rozetiyle işaretli.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "el acil stopu köprüsü",
+   "tanim": "Mantar ile düğüm kartı arasındaki 2 pinli klemensin kısa tel köprüsü; el acil stopu olmadığı için kalıcıdır.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "acil stop düğüm kartı",
+   "tanim": "Güç panelindeki küçük pertinaks kart: mantarın NC çıkışı burada K1, K2 bobinine ve PC817 #1'e dağılır.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "ön şarj",
+   "tanim": "Anahtarlı barayı önce 5,6 Ω direnç üzerinden (K2 rölesi) doldurup sonra K1 rölesiyle tam açma dizisi; kıvılcımı ve akım darbesini önler.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "yıldız barası",
+   "tanim": "Bütün − dönüşlerinin birleştiği M5 saplamalı bara (Y1–Y5). Dönüş telleri burada birleşir; kart üstündeki kayıtlı yerel GND rayları (kafa giriş kartı, arayüz kartı) bunun istisnasıdır.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "anahtarlı bara",
+   "tanim": "K1 rölesinden sonraki +12 V barası (A1–A4); acil stopta kesilir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "saplama",
+   "tanim": "Baranın ya da cihazın üstündeki dişli pim; pabuç buna geçer, somunla sıkılır.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "köprü",
+   "tanim": "Aynı baranın iki saplamasını birleştiren kısa 12 AWG tel (iki ucu sarı pabuç).",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "pabuç",
+   "tanim": "Telin ucuna sıkılan halka (ya da çatal) metal uç. Rengi kesiti gösterir: kırmızı 18 AWG, mavi 16 AWG, sarı 12 AWG.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "yüksük (ferrül)",
+   "tanim": "İnce telli ucun üstüne sıkılan metal kovan; satın alma listesinde yok, yoksa tel bükülerek girer.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "klemens",
+   "tanim": "Teli vidayla sıkıştıran uç bloğu; '5,08 mm' iki vida arası mesafedir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "makaron",
+   "tanim": "Isıyla büzülen yalıtım hortumu: hem lehimi yalıtır hem renkli olanı devre sınıfını gösterir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "devre sınıfı",
+   "tanim": "Kablonun ait olduğu devreyi gösteren makaron rengi (kırmızı doğrudan 12 V, turuncu anahtarlı bara / motor, sarı servo, mavi 5 V, yeşil acil stop, mor sinyal, beyaz ses).",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "uç etiketi",
+   "tanim": "Kablonun iki ucuna sarılan bayrak bant; üstünde kablo kimliği ve öbür ucun gittiği yer yazar.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "demet",
+   "tanim": "Aynı yoldan giden kabloların birlikte bağlandığı grup (taban, gövde, boyun, kol …).",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "dal",
+   "tanim": "Sigorta kutusundan çıkan bir besleme kolu (F3 dalı, F6 dalı …).",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "damar",
+   "tanim": "Kablonun içindeki tek iletken; kimliği kablo kimliği + sıra (G12.1).",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "ara eleman",
+   "tanim": "Telin ortasına ya da ucuna seri giren parça: hat sigortası yuvası, direnç, diyot. Sürekliliği ölçerken beklenen değeri değiştirir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "uç kuyruğu",
+   "tanim": "Bir parçanın kendi kısa kablosu (sigorta yuvası kuyruğu, röle soketi kuyruğu); tel buna lehimlenir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "ara parça",
+   "tanim": "Pabucun sıkılabilmesi için ince telin ucuna lehimlenen kısa kalın tel (G22'de 18 AWG).",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "hazır kablo",
+   "tanim": "Fişleriyle alınan kablo (USB, HDMI, kamera şeridi); boyuna kesilmez.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "servo uzatması",
+   "tanim": "Fabrika JR fişli 3 damarlı 1 m kablo; boy yetmezse iki tanesi eklenir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "jumper (dişi-dişi)",
+   "tanim": "İki ucu fabrika sıkılı dişi fişli ince kablo; ortadan kesilip 22 AWG tele eklenir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "JR fişi",
+   "tanim": "Servo fişinin yaygın adı: 3 pinli, sinyal / V+ / GND.",
+   "sinif": "arastirma"
+  },
+  {
+   "terim": "PCA kanalı",
+   "tanim": "PCA9685 servo sürücüsünün 0–15 numaralı çıkışı: kanal 0 … kanal 15. K1 / K2 kanal değil, röledir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "yazılım adı",
+   "tanim": "Firmware'deki ad (sag_dirsek gibi). Yalnız Proje kaydında yazar; o da robota önden bakana göredir. Bağlarken kart üstündeki / etiketteki ada bak.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "NC / NO / COM",
+   "tanim": "Kontak uçları: COM ortak uç; NC normalde kapalı (bobin boştayken COM ile bağlı); NO normalde açık.",
+   "sinif": "arastirma"
+  },
+  {
+   "terim": "bobin",
+   "tanim": "Rölenin elektromıknatısı; enerji gelince kontakları çeker.",
+   "sinif": "arastirma"
+  },
+  {
+   "terim": "TVS",
+   "tanim": "Gerilim sıçramasını yutan diyot (P6KE18A, P6KE6V8A); bandı katottur, + tarafa gelir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "katot / anot",
+   "tanim": "Diyodun iki ucu: katot bantlı uçtur; akım anottan katoda geçer.",
+   "sinif": "arastirma"
+  },
+  {
+   "terim": "süreklilik",
+   "tanim": "Multimetrenin bip kademesi: iki nokta bağlıysa öter. Enerjisizken ölçülür.",
+   "sinif": "arastirma"
+  },
+  {
+   "terim": "OL",
+   "tanim": "Multimetrenin 'aralık dışı' yazısı: direnç ölçümünde açık devre, diyot kademesinde iletmiyor demektir.",
+   "sinif": "arastirma"
+  },
+  {
+   "terim": "öter / ötmez",
+   "tanim": "Süreklilik kademesinde bip sesi var / yok. Kondansatörlü uçta kısa bip normaldir, sürekli bip kısa devredir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "yüksüz ölçüm",
+   "tanim": "Çıkışa hiçbir cihaz bağlı değilken yapılan gerilim ölçümü.",
+   "sinif": "arastirma"
+  },
+  {
+   "terim": "akım sınırlı kaynak",
+   "tanim": "Tezgâh güç kaynağı: gerilimi ve en çok akımı ayarlanır; kısa devrede akımı sınırda tutar.",
+   "sinif": "arastirma"
+  },
+  {
+   "terim": "kayıtlı istisna",
+   "tanim": "Sigortası kablonun taşıma sınırından büyük olan, şartla izin verilmiş 18 kablo (G01–G05, SV1–SV3, S01–S10); şart tutmazsa istisna düşer.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "ACİL STOPTA ENERJİLİ",
+   "tanim": "Mantara basılıyken de gerilimli kalan kablo.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "enerjiyi kes",
+   "tanim": "Ana anahtarı OFF yap, sonra aküyü XT60'tan ayır. Bu, akü kutbundan XT60'a giden G01'i kesmez: G01 akünün pabuçları takılıyken hep canlıdır.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "bara durumu",
+   "tanim": "PC817 #2'nin ESP32'ye bildirdiği sinyal: anahtarlı bara gerilimliyken LOW.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "proje sorumlusu",
+   "tanim": "Kayıtta olmayan kararları veren kişi; rehber 'dur, proje sorumlusuna sor' dediğinde ona gidilir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "damga (düz yazı / veri sayfası / öneri / kayıtta yok / kartta yazı yok)",
+   "tanim": "Bilginin dayanağı, Başla › İşaretler ile aynı beş söz: düz yazı kayıtta (proje dosyasında) yazılı; 'veri sayfası' parçanın veri sayfasından ya da yaygın kart düzeninden; 'öneri' bu rehberin önerisi, kayıtta yok; 'kayıtta yok' hiçbir kaynakta yok, yerinde bak ya da sor; 'kartta yazı yok' kartta basılı yazı yok, uç yerine göre bulunur.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "ANA ANAHTAR OFF İKEN DE CANLI",
+   "tanim": "Ana anahtar OFF olsa bile gerilimli kalan kablo. G01 (akü kutbu → XT60'ın akü tarafı) akünün pabuçları takılıyken HER ZAMAN canlıdır: XT60'ı ayırmak da kesmez, yalnız akü pabuçlarını sökmek keser. G02, G03, G05 akü XT60'ta takılıyken canlıdır, XT60'ı ayırınca kesilir. G06 sigorta yuvasına kadar akü takılıyken her zaman, şarj sigortası takılınca tümüyle.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "ON / OFF",
+   "tanim": "Anahtar konumu: ON devrede (akım geçer), OFF devre dışı (akım geçmez). 'Açık' sözcüğü yalnız açık devre (OL) anlamında kullanılır.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "GPIO",
+   "tanim": "ESP32'nin numaralı giriş / çıkış pini (GPIO13 gibi). Kart üstünde kısa adla yazılı olabilir: 'ESP32 pin adları'na bak.",
+   "sinif": "arastirma"
+  },
+  {
+   "terim": "ESP32 pin adları",
+   "tanim": "ESP32 kartında pinler kısa adla yazılı olabilir: D25 = GPIO25 (D ile başlayanların hepsi böyle); TX2 = GPIO17; RX2 = GPIO16; VP = GPIO36; VN = GPIO39. Kart üstü yazıyı bu eşlemeyle oku.",
+   "sinif": "arastirma"
+  },
+  {
+   "terim": "VIN",
+   "tanim": "ESP32 kartının 5 V besleme girişi; bu robotta çevre 5 V hattından seri 1N5819 diyot üzerinden beslenir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "PWM",
+   "tanim": "Hızlı aç-kapa sinyali; motor hızı ve servo konumu bununla ayarlanır.",
+   "sinif": "arastirma"
+  },
+  {
+   "terim": "enkoder",
+   "tanim": "Motorun arkasındaki dönüş algılayıcısı; A ve B çıkışı ESP32'ye gider, tekerin ne kadar döndüğünü sayar.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "BTS",
+   "tanim": "BTS7960 motor sürücü kartının kısa adı; sol ve sağ olmak üzere iki tane var.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "bölücü",
+   "tanim": "İki dirençle gerilimi küçülten devre: akü bölücüsü 100 kΩ / 18 kΩ, akü gerilimini ≈ 0,15'e indirip ESP32'ye verir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "baz (B) / kollektör (C) / emetör (E)",
+   "tanim": "Transistörün (BC337-40) üç bacağı: baz sürme girişi, kollektör yükün bağlandığı bacak, emetör GND'ye giden bacak.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "ped",
+   "tanim": "Kart üstündeki lehim yüzeyi; tel buna lehimlenir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "yaylı pul",
+   "tanim": "Somunun altına giren yarık çelik pul; titreşimde gevşemeyi önler. Somunu yaylı pul düzleşene kadar sık.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "kalaylamak",
+   "tanim": "Telin ucuna önceden ince lehim sürmek. Vidalı klemense girecek ince telli uç kalaylanmaz; pede ya da kuyruğa lehimlenecek uç kalaylanabilir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "kılıf",
+   "tanim": "Kablonun dış yalıtımı; 3,5 mm fişte ise fişin dipteki gövde kontağı (GND).",
+   "sinif": "arastirma"
+  },
+  {
+   "terim": "tünel",
+   "tanim": "Kablonun boyundan geçtiği dar yol (≈ 34 mm, iki dik dönüş); fişler önce tünel deneme parçasında denenir.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "taşıyıcı",
+   "tanim": "ESP32 kartının oturduğu ara kart; teller ESP32'ye değil taşıyıcının başlığına takılır.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "düzen A / düzen B",
+   "tanim": "Kartın uçlarının nerede durduğu için iki olasılık; kartta hangisi varsa ona göre bağla, ürün gelince bak.",
+   "sinif": "oneri"
+  },
+  {
+   "terim": "micro USB (micro B) / USB-C",
+   "tanim": "İki küçük USB fiş türü: micro B 5 pinli, tek yönde girer; USB-C 24 pinli, iki yönde girer. Pin düzeni için Başvuru › Fiş pin düzenleri.",
+   "sinif": "arastirma"
+  },
+  {
+   "terim": "FPC",
+   "tanim": "Kamera ve ekran için ince, düz şerit kablo; soketine temas yüzü doğru yönde takılır.",
+   "sinif": "arastirma"
+  },
+  {
+   "terim": "bayrak etiket",
+   "tanim": "Telin ucuna sarılıp bayrak gibi dışarı katlanan etiket; üstüne kablo kimliği yazılır.",
+   "sinif": "kayit"
+  },
+  {
+   "terim": "kısa devre bloğu",
+   "tanim": "Enerji vermeden önce yapılan süreklilik ölçümleri: artı ile eksi arasında kısa devre olmadığını gösterir.",
+   "sinif": "kayit"
+  }
+ ],
+ "basvuru": {
+  "kendini_koru": [
+   {
+    "metin": "Koruyucu gözlük tak: lehim sıçrar, keserken tel ucu fırlar, kısa devrede kıvılcım çıkar.",
+    "sinif": "oneri"
+   },
+   {
+    "metin": "Lehimi havalandırılan yerde yap; dumanı soluma (pencere aç ya da duman emici kullan).",
+    "sinif": "oneri"
+   },
+   {
+    "metin": "Havyayı yalnız sehpasında bırak. Havya ucuna ve ısı tabancasının ağzına dokunma; kapattıktan sonra da bir süre sıcaktır.",
+    "sinif": "oneri"
+   },
+   {
+    "metin": "Test direnci çalışırken ısınır (24 Ω yükte 6 W; 5,6 Ω ön şarj direnci her açılışta kısa bir ısı darbesi alır): dokunma, ısıya dayanıklı yüzeye koy.",
+    "sinif": "oneri"
+   },
+   {
+    "metin": "Saat, yüzük, bileklik çıkar: akü ve 12 V baraları kısa devrede çok yüksek akım verir, metal takı yanık yapar.",
+    "sinif": "kayit"
+   },
+   {
+    "metin": "Kısa devre olursa (kıvılcım, duman, ısınan tel): çıplak elle tele ya da alete dokunma; ana anahtarı OFF yap ve aküyü XT60'tan ayır (XT60'ı gövdesinden tut). Kısa devre ana anahtardan önceki kablolardaysa (G02, G03, G05, G06) ana anahtar kesmez: XT60'ı ayır. G01'de ya da XT60'ın akü tarafında XT60'ı ayırmak da kesmez: alttaki satıra bak.",
+    "sinif": "oneri"
+   },
+   {
+    "metin": "Kısa devre akü kablosunda (G01) ya da XT60'ın akü tarafındaysa hiçbir anahtar ve sigorta kesmez, XT60'ı ayırmak da kesmez; yalnız akünün kendi koruması keser. Uzak dur; kıvılcım kesilince yalıtımlı aletle önce − pabucunu sök.",
+    "sinif": "oneri"
+   },
+   {
+    "metin": "Tezgâhın yakınında elektrik yangınına uygun bir söndürücü (CO₂ ya da kuru toz) bulundur; duman ya da alev sürerse uzaklaş.",
+    "sinif": "oneri"
+   }
+  ],
+  "aletler": [
+   {
+    "ad": "Dijital multimetre (iki tane önerilir)",
+    "ne_icin": "DC V, direnç, süreklilik (bip), diyot kademesi; kapı 5 için kapasite kademesi (yoksa 'ölçülemedi' yaz). Bu rehberde multimetreyle akım ölçülmez: kırmızı uç hep V soketinde",
+    "sinif": "kayit"
+   },
+   {
+    "ad": "Kıskaçlı (timsah) ölçü uçları",
+    "ne_icin": "enerjili ölçümde uçları enerji vermeden önce bağlamak için (kapı 10, 13)",
+    "sinif": "oneri"
+   },
+   {
+    "ad": "Ayarlı tezgâh güç kaynağı, akım sınırlamalı (0–30 V, en az 5 A)",
+    "ne_icin": "aşama 1 ayarları, kapı 1, kapı 8, kapı 10'un tezgâh adımı",
+    "sinif": "kayit"
+   },
+   {
+    "ad": "Robotun XT60'ına uyan tezgâh kablosu",
+    "ne_icin": "kapı 10'da tezgâh kaynağını robota bağlamak; fişi akü tarafındaki XT60 fişinin aynısı",
+    "sinif": "oneri"
+   },
+   {
+    "ad": "3,3 V kaynak: ikinci akım sınırlı kaynak (≈ 0,1 A) ya da USB'den beslenen bir ESP32'nin 3V3 pini",
+    "ne_icin": "PC817 sınaması (aşama 1, kapı 1)",
+    "sinif": "oneri"
+   },
+   {
+    "ad": "Yük direnci 24 Ω, en az 10 W",
+    "ne_icin": "göğüs regülatörü sınaması (kapı 1)",
+    "sinif": "kayit"
+   },
+   {
+    "ad": "Temassız (kızılötesi) termometre",
+    "ne_icin": "XL4016 soğutucuları ve ana hat kılıfı (kapı 13)",
+    "sinif": "kayit"
+   },
+   {
+    "ad": "DC akım ölçen pens ampermetre (en az 10 A)",
+    "ne_icin": "servo hatlarının kısa devre denemesi (kapı 13)",
+    "sinif": "kayit"
+   },
+   {
+    "ad": "Temas termometresi (NTC ya da termokupl uçlu)",
+    "ne_icin": "kısa devre denemesinde kablonun ortası (kapı 13)",
+    "sinif": "kayit"
+   },
+   {
+    "ad": "Kumpas",
+    "ne_icin": "ana anahtar saplamasının çapı (aşama 1), fiş ölçüleri",
+    "sinif": "kayit"
+   },
+   {
+    "ad": "Şerit metre ya da ip",
+    "ne_icin": "kablo boyu",
+    "sinif": "oneri"
+   },
+   {
+    "ad": "Tel sıyırıcı (12–22 AWG) ve yan keski",
+    "ne_icin": "kesmek ve soymak",
+    "sinif": "oneri"
+   },
+   {
+    "ad": "Pabuç sıkma pensesi (kırmızı / mavi / sarı kalıplı)",
+    "ne_icin": "halka ve çatal pabuçlar",
+    "sinif": "kayit"
+   },
+   {
+    "ad": "Havya ve sehpası, 0,8 mm lehim teli, makaron seti, ısı tabancası",
+    "ne_icin": "lehim ve yalıtım",
+    "sinif": "kayit"
+   },
+   {
+    "ad": "Küçük düz tornavida ve tornavida takımı",
+    "ne_icin": "vidalı klemensler",
+    "sinif": "kayit"
+   },
+   {
+    "ad": "M5 somun için anahtar ya da lokma (8 mm)",
+    "ne_icin": "bara ve akü saplamaları",
+    "sinif": "oneri"
+   },
+   {
+    "ad": "Sigorta pensesi",
+    "ne_icin": "bıçak sigortaları takıp çıkarmak",
+    "sinif": "kayit"
+   },
+   {
+    "ad": "İzole bant, kablo bağı, etiket malzemesi",
+    "ne_icin": "akü kutuplarını bantlamak, demet bağlamak, uç etiketleri",
+    "sinif": "kayit"
+   },
+   {
+    "ad": "Koruyucu gözlük, söndürücü",
+    "ne_icin": "'Kendini koru' kutusu",
+    "sinif": "oneri"
+   }
+  ],
+  "aletler_notu": "Ayrı bir alet listesi kayıtta yok: bu liste kapıların ölçümlerinden, uç türlerinden ve ölçüm kâğıtlarının ortak alet listesinden derlendi.",
+  "pin_tarifleri": [
+   {
+    "ad": "micro B (micro USB) fiş, 5 pin",
+    "satirlar": [
+     "1 VBUS (+5 V) · 2 D− · 3 D+ · 4 ID · 5 GND",
+     "VBUS ve GND sıranın iki ucundaki pinlerdir, veri pinleri ortadadır.",
+     "Hangi ucun 1 olduğunu fişin yüzünden kestirme: kesik uçta kırmızı damarın (VBUS) bir uç pine, siyahın (GND) öbür uç pine öttüğünü süreklilikle doğrula; ikisi aynı pine ya da orta pinlere öterse dur.",
+     "Lehimden sonra ekrana takmadan önce SY8205 çalışırken iki uç pin arasını ince uçla ölç: kırmızı uç kırmızı damarın pininde, +5 V okunmalı; eksi okursan damarlar ters."
+    ],
+    "sinif": "arastirma",
+    "nerede": "K04, U04, U05; kapı 8"
+   },
+   {
+    "ad": "USB-A fiş, 4 pin",
+    "satirlar": [
+     "1 VBUS (+5 V) · 2 D− · 3 D+ · 4 GND",
+     "VBUS ve GND dıştaki iki pin, veri pinleri ortadadır.",
+     "Damar rengi üreticiye göre değişebilir: VBUS ve GND'yi süreklilikle bul."
+    ],
+    "sinif": "arastirma",
+    "nerede": "K04, U01, U03"
+   },
+   {
+    "ad": "USB-C",
+    "satirlar": [
+     "VBUS pinleri A4, A9, B4, B9; GND pinleri A1, A12, B1, B12.",
+     "Test kartında pedler adıyla yazılıdır; dört VBUS pedinin ve dört GND pedinin hepsi bağlanır."
+    ],
+    "sinif": "arastirma",
+    "nerede": "K03; kapı 8"
+   },
+   {
+    "ad": "3,5 mm stereo fiş (TRS)",
+    "satirlar": [
+     "uç (tip) = sol kanal · halka (ring) = sağ kanal · gövde (kılıf, sleeve) = GND",
+     "Gövde fişin dibindeki en uzun metal kısımdır."
+    ],
+    "sinif": "arastirma",
+    "nerede": "AU1; kapı 8"
+   }
+  ],
+  "telefon": [
+   {
+    "metin": "Rehber tek dosyadır (index.html) ve internet istemez.",
+    "sinif": "kayit"
+   },
+   {
+    "metin": "Telefona aktarmak için dosyayı kopyala: USB kablosuyla telefonun İndirilenler klasörüne at ya da kendine e-posta eki veya bulut klasörüyle gönderip indir.",
+    "sinif": "oneri"
+   },
+   {
+    "metin": "Android'de dosya yöneticisinden dosyaya dokun, tarayıcıyla (ör. Chrome) aç (denenmedi).",
+    "sinif": "oneri"
+   },
+   {
+    "metin": "iPhone'da Dosyalar uygulamasından açmak denenmedi; açılmazsa bilgisayarda kullan.",
+    "sinif": "oneri"
+   },
+   {
+    "metin": "İşaretlerin yalnız o cihazın o tarayıcısında kalır: bilgisayarda işaretlediğin telefonda görünmez. Taşımak için Açık sorular › İlerleme kaydı'ndan dışa aktar, öbür cihazda içe aktar.",
+    "sinif": "kayit"
+   },
+   {
+    "metin": "Tarayıcı verisini silersen ilerleme gider: uzun işte ara ara dışa aktar.",
+    "sinif": "kayit"
+   }
+  ]
+ },
+ "uyari_metinleri": {
+  "aciklama": "R9 ilerleme uyarıları (kilit yok, uyarı var). {n}, {liste}, {asama} yer tutucudur; sayfa ajanı doldurur.",
+  "bitti_dur": "Bu kartta işaretlenmemiş DUR maddesi var. DUR maddelerini doğrulamadan 'bitti' deme. Yine de işaretlensin mi?",
+  "bitti_kalan": "Kart 'bitti ({n} uç sonra takılacak)' olarak işaretlendi. Sonraki aşamalarda takılacak uçlar: {liste}.",
+  "bitti_karar": "Bu kartta karar bekleyen damar var: o damarı bağlamadan kartı bitti say; karar gelince kartı yeniden aç.",
+  "simdi_takma": "Bu ucun takılacağı aşama: {asama}. Daha önce takarsan iş sırası bozulur. Yine de 'takıldı' işaretlensin mi?",
+  "kapi_bos": "Bu kapıda {n} ölçümün okunan değeri boş. Her ölçümü yapıp değerini yazmadan 'geçti' deme. Yine de işaretlensin mi?",
+  "kapi_gecti": "Kapı geçti olarak işaretlendi. Sonraki aşamaya geçebilirsin."
+ }
+}

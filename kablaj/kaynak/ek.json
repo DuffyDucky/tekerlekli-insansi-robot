@@ -1,0 +1,1767 @@
+{
+ "aciklama": "Tel rengi önerisi, etiket biçimi, hazır kablolar, kısa teyitler ve çelişkiler (araştırma çıktısı, 28.11.2026; içerik korunmuş, kişi adları rol adıyla). Kablo kaydında tanımlı olmayan her şey öneridir. Kaynak yolları yalnız kaynak alanlarındadır.",
+ "satin_alinan": {
+  "tel_22awg_renkleri": [
+   "kırmızı",
+   "siyah",
+   "sarı",
+   "mavi"
+  ],
+  "kaynak": "planlama/maliyet.json kalemler[157] model alanı ('22 AWG çok telli montaj kablosu, 15 m rulo; 4 renk (kırmızı, siyah, sarı, mavi)'), adet 3 rulo. DİKKAT: aynı kalemde durum 'dogrulanmadi', satıcı boş, stok 'yok', secenek 'fiyat_bekliyor' (14.11: onaylı satıcılarda satın alınabilir renkli 22/24 AWG bulunamadı): satın alındığı doğrulanmadı. 3 rulo ile 4 renk de uyuşmuyor. kablolar.json renk.iletken aynı 4 rengi yazıyor ('+ kırmızı, GND siyah, sinyal sarı / mavi'), malzeme_turleri.sinyal-22.renkli = false. 12/16/18 AWG silikon yalnız kırmızı ve siyah (kalem 57-60, 83-84). Kalıcı sinyal uçları: 40 pin 20 cm dişi-dişi jumper (26 AWG, kalem 158, 3 set; ortadan kesilip 22 AWG'ye lehim) — jumper renkleri kayıtta yok.",
+  "makaron": "Renkli makaron seti (328 parça). Satıcı sayfasına göre 5 renk siyah, kırmızı, sarı, mavi, yeşil; 8 çap (iç çap 1–14 mm). Kayıttaki 9 renk sınıfından turuncu (anahtarlı bara, motor), mor (sinyal), beyaz (ses) ve gri (hazır kablo) sette yok: bu sınıflarda uç etiketi esastır, iki bant karışımı kullanılmaz.",
+  "etiket_malzemesi": "Yok: satın alma listesinde etiket, markalama kalemi, kâğıt bant ya da etiket yazıcısı yok; kayıt 'her hat iki ucundan etiketli' diyor ama malzeme ve biçim tanımsız. Öneri (satın alma gerekir, proje sorumlusu karar verir): 1 rulo 12–19 mm beyaz kâğıt maskeleme bandı ve 1 ince uçlu (≤ 0,7 mm) suya dayanıklı kalıcı kalem; etiket yazıcısı varsa o. Bayrak etiket: bandı telin etrafına sar, iki ucunu birbirine yapıştır, bayrak bırak; yazı bayrakta.",
+  "makaron_kaynak": [
+   "planlama/maliyet.json#kalemler.63",
+   "planlama/adim3/kablolar.json#renk_kurali ('setteki renkler doğrulanmadı, eksik renk olursa uç etiketi')",
+   "satıcı sayfası, 28.11.2026 okundu"
+  ],
+  "makaron_sinif": "arastirma",
+  "etiket_malzemesi_kaynak": [
+   "planlama/maliyet.json (163 kalem)",
+   "planlama/adim3/kablolar.md"
+  ],
+  "etiket_malzemesi_sinif": "oneri"
+ },
+ "damar_renk_onerisi": {
+  "kural": "Yalnız 22 AWG sinyal teliyle kesilip yapılan 17 kablonun damarlarına uygulanır; servo uzatması, motor kablosu ve hazır kablolar üretici rengindedir. (1) Damarın ağı GND / − ise SİYAH. (2) Ağı + besleme ise (5 V, 3V3, 12 V algı +) KIRMIZI. İstisna G07: ağ kutbu + ama 100 kΩ arkası ölçüm hattıdır, besleme sanılmasın diye sinyal sayılır. (3) Kalan sinyal damarları kayıttaki damar sırasıyla SARI, MAVİ, SARI, MAVİ… (her kablo sarıyla başlar). (4) İşaret: kablosunda en az 3 damar ya da en az 2 sinyal damarı varsa her damarın iki ucuna, makaronun 2–3 cm arkasına '<kablo>.<sıra> <damar adı>[ · GPIO<n>]' yazılı bayrak etiket; sıra = kayıttaki damar sırası. Aynı kabloda iki kırmızı olan tek yer X01 (3V3 ve 5 V): etiketsiz takılmaz, ESP32'ye takmadan önce 3V3 damarının çevre 5 V ile sürekliliği olmadığı ölçülür. (5) Devre sınıfı makaronu kayıttaki gibi kalır; sette olmayan renkte makaron yerine uç etiketi. (6) Jumper kuyruğunun fabrika rengi yok sayılır: kuyruk en çok 5 cm, kimlik etiketten okunur.",
+  "durum": "öneri (kablo kaydında tanımlı değil)",
+  "damarlar": [
+   {
+    "kablo": "G07",
+    "damar": "+",
+    "renk": "sarı",
+    "isaret": "damar etiketi yok; renk ayırt eder (kablo etiketi 'G07')",
+    "a": "Ana anahtar · çıkış",
+    "b": "Arayüz kartı · akü bölücü orta noktası"
+   },
+   {
+    "kablo": "G22",
+    "damar": "+",
+    "renk": "kırmızı",
+    "isaret": "damar etiketi yok; renk ayırt eder (kablo etiketi 'G22')",
+    "a": "Anahtarlı bara · +",
+    "b": "PC817 modülü · IN2 +"
+   },
+   {
+    "kablo": "G22",
+    "damar": "−",
+    "renk": "siyah",
+    "isaret": "damar etiketi yok; renk ayırt eder (kablo etiketi 'G22')",
+    "a": "PC817 modülü · IN2 −",
+    "b": "Yıldız barası · GND"
+   },
+   {
+    "kablo": "A06",
+    "damar": "+",
+    "renk": "kırmızı",
+    "isaret": "damar etiketi yok; renk ayırt eder (kablo etiketi 'A06')",
+    "a": "Acil stop düğümü (mantar NC çıkışı) · +",
+    "b": "PC817 modülü · IN1 +"
+   },
+   {
+    "kablo": "A06",
+    "damar": "−",
+    "renk": "siyah",
+    "isaret": "damar etiketi yok; renk ayırt eder (kablo etiketi 'A06')",
+    "a": "PC817 modülü · IN1 −",
+    "b": "Arayüz kartı · GND"
+   },
+   {
+    "kablo": "X01",
+    "damar": "akü ADC",
+    "renk": "sarı",
+    "isaret": "iki uçta 'X01.1 akü ADC · GPIO36'",
+    "a": "Arayüz kartı · akü bölücü çıkışı (100k/18k + 100 nF)",
+    "b": "ESP32 · GPIO36"
+   },
+   {
+    "kablo": "X01",
+    "damar": "sonar sağ echo",
+    "renk": "mavi",
+    "isaret": "iki uçta 'X01.2 sonar sağ echo · GPIO39'",
+    "a": "Arayüz kartı · sonar sağ bölücü çıkışı (4,7k/10k)",
+    "b": "ESP32 · GPIO39"
+   },
+   {
+    "kablo": "X01",
+    "damar": "sonar orta echo",
+    "renk": "sarı",
+    "isaret": "iki uçta 'X01.3 sonar orta echo · GPIO34'",
+    "a": "Arayüz kartı · sonar orta bölücü çıkışı",
+    "b": "ESP32 · GPIO34"
+   },
+   {
+    "kablo": "X01",
+    "damar": "sonar sol echo",
+    "renk": "mavi",
+    "isaret": "iki uçta 'X01.4 sonar sol echo · GPIO35'",
+    "a": "Arayüz kartı · sonar sol bölücü çıkışı",
+    "b": "ESP32 · GPIO35"
+   },
+   {
+    "kablo": "X01",
+    "damar": "sol BTS IS",
+    "renk": "sarı",
+    "isaret": "iki uçta 'X01.5 sol BTS IS · GPIO32'",
+    "a": "Arayüz kartı · sol IS bölücü çıkışı (6,8k/5,1k)",
+    "b": "ESP32 · GPIO32"
+   },
+   {
+    "kablo": "X01",
+    "damar": "sağ BTS IS",
+    "renk": "mavi",
+    "isaret": "iki uçta 'X01.6 sağ BTS IS · GPIO33'",
+    "a": "Arayüz kartı · sağ IS bölücü çıkışı (6,8k/5,1k)",
+    "b": "ESP32 · GPIO33"
+   },
+   {
+    "kablo": "X01",
+    "damar": "röle K1 sürüşü",
+    "renk": "sarı",
+    "isaret": "iki uçta 'X01.7 röle K1 sürüşü · GPIO4'",
+    "a": "Arayüz kartı · BC337-40 #1 taban girişi (270 Ω; 2,2 kΩ → GND)",
+    "b": "ESP32 · GPIO4"
+   },
+   {
+    "kablo": "X01",
+    "damar": "röle K2 sürüşü",
+    "renk": "mavi",
+    "isaret": "iki uçta 'X01.8 röle K2 sürüşü · GPIO19'",
+    "a": "Arayüz kartı · BC337-40 #2 taban girişi (270 Ω; 2,2 kΩ → GND)",
+    "b": "ESP32 · GPIO19"
+   },
+   {
+    "kablo": "X01",
+    "damar": "acil stop durumu",
+    "renk": "sarı",
+    "isaret": "iki uçta 'X01.9 acil stop durumu · GPIO23'",
+    "a": "PC817 modülü · OUT1",
+    "b": "ESP32 · GPIO23"
+   },
+   {
+    "kablo": "X01",
+    "damar": "bara durumu",
+    "renk": "mavi",
+    "isaret": "iki uçta 'X01.10 bara durumu · GPIO5'",
+    "a": "PC817 modülü · OUT2",
+    "b": "ESP32 · GPIO5"
+   },
+   {
+    "kablo": "X01",
+    "damar": "BTS EN (dört uç ortak)",
+    "renk": "sarı",
+    "isaret": "iki uçta 'X01.11 BTS EN (dört uç ortak) · GPIO13'",
+    "a": "Arayüz kartı · BTS EN düğümü (10 kΩ → GND)",
+    "b": "ESP32 · GPIO13"
+   },
+   {
+    "kablo": "X01",
+    "damar": "PC817 çıkış beslemesi",
+    "renk": "kırmızı",
+    "isaret": "iki uçta 'X01.12 PC817 çıkış beslemesi · 3V3' (yalnız 3V3; 5 V'a takılmaz; takmadan süreklilikle bak; damar karar bekliyor)",
+    "a": "PC817 modülü · çıkış VCC",
+    "b": "ESP32 · 3V3"
+   },
+   {
+    "kablo": "X01",
+    "damar": "5 V",
+    "renk": "kırmızı",
+    "isaret": "iki uçta 'X01.13 5 V' (5 V)",
+    "a": "Arayüz kartı · çevre 5 V",
+    "b": "ESP32 · VIN"
+   },
+   {
+    "kablo": "X01",
+    "damar": "GND",
+    "renk": "siyah",
+    "isaret": "iki uçta 'X01.14 GND'",
+    "a": "Arayüz kartı · GND",
+    "b": "ESP32 · GND"
+   },
+   {
+    "kablo": "B01",
+    "damar": "IN1 (ileri PWM)",
+    "renk": "sarı",
+    "isaret": "iki uçta 'B01.1 IN1 (ileri PWM) · GPIO25'",
+    "a": "BTS7960 sol · IN1",
+    "b": "ESP32 · GPIO25"
+   },
+   {
+    "kablo": "B01",
+    "damar": "IN2 (geri PWM)",
+    "renk": "mavi",
+    "isaret": "iki uçta 'B01.2 IN2 (geri PWM) · GPIO26'",
+    "a": "BTS7960 sol · IN2",
+    "b": "ESP32 · GPIO26"
+   },
+   {
+    "kablo": "B01",
+    "damar": "EN1 + EN2",
+    "renk": "sarı",
+    "isaret": "iki uçta 'B01.3 EN1 + EN2'",
+    "a": "BTS7960 sol · EN1+EN2",
+    "b": "Arayüz kartı · BTS EN düğümü (10 kΩ → GND)"
+   },
+   {
+    "kablo": "B01",
+    "damar": "IS1 + IS2",
+    "renk": "mavi",
+    "isaret": "iki uçta 'B01.4 IS1 + IS2'",
+    "a": "BTS7960 sol · IS1+IS2",
+    "b": "Arayüz kartı · sol IS bölücü girişi"
+   },
+   {
+    "kablo": "B01",
+    "damar": "VCC 5 V",
+    "renk": "kırmızı",
+    "isaret": "iki uçta 'B01.5 VCC 5 V' (5 V)",
+    "a": "BTS7960 sol · VCC",
+    "b": "Arayüz kartı · çevre 5 V"
+   },
+   {
+    "kablo": "B01",
+    "damar": "GND",
+    "renk": "siyah",
+    "isaret": "iki uçta 'B01.6 GND'",
+    "a": "BTS7960 sol · GND",
+    "b": "Arayüz kartı · GND"
+   },
+   {
+    "kablo": "B02",
+    "damar": "IN1 (ileri PWM)",
+    "renk": "sarı",
+    "isaret": "iki uçta 'B02.1 IN1 (ileri PWM) · GPIO27'",
+    "a": "BTS7960 sağ · IN1",
+    "b": "ESP32 · GPIO27"
+   },
+   {
+    "kablo": "B02",
+    "damar": "IN2 (geri PWM)",
+    "renk": "mavi",
+    "isaret": "iki uçta 'B02.2 IN2 (geri PWM) · GPIO14'",
+    "a": "BTS7960 sağ · IN2",
+    "b": "ESP32 · GPIO14"
+   },
+   {
+    "kablo": "B02",
+    "damar": "EN1 + EN2",
+    "renk": "sarı",
+    "isaret": "iki uçta 'B02.3 EN1 + EN2'",
+    "a": "BTS7960 sağ · EN1+EN2",
+    "b": "Arayüz kartı · BTS EN düğümü (10 kΩ → GND)"
+   },
+   {
+    "kablo": "B02",
+    "damar": "IS1 + IS2",
+    "renk": "mavi",
+    "isaret": "iki uçta 'B02.4 IS1 + IS2'",
+    "a": "BTS7960 sağ · IS1+IS2",
+    "b": "Arayüz kartı · sağ IS bölücü girişi"
+   },
+   {
+    "kablo": "B02",
+    "damar": "VCC 5 V",
+    "renk": "kırmızı",
+    "isaret": "iki uçta 'B02.5 VCC 5 V' (5 V)",
+    "a": "BTS7960 sağ · VCC",
+    "b": "Arayüz kartı · çevre 5 V"
+   },
+   {
+    "kablo": "B02",
+    "damar": "GND",
+    "renk": "siyah",
+    "isaret": "iki uçta 'B02.6 GND'",
+    "a": "BTS7960 sağ · GND",
+    "b": "Arayüz kartı · GND"
+   },
+   {
+    "kablo": "N01",
+    "damar": "A",
+    "renk": "sarı",
+    "isaret": "iki uçta 'N01.1 A · GPIO18'",
+    "a": "JGB37 arka sol · enkoder A",
+    "b": "ESP32 · GPIO18",
+    "uyari": "Sarı uzatma teli motorun sarı (3, enkoder A) damarına eklenir: motor tarafındaki renk farklıdır, etiket esastır (motor renkleri üretici bilgisi).",
+    "uyari_sinif": "arastirma"
+   },
+   {
+    "kablo": "N01",
+    "damar": "B",
+    "renk": "mavi",
+    "isaret": "iki uçta 'N01.2 B · GPIO17'",
+    "a": "JGB37 arka sol · enkoder B",
+    "b": "ESP32 · GPIO17",
+    "uyari": "Mavi uzatma teli motorun yeşil (4, enkoder B) damarına eklenir: motor tarafındaki renk farklıdır, etiket esastır (motor renkleri üretici bilgisi).",
+    "uyari_sinif": "arastirma"
+   },
+   {
+    "kablo": "N01",
+    "damar": "VCC 3V3",
+    "renk": "kırmızı",
+    "isaret": "iki uçta 'N01.3 VCC 3V3' (3V3: 5 V'a takılmaz; takmadan süreklilikle bak)",
+    "a": "JGB37 arka sol · enkoder VCC",
+    "b": "ESP32 · 3V3",
+    "uyari": "Kırmızı uzatma teli motorun mavi (5, enkoder VCC) damarına eklenir: motor tarafındaki renk farklıdır, etiket esastır (motor renkleri üretici bilgisi).",
+    "uyari_sinif": "arastirma"
+   },
+   {
+    "kablo": "N01",
+    "damar": "GND",
+    "renk": "siyah",
+    "isaret": "iki uçta 'N01.4 GND'",
+    "a": "JGB37 arka sol · enkoder GND",
+    "b": "ESP32 · GND",
+    "uyari": "Siyah uzatma teli motorun siyah (6, enkoder GND) damarına eklenir: motor tarafındaki renk farklıdır, etiket esastır (motor renkleri üretici bilgisi).",
+    "uyari_sinif": "arastirma"
+   },
+   {
+    "kablo": "N02",
+    "damar": "A",
+    "renk": "sarı",
+    "isaret": "iki uçta 'N02.1 A · GPIO16'",
+    "a": "JGB37 arka sağ · enkoder A",
+    "b": "ESP32 · GPIO16",
+    "uyari": "Sarı uzatma teli motorun sarı (3, enkoder A) damarına eklenir: motor tarafındaki renk farklıdır, etiket esastır (motor renkleri üretici bilgisi).",
+    "uyari_sinif": "arastirma"
+   },
+   {
+    "kablo": "N02",
+    "damar": "B",
+    "renk": "mavi",
+    "isaret": "iki uçta 'N02.2 B · GPIO15'",
+    "a": "JGB37 arka sağ · enkoder B",
+    "b": "ESP32 · GPIO15",
+    "uyari": "Mavi uzatma teli motorun yeşil (4, enkoder B) damarına eklenir: motor tarafındaki renk farklıdır, etiket esastır (motor renkleri üretici bilgisi).",
+    "uyari_sinif": "arastirma"
+   },
+   {
+    "kablo": "N02",
+    "damar": "VCC 3V3",
+    "renk": "kırmızı",
+    "isaret": "iki uçta 'N02.3 VCC 3V3' (3V3: 5 V'a takılmaz; takmadan süreklilikle bak)",
+    "a": "JGB37 arka sağ · enkoder VCC",
+    "b": "ESP32 · 3V3",
+    "uyari": "Kırmızı uzatma teli motorun mavi (5, enkoder VCC) damarına eklenir: motor tarafındaki renk farklıdır, etiket esastır (motor renkleri üretici bilgisi).",
+    "uyari_sinif": "arastirma"
+   },
+   {
+    "kablo": "N02",
+    "damar": "GND",
+    "renk": "siyah",
+    "isaret": "iki uçta 'N02.4 GND'",
+    "a": "JGB37 arka sağ · enkoder GND",
+    "b": "ESP32 · GND",
+    "uyari": "Siyah uzatma teli motorun siyah (6, enkoder GND) damarına eklenir: motor tarafındaki renk farklıdır, etiket esastır (motor renkleri üretici bilgisi).",
+    "uyari_sinif": "arastirma"
+   },
+   {
+    "kablo": "I01",
+    "damar": "SDA",
+    "renk": "sarı",
+    "isaret": "iki uçta 'I01.1 SDA · GPIO21'",
+    "a": "ESP32 · GPIO21",
+    "b": "PCA9685 · SDA (giriş)"
+   },
+   {
+    "kablo": "I01",
+    "damar": "SCL",
+    "renk": "mavi",
+    "isaret": "iki uçta 'I01.2 SCL · GPIO22'",
+    "a": "ESP32 · GPIO22",
+    "b": "PCA9685 · SCL (giriş)"
+   },
+   {
+    "kablo": "I01",
+    "damar": "VCC 3V3",
+    "renk": "kırmızı",
+    "isaret": "iki uçta 'I01.3 VCC 3V3' (3V3: 5 V'a takılmaz; takmadan süreklilikle bak)",
+    "a": "ESP32 · 3V3",
+    "b": "PCA9685 · VCC (giriş)"
+   },
+   {
+    "kablo": "I01",
+    "damar": "GND",
+    "renk": "siyah",
+    "isaret": "iki uçta 'I01.4 GND'",
+    "a": "ESP32 · GND",
+    "b": "PCA9685 · GND (giriş)"
+   },
+   {
+    "kablo": "I02",
+    "damar": "SDA",
+    "renk": "sarı",
+    "isaret": "iki uçta 'I02.1 SDA'",
+    "a": "PCA9685 · SDA (çıkış)",
+    "b": "BNO055 · SDA"
+   },
+   {
+    "kablo": "I02",
+    "damar": "SCL",
+    "renk": "mavi",
+    "isaret": "iki uçta 'I02.2 SCL'",
+    "a": "PCA9685 · SCL (çıkış)",
+    "b": "BNO055 · SCL"
+   },
+   {
+    "kablo": "I02",
+    "damar": "VIN 3V3",
+    "renk": "kırmızı",
+    "isaret": "iki uçta 'I02.3 VIN 3V3' (3V3: 5 V'a takılmaz; takmadan süreklilikle bak)",
+    "a": "PCA9685 · VCC (çıkış)",
+    "b": "BNO055 · VIN"
+   },
+   {
+    "kablo": "I02",
+    "damar": "GND",
+    "renk": "siyah",
+    "isaret": "iki uçta 'I02.4 GND'",
+    "a": "PCA9685 · GND (çıkış)",
+    "b": "BNO055 · GND"
+   },
+   {
+    "kablo": "P01",
+    "damar": "K0 sag_omuz",
+    "renk": "sarı",
+    "isaret": "iki uçta 'P01.1 PCA 0 sag_omuz'",
+    "a": "PCA9685 · K0",
+    "b": "Dağıtım kartı A · sinyal girişi 1"
+   },
+   {
+    "kablo": "P01",
+    "damar": "K1 sag_omuz_yan",
+    "renk": "mavi",
+    "isaret": "iki uçta 'P01.2 PCA 1 sag_omuz_yan'",
+    "a": "PCA9685 · K1",
+    "b": "Dağıtım kartı A · sinyal girişi 2"
+   },
+   {
+    "kablo": "P01",
+    "damar": "K2 sag_dirsek",
+    "renk": "sarı",
+    "isaret": "iki uçta 'P01.3 PCA 2 sag_dirsek'",
+    "a": "PCA9685 · K2",
+    "b": "Dağıtım kartı A · sinyal girişi 3"
+   },
+   {
+    "kablo": "P01",
+    "damar": "K3 sag_bilek",
+    "renk": "mavi",
+    "isaret": "iki uçta 'P01.4 PCA 3 sag_bilek'",
+    "a": "PCA9685 · K3",
+    "b": "Dağıtım kartı A · sinyal girişi 4"
+   },
+   {
+    "kablo": "P02",
+    "damar": "K5 sol_omuz",
+    "renk": "sarı",
+    "isaret": "iki uçta 'P02.1 PCA 5 sol_omuz'",
+    "a": "PCA9685 · K5",
+    "b": "Dağıtım kartı B · sinyal girişi 1"
+   },
+   {
+    "kablo": "P02",
+    "damar": "K6 sol_omuz_yan",
+    "renk": "mavi",
+    "isaret": "iki uçta 'P02.2 PCA 6 sol_omuz_yan'",
+    "a": "PCA9685 · K6",
+    "b": "Dağıtım kartı B · sinyal girişi 2"
+   },
+   {
+    "kablo": "P02",
+    "damar": "K7 sol_dirsek",
+    "renk": "sarı",
+    "isaret": "iki uçta 'P02.3 PCA 7 sol_dirsek'",
+    "a": "PCA9685 · K7",
+    "b": "Dağıtım kartı B · sinyal girişi 3"
+   },
+   {
+    "kablo": "P02",
+    "damar": "K8 sol_bilek",
+    "renk": "mavi",
+    "isaret": "iki uçta 'P02.4 PCA 8 sol_bilek'",
+    "a": "PCA9685 · K8",
+    "b": "Dağıtım kartı B · sinyal girişi 4"
+   },
+   {
+    "kablo": "P03",
+    "damar": "K4 kafa_pan",
+    "renk": "sarı",
+    "isaret": "iki uçta 'P03.1 PCA 4 kafa_pan'",
+    "a": "PCA9685 · K4",
+    "b": "Dağıtım kartı C (kafa) · pan sinyal girişi"
+   },
+   {
+    "kablo": "P03",
+    "damar": "K9 kafa_tilt",
+    "renk": "mavi",
+    "isaret": "iki uçta 'P03.2 PCA 9 kafa_tilt'",
+    "a": "PCA9685 · K9",
+    "b": "Dağıtım kartı C (kafa) · tilt sinyal girişi"
+   },
+   {
+    "kablo": "Q01",
+    "damar": "VCC 5 V",
+    "renk": "kırmızı",
+    "isaret": "iki uçta 'Q01.1 VCC 5 V' (5 V)",
+    "a": "HC-SR04 sağ · VCC",
+    "b": "Arayüz kartı · çevre 5 V"
+   },
+   {
+    "kablo": "Q01",
+    "damar": "Trig",
+    "renk": "sarı",
+    "isaret": "iki uçta 'Q01.2 Trig · PCA 10'",
+    "a": "HC-SR04 sağ · Trig",
+    "b": "PCA9685 · K10"
+   },
+   {
+    "kablo": "Q01",
+    "damar": "Echo",
+    "renk": "mavi",
+    "isaret": "iki uçta 'Q01.3 Echo'",
+    "a": "HC-SR04 sağ · Echo",
+    "b": "Arayüz kartı · sonar sağ bölücü girişi"
+   },
+   {
+    "kablo": "Q01",
+    "damar": "GND",
+    "renk": "siyah",
+    "isaret": "iki uçta 'Q01.4 GND'",
+    "a": "HC-SR04 sağ · GND",
+    "b": "Arayüz kartı · GND"
+   },
+   {
+    "kablo": "Q02",
+    "damar": "VCC 5 V",
+    "renk": "kırmızı",
+    "isaret": "iki uçta 'Q02.1 VCC 5 V' (5 V)",
+    "a": "HC-SR04 orta · VCC",
+    "b": "Arayüz kartı · çevre 5 V"
+   },
+   {
+    "kablo": "Q02",
+    "damar": "Trig",
+    "renk": "sarı",
+    "isaret": "iki uçta 'Q02.2 Trig · PCA 11'",
+    "a": "HC-SR04 orta · Trig",
+    "b": "PCA9685 · K11"
+   },
+   {
+    "kablo": "Q02",
+    "damar": "Echo",
+    "renk": "mavi",
+    "isaret": "iki uçta 'Q02.3 Echo'",
+    "a": "HC-SR04 orta · Echo",
+    "b": "Arayüz kartı · sonar orta bölücü girişi"
+   },
+   {
+    "kablo": "Q02",
+    "damar": "GND",
+    "renk": "siyah",
+    "isaret": "iki uçta 'Q02.4 GND'",
+    "a": "HC-SR04 orta · GND",
+    "b": "Arayüz kartı · GND"
+   },
+   {
+    "kablo": "Q03",
+    "damar": "VCC 5 V",
+    "renk": "kırmızı",
+    "isaret": "iki uçta 'Q03.1 VCC 5 V' (5 V)",
+    "a": "HC-SR04 sol · VCC",
+    "b": "Arayüz kartı · çevre 5 V"
+   },
+   {
+    "kablo": "Q03",
+    "damar": "Trig",
+    "renk": "sarı",
+    "isaret": "iki uçta 'Q03.2 Trig · PCA 12'",
+    "a": "HC-SR04 sol · Trig",
+    "b": "PCA9685 · K12"
+   },
+   {
+    "kablo": "Q03",
+    "damar": "Echo",
+    "renk": "mavi",
+    "isaret": "iki uçta 'Q03.3 Echo'",
+    "a": "HC-SR04 sol · Echo",
+    "b": "Arayüz kartı · sonar sol bölücü girişi"
+   },
+   {
+    "kablo": "Q03",
+    "damar": "GND",
+    "renk": "siyah",
+    "isaret": "iki uçta 'Q03.4 GND'",
+    "a": "HC-SR04 sol · GND",
+    "b": "Arayüz kartı · GND"
+   },
+   {
+    "kablo": "AU2",
+    "damar": "sinyal",
+    "renk": "sarı",
+    "isaret": "damar etiketi yok; renk ayırt eder (kablo etiketi 'AU2')",
+    "a": "Ses bölücüsü · çıkış",
+    "b": "PAM8403 · L giriş"
+   },
+   {
+    "kablo": "AU2",
+    "damar": "GND",
+    "renk": "siyah",
+    "isaret": "damar etiketi yok; renk ayırt eder (kablo etiketi 'AU2')",
+    "a": "Ses bölücüsü · GND",
+    "b": "PAM8403 · GND (giriş)"
+   }
+  ],
+  "kural_kaynak": [
+   "planlama/adim3/kablolar.json#renk_kurali",
+   "planlama/adim3/kablolar.json#malzeme_turleri.sinyal-22"
+  ]
+ },
+ "etiket_bicimi": {
+  "kural": "Kablo etiketi (her kabloda, iki uçta, uçtan ≈ 5 cm geride, demetin ya da çiftin üstüne): '<KİMLİK> → <ÖBÜR UCUN PARÇASI · NOKTASI>'; yani her uç, kablonun öbür ucunun nereye gittiğini söyler. Baralarda saplama kısaltması: anahtarlı bara A1–A4, yıldız GND Y1–Y5 (önden bakınca soldan sağa). Sağ / sol robota önden bakan kişiye göredir; etikette 'sol / sağ' yazılır, 'robotun solu' yazılmaz. Damar etiketi: kablosunda en az 3 damar ya da en az 2 sinyal damarı olan 22 AWG sinyal kablolarında her damarın iki ucuna '<KİMLİK>.<sıra> <damar adı>'. 1–2 damarlı güç kablolarında damar etiketi yok: kırmızı / siyah yeter. Hazır kablolarda (USB, HDMI, kamera şeridi) yalnız kablo etiketi, fişin hemen arkasına. Yazı kayıttaki adla; bayrağa sığmazsa damar adı atlanır, yalnız '<KİMLİK>.<sıra> · GPIO<n>' (ya da 3V3 / 5 V / GND) yazılır: sıra numarası ve gerilim adı hiç atlanmaz.",
+  "ornek": [
+   "G12 bara ucunda: 'G12 → BTS sol B+ / B−' | BTS ucunda: 'G12 → bara A1 / Y1' (kayıtta G12 sol BTS'ye, G13 sağ BTS'ye gider)",
+   "G13 bara ucunda: 'G13 → BTS sağ B+ / B−' | BTS ucunda: 'G13 → bara A2 / Y2'",
+   "G05 XT60 ucunda: 'G05 → yıldız Y3' | bara ucunda: 'G05 → XT60 −'",
+   "X01 kablo etiketi arayüz kartı ucunda: 'X01 → ESP32'; damar: 'X01.1 akü ADC · GPIO36' (iki uçta aynı yazı)",
+   "N01 motor ucunda: 'N01 → ESP32 GPIO18 / GPIO17'; damarlar 'N01.1 A · GPIO18' (sarı), 'N01.2 B · GPIO17' (mavi)",
+   "U03 Pi ucunda: 'U03 → hub (gövde)' | hub ucunda: 'U03 → Pi USB 3'",
+   "S03 kart ucunda: 'S03 → sağ dirsek' | servo ucunda: 'S03 → dağıtım A çıkış 3'"
+  ],
+  "kural_kaynak": [
+   "planlama/adim3/kablolar.md (her hat iki ucundan etiketli)",
+   "planlama/d158/sag-sol-karari.md"
+  ]
+ },
+ "hazir_kablolar": [
+  {
+   "kablo": "U01",
+   "ne": "Micro USB 15 cm veri kablosu (USB-A → micro B); koşullu sipariş kalemi",
+   "nereden": "Raspberry Pi 5 · USB 1",
+   "nereye": "ReSpeaker Mic Array v2.0 · micro USB",
+   "eksik": "Pi 5'te 'USB 1' kartta yazmaz: projenin CAD kabulü parça yüzünde gösterilen porttur; fişe numara etiketi yapıştır. Kalem koşullu, siparişte olup olmadığı belli değil.",
+   "kaynak": [
+    "planlama/maliyet.json#kalemler.99"
+   ]
+  },
+  {
+   "kablo": "U03",
+   "ne": "USB 2.0 A erkek → A dişi uzatma ≈ 1 m (erkek fiş gövdesi ≤ 13 × 7 mm) + hub'ın kendi 130 mm kablosu",
+   "nereden": "Raspberry Pi 5 · USB 3",
+   "nereye": "USB hub (4'lü) · kendi kablosunun ucu (göğüs üst-arka servis kapağı içi)",
+   "eksik": "Ürün seçilmedi (eski USB 3.0 uzatma tünelden geçmediği için çıkarıldı). Pi 5'te 'USB 3' kartta yazmaz: projenin CAD kabulü parça yüzünde gösterilen porttur. Boyundan HDMI'den (H02) önce geçirilir; geçmezse dur, proje sorumlusuna sor.",
+   "kaynak": [
+    "planlama/maliyet.json#kalemler.97",
+    "planlama/adim3/kablolar.json U03"
+   ]
+  },
+  {
+   "kablo": "U04",
+   "ne": "QLED ekranın kutusundan çıkan USB kablosu (350 mm)",
+   "nereden": "Raspberry Pi 5 · USB 4",
+   "nereye": "Kafa ekranı 10,1\" QLED · Touch micro USB",
+   "eksik": "Pi 5'te 'USB 4' kartta yazmaz: projenin CAD kabulü parça yüzünde gösterilen porttur. Takmadan önce ekranın Touch VBUS ↔ Power VBUS ölçümü (iki 5 V kaynağı köprülenmesin).",
+   "kaynak": [
+    "planlama/adim3/elektrik.md:56"
+   ]
+  },
+  {
+   "kablo": "U05",
+   "ne": "USB-A → micro B 2 m (iki adetlik sipariş kaleminin biri) + ekran ucunda 90° micro B (koşullu sipariş kalemi)",
+   "nereden": "USB hub · port 1",
+   "nereye": "Göğüs ekranı 11,6\" · Touch micro USB",
+   "eksik": "Hub'da hangi fiziksel portun '1' olduğu yazılı değil; satın alma listesindeki 90° parça 'adaptör değil, 90° kablo, boy yok' diyor, kayıt adaptör varsayıyor; 2 m kablonun önerilen 640 mm'den artan ≈ 1,3 m'si nerede toplanacak yazılı değil.",
+   "kaynak": [
+    "planlama/maliyet.json#kalemler.92",
+    "planlama/maliyet.json#kalemler.103"
+   ]
+  },
+  {
+   "kablo": "U06",
+   "ne": "USB-A → micro B 2 m; VBUS damarı kesilip 1N5819 seri lehimlenir + makaron",
+   "nereden": "USB hub · port 2",
+   "nereye": "ESP32 DevKit · micro USB",
+   "eksik": "Diyot yönü kayıtlı (anot hub tarafı) ama kesimin kablonun hangi ucuna yakın yapılacağı ve VBUS damarının rengi yok (USB'de genelde kırmızı; kesmeden önce VBUS pini ↔ damar sürekliliğiyle bul). ESP32'de VBUS→VIN diyodu varsa bu iş yapılmaz (teslimde).",
+   "kaynak": [
+    "planlama/maliyet.json#kalemler.92",
+    "planlama/adim3/elektrik.md:285"
+   ]
+  },
+  {
+   "kablo": "H01",
+   "ne": "Lehimsiz DIY HDMI 30 cm şerit + micro HDMI fiş + HDMI fiş",
+   "nereden": "Raspberry Pi 5 · micro HDMI 0",
+   "nereye": "Kafa ekranı 10,1\" QLED · HDMI",
+   "eksik": "Şeridin fişlere hangi yüzle ve yönle takılacağı yazılı değil (üretici talimatı teslimde). HDMI 0, Pi kartı üstünde 'HDMI0' baskısıyla okunur (genel bilgi, teslimde kart üstünden doğrula).",
+   "kaynak": [
+    "planlama/maliyet.json#kalemler.36",
+    "planlama/maliyet.json#kalemler.151",
+    "planlama/maliyet.json#kalemler.152"
+   ]
+  },
+  {
+   "kablo": "H02",
+   "ne": "micro HDMI → HDMI A 1,5 m (şart: dış çap ≤ 6 mm) + ekran ucunda 90° HDMI adaptör (koşullu)",
+   "nereden": "Raspberry Pi 5 · micro HDMI 1",
+   "nereye": "Göğüs ekranı 11,6\" · HDMI (90° adaptör)",
+   "eksik": "Sipariş kalemi sayfada 'Tükendi' ve çapı yazmıyor; 90° adaptörün ağzının hangi yöne (yukarı / aşağı / yana) bakacağı yazılı değil; boyundan U03'ten sonra geçer.",
+   "kaynak": [
+    "planlama/maliyet.json#kalemler.147",
+    "planlama/maliyet.json#kalemler.102"
+   ]
+  },
+  {
+   "kablo": "C01",
+   "ne": "Raspberry Pi 5 kamera FPC kablosu 300 mm: 22 pin 0,5 mm ↔ 15 pin 1 mm",
+   "nereden": "Raspberry Pi 5 · CSI",
+   "nereye": "Camera Module 3 · FPC",
+   "eksik": "Pi 5'te iki kamera / ekran soketi var (CAM/DISP 0 ve 1); hangisi kullanılacak yazılı değil (öneri: 0, proje sorumlusuna sor). FPC'nin temas yüzünün yönü yazılı değil (kart üstü baskı ya da üretici çizimi).",
+   "kaynak": [
+    "planlama/maliyet.json#kalemler.31"
+   ]
+  },
+  {
+   "kablo": "K04",
+   "ne": "30 cm USB-A → micro B; A ucu kesilip SY8205 çıkış pedine lehimlenir",
+   "nereden": "SY8205 · OUT+ / OUT−",
+   "nereye": "Kafa ekranı QLED · Power micro USB",
+   "eksik": "Kesik uçta VBUS / GND damar rengi yok (micro B pinlerinden süreklilikle bul; veri damarları kısa kesilip makaronla yalıtılır: kayıtta yok, öneri). Kesit yetersizse '18 AWG + micro B fişle yeniden' deniyor ama micro B fiş listede yok.",
+   "kaynak": [
+    "planlama/maliyet.json#kalemler.149"
+   ]
+  },
+  {
+   "kablo": "AU1",
+   "ne": "3,5 mm stereo kablo, bir ucu L fiş, kısa (sipariş kalemi fiyat bekliyor, satıcı yok)",
+   "nereden": "ReSpeaker · 3,5 mm jak (sol kanal + kılıf)",
+   "nereye": "Ses bölücüsü (PAM8403 girişinin dibinde) · lehim",
+   "eksik": "Ürün yok; kesik uçta hangi damarın sol kanal (fişin ucu) olduğu multimetreyle bulunur (kayıtta yok); sağ kanal damarı ne olacak yazılı değil (öneri: kesip yalıt).",
+   "kaynak": [
+    "planlama/maliyet.json#kalemler.101"
+   ]
+  },
+  {
+   "kablo": "AU3",
+   "ne": "2 × 0,50 mm² kordon (koşullu sipariş kalemi, '1 metre' × 2)",
+   "nereden": "PAM8403 · L+ / L−",
+   "nereye": "Hoparlör 4 Ω 3 W · + / −",
+   "eksik": "Öneri boyu 1030 mm, satış birimi 1 m: tek parça mı iki parça mı geleceği belli değil (ek yapılmamalı, boyundan geçiyor). Kordonun hangi damarının + olduğu (çizgili/yazılı damar) ve hoparlör + ucu teslimde okunur.",
+   "kaynak": [
+    "planlama/maliyet.json#kalemler.100"
+   ]
+  },
+  {
+   "kablo": "S01–S10",
+   "ne": "22 AWG servo uzatması 100 cm (23 adet, stok 'yok'); fabrika JR uçları",
+   "nereden": "Dağıtım kartı A/B/C · 3 pinli çıkış n",
+   "nereye": "İlgili servonun kendi kablosu (JR)",
+   "eksik": "Gereken boy 1700–1856 mm → iki uzatma eklenir; ek yeri omuz yana, dirsek ve bilek için kayıtlı; omuz öne-arka (iki kol), kafa pan ve tilt için ayrı karar yok. Üretici renkleri teslimde (GND koyu, V+ kırmızı, sinyal açık). Dağıtım kartındaki 3 pinli başlığın pin sırası çizilmedi. JR krimp seti var ama krimp pensesi yok: fabrika JR uçları kullanılır, eklerde lehim + makaron.",
+   "kaynak": [
+    "planlama/maliyet.json#kalemler.19",
+    "planlama/adim3/kablolar.md:208"
+   ]
+  },
+  {
+   "kablo": "M01–M04",
+   "ne": "JGB37-520 motorun kendi 6 damarlı kablosu (motor ± + enkoder 4 damar)",
+   "nereden": "BTS7960 sol/sağ · M+ / M−",
+   "nereye": "Motor (ön/arka, sol/sağ)",
+   "eksik": "Damar renkleri üretici bilgisine göre (araştırma): 1 kırmızı M+, 2 beyaz M−, 3 sarı enkoder A, 4 yeşil enkoder B, 5 mavi enkoder VCC, 6 siyah enkoder GND; teslimde kablonun üstünden doğrula. Kesit ve uzatma gereği kayıtta yok. Ön motorların enkoder damarları kullanılmaz (öneri: kesmeden makaronla tek tek yalıt, katla, bağla). M+ / M− yönü şüpheliyse motoru akım sınırlı 3 V ile kısa dene, ileri dönen kutbu işaretle (öneri).",
+   "kaynak": [
+    "planlama/adim3/pin-haritasi.md",
+    "planlama/adim3/elektrik.md:495"
+   ]
+  }
+ ],
+ "boy_kurali": "57 kabloda boy yalnız tahmindir (parça merkezleri arası Manhattan × 1,25, 50 mm'ye yukarı): bu bir kesme ölçüsü değil, sipariş için üst sınırdır. (1) Kesmeden önce iki uçtaki parçalar yerine vidalıyken, kapaklar açık, gerçek döşeme yolundan (kablo bağı noktaları ve kroşeler üstünden) iple ya da artık telle ölç. (2) Kesme boyu = ölçü + her uç için 20 mm sonlandırma ve yeniden yapma payı; hareketli geçişlerde (boyun, kolun omuz öne-arka lopu) ölçüyü eklem en uç konumdayken al. (3) Ölçü kartındaki tahmini boyu %30'dan fazla aşarsa kesmeden proje sorumlusuna haber ver (tel sipariş payı %30). (4) Ölçüyü kablo kartındaki 'ölçülen' satırına yaz; proje sorumlusu kayda işler. (5) CAD yolu ya da önerilen boyu olan 17 kabloda önerilen boy kesilir ama yine yerinde denenir. (6) Hazır kablolar kesilmez (K04 ve AU1'de yalnız kesilmesi istenen uç, U06'da yalnız VBUS damarı). (7) 12 AWG ana hatta (G01–G05) en kısa yol: akü → ana sigorta en çok 15 cm. (8) Servo uzatmasında ek yeri hareketli eklemin (omuz öne-arka lopu, dirsek) üstüne gelmez; iki 1 m parça eklenince ek yolun sabit kısmına kaydırılır.",
+ "teyitler": [
+  {
+   "kablo": "G01",
+   "kisa": "XT60 cinsiyeti belgede yok: akü ucu dişi (öneri), proje sorumlusu onaylamadan lehimleme",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G01 teyit"
+   ]
+  },
+  {
+   "kablo": "G01",
+   "kisa": "Kılıfta ≥ 80 °C yazısı; ana hat demete sıkı bağlanmaz",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G01 teyit"
+   ]
+  },
+  {
+   "kablo": "G02",
+   "kisa": "Ana sigorta yuvası kuyruğunun kesitini oku (12 AWG'ye denk mi)",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G02 teyit"
+   ]
+  },
+  {
+   "kablo": "G02",
+   "kisa": "Kılıfta ≥ 80 °C yazısı; ana hat demete sıkı bağlanmaz",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G02 teyit"
+   ]
+  },
+  {
+   "kablo": "G03",
+   "kisa": "Ana anahtarın (ASW-A01) saplaması M5 mi; değilse G03 / G04 / G06 / G07 pabucu değişir",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G03 teyit"
+   ]
+  },
+  {
+   "kablo": "G03",
+   "kisa": "Aşama 5'te anahtar ucu bantlı kalır, aşama 10'da bağlanır",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G03 teyit"
+   ]
+  },
+  {
+   "kablo": "G03",
+   "kisa": "Kılıfta ≥ 80 °C yazısı; ana hat demete sıkı bağlanmaz",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G03 teyit"
+   ]
+  },
+  {
+   "kablo": "G04",
+   "kisa": "Kutu yuvaları ortak baralı mı: giriş ↔ her yuva süreklilik (kapı 1)",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G04 teyit",
+    "eski kod: (KT3)"
+   ]
+  },
+  {
+   "kablo": "G04",
+   "kisa": "Sigorta kutusu giriş ucu 12 AWG alıyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G04 teyit"
+   ]
+  },
+  {
+   "kablo": "G04",
+   "kisa": "Ana anahtarın (ASW-A01) saplaması M5 mi; değilse G03 / G04 / G06 / G07 pabucu değişir",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G04 teyit"
+   ]
+  },
+  {
+   "kablo": "G04",
+   "kisa": "Kılıfta ≥ 80 °C yazısı; ana hat demete sıkı bağlanmaz",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G04 teyit"
+   ]
+  },
+  {
+   "kablo": "G05",
+   "kisa": "Bara saplaması M5 ve pabuç deliği uyuyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G05 teyit"
+   ]
+  },
+  {
+   "kablo": "G05",
+   "kisa": "Kılıfta ≥ 80 °C yazısı; ana hat demete sıkı bağlanmaz",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G05 teyit"
+   ]
+  },
+  {
+   "kablo": "G06",
+   "kisa": "Akü ayrı şarj ucuyla gelirse o kullanılır; bu kablo yapılmaz",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G06 teyit",
+    "planlama/adim3/kablolar.json G06 (O-17)",
+    "eski kod: (O-17)"
+   ]
+  },
+  {
+   "kablo": "G06",
+   "kisa": "Ana anahtarın (ASW-A01) saplaması M5 mi; değilse G03 / G04 / G06 / G07 pabucu değişir",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G06 teyit"
+   ]
+  },
+  {
+   "kablo": "G07",
+   "kisa": "22 AWG uç arayüz kartına lehim; klemense girmez",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G07 teyit"
+   ]
+  },
+  {
+   "kablo": "G07",
+   "kisa": "100 kΩ bacağı pabuç kovanında lehimle tutuyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G07 teyit"
+   ]
+  },
+  {
+   "kablo": "G07",
+   "kisa": "Ana anahtarın (ASW-A01) saplaması M5 mi; değilse G03 / G04 / G06 / G07 pabucu değişir",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G07 teyit"
+   ]
+  },
+  {
+   "kablo": "G08",
+   "kisa": "F1 sigortası çıkış ucu 12 AWG alıyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G08 teyit",
+    "eski kod: (KT3)"
+   ]
+  },
+  {
+   "kablo": "G09",
+   "kisa": "Bara saplaması M5 ve pabuç deliği uyuyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G09 teyit"
+   ]
+  },
+  {
+   "kablo": "G10",
+   "kisa": "12 AWG K2 pimine lehim tutuyor mu; tutmazsa kart üstü kalın köprü",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G10 teyit"
+   ]
+  },
+  {
+   "kablo": "G10",
+   "kisa": "F1 sigortası çıkış ucu 12 AWG alıyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G10 teyit",
+    "eski kod: (KT3)"
+   ]
+  },
+  {
+   "kablo": "G11",
+   "kisa": "12 AWG 5,6 Ω bacağına lehim tutuyor mu; olmazsa sarı pabuç + M5",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G11 teyit"
+   ]
+  },
+  {
+   "kablo": "G11",
+   "kisa": "Bara saplaması M5 ve pabuç deliği uyuyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G11 teyit"
+   ]
+  },
+  {
+   "kablo": "G12",
+   "kisa": "BTS güç klemensi 12 AWG alıyor mu; almazsa çatal pabuç",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G12 teyit"
+   ]
+  },
+  {
+   "kablo": "G12",
+   "kisa": "Bara saplaması M5 ve pabuç deliği uyuyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G12 teyit"
+   ]
+  },
+  {
+   "kablo": "G13",
+   "kisa": "BTS güç klemensi 12 AWG alıyor mu; almazsa çatal pabuç",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G13 teyit"
+   ]
+  },
+  {
+   "kablo": "G13",
+   "kisa": "Bara saplaması M5 ve pabuç deliği uyuyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G13 teyit"
+   ]
+  },
+  {
+   "kablo": "M01",
+   "kisa": "Motor kablosunun kesitini oku; 18 AWG'den inceyse proje sorumlusuna sor",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json M01 teyit",
+    "eski kod: (O-16)"
+   ]
+  },
+  {
+   "kablo": "M01",
+   "kisa": "Motor teli BTS M+/M− klemensine takılıp çekilerek denenir",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json M01 teyit"
+   ]
+  },
+  {
+   "kablo": "M02",
+   "kisa": "Motor kablosunun kesitini oku; 18 AWG'den inceyse proje sorumlusuna sor",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json M02 teyit",
+    "eski kod: (O-16)"
+   ]
+  },
+  {
+   "kablo": "M02",
+   "kisa": "Motor teli BTS M+/M− klemensine takılıp çekilerek denenir",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json M02 teyit"
+   ]
+  },
+  {
+   "kablo": "M03",
+   "kisa": "Motor kablosunun kesitini oku; 18 AWG'den inceyse proje sorumlusuna sor",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json M03 teyit",
+    "eski kod: (O-16)"
+   ]
+  },
+  {
+   "kablo": "M03",
+   "kisa": "Motor teli BTS M+/M− klemensine takılıp çekilerek denenir",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json M03 teyit"
+   ]
+  },
+  {
+   "kablo": "M04",
+   "kisa": "Motor kablosunun kesitini oku; 18 AWG'den inceyse proje sorumlusuna sor",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json M04 teyit",
+    "eski kod: (O-16)"
+   ]
+  },
+  {
+   "kablo": "M04",
+   "kisa": "Motor teli BTS M+/M− klemensine takılıp çekilerek denenir",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json M04 teyit"
+   ]
+  },
+  {
+   "kablo": "G14",
+   "kisa": "Bara saplaması M5 ve pabuç deliği uyuyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G14 teyit"
+   ]
+  },
+  {
+   "kablo": "G14",
+   "kisa": "XL4016 A giriş klemensi 16 AWG: tak, çekerek dene",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G14 teyit"
+   ]
+  },
+  {
+   "kablo": "G15",
+   "kisa": "Bara saplaması M5 ve pabuç deliği uyuyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G15 teyit"
+   ]
+  },
+  {
+   "kablo": "G15",
+   "kisa": "XL4016 B giriş klemensi 16 AWG: tak, çekerek dene",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G15 teyit"
+   ]
+  },
+  {
+   "kablo": "G16",
+   "kisa": "Bara saplaması M5 ve pabuç deliği uyuyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G16 teyit"
+   ]
+  },
+  {
+   "kablo": "G16",
+   "kisa": "XL4016 C giriş klemensi 16 AWG: tak, çekerek dene",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G16 teyit"
+   ]
+  },
+  {
+   "kablo": "SV1",
+   "kisa": "XL4016 A çıkış klemensi 16 AWG: tak, çekerek dene",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json SV1 teyit"
+   ]
+  },
+  {
+   "kablo": "SV2",
+   "kisa": "XL4016 B çıkış klemensi 16 AWG: tak, çekerek dene",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json SV2 teyit"
+   ]
+  },
+  {
+   "kablo": "SV3",
+   "kisa": "XL4016 C çıkış klemensi 16 AWG: tak, çekerek dene",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json SV3 teyit"
+   ]
+  },
+  {
+   "kablo": "G17",
+   "kisa": "Boyundan geçir; pan ±90° / tilt ±13°'de kablo gerilmiyor (kapı 9)",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G17 teyit",
+    "eski kod: (KT4)"
+   ]
+  },
+  {
+   "kablo": "G17",
+   "kisa": "F3 sigortası çıkış ucu 18 AWG alıyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G17 teyit",
+    "eski kod: (KT3)"
+   ]
+  },
+  {
+   "kablo": "G18",
+   "kisa": "F4 sigortası çıkışı ve XL4016 çevre girişi 18 AWG alıyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G18 teyit",
+    "eski kod: (KT3)"
+   ]
+  },
+  {
+   "kablo": "G19",
+   "kisa": "XL4016 çevre çıkış klemensi 16 AWG: tak, çekerek dene",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G19 teyit"
+   ]
+  },
+  {
+   "kablo": "G20",
+   "kisa": "F6 sigortası çıkışı 18 AWG alıyor mu; regülatör girişi lehim pedidir (klemens yok)",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G20 teyit"
+   ]
+  },
+  {
+   "kablo": "G20",
+   "kisa": "Regülatörün paneldeki yeri kayıtta yok: boyu panelde ölç",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G20 teyit"
+   ]
+  },
+  {
+   "kablo": "G21",
+   "kisa": "Ekrana bağlamadan regülatörü 12 V'a ayarla (kapı 1); ekranlı ilk açılışta F6 atmıyor (kapı 13)",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G21 teyit",
+    "eski kod: (KT3)"
+   ]
+  },
+  {
+   "kablo": "G21",
+   "kisa": "Ekran jakı ölçüsü 90° fişe uyuyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G21 teyit"
+   ]
+  },
+  {
+   "kablo": "G21",
+   "kisa": "Regülatör çıkışı lehim pedidir (klemens yok): pedin yanındaki OUT + / − yazısını oku",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G21 teyit"
+   ]
+  },
+  {
+   "kablo": "G22",
+   "kisa": "PC817 giriş klemensi 22 AWG: tak, çekerek dene",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G22 teyit"
+   ]
+  },
+  {
+   "kablo": "G22",
+   "kisa": "Kutup: + → IN2+, − → IN2−; enerjisiz süreklilikle bak, ters bağlıyken enerji verme",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json G22 teyit"
+   ]
+  },
+  {
+   "kablo": "A01",
+   "kisa": "F5 sigortası çıkışı ve mantar kontak vidası 18 AWG alıyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json A01 teyit"
+   ]
+  },
+  {
+   "kablo": "A02",
+   "kisa": "Mantar kontak vidası 18 AWG alıyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json A02 teyit"
+   ]
+  },
+  {
+   "kablo": "A03",
+   "kisa": "BC337-40 ayak sırası diyot testiyle (kapı 1); bobin gerilimi ≤ 0,12 V (kapı 10)",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json A03 teyit",
+    "eski kod: (T2a / T2)"
+   ]
+  },
+  {
+   "kablo": "A04",
+   "kisa": "5,08 mm klemens 18 AWG: tak, çekerek dene",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json A04 teyit"
+   ]
+  },
+  {
+   "kablo": "A05",
+   "kisa": "BC337-40 ayak sırası (kapı 1) ve bobin gerilimi (kapı 10)",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json A05 teyit",
+    "eski kod: (T2a / T2)"
+   ]
+  },
+  {
+   "kablo": "A06",
+   "kisa": "Düğüm kartında 22 AWG klemens kuyruğuna lehim (klemense değil)",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json A06 teyit"
+   ]
+  },
+  {
+   "kablo": "A06",
+   "kisa": "PC817 giriş klemensi 22 AWG: tak, çekerek dene",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json A06 teyit"
+   ]
+  },
+  {
+   "kablo": "X01",
+   "kisa": "PC817 çıkışı ≤ 3,6 V (kapı 1); IS direnci ölçülmeden IS bağlanmaz (kapı 7); röle sürücüsü (kapı 10)",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json X01 teyit",
+    "eski kod: (T5), (T6)"
+   ]
+  },
+  {
+   "kablo": "X01",
+   "kisa": "VIN'e seri 1N5819'un yeri kayıtta yok: proje sorumlusuna sor; tezgâh denemesi montaj rehberi adım 31",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json X01 teyit"
+   ]
+  },
+  {
+   "kablo": "B01",
+   "kisa": "EN kilidi, EN / IN adları ve 3,3 V PWM denemesi; IS direnci (kapı 7)",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json B01 teyit",
+    "eski kod: (T3), (T4), (T6)"
+   ]
+  },
+  {
+   "kablo": "B01",
+   "kisa": "BTS kartında VCC'nin dış 5 V istediğini kart yazısından oku",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json B01 teyit"
+   ]
+  },
+  {
+   "kablo": "B02",
+   "kisa": "EN kilidi, EN / IN adları ve 3,3 V PWM denemesi; IS direnci (kapı 7)",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json B02 teyit",
+    "eski kod: (T3), (T4), (T6)"
+   ]
+  },
+  {
+   "kablo": "B02",
+   "kisa": "BTS kartında VCC'nin dış 5 V istediğini kart yazısından oku",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json B02 teyit"
+   ]
+  },
+  {
+   "kablo": "N01",
+   "kisa": "Enkoder çıkış türü: motor milini elle çevirip A / B'yi ölç",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json N01 teyit",
+    "eski kod: (T7)"
+   ]
+  },
+  {
+   "kablo": "N01",
+   "kisa": "ESP32 PSRAM'sız mı: esptool chip_id",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json N01 teyit",
+    "eski kod: (T1)"
+   ]
+  },
+  {
+   "kablo": "N02",
+   "kisa": "Enkoder çıkış türü: motor milini elle çevirip A / B'yi ölç",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json N02 teyit",
+    "eski kod: (T7)"
+   ]
+  },
+  {
+   "kablo": "N02",
+   "kisa": "ESP32 PSRAM'sız mı: esptool chip_id",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json N02 teyit",
+    "eski kod: (T1)"
+   ]
+  },
+  {
+   "kablo": "S10",
+   "kisa": "Boyundan geçir; tilt hareketinde büküm serbest (kapı 9)",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json S10 teyit",
+    "eski kod: (KT4)"
+   ]
+  },
+  {
+   "kablo": "K01",
+   "kisa": "Kafa giriş kartı 5,08 mm klemensi 18 AWG: tak, çekerek dene",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json K01 teyit"
+   ]
+  },
+  {
+   "kablo": "K02",
+   "kisa": "SY8205 girişi lehim pedidir (klemens yok): pedin yanındaki IN + / − yazısını oku",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json K02 teyit"
+   ]
+  },
+  {
+   "kablo": "K03",
+   "kisa": "Pi stres + en yüksek ses denemesi: get_throttled = 0x0",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json K03 teyit",
+    "eski kod: (KT1)"
+   ]
+  },
+  {
+   "kablo": "K04",
+   "kisa": "Takmadan önce ekranın Touch VBUS ↔ Power VBUS ölçümü OL (kapı 8)",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json K04 teyit",
+    "planlama/adim3/elektrik.md:56",
+    "eski kod: (EL:56)"
+   ]
+  },
+  {
+   "kablo": "K04",
+   "kisa": "Kablo üstündeki kesit yazısı; 24 AWG'den inceyse 18 AWG + micro B ile yeniden",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json K04 teyit"
+   ]
+  },
+  {
+   "kablo": "K04",
+   "kisa": "Kesik ucu SY8205 çıkış pedine lehimle, makaronla ört",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json K04 teyit"
+   ]
+  },
+  {
+   "kablo": "K05",
+   "kisa": "Pi stres + en yüksek ses masa denemesi; geçmezse kaynak ucu SY8205",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json K05 teyit"
+   ]
+  },
+  {
+   "kablo": "U03",
+   "kisa": "Ürün henüz seçilmedi: gelen uzatmanın erkek fişi ≤ 13 × 7 mm mi",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json U03 teyit"
+   ]
+  },
+  {
+   "kablo": "U03",
+   "kisa": "Tünel deneme parçasından fiş geçiyor mu; HDMI'den önce geçir (kapı 9)",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json U03 teyit",
+    "eski kod: (KT4)"
+   ]
+  },
+  {
+   "kablo": "U04",
+   "kisa": "Takmadan önce ekranın Touch VBUS ↔ Power VBUS ölçümü OL (kapı 8)",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json U04 teyit",
+    "planlama/adim3/elektrik.md:56",
+    "eski kod: (EL:56)"
+   ]
+  },
+  {
+   "kablo": "U05",
+   "kisa": "Göğüs ekranı port girintisine 90° fiş giriyor mu",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json U05 teyit",
+    "planlama/adim3/kablolar.json U05 (P1.4)",
+    "eski kod: (P1.4)"
+   ]
+  },
+  {
+   "kablo": "U06",
+   "kisa": "ESP32 kartında VBUS→VIN diyodu var mı; varsa 1N5819 gerekmez",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json U06 teyit",
+    "planlama/adim3/elektrik.md:285",
+    "eski kod: (EL:285)"
+   ]
+  },
+  {
+   "kablo": "U06",
+   "kisa": "Hub girişinde yükteki gerilim (devreye almada)",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json U06 teyit",
+    "eski kod: (KT5)"
+   ]
+  },
+  {
+   "kablo": "H02",
+   "kisa": "Kablonun dış çapı ≤ 6 mm (kumpas)",
+   "ne_zaman": "teslimde",
+   "kaynak": [
+    "planlama/adim3/kablolar.json H02 teyit"
+   ]
+  },
+  {
+   "kablo": "H02",
+   "kisa": "Tünelde fiş geçişi, 1080p masa denemesi, büküm (kapı 9)",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json H02 teyit",
+    "eski kod: (KT4)"
+   ]
+  },
+  {
+   "kablo": "AU1",
+   "kisa": "Bağlamadan: jak kılıfı ↔ USB GND ≤ 1 Ω (kapı 8), seviye, jak yönü",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json AU1 teyit",
+    "eski kod: (KT2)"
+   ]
+  },
+  {
+   "kablo": "AU2",
+   "kisa": "Bölücünün alt direnci ölçümle seçilir; değeri rehberde yok: proje sorumlusuna sor",
+   "ne_zaman": "ölçerek",
+   "kaynak": [
+    "planlama/adim3/kablolar.json AU2 teyit",
+    "eski kod: (KT2)"
+   ]
+  },
+  {
+   "kablo": "AU3",
+   "kisa": "Boyundan fişsiz geçir; büküm serbest (kapı 9)",
+   "ne_zaman": "takarken",
+   "kaynak": [
+    "planlama/adim3/kablolar.json AU3 teyit",
+    "eski kod: (KT4)"
+   ]
+  }
+ ],
+ "celiskiler": [
+  {
+   "konu": "Ön şarj rölesi K2 modeli",
+   "a": "CAD malzeme listesi: JQC-3F 12 V 7 A",
+   "b": "Satın alma listesi ve elektrik tasarım notu: JQC-3FF-12VDC 10 A (satın alınan)",
+   "kablocuya_etkisi": "Ön şarj kartındaki pim yerleşimi (bobin, COM, NO, NC) alınan JQC-3FF'ye göre yapılır; CAD resmine bakılmaz. COM / NO / NC enerjisiz ölçerek bulunur: bobin boşta COM–NC öter, COM–NO ötmez (kapı 5).",
+   "kaynaklar": [
+    "tasarim/freecad/taban/taban-bom.csv",
+    "planlama/maliyet.json#kalemler.72",
+    "planlama/adim3/elektrik.md:93",
+    "planlama/adim3/kablolar.json#anahtarlar.K2-kontak"
+   ]
+  },
+  {
+   "konu": "Şarj girişi XT60 panel konnektörü erkek mi dişi mi",
+   "a": "Satın alma listesi: XT60E-M (panel tipi ERKEK)",
+   "b": "Kablo kaydı G06: parça kodu XT60E-F (panel tipi DİŞİ); kaydın notu 'erkek'",
+   "kablocuya_etkisi": "Şarj girişi akü gerilimindedir: sigorta yuvasına kadar her zaman, şarj sigortası takılınca konnektöre kadar; ana anahtar OFF iken ve acil stopta da. Karar verilmeden bu konnektörü lehimleme: proje sorumlusuna sor.",
+   "kaynaklar": [
+    "planlama/maliyet.json#kalemler.74",
+    "planlama/adim3/kablolar.json G06"
+   ]
+  },
+  {
+   "konu": "Akü XT60 çiftinde hangi uç erkek, hangisi dişi",
+   "a": "Kablo kaydı G01 teyidi: 'belgede yok; teslimde'",
+   "b": "Satın alma listesi: XT60H-F × 5 ve XT60H-M × 5",
+   "kablocuya_etkisi": "Lehimden önce karar şart. Öneri (genel güvenlik ilkesi, proje sorumlusu onayı gerekir): sürekli gerilimli akü ucu DİŞİ (XT60H-F), robot ucu ERKEK (XT60H-M).",
+   "kaynaklar": [
+    "planlama/adim3/kablolar.json G01",
+    "planlama/maliyet.json#kalemler.55",
+    "planlama/maliyet.json#kalemler.56"
+   ]
+  },
+  {
+   "konu": "Acil stop butonu modeli",
+   "a": "CAD (taban): Emas B200E60 60 mm + ayrı kontak bloğu",
+   "b": "Satın alma listesi: NP2 BE102 NC metal, 40 mm (satın alınan)",
+   "kablocuya_etkisi": "Kontak vidalarının yeri ve etek deliği CAD'den farklı olabilir; A01 / A02 boyu ve mantar ucundaki sonlandırma gelen parçaya göre. NC uçları ölçerek bulunur (basılı değilken kapalı, basınca açık); NO uç varsa boş kalır.",
+   "kaynaklar": [
+    "planlama/maliyet.json#kalemler.50",
+    "tasarim/freecad/taban/taban-analiz.json (Acil stop mantari)"
+   ]
+  },
+  {
+   "konu": "22 AWG sinyal teli gerçekten var mı",
+   "a": "Kablo kaydı: 17 kablo 22 AWG sinyal teli, renk '4 renk: + kırmızı, GND siyah, sinyal sarı / mavi'",
+   "b": "Satın alma listesi: durum 'doğrulanmadı', satıcı yok, stok yok, fiyat bekliyor; 3 rulo ↔ 4 renk",
+   "kablocuya_etkisi": "Tel gelmeden 17 sinyal kablosu yapılamaz; 3 rulo gelirse renklerden biri eksik kalır ve renk önerisi uygulanamaz (eksik sarı / mavi ise o damar etiketle ayrılır).",
+   "kaynaklar": [
+    "planlama/maliyet.json#kalemler.157",
+    "planlama/adim3/kablolar.json#malzeme_turleri.sinyal-22"
+   ]
+  },
+  {
+   "konu": "Makaron renkleri",
+   "a": "Kablo kaydı renk kuralı: 9 sınıf (kırmızı, turuncu, sarı, mavi, yeşil, mor, siyah, beyaz, gri)",
+   "b": "Satıcı sayfası (28.11): set 5 renk (siyah, kırmızı, sarı, mavi, yeşil)",
+   "kablocuya_etkisi": "Turuncu (anahtarlı bara, motor), mor (sinyal), beyaz (ses) makaron yok. Tek yol: o sınıfın uçlarında makaron rengi yerine uç etiketi esastır; iki bant karışımı kullanılmaz (hazırlık bölümündeki makaron önerisi).",
+   "kaynaklar": [
+    "planlama/adim3/kablolar.json#renk_kurali",
+    "planlama/maliyet.json#kalemler.63"
+   ]
+  },
+  {
+   "konu": "Göğüs dokunmatiği 90° parça: adaptör mü kablo mu",
+   "a": "Kablo kaydı U05: 2 m USB-A → micro B + ekran ucunda 90° micro B adaptör",
+   "b": "Satın alma listesi: 'Adaptör değil, 90° kablo; boy sayfada yok'",
+   "kablocuya_etkisi": "Gelen parça kabloysa 2 m kablo kullanılmaz ya da boyu yetmeyebilir; hangisini takacağını bilemezsin. Teslimde bak, proje sorumlusuna sor.",
+   "kaynaklar": [
+    "planlama/adim3/kablolar.json U05",
+    "planlama/maliyet.json#kalemler.103"
+   ]
+  },
+  {
+   "konu": "Hub uzatması (U03) ürünü",
+   "a": "Kablo kaydı U03: USB 2.0, erkek fiş ≤ 13 × 7 mm, HDMI'den önce boyundan",
+   "b": "Satın alma listesi: şarta uyan ürün bulunamadı, fiyat bekliyor (eski USB 3.0 çıkarıldı)",
+   "kablocuya_etkisi": "Boyun demeti (5 kablo) bu kablo gelmeden kurulamaz; boyundan ilk geçen kablo bu.",
+   "kaynaklar": [
+    "planlama/adim3/kablolar.json U03",
+    "planlama/maliyet.json#kalemler.97"
+   ]
+  },
+  {
+   "konu": "JR uçları krimp ister, pense yok",
+   "a": "Satın alma listesi: JR erkek + dişi gövde × 12 + krimp pin (tahmini)",
+   "b": "Kablo notları (revize): Dupont kiti çıkarıldı (pense yok); uçlar lehim + makaron",
+   "kablocuya_etkisi": "JR pimleri sıkılamaz. Öneri: servo uzatmalarının fabrika JR uçlarını kullan, ekleri lehim + makaronla yap; JR seti yalnız yedek gövde.",
+   "kaynaklar": [
+    "planlama/maliyet.json#kalemler.20",
+    "planlama/adim3/kablolar.md:208"
+   ]
+  },
+  {
+   "konu": "K04 yeniden yapılırsa micro B fiş",
+   "a": "Kablo kaydı K04 teyidi: '24 AWG'den inceyse 18 AWG + micro B fişle yeniden yapılır'",
+   "b": "Satın alma listesi: lehimli micro B fiş kalemi yok",
+   "kablocuya_etkisi": "Kesit yazısı yetersiz çıkarsa malzemesiz kalırsın; teslimde oku, proje sorumlusuna bildir.",
+   "kaynaklar": [
+    "planlama/adim3/kablolar.json K04",
+    "planlama/maliyet.json#kalemler.149"
+   ]
+  },
+  {
+   "konu": "Hoparlör kordonu boyu",
+   "a": "Kablo kaydı AU3: önerilen 1030 mm, boyundan fişsiz geçer (ek yok)",
+   "b": "Satın alma listesi: '2×0,50 Kordon Kablo - 1 metre', adet 2",
+   "kablocuya_etkisi": "İki ayrı 1 m parça gelirse tek parça 1030 mm'ye yetmez; boyun içinde ek yapılmaz. Teslimde tek parça mı bak; değilse dur, proje sorumlusuna sor.",
+   "kaynaklar": [
+    "planlama/adim3/kablolar.json AU3",
+    "planlama/maliyet.json#kalemler.100"
+   ]
+  },
+  {
+   "konu": "Ses kablolarında tel türü",
+   "a": "Kablo kaydı AU1 / AU2 / AU3 renk: 'tel türü seçilince (listede sinyal teli yok)'",
+   "b": "AU2 malzemesi 22 AWG sinyal teli ve listede 22 AWG sinyal teli satırı var",
+   "kablocuya_etkisi": "AU2 için hangi teli kullanacağın belirsiz; öneri: 22 AWG sarı (sinyal) + siyah (GND).",
+   "kaynaklar": [
+    "planlama/adim3/kablolar.json AU2"
+   ]
+  },
+  {
+   "konu": "Sağ / sol çerçevesi",
+   "a": "Donanım adı (kablo, kart üstü yazı, etiket): robota önden bakan kişinin sağı / solu",
+   "b": "Yazılımda sağ / sol robotun kendi sağı / soludur; donanım adıyla ters olabilir. Kablocu kart üstündeki ve etiketteki ada göre bağlar; yazılım adını izlemez.",
+   "kablocuya_etkisi": "Yalnız önden bakana göre ve kart üstü / etiket adına göre bağla; motor ya da kol ters hareket ederse kabloyu değil yazılımı düzelttir (kural 7).",
+   "kaynaklar": [
+    "planlama/d158/karar-kuyrugu.md K65",
+    "planlama/d158/sag-sol-karari.md"
+   ]
+  },
+  {
+   "konu": "Röle sürücü transistörü",
+   "a": "Arayüz kartı CAD malzeme listesi 'MOSFET'; satın alma notu 'IRLZ44N ile GPIO2' (eski)",
+   "b": "Elektrik tasarım notu, pin haritası sürüm 4, satın alma listesi: BC337-40, GPIO4 / GPIO19",
+   "kablocuya_etkisi": "Arayüz kartına BC337-40 (gövde yazısı '337-40') takılır; MOSFET aranmaz. A03 / A05 bu transistörün kollektörüne gider.",
+   "kaynaklar": [
+    "planlama/maliyet.json#kalemler.69",
+    "planlama/adim3/pin-haritasi.md"
+   ]
+  },
+  {
+   "konu": "Göğüs regülatörünün yeri",
+   "a": "Kablo kaydı G20 teyidi: güç panelinde",
+   "b": "CAD ve malzeme listesinde regülatör yok",
+   "kablocuya_etkisi": "Yeri ve vidası kayıtta yok: kartı takmadan proje sorumlusuna sor; yer belli olunca G20 / G21'i ölç, kes.",
+   "kaynaklar": [
+    "planlama/adim3/kablolar.json G20",
+    "tasarim/freecad/taban/taban-bom.csv"
+   ]
+  },
+  {
+   "konu": "Enkoderli motorlar",
+   "a": "Elektrik tasarım notunun bir yeri: 'ön enkoderler'",
+   "b": "Elektrik tasarım notunun sonraki hali ve pin haritası: arka motorlar",
+   "kablocuya_etkisi": "N01 / N02 ARKA motorların kablosundan alınır; ön motorların enkoder damarları boşta kalır ve yalıtılır.",
+   "kaynaklar": [
+    "planlama/adim3/elektrik.md",
+    "planlama/adim3/pin-haritasi.md"
+   ]
+  },
+  {
+   "konu": "USB ses kartı",
+   "a": "CAD modelinde Pi USB 2'de takılı",
+   "b": "Kablo kaydı: kablajdan çıkarıldı (U02 yok), yedek olarak siparişte",
+   "kablocuya_etkisi": "Ses kartı takılmaz; Pi USB 2 boş kalır (ses denemesi geçmezse proje sorumlusu takılmasına karar verir).",
+   "kaynaklar": [
+    "planlama/adim3/kablolar.json#denetim_62_disarida",
+    "planlama/adim3/elektrik.md:79"
+   ]
+  },
+  {
+   "konu": "SY8205 ve göğüs regülatörü: klemens mi lehim pedi mi",
+   "a": "Kablo kaydı K02, K04, G20, G21: uç türü klemens ('klemens 18 AWG alıyor mu' teyidi)",
+   "b": "Parça yüz verisi (satıcı açıklaması ve fotoğrafı): iki kartta da vidalı klemens yok, lehim pedi var; göğüs regülatöründe ters kutup koruması yok",
+   "kablocuya_etkisi": "Bu uçlar lehim + makaronla yapılır; klemens tarifi ve klemens teyidi bu uçlara uymaz. + / − damarını pede lehimlemeden önce süreklilikle doğrula, pedin yanındaki yazıya göre bağla.",
+   "kaynaklar": [
+    "planlama/adim3/kablolar.json K02, K04, G20, G21",
+    "kablaj/kaynak/yuzler.json SY8205, Göğüs regülatörü"
+   ]
+  },
+  {
+   "konu": "Ana anahtar saplama çapı",
+   "a": "Kablo kaydı: ana anahtar pabuçları M5 (G03, G04, G06, G07)",
+   "b": "Satıcı sayfası: saplama 3/8\" (≈ M10)",
+   "kablocuya_etkisi": "Saplama M5 değilse bu dört pabuç saplamaya girmez. Pabuçları sıkmadan önce saplamayı kumpasla ölç; M5 değilse dur, proje sorumlusuna sor.",
+   "kaynaklar": [
+    "planlama/adim3/kablolar.json G03, G04, G06, G07",
+    "kablaj/kaynak/yuzler.json Ana anahtar (satıcı sayfası)"
+   ]
+  }
+ ],
+ "ek_oneriler": [
+  "Sette olmayan makaron renkleri (tek yol): turuncu (anahtarlı bara, motor), mor (sinyal), beyaz (ses) sınıflarında sınıf makaronu takılmaz; uçtaki bayrak etikete kimliğin yanına sınıf adı yazılır ('ANAHTARLI BARA' gibi). İki bant karışımı kullanılmaz; gri (hazır kablo) zaten makaronsuz. Turuncu makaron alınırsa yalnız o kullanılır; karar proje sorumlusunun.",
+  "Kart pin düzeni çizimleri (arayüz kartı X01 başlığı, dağıtım A / B / C 3 pinli çıkış sırası, düğüm ve ön şarj kartları) kayıtta yok; kart üstündeki sırayı sen belirle, kartın üstüne yaz ve fotoğrafını proje sorumlusuna ilet.",
+  "Pi 5 port eşlemesi (USB 1–4, CAM/DISP 0 / 1) için tek bir Pi 5 üstten görünüş çizimi yok; port seçimi proje sorumlusu ile yazılım sorumlusu tarafından bir kez yazılı yapılmalı. O zamana kadar seçtiğin portu kartına yaz.",
+  "Şarj sigortasının (7,5 A, G06 hattı) ne zaman takılacağı kayıtta yok: ilk enerji 1 ve 2'de takılmaz; takmadan önce proje sorumlusuna sor.",
+  "İlk enerji 1'de K1 rölesinin nasıl çekileceği (hangi komut, hangi düğme) rehberde yok: röle sürücüsü yalnız akım sınırlı kaynakla, bara yüksüzken denenir; yöntemi proje sorumlusuna sor."
+ ],
+ "boy_kurali_kaynak": [
+  "planlama/adim3/kablolar.json (boy_tahmin)",
+  "06-aku-secimi.md:161"
+ ],
+ "teslimde_dur": [
+  {
+   "metin": "DUR: Dört kart elde yapılır (arayüz kartı, ön şarj kartı, acil stop düğüm kartı, kafa giriş kartı); yerleşimleri kayıtta yok. Kablolamaya başlamadan bu kartları kimin yapacağını ve uç etiketlerini proje sorumlusuna sor.",
+   "sinif": "bilinmiyor",
+   "kaynak": [
+    "planlama/adim3/kablolar.json pertinaks_parcalari",
+    "kaynak/konum.json guven_damgalari.elde-yapilan"
+   ]
+  }
+ ]
+}

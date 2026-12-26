@@ -1,0 +1,2177 @@
+{
+ "surum": 1,
+ "uretim": "kablaj/kaynak/konum.json; taban-analiz.json + montaj-analiz.json + arayuz.py (23.11.2026) ve kablolar.json 5 / 2026-11-16’ten elle eşlenip betikle üretildi",
+ "koordinat": "mm, global: orijin zemin + robot merkezi; +Y yukarı, +Z ileri (robotun ön yüzü), +X robota ÖNDEN BAKANIN SAĞI (K65). kutu = {x0, z0, x1, z1} üstten izdüşüm; y_mm = [alt, üst]. Silüet: sx = x + 300, sy = 1600 − y (1 birim = 1 mm).",
+ "kaynaklar": {
+  "taban": "tasarim/freecad/taban/taban-analiz.json parcalar (merkez + bb)",
+  "ust_govde": "tasarim/freecad/montaj/montaj-analiz.json parcalar (yalnız merkez)",
+  "olculer": "tasarim/freecad/arayuz.py (GOVDE_KESIT, ETEK_KESIT, KAFA, DIRSEK, geçiş ölçüleri)",
+  "parca_adlari": "planlama/adim3/kablolar.json dugumler[].parca"
+ },
+ "guven_tanimi": {
+  "CAD": "konum CAD analizinden (taban: kutu; üst gövde: merkez)",
+  "tahmin": "yer CAD’den ama kutu ölçüsü tahmini zarf",
+  "yok": "modelde yok; yalnız bölge bilinir"
+ },
+ "bolgeler": [
+  {
+   "ad": "taban alt kat",
+   "aciklama": "Alt plaka ile elektronik katı arasındaki kat: iki BTS7960 motor sürücüsü, XL4016 A / B / çevre düşürücüleri ve plakanın altındaki dört motor; elektronik katı kapanmadan bağlanır.",
+   "siluet": {
+    "x": 70.0,
+    "y": 1500.0,
+    "w": 460,
+    "h": 62
+   },
+   "olcek": "sematik",
+   "gercek": "y 51–146 mm: motorlar alt plakanın altında (y 51–88), kartlar alt plaka ile elektronik katı arasında (y 102–146)",
+   "parca_sayisi": 9,
+   "kablo_sayisi": 12
+  },
+  {
+   "ad": "taban (K1)",
+   "aciklama": "Tabanın arka yarısı: güç paneli (sigorta kutusu, röle, iki bara, ön şarj kartı, XL4016 C, dağıtım kartı C) ve altında yatık duran akü; ana güç hattı burada.",
+   "siluet": {
+    "x": 95.0,
+    "y": 1378.0,
+    "w": 410,
+    "h": 44
+   },
+   "olcek": "sematik",
+   "gercek": "tabanın arka yarısı (z < 24): akü y 94–172, güç paneli kartları y 180–224",
+   "parca_sayisi": 13,
+   "kablo_sayisi": 17
+  },
+  {
+   "ad": "taban elektronik katı",
+   "aciklama": "Tabanın ön yarısındaki üst plaka: arayüz kartı, ESP32, PCA9685, BNO055 ve iki kolun servo dağıtım kartları.",
+   "siluet": {
+    "x": 70.0,
+    "y": 1422.0,
+    "w": 460,
+    "h": 46
+   },
+   "olcek": "sematik",
+   "gercek": "tabanın ön yarısındaki üst plaka (z > 24), kartlar y 188–204",
+   "parca_sayisi": 7,
+   "kablo_sayisi": 10
+  },
+  {
+   "ad": "taban sonar",
+   "aciklama": "Tabanın ön kenarı: etek ön yüzündeki deliklerden bakan üç HC-SR04 sonar.",
+   "siluet": {
+    "x": 70.0,
+    "y": 1468.0,
+    "w": 460,
+    "h": 32
+   },
+   "olcek": "sematik",
+   "gercek": "tabanın ön kenarı, y 92–120, z 254–268",
+   "parca_sayisi": 3,
+   "kablo_sayisi": 3
+  },
+  {
+   "ad": "etek (F1)",
+   "aciklama": "Tabanı saran eteğin üst plakası, arka tarafta: acil stop mantarı, ana anahtar ve şarj girişi.",
+   "siluet": {
+    "x": 115.0,
+    "y": 1338.0,
+    "w": 370,
+    "h": 40
+   },
+   "olcek": "sematik",
+   "gercek": "etek üst plakası y 262 (arka tarafta); mantar y 262–290, ana anahtar y 216–256",
+   "parca_sayisi": 3,
+   "kablo_sayisi": 4
+  },
+  {
+   "ad": "gövde (K2)",
+   "aciklama": "Etek üstünden göğse kadar gövdenin içi: kablolar gövde direği boyunca yukarı çıkar, USB hub göğüs hizasında arka taraftadır.",
+   "siluet": {
+    "x": 190.0,
+    "y": 620.0,
+    "w": 220,
+    "h": 718
+   },
+   "olcek": "olcekli",
+   "gercek": "etek üstü y 262 ile göğüs altı arası gövde içi; kablolar gövde direği boyunca y 1215’e kadar çıkar",
+   "parca_sayisi": 1,
+   "kablo_sayisi": 3
+  },
+  {
+   "ad": "boyun",
+   "aciklama": "Göğsün üstünden kafaya geçiş: omuz bandı, gövde üst kapağındaki boyun deliği ve pan servosu.",
+   "siluet": {
+    "x": 200.0,
+    "y": 235.0,
+    "w": 200,
+    "h": 145
+   },
+   "olcek": "olcekli",
+   "gercek": "omuz bandı y 1220–1300, gövde üst kapağı y 1300, kafa altı y 1365",
+   "parca_sayisi": 1,
+   "kablo_sayisi": 5
+  },
+  {
+   "ad": "kafa içi",
+   "aciklama": "Kafa kabuğunun içi: Pi 5, iki 5 V düşürücü, amfi, mikrofon dizisi, kamera ve yüz ekranı.",
+   "siluet": {
+    "x": 165.0,
+    "y": 20.0,
+    "w": 270,
+    "h": 215
+   },
+   "olcek": "olcekli",
+   "gercek": "kafa kabuğu y 1365–1580 (270 × 215 mm önden)",
+   "parca_sayisi": 10,
+   "kablo_sayisi": 11
+  },
+  {
+   "ad": "göğüs",
+   "aciklama": "Gövdenin ön yüzü: 11,6 inç göğüs ekranı ve hemen altındaki hoparlör.",
+   "siluet": {
+    "x": 148.0,
+    "y": 380.0,
+    "w": 304,
+    "h": 240
+   },
+   "olcek": "olcekli",
+   "gercek": "gövde ön yüzü y ≈ 980–1220",
+   "parca_sayisi": 2,
+   "kablo_sayisi": 1
+  },
+  {
+   "ad": "kol sağ",
+   "aciklama": "Önden bakana göre sağdaki kol: omuzdan bileğe dört servo (omuz öne-arka, omuz yana, dirsek, bilek).",
+   "siluet": {
+    "x": 452.0,
+    "y": 295.0,
+    "w": 76,
+    "h": 450
+   },
+   "olcek": "olcekli",
+   "gercek": "önden bakana göre sağdaki kol (+X), omuz y 1270, el ucu y ≈ 863",
+   "parca_sayisi": 4,
+   "kablo_sayisi": 4
+  },
+  {
+   "ad": "kol sol",
+   "aciklama": "Önden bakana göre soldaki kol: omuzdan bileğe dört servo (omuz öne-arka, omuz yana, dirsek, bilek).",
+   "siluet": {
+    "x": 72.0,
+    "y": 295.0,
+    "w": 76,
+    "h": 450
+   },
+   "olcek": "olcekli",
+   "gercek": "önden bakana göre soldaki kol (−X), omuz y 1270, el ucu y ≈ 863",
+   "parca_sayisi": 4,
+   "kablo_sayisi": 4
+  }
+ ],
+ "siluet": {
+  "viewbox": [
+   0,
+   0,
+   600,
+   1620
+  ],
+  "govde": [
+   {
+    "ad": "teker",
+    "sekil": "path",
+    "d": "M 487.0 1600.0 L 545.0 1600.0 L 545.0 1475.0 L 487.0 1475.0 Z M 55.0 1600.0 L 113.0 1600.0 L 113.0 1475.0 L 55.0 1475.0 Z",
+    "cizgi": "dolu",
+    "sira": 1,
+    "olcu": "arka teker 125 × 58 (x ±187…245), ön omni 127 × 29 (x ±187…216); önden yalnız etek altında görünür"
+   },
+   {
+    "ad": "etek",
+    "sekil": "path",
+    "d": "M 40.0 1565.0 L 560.0 1565.0 L 560.0 1460.0 L 488.0 1338.0 L 112.0 1338.0 L 40.0 1460.0 Z",
+    "cizgi": "dolu",
+    "sira": 2,
+    "olcu": "y 35–262; alt yarı genişlik 260, üstte 188 (arayuz.ETEK_KESIT)"
+   },
+   {
+    "ad": "taban",
+    "sekil": "rect",
+    "x": 127.0,
+    "y": 1420.5,
+    "w": 346,
+    "h": 88.0,
+    "cizgi": "kesik",
+    "sira": 3,
+    "olcu": "alt plaka y 91,5 – elektronik katı / güç paneli y 179,5; etek arkasında, gizli"
+   },
+   {
+    "ad": "gövde",
+    "sekil": "path",
+    "d": "M 188.0 1337.0 L 175.0 1123.5 L 175.0 808.5 L 162.0 640.0 L 151.3 595.0 L 148.0 581.2 L 148.0 380.0 L 148.0 300.0 L 452.0 300.0 L 452.0 380.0 L 452.0 581.2 L 448.7 595.0 L 438.0 640.0 L 425.0 808.5 L 425.0 1123.5 L 412.0 1337.0 Z",
+    "cizgi": "dolu",
+    "sira": 4,
+    "olcu": "y 263–1300; yarı genişlik 112 → 152 (arayuz.GOVDE_KESIT)"
+   },
+   {
+    "ad": "gövde direği",
+    "sekil": "rect",
+    "x": 280.0,
+    "y": 350.0,
+    "w": 40,
+    "h": 1115.5,
+    "cizgi": "kesik",
+    "sira": 5,
+    "olcu": "sigma 40 × 40, y 134,5–1250; gövde içinde, gizli"
+   },
+   {
+    "ad": "göğüs",
+    "sekil": "rect",
+    "x": 157.7,
+    "y": 392.6,
+    "w": 284.6,
+    "h": 176.0,
+    "cizgi": "dolu",
+    "sira": 6,
+    "olcu": "göğüs ekranı 284,65 × 182,25 mm, 15° yukarı eğik; önden izdüşüm y ≈ 1031–1207 (merkez 1119)"
+   },
+   {
+    "ad": "kol sağ",
+    "sekil": "path",
+    "d": "M 450.0 360.0 L 522.0 360.0 L 522.0 295.0 L 450.0 295.0 Z M 457.0 533.0 L 513.0 533.0 L 513.0 360.0 L 457.0 360.0 Z M 462.0 695.0 L 508.0 695.0 L 508.0 533.0 L 462.0 533.0 Z M 466.0 740.0 L 504.0 740.0 L 504.0 695.0 L 466.0 695.0 Z",
+    "cizgi": "dolu",
+    "sira": 7,
+    "olcu": "şematik: omuz y 1240–1305, üst kol tüpü x 157–213, dirsek y 1067, el ucu y ≈ 863"
+   },
+   {
+    "ad": "kol sol",
+    "sekil": "path",
+    "d": "M 78.0 360.0 L 150.0 360.0 L 150.0 295.0 L 78.0 295.0 Z M 87.0 533.0 L 143.0 533.0 L 143.0 360.0 L 87.0 360.0 Z M 92.0 695.0 L 138.0 695.0 L 138.0 533.0 L 92.0 533.0 Z M 96.0 740.0 L 134.0 740.0 L 134.0 695.0 L 96.0 695.0 Z",
+    "cizgi": "dolu",
+    "sira": 7,
+    "olcu": "kol sağın X aynası"
+   },
+   {
+    "ad": "boyun",
+    "sekil": "rect",
+    "x": 265.0,
+    "y": 235.0,
+    "w": 70,
+    "h": 65,
+    "cizgi": "dolu",
+    "sira": 8,
+    "olcu": "x ±35 (boyun plakası / pan servosu zarfı), y 1300–1365"
+   },
+   {
+    "ad": "kafa",
+    "sekil": "rect",
+    "x": 165.0,
+    "y": 20.0,
+    "w": 270,
+    "h": 215,
+    "rx": 24,
+    "cizgi": "dolu",
+    "sira": 9,
+    "olcu": "kafa kutusu 270 × 215 mm, y 1365–1580 (arayuz.KAFA kafa_kutu)"
+   },
+   {
+    "ad": "yüz ekranı",
+    "sekil": "rect",
+    "x": 177.0,
+    "y": 58.0,
+    "w": 246,
+    "h": 154,
+    "cizgi": "dolu",
+    "sira": 10,
+    "olcu": "10,1 inç QLED, tırnaklar y 1388–1542"
+   }
+  ],
+  "not": "önden bakış; çizimde SAĞ = önden bakanın sağı (+X). Ölçek 1 birim = 1 mm, boy 1580 mm (arayuz.BOY). Kol şekli şematik; taban içi bölge satırları şematik. \"kesik\" çizgili parçalar başka parçanın arkasında (gizli)."
+ },
+ "taban_plani": {
+  "not": "üstten bakış, ÖN aşağıda (böylece çizimin sağı kablocunun sağı). Çizim: px = x, py = z artınca AŞAĞI (ön); katlar ayrı panel; kutular kat içinde çakışmıyor (betik denetledi).",
+  "on_yon": "+Z aşağı",
+  "katlar": [
+   {
+    "ad": "alt kat",
+    "y_mm": [
+     40,
+     174.5
+    ],
+    "sinir": {
+     "x0": -173,
+     "z0": -250,
+     "x1": 173,
+     "z1": 250
+    },
+    "cizim_siniri": {
+     "x0": -186.0,
+     "z0": -250,
+     "x1": 186.0,
+     "z1": 268.0
+    },
+    "parcalar": [
+     "BTS7960 sağ",
+     "BTS7960 sol",
+     "JGB37 arka sağ",
+     "JGB37 arka sol",
+     "JGB37 ön sağ",
+     "JGB37 ön sol",
+     "XL4016 A",
+     "XL4016 B",
+     "XL4016 çevre",
+     "Akü",
+     "HC-SR04 orta",
+     "HC-SR04 sağ",
+     "HC-SR04 sol"
+    ],
+    "not": "alt plaka (346 × 500) ile elektronik katı arası; motorlar plakanın altında (y 51–88), sonarlar ön kenarda"
+   },
+   {
+    "ad": "elektronik katı (ön)",
+    "y_mm": [
+     174.5,
+     210
+    ],
+    "sinir": {
+     "x0": -135,
+     "z0": 24,
+     "x1": 135,
+     "z1": 250
+    },
+    "cizim_siniri": {
+     "x0": -135,
+     "z0": 24,
+     "x1": 135,
+     "z1": 250
+    },
+    "parcalar": [
+     "Arayüz kartı",
+     "BNO055",
+     "Dağıtım kartı A",
+     "Dağıtım kartı B",
+     "ESP32",
+     "PCA9685"
+    ],
+    "not": "üst plakanın ön yarısı (z 24…250; ayrım arayuz kat_ayrim_z = 24)"
+   },
+   {
+    "ad": "güç paneli (arka)",
+    "y_mm": [
+     174.5,
+     230
+    ],
+    "sinir": {
+     "x0": -135,
+     "z0": -250,
+     "x1": 135,
+     "z1": 24
+    },
+    "cizim_siniri": {
+     "x0": -135,
+     "z0": -250,
+     "x1": 135,
+     "z1": 24
+    },
+    "parcalar": [
+     "Acil stop düğümü (mantar NC çıkışı)",
+     "Ana sigorta yuvası",
+     "Anahtarlı bara",
+     "Dağıtım kartı C (kafa)",
+     "Röle K1",
+     "Sigorta kutusu",
+     "XL4016 C",
+     "Yıldız barası",
+     "Ön şarj kartı"
+    ],
+    "not": "üst plakanın arka yarısı (z −250…24); akü bu panelin altında, alt kat planında"
+   },
+   {
+    "ad": "etek üst plakası (arka)",
+    "y_mm": [
+     214,
+     290
+    ],
+    "sinir": {
+     "x0": -188,
+     "z0": -245,
+     "x1": 188,
+     "z1": 245
+    },
+    "cizim_siniri": {
+     "x0": -188,
+     "z0": -245,
+     "x1": 188,
+     "z1": 245
+    },
+    "parcalar": [
+     "Acil stop mantarı",
+     "Ana anahtar"
+    ],
+    "not": "etek üst plakası y 262; altına asılan ana anahtar ve acil stop kontak gövdesi, üstünde mantar"
+   }
+  ]
+ },
+ "parcalar": {
+  "BTS7960 sağ": {
+   "bolge": "taban alt kat",
+   "demetler": [
+    "taban alt kat",
+    "taban elektronik katı"
+   ],
+   "cumle": "Taban alt kat, önde, önden bakana göre sağda",
+   "cad_adi": "BTS7960 motor surucu sag",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[182]",
+   "kat": "alt kat",
+   "kutu": {
+    "x0": 42.5,
+    "z0": 140.0,
+    "x1": 92.5,
+    "z1": 190.0
+   },
+   "y_mm": [
+    102.5,
+    145.5
+   ],
+   "merkez": {
+    "x": 67.9,
+    "y": 122.5,
+    "z": 165.6
+   },
+   "siluet_nokta": {
+    "x": 367.9,
+    "y": 1531.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak"
+  },
+  "BTS7960 sol": {
+   "bolge": "taban alt kat",
+   "demetler": [
+    "taban alt kat",
+    "taban elektronik katı"
+   ],
+   "cumle": "Taban alt kat, önde, önden bakana göre solda",
+   "cad_adi": "BTS7960 motor surucu sol",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[169]",
+   "kat": "alt kat",
+   "kutu": {
+    "x0": -92.5,
+    "z0": 140.0,
+    "x1": -42.5,
+    "z1": 190.0
+   },
+   "y_mm": [
+    102.5,
+    145.5
+   ],
+   "merkez": {
+    "x": -67.1,
+    "y": 122.5,
+    "z": 165.6
+   },
+   "siluet_nokta": {
+    "x": 232.9,
+    "y": 1531.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak"
+  },
+  "JGB37 arka sağ": {
+   "bolge": "taban alt kat",
+   "demetler": [
+    "taban alt kat",
+    "taban elektronik katı"
+   ],
+   "cumle": "Taban alt kat, alt plakanın altında (motor braketinde), arkada, önden bakana göre sağda",
+   "cad_adi": "Motor JGB37-520 (arka sag)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[116]",
+   "kat": "alt kat",
+   "kutu": {
+    "x0": 107.0,
+    "z0": -203.5,
+    "x1": 186.0,
+    "z1": -163.0
+   },
+   "y_mm": [
+    51.0,
+    88.0
+   ],
+   "merkez": {
+    "x": 140.3,
+    "y": 69.4,
+    "z": -184.8
+   },
+   "siluet_nokta": {
+    "x": 440.3,
+    "y": 1531.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; kablo plakadan Ø16 delikle geçer (ön motor z 200, arka motor z 36; arayuz.py:633-634)"
+  },
+  "JGB37 arka sol": {
+   "bolge": "taban alt kat",
+   "demetler": [
+    "taban alt kat",
+    "taban elektronik katı"
+   ],
+   "cumle": "Taban alt kat, alt plakanın altında (motor braketinde), arkada, önden bakana göre solda",
+   "cad_adi": "Motor JGB37-520 (arka sol)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[71]",
+   "kat": "alt kat",
+   "kutu": {
+    "x0": -186.0,
+    "z0": -203.5,
+    "x1": -107.0,
+    "z1": -163.0
+   },
+   "y_mm": [
+    51.0,
+    88.0
+   ],
+   "merkez": {
+    "x": -140.3,
+    "y": 69.4,
+    "z": -184.8
+   },
+   "siluet_nokta": {
+    "x": 159.7,
+    "y": 1531.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; kablo plakadan Ø16 delikle geçer (ön motor z 200, arka motor z 36; arayuz.py:633-634)"
+  },
+  "JGB37 ön sağ": {
+   "bolge": "taban alt kat",
+   "demetler": [
+    "taban alt kat"
+   ],
+   "cumle": "Taban alt kat, alt plakanın altında (motor braketinde), önde, önden bakana göre sağda",
+   "cad_adi": "Motor JGB37-520 (on sag)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[132]",
+   "kat": "alt kat",
+   "kutu": {
+    "x0": 107.0,
+    "z0": 163.0,
+    "x1": 186.0,
+    "z1": 203.5
+   },
+   "y_mm": [
+    51.0,
+    88.0
+   ],
+   "merkez": {
+    "x": 140.3,
+    "y": 69.4,
+    "z": 184.8
+   },
+   "siluet_nokta": {
+    "x": 440.3,
+    "y": 1531.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; kablo plakadan Ø16 delikle geçer (ön motor z 200, arka motor z 36; arayuz.py:633-634)"
+  },
+  "JGB37 ön sol": {
+   "bolge": "taban alt kat",
+   "demetler": [
+    "taban alt kat"
+   ],
+   "cumle": "Taban alt kat, alt plakanın altında (motor braketinde), önde, önden bakana göre solda",
+   "cad_adi": "Motor JGB37-520 (on sol)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[87]",
+   "kat": "alt kat",
+   "kutu": {
+    "x0": -186.0,
+    "z0": 163.0,
+    "x1": -107.0,
+    "z1": 203.5
+   },
+   "y_mm": [
+    51.0,
+    88.0
+   ],
+   "merkez": {
+    "x": -140.3,
+    "y": 69.4,
+    "z": 184.8
+   },
+   "siluet_nokta": {
+    "x": 159.7,
+    "y": 1531.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; kablo plakadan Ø16 delikle geçer (ön motor z 200, arka motor z 36; arayuz.py:633-634)"
+  },
+  "XL4016 A": {
+   "bolge": "taban alt kat",
+   "demetler": [
+    "taban alt kat"
+   ],
+   "cumle": "Taban alt kat, önde, ortada (sağ-sol)",
+   "cad_adi": "XL4016 servo 6 V A (sag kol)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[221]",
+   "kat": "alt kat",
+   "kutu": {
+    "x0": -32.5,
+    "z0": 146.5,
+    "x1": 32.5,
+    "z1": 193.5
+   },
+   "y_mm": [
+    102.5,
+    126.0
+   ],
+   "merkez": {
+    "x": -7.5,
+    "y": 112.1,
+    "z": 171.3
+   },
+   "siluet_nokta": {
+    "x": 292.5,
+    "y": 1531.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; sağ kolun servo beslemesi; kendisi tabanın ortasında"
+  },
+  "XL4016 B": {
+   "bolge": "taban alt kat",
+   "demetler": [
+    "taban alt kat"
+   ],
+   "cumle": "Taban alt kat, ortanın önünde, ortanın biraz solunda (önden bakana göre)",
+   "cad_adi": "XL4016 servo 6 V B (sol kol)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[195]",
+   "kat": "alt kat",
+   "kutu": {
+    "x0": -81.7,
+    "z0": 51.5,
+    "x1": -16.7,
+    "z1": 98.5
+   },
+   "y_mm": [
+    102.5,
+    126.0
+   ],
+   "merkez": {
+    "x": -56.7,
+    "y": 112.1,
+    "z": 76.3
+   },
+   "siluet_nokta": {
+    "x": 243.3,
+    "y": 1531.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; sol kolun servo beslemesi"
+  },
+  "XL4016 çevre": {
+   "bolge": "taban alt kat",
+   "demetler": [
+    "taban alt kat"
+   ],
+   "cumle": "Taban alt kat, ortanın önünde, ortanın biraz sağında (önden bakana göre)",
+   "cad_adi": "XL4016 cevre 5 V",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[208]",
+   "kat": "alt kat",
+   "kutu": {
+    "x0": 16.7,
+    "z0": 51.5,
+    "x1": 81.7,
+    "z1": 98.5
+   },
+   "y_mm": [
+    102.5,
+    126.0
+   ],
+   "merkez": {
+    "x": 41.8,
+    "y": 112.1,
+    "z": 76.3
+   },
+   "siluet_nokta": {
+    "x": 341.8,
+    "y": 1531.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak"
+  },
+  "Acil stop düğümü (mantar NC çıkışı)": {
+   "bolge": "taban (K1)",
+   "demetler": [
+    "taban (K1)",
+    "etek (F1)"
+   ],
+   "cumle": "Taban güç paneli, ortanın arkasında, önden bakana göre solda",
+   "cad_adi": "Acil stop dugum karti (pertinaks, nominal zarf TAHMIN)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[260]",
+   "kat": "güç paneli (arka)",
+   "kutu": {
+    "x0": -133.0,
+    "z0": -105.0,
+    "x1": -103.0,
+    "z1": -75.0
+   },
+   "y_mm": [
+    187.5,
+    199.1
+   ],
+   "merkez": {
+    "x": -118.0,
+    "y": 192.8,
+    "z": -90.0
+   },
+   "siluet_nokta": {
+    "x": 182.0,
+    "y": 1400.0
+   },
+   "guven": "tahmin",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; yer CAD’den; kutu ölçüsü tahmini zarf (ürün ölçülmeden çizildi, CAD adında yazıyor); iş sırası (aşama 6) bu kartı \"elektronik katı\" altında sayıyor, CAD güç panelinde (z −90) gösteriyor: uyarilar"
+  },
+  "Akü": {
+   "bolge": "taban (K1)",
+   "demetler": [
+    "taban (K1)"
+   ],
+   "cumle": "Taban arka yarısı, güç panelinin altında (yatık, iki kayışla), ortanın arkasında, ortada (sağ-sol)",
+   "cad_adi": "Aku LiFePO4 12,8 V (yatik)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[161]",
+   "kat": "alt kat",
+   "kutu": {
+    "x0": -90.5,
+    "z0": -205.0,
+    "x1": 90.5,
+    "z1": -29.0
+   },
+   "y_mm": [
+    94.5,
+    171.5
+   ],
+   "merkez": {
+    "x": 0.0,
+    "y": 133.0,
+    "z": -121.4
+   },
+   "siluet_nokta": {
+    "x": 300.0,
+    "y": 1400.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak"
+  },
+  "Ana sigorta yuvası": {
+   "bolge": "taban (K1)",
+   "demetler": [
+    "taban (K1)",
+    "etek (F1)"
+   ],
+   "cumle": "Taban güç paneli, ortanın arkasında, önden bakana göre sağda",
+   "cad_adi": "Ana sigorta yuvasi 30 A (tahmini zarf)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[297]",
+   "kat": "güç paneli (arka)",
+   "kutu": {
+    "x0": 97.0,
+    "z0": -160.0,
+    "x1": 127.0,
+    "z1": -100.0
+   },
+   "y_mm": [
+    179.5,
+    199.5
+   ],
+   "merkez": {
+    "x": 112.0,
+    "y": 189.5,
+    "z": -130.0
+   },
+   "siluet_nokta": {
+    "x": 412.0,
+    "y": 1400.0
+   },
+   "guven": "tahmin",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; yer CAD’den; kutu ölçüsü tahmini zarf (ürün ölçülmeden çizildi, CAD adında yazıyor); üstünde etek servis kapağı H2"
+  },
+  "Anahtarlı bara": {
+   "bolge": "taban (K1)",
+   "demetler": [
+    "taban alt kat",
+    "taban (K1)"
+   ],
+   "cumle": "Taban güç paneli, ortanın arkasında, ortada (sağ-sol)",
+   "cad_adi": "Bara tutucusu anahtarli bara (+) (4 saplama)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[325]",
+   "kat": "güç paneli (arka)",
+   "kutu": {
+    "x0": -55.5,
+    "z0": -126.0,
+    "x1": 55.5,
+    "z1": -104.0
+   },
+   "y_mm": [
+    179.5,
+    189.5
+   ],
+   "merkez": {
+    "x": 0.0,
+    "y": 184.6,
+    "z": -115.0
+   },
+   "siluet_nokta": {
+    "x": 300.0,
+    "y": 1400.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak",
+   "saplamalar": [
+    {
+     "no": 1,
+     "x": -37.5,
+     "z": -115.0
+    },
+    {
+     "no": 2,
+     "x": -12.5,
+     "z": -115.0
+    },
+    {
+     "no": 3,
+     "x": 12.5,
+     "z": -115.0
+    },
+    {
+     "no": 4,
+     "x": 37.5,
+     "z": -115.0
+    }
+   ],
+   "saplama_notu": "CAD’deki cıvata numarası; 1 numara önden bakana göre en solda (en küçük x). Arkadan çalışırken sıra ters görünür."
+  },
+  "Dağıtım kartı C (kafa)": {
+   "bolge": "taban (K1)",
+   "demetler": [
+    "taban (K1)",
+    "taban elektronik katı",
+    "gövde (K2)",
+    "boyun"
+   ],
+   "cumle": "Taban güç paneli (kafada değil), ortanın arkasında, önden bakana göre sağda",
+   "cad_adi": "Dagitim karti C (kafa pan + tilt; pertinaks, nominal zarf TAHMIN)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[273]",
+   "kat": "güç paneli (arka)",
+   "kutu": {
+    "x0": 94.0,
+    "z0": -92.0,
+    "x1": 130.0,
+    "z1": -62.0
+   },
+   "y_mm": [
+    187.5,
+    199.1
+   ],
+   "merkez": {
+    "x": 112.0,
+    "y": 192.9,
+    "z": -77.0
+   },
+   "siluet_nokta": {
+    "x": 412.0,
+    "y": 1400.0
+   },
+   "guven": "tahmin",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; yer CAD’den; kutu ölçüsü tahmini zarf (ürün ölçülmeden çizildi, CAD adında yazıyor); adındaki \"kafa\" beslediği servoları söyler"
+  },
+  "Göğüs regülatörü": {
+   "bolge": "taban (K1)",
+   "demetler": [
+    "taban (K1)",
+    "göğüs"
+   ],
+   "cumle": "Taban güç paneli; paneldeki tam yeri kayıtta yok",
+   "cad_adi": null,
+   "cad_kaynak": null,
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": null,
+   "siluet_nokta": null,
+   "guven": "yok",
+   "not": "adı \"göğüs\" olsa da kayda göre güç panelinde (K52 a, 16.11.2026; kablolar.json G20 teyit); kart, ölçü ve panel yeri modelde yok"
+  },
+  "Röle K1": {
+   "bolge": "taban (K1)",
+   "demetler": [
+    "taban (K1)",
+    "etek (F1)"
+   ],
+   "cumle": "Taban güç paneli, ortanın arkasında, önden bakana göre solda",
+   "cad_adi": "Role 12 V 40 A + soket (tahmini zarf)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[293]",
+   "kat": "güç paneli (arka)",
+   "kutu": {
+    "x0": -127.0,
+    "z0": -155.0,
+    "x1": -97.0,
+    "z1": -115.0
+   },
+   "y_mm": [
+    179.5,
+    224.5
+   ],
+   "merkez": {
+    "x": -112.0,
+    "y": 201.8,
+    "z": -130.2
+   },
+   "siluet_nokta": {
+    "x": 188.0,
+    "y": 1400.0
+   },
+   "guven": "tahmin",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; yer CAD’den; kutu ölçüsü tahmini zarf (ürün ölçülmeden çizildi, CAD adında yazıyor)"
+  },
+  "Sigorta kutusu": {
+   "bolge": "taban (K1)",
+   "demetler": [
+    "taban alt kat",
+    "taban (K1)",
+    "etek (F1)",
+    "boyun"
+   ],
+   "cumle": "Taban güç paneli, arkada, ortada (sağ-sol)",
+   "cad_adi": "Sigorta kutusu 6 yollu (tahmini zarf)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[286]",
+   "kat": "güç paneli (arka)",
+   "kutu": {
+    "x0": -52.5,
+    "z0": -233.0,
+    "x1": 52.5,
+    "z1": -173.0
+   },
+   "y_mm": [
+    179.5,
+    214.5
+   ],
+   "merkez": {
+    "x": -0.0,
+    "y": 196.9,
+    "z": -203.0
+   },
+   "siluet_nokta": {
+    "x": 300.0,
+    "y": 1400.0
+   },
+   "guven": "tahmin",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; yer CAD’den; kutu ölçüsü tahmini zarf (ürün ölçülmeden çizildi, CAD adında yazıyor); üstünde etek servis kapağı H1"
+  },
+  "XL4016 C": {
+   "bolge": "taban (K1)",
+   "demetler": [
+    "taban (K1)"
+   ],
+   "cumle": "Taban güç paneli, ön-arka ortasında, önden bakana göre sağda",
+   "cad_adi": "XL4016 servo 6 V C (kafa pan + tilt)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[234]",
+   "kat": "güç paneli (arka)",
+   "kutu": {
+    "x0": 65.0,
+    "z0": -23.5,
+    "x1": 130.0,
+    "z1": 23.5
+   },
+   "y_mm": [
+    187.5,
+    211.0
+   ],
+   "merkez": {
+    "x": 90.0,
+    "y": 197.1,
+    "z": 1.3
+   },
+   "siluet_nokta": {
+    "x": 390.0,
+    "y": 1400.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; kafa servolarının beslemesi; kendisi tabanda"
+  },
+  "XT60 (akü tarafı)": {
+   "bolge": "taban (K1)",
+   "demetler": [
+    "taban (K1)"
+   ],
+   "cumle": "Taban bölgesi; tam yeri kayıtta yok",
+   "cad_adi": null,
+   "cad_kaynak": null,
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": null,
+   "siluet_nokta": null,
+   "guven": "yok",
+   "not": "modelde yok (rehber_kablo.py UC_MODELSIZ); akü kutup kablolarının ucundaki fiş"
+  },
+  "XT60 (robot tarafı)": {
+   "bolge": "taban (K1)",
+   "demetler": [
+    "taban (K1)"
+   ],
+   "cumle": "Taban bölgesi; tam yeri kayıtta yok",
+   "cad_adi": null,
+   "cad_kaynak": null,
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": null,
+   "siluet_nokta": null,
+   "guven": "yok",
+   "not": "modelde yok (rehber_kablo.py UC_MODELSIZ); XT60 (akü tarafı) ile eşleşen yuva"
+  },
+  "Yıldız barası": {
+   "bolge": "taban (K1)",
+   "demetler": [
+    "taban alt kat",
+    "taban (K1)",
+    "etek (F1)",
+    "boyun"
+   ],
+   "cumle": "Taban güç paneli, ortanın arkasında, ortada (sağ-sol)",
+   "cad_adi": "Bara tutucusu yildiz barasi (GND) (5 saplama)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[300]",
+   "kat": "güç paneli (arka)",
+   "kutu": {
+    "x0": -68.0,
+    "z0": -66.0,
+    "x1": 68.0,
+    "z1": -44.0
+   },
+   "y_mm": [
+    179.5,
+    189.5
+   ],
+   "merkez": {
+    "x": 0.0,
+    "y": 184.6,
+    "z": -55.0
+   },
+   "siluet_nokta": {
+    "x": 300.0,
+    "y": 1400.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak",
+   "saplamalar": [
+    {
+     "no": 1,
+     "x": -50.0,
+     "z": -55.0
+    },
+    {
+     "no": 2,
+     "x": -25.0,
+     "z": -55.0
+    },
+    {
+     "no": 3,
+     "x": -0.0,
+     "z": -55.0
+    },
+    {
+     "no": 4,
+     "x": 25.0,
+     "z": -55.0
+    },
+    {
+     "no": 5,
+     "x": 50.0,
+     "z": -55.0
+    }
+   ],
+   "saplama_notu": "CAD’deki cıvata numarası; 1 numara önden bakana göre en solda (en küçük x). Arkadan çalışırken sıra ters görünür."
+  },
+  "Ön şarj kartı": {
+   "bolge": "taban (K1)",
+   "demetler": [
+    "taban (K1)"
+   ],
+   "cumle": "Taban güç paneli, ön-arka ortasında, önden bakana göre solda",
+   "cad_adi": "On sarj karti (E9: K2 + 5,6 ohm)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[247]",
+   "kat": "güç paneli (arka)",
+   "kutu": {
+    "x0": -132.5,
+    "z0": -26.0,
+    "x1": -62.5,
+    "z1": 24.0
+   },
+   "y_mm": [
+    187.5,
+    197.6
+   ],
+   "merkez": {
+    "x": -97.6,
+    "y": 189.2,
+    "z": -1.0
+   },
+   "siluet_nokta": {
+    "x": 202.4,
+    "y": 1400.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak"
+  },
+  "Arayüz kartı": {
+   "bolge": "taban elektronik katı",
+   "demetler": [
+    "taban alt kat",
+    "taban (K1)",
+    "taban elektronik katı",
+    "taban sonar"
+   ],
+   "cumle": "Taban elektronik katı, ortanın önünde, önden bakana göre solda",
+   "cad_adi": "Arayuz karti (E2/E3)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[346]",
+   "kat": "elektronik katı (ön)",
+   "kutu": {
+    "x0": -125.5,
+    "z0": 55.0,
+    "x1": -55.5,
+    "z1": 105.0
+   },
+   "y_mm": [
+    187.5,
+    204.1
+   ],
+   "merkez": {
+    "x": -86.2,
+    "y": 191.5,
+    "z": 77.1
+   },
+   "siluet_nokta": {
+    "x": 213.8,
+    "y": 1445.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak"
+  },
+  "BNO055": {
+   "bolge": "taban elektronik katı",
+   "demetler": [
+    "taban elektronik katı"
+   ],
+   "cumle": "Taban elektronik katı, ortanın önünde, ortada (sağ-sol)",
+   "cad_adi": "BNO055 IMU",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[398]",
+   "kat": "elektronik katı (ön)",
+   "kutu": {
+    "x0": -13.5,
+    "z0": 50.0,
+    "x1": 13.5,
+    "z1": 70.0
+   },
+   "y_mm": [
+    187.5,
+    190.3
+   ],
+   "merkez": {
+    "x": 0.0,
+    "y": 188.4,
+    "z": 60.0
+   },
+   "siluet_nokta": {
+    "x": 300.0,
+    "y": 1445.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak"
+  },
+  "Dağıtım kartı A": {
+   "bolge": "taban elektronik katı",
+   "demetler": [
+    "taban alt kat",
+    "taban elektronik katı",
+    "kol sağ"
+   ],
+   "cumle": "Taban elektronik katı, önde, önden bakana göre sağda",
+   "cad_adi": "Servo dagitim karti A (sag kol)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[359]",
+   "kat": "elektronik katı (ön)",
+   "kutu": {
+    "x0": 37.0,
+    "z0": 180.0,
+    "x1": 107.0,
+    "z1": 230.0
+   },
+   "y_mm": [
+    187.5,
+    199.1
+   ],
+   "merkez": {
+    "x": 74.2,
+    "y": 191.8,
+    "z": 206.3
+   },
+   "siluet_nokta": {
+    "x": 374.2,
+    "y": 1445.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; sağ kolun servo dağıtımı"
+  },
+  "Dağıtım kartı B": {
+   "bolge": "taban elektronik katı",
+   "demetler": [
+    "taban alt kat",
+    "taban elektronik katı",
+    "kol sol"
+   ],
+   "cumle": "Taban elektronik katı, önde, önden bakana göre solda",
+   "cad_adi": "Servo dagitim karti B (sol kol)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[372]",
+   "kat": "elektronik katı (ön)",
+   "kutu": {
+    "x0": -107.0,
+    "z0": 180.0,
+    "x1": -37.0,
+    "z1": 230.0
+   },
+   "y_mm": [
+    187.5,
+    199.1
+   ],
+   "merkez": {
+    "x": -69.8,
+    "y": 191.8,
+    "z": 206.3
+   },
+   "siluet_nokta": {
+    "x": 230.2,
+    "y": 1445.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; sol kolun servo dağıtımı"
+  },
+  "ESP32": {
+   "bolge": "taban elektronik katı",
+   "demetler": [
+    "taban elektronik katı",
+    "gövde (K2)"
+   ],
+   "cumle": "Taban elektronik katı, ortanın önünde, önden bakana göre sağda",
+   "cad_adi": "ESP32 DevKit 30 pin",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[424]",
+   "kat": "elektronik katı (ön)",
+   "kutu": {
+    "x0": 54.0,
+    "z0": 61.0,
+    "x1": 107.0,
+    "z1": 89.0
+   },
+   "y_mm": [
+    191.6,
+    202.4
+   ],
+   "merkez": {
+    "x": 77.1,
+    "y": 198.8,
+    "z": 75.0
+   },
+   "siluet_nokta": {
+    "x": 377.1,
+    "y": 1445.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; pertinaks taşıyıcı kartın üstünde (ESP32 tasiyici kart)"
+  },
+  "PC817 modülü": {
+   "bolge": "taban elektronik katı",
+   "demetler": [
+    "taban (K1)",
+    "taban elektronik katı"
+   ],
+   "cumle": "Taban elektronik katı; kendi modeli yok",
+   "cad_adi": null,
+   "cad_kaynak": null,
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": null,
+   "siluet_nokta": null,
+   "guven": "yok",
+   "not": "kayda göre arayüz kartının üstünde (arayuz.py:680 \"E2/E3 pertinaks: … PC817 x2\"; kablolar.json \"PC817 modülü (arayüz kartı)\"); kendi kutusu modelde yok",
+   "ust_parca": "Arayüz kartı"
+  },
+  "PCA9685": {
+   "bolge": "taban elektronik katı",
+   "demetler": [
+    "taban elektronik katı",
+    "taban sonar"
+   ],
+   "cumle": "Taban elektronik katı, ortanın önünde, önden bakana göre sağda",
+   "cad_adi": "PCA9685 servo surucu",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[385]",
+   "kat": "elektronik katı (ön)",
+   "kutu": {
+    "x0": 51.9,
+    "z0": 112.3,
+    "x1": 114.1,
+    "z1": 137.7
+   },
+   "y_mm": [
+    187.5,
+    200.1
+   ],
+   "merkez": {
+    "x": 83.0,
+    "y": 192.4,
+    "z": 121.3
+   },
+   "siluet_nokta": {
+    "x": 383.0,
+    "y": 1445.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak"
+  },
+  "HC-SR04 orta": {
+   "bolge": "taban sonar",
+   "demetler": [
+    "taban sonar"
+   ],
+   "cumle": "Taban, etek ön yüzünde (sonar tutucusunda), en önde, ortada (sağ-sol)",
+   "cad_adi": "Sonar HC-SR04 (orta)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[429]",
+   "kat": "alt kat",
+   "kutu": {
+    "x0": -22.5,
+    "z0": 254.4,
+    "x1": 22.5,
+    "z1": 268.0
+   },
+   "y_mm": [
+    92.5,
+    120.0
+   ],
+   "merkez": {
+    "x": -0.0,
+    "y": 109.6,
+    "z": 260.3
+   },
+   "siluet_nokta": {
+    "x": 300.0,
+    "y": 1484.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; transdüserler etekteki Ø17 deliklerden bakar"
+  },
+  "HC-SR04 sağ": {
+   "bolge": "taban sonar",
+   "demetler": [
+    "taban sonar"
+   ],
+   "cumle": "Taban, etek ön yüzünde (sonar tutucusunda), en önde, önden bakana göre sağda",
+   "cad_adi": "Sonar HC-SR04 (sag)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[435]",
+   "kat": "alt kat",
+   "kutu": {
+    "x0": 56.9,
+    "z0": 254.4,
+    "x1": 101.9,
+    "z1": 268.0
+   },
+   "y_mm": [
+    92.5,
+    120.0
+   ],
+   "merkez": {
+    "x": 79.4,
+    "y": 109.6,
+    "z": 260.3
+   },
+   "siluet_nokta": {
+    "x": 379.4,
+    "y": 1484.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; transdüserler etekteki Ø17 deliklerden bakar"
+  },
+  "HC-SR04 sol": {
+   "bolge": "taban sonar",
+   "demetler": [
+    "taban sonar"
+   ],
+   "cumle": "Taban, etek ön yüzünde (sonar tutucusunda), en önde, önden bakana göre solda",
+   "cad_adi": "Sonar HC-SR04 (sol)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[425]",
+   "kat": "alt kat",
+   "kutu": {
+    "x0": -101.9,
+    "z0": 254.4,
+    "x1": -56.9,
+    "z1": 268.0
+   },
+   "y_mm": [
+    92.5,
+    120.0
+   ],
+   "merkez": {
+    "x": -79.4,
+    "y": 109.6,
+    "z": 260.3
+   },
+   "siluet_nokta": {
+    "x": 220.6,
+    "y": 1484.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; transdüserler etekteki Ø17 deliklerden bakar"
+  },
+  "Acil stop mantarı": {
+   "bolge": "etek (F1)",
+   "demetler": [
+    "etek (F1)"
+   ],
+   "cumle": "Etek üst plakası (mantar üstte, kontak gövdesi plakanın altında), arkada, önden bakana göre sağda",
+   "cad_adi": "Acil stop kontak govdesi (1NC)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[440]",
+   "kat": "etek üst plakası (arka)",
+   "kutu": {
+    "x0": 96.4,
+    "z0": -215.0,
+    "x1": 138.4,
+    "z1": -185.0
+   },
+   "y_mm": [
+    214.0,
+    262.0
+   ],
+   "merkez": {
+    "x": 117.4,
+    "y": 234.2,
+    "z": -200.0
+   },
+   "siluet_nokta": {
+    "x": 417.4,
+    "y": 1358.0
+   },
+   "guven": "CAD",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; uçlar kontak gövdesinde (kutu bu gövdenin); mantar + bilezik plakanın üstünde y 262–290 (Acil stop mantari + bilezik); plaka deliği Ø22,4"
+  },
+  "Ana anahtar": {
+   "bolge": "etek (F1)",
+   "demetler": [
+    "taban (K1)",
+    "etek (F1)"
+   ],
+   "cumle": "Etek üst plakasının altında, arkada, önden bakana göre solda",
+   "cad_adi": "Ana anahtar ASW-A01 govdesi (tahmini zarf)",
+   "cad_kaynak": "tasarim/freecad/taban/taban-analiz.json parcalar[298]",
+   "kat": "etek üst plakası (arka)",
+   "kutu": {
+    "x0": -142.4,
+    "z0": -225.0,
+    "x1": -92.4,
+    "z1": -175.0
+   },
+   "y_mm": [
+    216.0,
+    256.0
+   ],
+   "merkez": {
+    "x": -117.4,
+    "y": 236.0,
+    "z": -200.0
+   },
+   "siluet_nokta": {
+    "x": 182.6,
+    "y": 1358.0
+   },
+   "guven": "tahmin",
+   "not": "silüet noktasının yüksekliği şematik (taban bölge satırı); yer için taban planına bak; yer CAD’den; kutu ölçüsü tahmini zarf (ürün ölçülmeden çizildi, CAD adında yazıyor); düğmesi için kabukta delik yok (CAD notu: \"kabuk deligi gerekir\")"
+  },
+  "XT60E-F şarj girişi": {
+   "bolge": "etek (F1)",
+   "demetler": [
+    "etek (F1)"
+   ],
+   "cumle": "Etek bölgesi; tam yeri kayıtta yok",
+   "cad_adi": null,
+   "cad_kaynak": null,
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": null,
+   "siluet_nokta": null,
+   "guven": "yok",
+   "not": "modelde yok (rehber_kablo.py UC_MODELSIZ); etekteki yeri kayıtta yok"
+  },
+  "USB hub": {
+   "bolge": "gövde (K2)",
+   "demetler": [
+    "gövde (K2)",
+    "boyun"
+   ],
+   "cumle": "Gövde içi, göğüs yüksekliğinde arka tarafta (kapak içi), ortanın biraz sağında (önden bakana göre) (yerden ≈ 1121 mm)",
+   "cad_adi": "USB Hub 4 lu (kapak ici)",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul kabuk); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": 47.5,
+    "y": 1121.0,
+    "z": -69.0
+   },
+   "siluet_nokta": {
+    "x": 347.5,
+    "y": 479.0
+   },
+   "guven": "CAD",
+   "not": null
+  },
+  "kafa pan servosu": {
+   "bolge": "boyun",
+   "demetler": [
+    "gövde (K2)"
+   ],
+   "cumle": "Boyun, gövde üst kapağının hemen üstünde (servo yuvasında), ortada (sağ-sol) (yerden ≈ 1313 mm)",
+   "cad_adi": "Pan servosu MG996R",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul kafa); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": -0.0,
+    "y": 1313.5,
+    "z": 10.2
+   },
+   "siluet_nokta": {
+    "x": 300.0,
+    "y": 286.5
+   },
+   "guven": "CAD",
+   "not": "kablosu (S09) gövde (K2) demetinde döşenir"
+  },
+  "D24V50F5": {
+   "bolge": "kafa içi",
+   "demetler": [
+    "kafa içi"
+   ],
+   "cumle": "Kafa içi, öne yakın, orta yükseklikte, önden bakana göre solda (yerden ≈ 1516 mm)",
+   "cad_adi": "5 V cevirici Pololu D24V50F5",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul kafa); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": -80.0,
+    "y": 1516.1,
+    "z": 31.0
+   },
+   "siluet_nokta": {
+    "x": 220.0,
+    "y": 83.9
+   },
+   "guven": "CAD",
+   "not": null
+  },
+  "Kafa giriş klemensi": {
+   "bolge": "kafa içi",
+   "demetler": [
+    "boyun",
+    "kafa içi"
+   ],
+   "cumle": "Kafa içi; tam yeri kayıtta yok",
+   "cad_adi": null,
+   "cad_kaynak": null,
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": null,
+   "siluet_nokta": null,
+   "guven": "yok",
+   "not": "modelde yok (rehber_kablo.py UC_MODELSIZ); P6KE18A korumalı giriş"
+  },
+  "Kamera": {
+   "bolge": "kafa içi",
+   "demetler": [
+    "kafa içi"
+   ],
+   "cumle": "Kafa içi, ön yüzde, üst kısımda, ortada (sağ-sol) (yerden ≈ 1565 mm)",
+   "cad_adi": "Kamera Raspberry Pi Camera Module 3",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul kafa); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": 0.0,
+    "y": 1565.0,
+    "z": 65.1
+   },
+   "siluet_nokta": {
+    "x": 300.0,
+    "y": 35.0
+   },
+   "guven": "CAD",
+   "not": null
+  },
+  "PAM8403": {
+   "bolge": "kafa içi",
+   "demetler": [
+    "boyun",
+    "kafa içi"
+   ],
+   "cumle": "Kafa içi, ön-arka ortasında, üst kısımda, önden bakana göre en solda (yan duvara yakın) (yerden ≈ 1551 mm)",
+   "cad_adi": "PAM8403 amfi",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul kafa); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": -129.0,
+    "y": 1550.9,
+    "z": 5.5
+   },
+   "siluet_nokta": {
+    "x": 171.0,
+    "y": 49.1
+   },
+   "guven": "CAD",
+   "not": null
+  },
+  "QLED": {
+   "bolge": "kafa içi",
+   "demetler": [
+    "kafa içi"
+   ],
+   "cumle": "Kafa ön yüzü (yüz ekranı), ön yüzde, orta yükseklikte, ortada (sağ-sol) (yerden ≈ 1463 mm)",
+   "cad_adi": "Yuz ekrani WaveShare 10,1in QLED HDMI",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul kafa); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": 1.0,
+    "y": 1463.3,
+    "z": 65.8
+   },
+   "siluet_nokta": {
+    "x": 301.0,
+    "y": 136.7
+   },
+   "guven": "CAD",
+   "not": null
+  },
+  "Raspberry Pi 5": {
+   "bolge": "kafa içi",
+   "demetler": [
+    "boyun",
+    "kafa içi"
+   ],
+   "cumle": "Kafa içi, arka tarafta, orta yükseklikte, ortada (sağ-sol) (yerden ≈ 1526 mm)",
+   "cad_adi": "Raspberry Pi 5 4GB + Active Cooler",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul kafa); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": 6.1,
+    "y": 1526.3,
+    "z": -31.4
+   },
+   "siluet_nokta": {
+    "x": 306.1,
+    "y": 73.7
+   },
+   "guven": "CAD",
+   "not": null
+  },
+  "ReSpeaker": {
+   "bolge": "kafa içi",
+   "demetler": [
+    "kafa içi"
+   ],
+   "cumle": "Kafa içi, ön-arka ortasında, üst kısımda, ortanın biraz sağında (önden bakana göre) (yerden ≈ 1571 mm)",
+   "cad_adi": "ReSpeaker Mic Array v2.0",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul kafa); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": 41.1,
+    "y": 1571.1,
+    "z": -5.2
+   },
+   "siluet_nokta": {
+    "x": 341.1,
+    "y": 28.9
+   },
+   "guven": "CAD",
+   "not": null
+  },
+  "SY8205": {
+   "bolge": "kafa içi",
+   "demetler": [
+    "kafa içi"
+   ],
+   "cumle": "Kafa içi, öne yakın, orta yükseklikte, ortanın biraz sağında (önden bakana göre) (yerden ≈ 1514 mm)",
+   "cad_adi": "SY8205 kafa ekrani 5 V",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul kafa); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": 36.0,
+    "y": 1514.4,
+    "z": 39.0
+   },
+   "siluet_nokta": {
+    "x": 336.0,
+    "y": 85.6
+   },
+   "guven": "CAD",
+   "not": null
+  },
+  "Ses bölücüsü": {
+   "bolge": "kafa içi",
+   "demetler": [
+    "kafa içi"
+   ],
+   "cumle": "Kafa içi; tam yeri kayıtta yok",
+   "cad_adi": null,
+   "cad_kaynak": null,
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": null,
+   "siluet_nokta": null,
+   "guven": "yok",
+   "not": "kayda göre PAM8403 giriş pedlerinin dibinde, kablo üstünde (kablolar.json AU2 not); modelde yok",
+   "ust_parca": "PAM8403"
+  },
+  "kafa tilt servosu": {
+   "bolge": "kafa içi",
+   "demetler": [
+    "boyun"
+   ],
+   "cumle": "Kafa içi, boyun milinin üst ucunda, ön-arka ortasında, orta yükseklikte, ortada (sağ-sol) (yerden ≈ 1479 mm)",
+   "cad_adi": "Tilt servosu MG996R",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul kafa); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": 5.8,
+    "y": 1478.9,
+    "z": 14.8
+   },
+   "siluet_nokta": {
+    "x": 305.8,
+    "y": 121.1
+   },
+   "guven": "CAD",
+   "not": "kablosu (S10) boyun demetinde döşenir"
+  },
+  "Göğüs ekranı": {
+   "bolge": "göğüs",
+   "demetler": [
+    "gövde (K2)",
+    "boyun",
+    "göğüs"
+   ],
+   "cumle": "Göğüs ön yüzü (ekran 15° yukarı bakar), ortada (sağ-sol) (yerden ≈ 1115 mm)",
+   "cad_adi": "Gogus ekrani 11,6 in HDMI 1920x1080 kasali",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul kabuk); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": -0.0,
+    "y": 1115.1,
+    "z": 86.1
+   },
+   "siluet_nokta": {
+    "x": 300.0,
+    "y": 484.9
+   },
+   "guven": "CAD",
+   "not": "port bölgesinin hangi kısa kenarda olduğu doğrulanmadı (arayuz.py:358-361 \"fotograftan tahmini\")"
+  },
+  "Hoparlör": {
+   "bolge": "göğüs",
+   "demetler": [
+    "boyun"
+   ],
+   "cumle": "Göğüs ön yüzü, göğüs ekranının hemen altında, ortanın biraz sağında (önden bakana göre) (yerden ≈ 989 mm)",
+   "cad_adi": "Hoparlor 40 x 20",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul kabuk); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": 45.0,
+    "y": 988.5,
+    "z": 92.2
+   },
+   "siluet_nokta": {
+    "x": 345.0,
+    "y": 611.5
+   },
+   "guven": "CAD",
+   "not": null
+  },
+  "sağ S1 (omuz öne-arka) servosu": {
+   "bolge": "kol sağ",
+   "demetler": [
+    "kol sağ"
+   ],
+   "cumle": "Sağ kol, omuzda: gövdenin içindeki omuz yuvasında, önden bakana göre sağda (yerden ≈ 1260 mm)",
+   "cad_adi": "S1 servo DS3235 (one-arka)",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul omuz_sag); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": 124.7,
+    "y": 1260.0,
+    "z": 0.0
+   },
+   "siluet_nokta": {
+    "x": 424.6,
+    "y": 340.0
+   },
+   "guven": "CAD",
+   "not": null
+  },
+  "sağ S2 (omuz yana) servosu": {
+   "bolge": "kol sağ",
+   "demetler": [
+    "kol sağ"
+   ],
+   "cumle": "Sağ kol, omuz göbeğinde (gövdenin dışında), önden bakana göre sağda (yerden ≈ 1280 mm)",
+   "cad_adi": "S2 servo DS3235 (yana acma)",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul omuz_sag); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": 185.0,
+    "y": 1280.0,
+    "z": 0.1
+   },
+   "siluet_nokta": {
+    "x": 485.0,
+    "y": 320.0
+   },
+   "guven": "CAD",
+   "not": null
+  },
+  "sağ bilek servosu": {
+   "bolge": "kol sağ",
+   "demetler": [
+    "kol sağ"
+   ],
+   "cumle": "Sağ kol, ön kolun alt ucunda (bilek), önden bakana göre sağda (yerden ≈ 973 mm)",
+   "cad_adi": "Bilek servosu MG996R",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul dirsek_sag); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": 195.2,
+    "y": 972.6,
+    "z": -1.2
+   },
+   "siluet_nokta": {
+    "x": 495.1,
+    "y": 627.4
+   },
+   "guven": "CAD",
+   "not": null
+  },
+  "sağ dirsek servosu": {
+   "bolge": "kol sağ",
+   "demetler": [
+    "kol sağ"
+   ],
+   "cumle": "Sağ kol, dirsekte (ön kolun üst ucu), önden bakana göre sağda (yerden ≈ 1057 mm)",
+   "cad_adi": "Dirsek servosu MG996R",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul dirsek_sag); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": 195.4,
+    "y": 1056.8,
+    "z": -1.2
+   },
+   "siluet_nokta": {
+    "x": 495.4,
+    "y": 543.2
+   },
+   "guven": "CAD",
+   "not": null
+  },
+  "sol S1 (omuz öne-arka) servosu": {
+   "bolge": "kol sol",
+   "demetler": [
+    "kol sol"
+   ],
+   "cumle": "Sol kol, omuzda: gövdenin içindeki omuz yuvasında, önden bakana göre solda (yerden ≈ 1260 mm)",
+   "cad_adi": "S1 servo DS3235 (one-arka)",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul omuz_sol); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": -124.7,
+    "y": 1260.0,
+    "z": 0.0
+   },
+   "siluet_nokta": {
+    "x": 175.3,
+    "y": 340.0
+   },
+   "guven": "CAD",
+   "not": null
+  },
+  "sol S2 (omuz yana) servosu": {
+   "bolge": "kol sol",
+   "demetler": [
+    "kol sol"
+   ],
+   "cumle": "Sol kol, omuz göbeğinde (gövdenin dışında), önden bakana göre solda (yerden ≈ 1280 mm)",
+   "cad_adi": "S2 servo DS3235 (yana acma)",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul omuz_sol); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": -185.0,
+    "y": 1280.0,
+    "z": 0.1
+   },
+   "siluet_nokta": {
+    "x": 115.0,
+    "y": 320.0
+   },
+   "guven": "CAD",
+   "not": null
+  },
+  "sol bilek servosu": {
+   "bolge": "kol sol",
+   "demetler": [
+    "kol sol"
+   ],
+   "cumle": "Sol kol, ön kolun alt ucunda (bilek), önden bakana göre solda (yerden ≈ 973 mm)",
+   "cad_adi": "Bilek servosu MG996R",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul dirsek_sol); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": -195.2,
+    "y": 972.6,
+    "z": -1.2
+   },
+   "siluet_nokta": {
+    "x": 104.8,
+    "y": 627.4
+   },
+   "guven": "CAD",
+   "not": null
+  },
+  "sol dirsek servosu": {
+   "bolge": "kol sol",
+   "demetler": [
+    "kol sol"
+   ],
+   "cumle": "Sol kol, dirsekte (ön kolun üst ucu), önden bakana göre solda (yerden ≈ 1057 mm)",
+   "cad_adi": "Dirsek servosu MG996R",
+   "cad_kaynak": "tasarim/freecad/montaj/montaj-analiz.json parcalar (modul dirsek_sol); yalnız merkez, kutu yok",
+   "kat": null,
+   "kutu": null,
+   "y_mm": null,
+   "merkez": {
+    "x": -195.4,
+    "y": 1056.8,
+    "z": -1.2
+   },
+   "siluet_nokta": {
+    "x": 104.6,
+    "y": 543.2
+   },
+   "guven": "CAD",
+   "not": null
+  }
+ },
+ "gecisler": [
+  {
+   "ad": "Alt plaka motor kablo delikleri",
+   "arasinda": [
+    "taban alt kat",
+    "taban alt kat"
+   ],
+   "ic_gecis": true,
+   "tarif": "Motor kabloları alt plakanın altından plaka üstüne bu deliklerden çıkar: ön motorlar önde, arka motorlar ortaya yakın.",
+   "olcu": "Ø16; (x ±80, z 200) ön motor, (x ±80, z 36) arka motor",
+   "kaynak": "tasarim/freecad/arayuz.py:633-634"
+  },
+  {
+   "ad": "Elektronik katı ön kesiği",
+   "arasinda": [
+    "taban alt kat",
+    "taban elektronik katı"
+   ],
+   "ic_gecis": false,
+   "tarif": "Alt kattaki XL4016 / BTS7960 kabloları elektronik katının ön ortasındaki kesikten yukarı çıkar.",
+   "olcu": "x −60…60, z 150…175 (deck_cut)",
+   "kaynak": "tasarim/freecad/arayuz.py:637"
+  },
+  {
+   "ad": "Elektronik katı ön sol çentiği",
+   "arasinda": [
+    "taban alt kat",
+    "taban elektronik katı"
+   ],
+   "ic_gecis": false,
+   "tarif": "Elektronik katının ön yarısında, önden bakana göre sol kenarda, kat ayrımına kadar uzanan çentik.",
+   "olcu": "x −136…−60,75, z 24…25,75’e kadar (kat_on_centik); amacı kayıtta yazmıyor",
+   "kaynak": "tasarim/freecad/arayuz.py:641"
+  },
+  {
+   "ad": "Akü kablo yarıkları",
+   "arasinda": [
+    "taban (K1)",
+    "taban (K1)"
+   ],
+   "ic_gecis": true,
+   "tarif": "Akü kabloları güç panelinin altından panele, yıldız baranın hemen önündeki yarıklardan çıkar.",
+   "olcu": "z ≈ −37 (yıldız bara z −55’e 7 mm)",
+   "kaynak": "tasarim/freecad/arayuz.py:644"
+  },
+  {
+   "ad": "Etek üst plakası gövde açıklığı",
+   "arasinda": [
+    "taban (K1)",
+    "gövde (K2)"
+   ],
+   "ic_gecis": false,
+   "tarif": "Taban üst yüzünden (güç paneli ve elektronik katı) gövdeye çıkan bütün kablolar direkle birlikte bu açıklıktan geçer.",
+   "olcu": "100 × 70 mm, köşe r 30 (gövde iç izi 109 × 79)",
+   "kaynak": "tasarim/freecad/arayuz.py:449"
+  },
+  {
+   "ad": "Gövde direği boyunca dikey koşu",
+   "arasinda": [
+    "gövde (K2)",
+    "boyun"
+   ],
+   "ic_gecis": false,
+   "tarif": "Kablolar 40 × 40 direğe bağlanarak yukarı çıkar: kafa 12 V ve sinyal/USB direğin ön yüzünde, kol servo hatları arka yüzünde.",
+   "olcu": "ön yüz z +26, arka yüz z −26; y ≈ 230 → 1215",
+   "kaynak": "tasarim/freecad/taban/taban-analiz.json kablo_yolu[4,5,7,11]"
+  },
+  {
+   "ad": "Gövde üst kapağı boyun deliği (R62)",
+   "arasinda": [
+    "boyun",
+    "kafa içi"
+   ],
+   "ic_gecis": false,
+   "tarif": "Kafaya giden kablolar gövde üst kapağındaki yuvarlak boyun deliğinden pan servosunun yanından kafaya çıkar.",
+   "olcu": "r 62 (kafa x ±35, z −25…45 bölgesi pan ekseninde dönünce r 57 + 5 pay)",
+   "kaynak": "tasarim/freecad/arayuz.py:430; tasarim/freecad/kafa/kafa-analiz.json r62"
+  },
+  {
+   "ad": "Omuz duvarı deliği (sağ)",
+   "arasinda": [
+    "gövde (K2)",
+    "kol sağ"
+   ],
+   "ic_gecis": false,
+   "tarif": "Sağ kol servo hatları gövde yan duvarındaki büyük yuvarlak delikten omza geçer.",
+   "olcu": "Ø84 (x 147…152 duvar, 5 mm ped)",
+   "kaynak": "tasarim/freecad/arayuz.py:428"
+  },
+  {
+   "ad": "Omuz duvarı deliği (sol)",
+   "arasinda": [
+    "gövde (K2)",
+    "kol sol"
+   ],
+   "ic_gecis": false,
+   "tarif": "Sol kol servo hatları gövde yan duvarındaki büyük yuvarlak delikten omza geçer (sağın aynası).",
+   "olcu": "Ø84 (x −152…−147)",
+   "kaynak": "tasarim/freecad/arayuz.py:428"
+  },
+  {
+   "ad": "Omuz kaseti arka plakası yarığı",
+   "arasinda": [
+    "kol sağ",
+    "gövde (K2)"
+   ],
+   "ic_gecis": false,
+   "tarif": "Kol kablosu omuz kasetinin arka plakasındaki yarıktan gövde içine, traversin arkasına (z −26) iner; sol kol aynası.",
+   "olcu": "yarık 12 × 6 mm; gövde içinde [0, 1215, −26] noktasına iner",
+   "kaynak": "rehber/veri/rehber-veri.json semalar[kol_kablo:sag:govde], [kol_kablo:sol:govde]"
+  },
+  {
+   "ad": "Dirsek çatal oluğu ve Ø10 delik",
+   "arasinda": [
+    "kol sağ",
+    "kol sağ"
+   ],
+   "ic_gecis": true,
+   "tarif": "Dirsek ve bilek kabloları kol çatalındaki oluktan üst kol tüpüne geçer (iki kolda aynı).",
+   "olcu": "oluk x 182–188, y −178…−173,5 (omuz yereli)",
+   "kaynak": "tasarim/freecad/arayuz.py:912"
+  },
+  {
+   "ad": "Ön kol ara duvar çentiği",
+   "arasinda": [
+    "kol sağ",
+    "kol sağ"
+   ],
+   "ic_gecis": true,
+   "tarif": "Bilek servosu kablosu ön kolun ara duvarındaki çentikten geçer (iki kolda aynı).",
+   "olcu": "x 176,5–182,5 (omuz yereli)",
+   "kaynak": "tasarim/freecad/arayuz.py:914"
+  },
+  {
+   "ad": "Sonar etek delikleri",
+   "arasinda": [
+    "taban sonar",
+    "taban sonar"
+   ],
+   "ic_gecis": true,
+   "tarif": "Sonar transdüserleri etek ön yüzündeki deliklerden dışarı bakar; kablo içeride kalır.",
+   "olcu": "Ø17 (delik_r 8,5), x −79 / 0 / +79, y 110",
+   "kaynak": "tasarim/freecad/arayuz.py:452"
+  },
+  {
+   "ad": "Acil stop plaka deliği",
+   "arasinda": [
+    "etek (F1)",
+    "taban (K1)"
+   ],
+   "ic_gecis": false,
+   "tarif": "Mantar etek üst plakasının üstünde, kontak gövdesi altında; kontak uçları plakanın altında, güç paneli tarafında.",
+   "olcu": "Ø22,4; x ≈ +117, z −200 (önden bakana göre sağda, arkada)",
+   "kaynak": "tasarim/freecad/arayuz.py:451"
+  }
+ ],
+ "uyarilar": [
+  "CAD tarihi: taban-analiz.json ve montaj-analiz.json 23.11.2026 (Robot deposu commit c038ab3 \"Lale omni 2. aşama\"), arayuz.py 23.11.2026. Bir önceki sürümle (d2c6776, 21.11.2026) karşılaştırıldı: yalnız ön tekerler değişmiş (Teker 125 × 58 → Omni teker 127 × 29 + göbek adaptörü; 28 yeni, 2 giden parça), başka hiçbir parçanın merkezi ya da kutusu 0,5 mm’den fazla oynamamış. Bu dosyadaki konumlar 23.11 teker değişikliğinden sonra geçerlidir.",
+  "kablolar.json sürüm 5, tarih 2026-11-16: CAD’in 19.11 (bara tutucuları, saplamalar) ve 21.11 (acil stop düğüm kartı ve dağıtım kartı C modele girdi) güncellemelerinden önce yazılmış. Konumlar buradan değil CAD’den; kablolar.json’daki boy tahminleri daha eski merkezlerden hesaplanmış olabilir (tahmin zaten \"yerinde ölç\").",
+  "Önden silüette taban içi beş bölge (alt kat, sonar, elektronik katı, K1, etek) gerçekte aynı yüksekliklerde, önde / arkada durur; okunsun diye üst üste satırlara ayrıldı (olcek = \"sematik\", gerçek yükseklik \"gercek\" alanında). Taban parçalarının yeri için taban planına bak; silüetteki noktanın yalnız sağ-sol konumu gerçektir.",
+  "Kutu = kartın zarfı. Klemens, pin, port yeri çizimde gösterilmez; uçta asıl kimlik kart üstündeki yazıdır.",
+  "\"Tahmini zarf\" parçalar (sigorta kutusu, röle K1, ana sigorta yuvası, ana anahtar, acil stop düğüm kartı, dağıtım kartı C) ürün ölçülmeden çizilmiş: yer CAD’den, ölçü tahmin (guven = \"tahmin\").",
+  "Modelde olmayan parçalar (guven = \"yok\", kutu null): Göğüs regülatörü, XT60 (akü tarafı), XT60 (robot tarafı), PC817 modülü, XT60E-F şarj girişi, Kafa giriş klemensi, Ses bölücüsü. Cümlelerinde yalnız bölge yazar.",
+  "Üst gövde parçalarında (montaj-analiz) yalnız merkez var, kutu yok; kafa ve kolların taban planı yok.",
+  "Acil stop düğüm kartı: CAD güç panelinde gösteriyor (z −90, kat ayrımı z 24’ün arkası); iş sırası aşama 6 \"taban elektronik katı (arayüz kartı, acil stop düğüm kartı)\" diyor. Bu dosya CAD’i izler; çelişki kablolama öncesi teyit edilmeli.",
+  "Dağıtım kartı C (kafa) ve göğüs regülatörü adlarına rağmen tabanın güç panelindedir; XL4016 A (sağ kol beslemesi) tabanın ortasında durur.",
+  "Pan servosu boyunda, tilt servosu kafanın içindedir; kabloları sırasıyla gövde (K2) ve boyun demetinde döşenir (parça kaydında \"demetler\").",
+  "USB hub gövde içinde göğüs yüksekliğinde, arka taraftadır; önden silüette noktası göğüs bölgesinin içine düşer.",
+  "Ana anahtar düğmesi için kabukta delik yok (CAD: \"kabuk deligi gerekir\"); göğüs ekranı port kenarı doğrulanmadı (arayuz.py:358-361).",
+  "Sağ / sol: +X = robota önden bakanın sağı (K65). CAD kodundaki bazı \"+X robotun sağı\" yorumları düzeltilmemiş ama parça adları ve koordinatlar tutarlı. Sağlama: adında sağ / sol geçen 16 parçanın hepsinde CAD x işareti adla aynı (ör. BTS7960 sol x = -67.1, HC-SR04 sağ x = 79.4, JGB37 ön sol x = -140.3, sağ dirsek servosu x = 195.4); CAD adında kol etiketi olan kartlar: XL4016 A (XL4016 servo 6 V A (sag kol)): x = -7.5; XL4016 B (XL4016 servo 6 V B (sol kol)): x = -56.7; Dağıtım kartı A (Servo dagitim karti A (sag kol)): x = 74.2; Dağıtım kartı B (Servo dagitim karti B (sol kol)): x = -69.8."
+ ]
+}

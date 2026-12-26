@@ -1,0 +1,91 @@
+{
+ "kimlik": "taban-sonar",
+ "bolge": "taban sonar",
+ "hazir": false,
+ "sinif": "oneri",
+ "aciklama": "taban sonar: üstten bakış, robotun önü aşağıda (K2: aşama 7'nin öbür taban tahtalarıyla aynı bakış; aşama 7 kayıtta \"robot üstü · taban elektronik katı ve taban sonar bölgesi\"). Tek bant: etek ön yüzünün içi. Üç HC-SR04'ün yeri konum.json'dan (CAD kutuları: sol x −101,9…−56,9, orta x −22,5…22,5, sağ x 56,9…101,9; hepsi z 254,4…268); sağ / sol robota önden bakana göre (konum.json +X robota önden bakanın sağı; yuzler.json uyarısı: sağ sonar robotun kendi solundadır). Parça yönü (ayna + 180°): pin bloğu içe bakar (kablolar.json sonlandirma, B7); pinler çizimde kartın arka (üst) kenarında, soldan sağa sıra yuzler.json'daki ön yüz sırasıyla aynı (Vcc, Trig, Echo, Gnd). Pin sırası kayıtta yaygın düzen (yuzler.json yerlesim_guveni \"yaygin-duzen\"): motor \"sıra temsilî\" damgasını kendisi basar. Kartın çizim boyu 200 × 100 birim (görünüşün varsayılanı 200 × 140; kartın gerçek ölçüsü 45 × 20 mm, üstten bakışta ince; dört pin yazısı yan yana sığsın diye en 200 birim, boy temsilî). Bant sınırı x −125…125, z 200…280: üç kart ve arkalarındaki tel yolu sığar (z 250 elektronik katı plakasının ön kenarı, konum.json taban_plani). Geçit 1, bölge dışına: elektronik katına geçiş yeri kayıtta yok (konum.json'da taban sonar için kablo geçişi yok; \"Sonar etek delikleri\" transdüserlerin dışarı baktığı deliktir, kablo içeride kalır; \"Elektronik katı ön kesiği\" kayıtta yalnız alt kattaki XL4016 / BTS7960 kabloları için yazılı). Çizimde orta sonarın arkasında, temsilî. Aşama 7'de bu tahtada 12 uç adımı: her sonarın dört dişi jumper ucu ayrı adım (kart eki: dişi-dişi jumper'ın fabrika dişi ucu, dört damar üç ayrı yere gider; fiş grubu değil). Sıra kayıttaki aşama 7 kablo sırası (Q01 sağ, Q02 orta, Q03 sol), kablo içinde damar sırası; uc_sonra, fis_grubu, once_adimi, olcum_adimi gerekmez (aşama 7 kapısının ölçümleri kaynaksız; ilk kapı aşaması 10, uçları bu tahtada değil). Bütün öbür uçlar taban elektronik katında (arayüz kartı, PCA9685). Yerleşim, geçitler ve bu bölgeye özgü sözler rehberin önerisidir.",
+ "bakis": "ustten",
+ "metinler": {
+  "giris": "Ekranda robotun ön kenarı var: etek ön yüzünün içinde yan yana üç sonar. Robotun üstünden bakıyorsun, önü aşağıda: sağ sonar ekranın sağında, sol sonar solunda. Sonarların gözleri etekteki deliklerden dışarı (aşağı) bakar, dört pini içe (yukarı). Pinlerin sırası kayıtta kesin değil: takarken kartın üstündeki yazıya bak (Vcc, Trig, Echo, Gnd). Kabloların elektronik katına geçtiği yer kayıtta yok; tahtada geçit 1 temsilî. Her adımda tek tel parlar: o telin dişi ucunu yanıp sönen halkadaki pine tak, büyük Taktım düğmesine bas.",
+  "kat_on": "Etek ön yüzünün içi: sol, orta, sağ sonar",
+  "olcek": "Ölçekli değil; sonarların yeri doğru, pin sırası ve geçit yeri temsilî: takarken kartın üstündeki pin yazısına bak."
+ },
+ "katlar": [
+  {
+   "kimlik": "on",
+   "konum_kat": "alt kat",
+   "ad_anahtar": "kat_on",
+   "sinir_mm": {
+    "x0": -125,
+    "x1": 125,
+    "z0": 200,
+    "z1": 280
+   }
+  }
+ ],
+ "parcalar": {
+  "HC-SR04 sol": {
+   "gorunus": "modul",
+   "kat": "on",
+   "boyut": [
+    200,
+    100
+   ],
+   "yon": {
+    "aci": 180,
+    "ayna": true,
+    "dayanak": "kablolar.json Q01–Q03 sonlandirma \"sonar pin bloğu (içe bakar, B7)\" ve yuzler.json HC-SR04 bakis (ön yüzden bakınca 4 pin altta, soldan Vcc, Trig, Echo, Gnd): üstten bakışta pinler içe, robotun arkasına (ekranda yukarı) dönük, soldan sağa sıra aynı (ayna + 180°: yalnız alt-üst çevrilir)"
+   }
+  },
+  "HC-SR04 orta": {
+   "gorunus": "modul",
+   "kat": "on",
+   "boyut": [
+    200,
+    100
+   ],
+   "yon": {
+    "aci": 180,
+    "ayna": true,
+    "dayanak": "kablolar.json Q01–Q03 sonlandirma \"sonar pin bloğu (içe bakar, B7)\" ve yuzler.json HC-SR04 bakis (ön yüzden bakınca 4 pin altta, soldan Vcc, Trig, Echo, Gnd): üstten bakışta pinler içe, robotun arkasına (ekranda yukarı) dönük, soldan sağa sıra aynı (ayna + 180°: yalnız alt-üst çevrilir)"
+   }
+  },
+  "HC-SR04 sağ": {
+   "gorunus": "modul",
+   "kat": "on",
+   "boyut": [
+    200,
+    100
+   ],
+   "yon": {
+    "aci": 180,
+    "ayna": true,
+    "dayanak": "kablolar.json Q01–Q03 sonlandirma \"sonar pin bloğu (içe bakar, B7)\" ve yuzler.json HC-SR04 bakis (ön yüzden bakınca 4 pin altta, soldan Vcc, Trig, Echo, Gnd): üstten bakışta pinler içe, robotun arkasına (ekranda yukarı) dönük, soldan sağa sıra aynı (ayna + 180°: yalnız alt-üst çevrilir)"
+   }
+  }
+ },
+ "gecitler": [
+  {
+   "kimlik": "elektronik",
+   "no": 1,
+   "ad": "elektronik katına",
+   "kayit_gecis": null,
+   "sinif": "bilinmiyor",
+   "yer": {
+    "on": {
+     "x": 2,
+     "z": 222
+    }
+   },
+   "hedef_bolgeler": [
+    "taban elektronik katı"
+   ],
+   "kablolar": [
+    "Q01",
+    "Q02",
+    "Q03"
+   ],
+   "not": "sonarlardan elektronik katına geçiş yeri kayıtta yok; çizimde orta sonarın arkasında, x 2, z 222 (x 0'da telefonun öbür uç görünümünde geçit numarası kenarda kalıp çizilmiyordu); elektronik katı sonarların arkasında, konum.json taban_plani (elektronik katı z 24…250, sonarlar z 254…268)"
+  }
+ ]
+}

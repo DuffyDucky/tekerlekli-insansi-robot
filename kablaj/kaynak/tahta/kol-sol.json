@@ -1,0 +1,180 @@
+{
+ "kimlik": "kol-sol",
+ "bolge": "kol sol",
+ "hazir": true,
+ "sinif": "oneri",
+ "aciklama": "kol sol: önden bakış, iki bant; kol sağ tahtasının aynası (x işareti ters: konum.json +X robota önden bakanın sağı, sol kol parçaları x < 0). Hangi taraftan çalışıldığı kayıtta yok (aşama 12: robot üstü, kol sol): tahta önden çizildi, yer temsilî. Servoların yeri konum.json merkezinden (x, y; CAD, yalnız merkez, kutu yok; sol S1 x −124,7, sol S2 x −185, dirsek x −195,4, bilek x −195,2); yönleri kayıtta yok, fiş pinlerinin yeri temsilî. kaydir: dirsek ve bilek servosu çizimde 80 birim (≈ 24 mm) dışa (sola, x −80) kaydırıldı: oluk (kayıt x 182–188, sol kolda aynası) servonun tam üstüne düşüyor, teller servonun iki yanından dolaşıp parça adının üstünden geçiyordu (kol sağ ile aynı gerekçe); alt alta dizilişleri değişmez. boyut: dirsek ve bilek servosu çizimde 170 × 80 birim (görünüşün varsayılanı 150 × 80; servoların kutusu kayıtta yok, boy temsilî): sol kolda fiş pinlerinin sırası aynalanmaz (yön kayıtta yok, sıra temsilî) ve tel gövdeye sağdan çıkar; 150 genişlikte bilek adımında parça adı komşu pinin adına biniyordu (sınama: ad × pin yazısı). İki servo aynı model olduğu için ikisi de aynı boyda. Kol bandının sol sınırı x −257 (parça merkezleri x −195; kol sağda 247: kaydırılan ve 170 birime genişletilen servoların çizimdeki vida kulakları bandın içinde kalsın diye 10 birim daha geniş). Üst bant omuz (S1, S2), alt bant dirsek ve ön kol (dirsek, bilek); bantlar arasındaki boşluk üst kol tüpüdür (çizilmedi). Geçit 1 kayıtlı: kol kablosu omuz kasetinin arka plakasındaki yarıktan gövde içine iner (konum.json geçişi; tarifinde \"sol kol aynası\"; yarığın x / y yeri kayıtta yok, çizimde S1'in gövde yanında). Kayda göre dört kablonun öbür ucu dağıtım kartı B (taban elektronik katı). Geçit 2 kayıtlı, katlar arası: dirsek ve bilek kabloları dirsek çatal oluğu ve Ø10 delikten üst kol tüpüne geçer (konum.json geçişi; tarifinde \"iki kolda aynı\", ölçüsü omuz yereli, sol kolda aynası); yüksekliği temsilî. Geçit 3 kayıtlı, yol noktası: sol kol servo hatları gövde yan duvarındaki Ø84 delikten omza geçer (konum.json geçişi \"Omuz duvarı deliği (sol)\", sağın aynası, duvar x −152…−147; deliğin y yeri kayıtta yok, çizimde dirsek oluğunun üst bant girişiyle aynı hizada, temsilî). S2, dirsek ve bilek servosu duvarın dışında (konum.json x −185 / −195), S1 duvarın içinde (x −124,7): S05'in Ø84'ten geçip geçmediği kayıtta açık değil, çizimde geçmiyor (öneri; açık sorularda, kol sağdaki S01 ile aynı soru). Geçit 4 kayıtlı, yol noktası: bilek kablosu ön kolun ara duvar çentiğinden geçer (konum.json geçişi; tarifinde \"iki kolda aynı\"; x 176,5–182,5 omuz yereli, sol kolda aynası, çizimde x −179,5; y kayıtta yok, çizimde dirsek ile bilek arasında, temsilî). tel_gecitleri: telin servo ucundan gövdeye sırası (kayıttaki geçiş tarifleri: çentik → dirsek oluğu → Ø84 → yarık). Yerleşim, geçitler ve bu bölgeye özgü sözler rehberin önerisidir. uc_sonra: aşama 12 kayıttaki iş sırası (sira_gerekcesi ve kabloların montaj rehberi adımları; kayıtta S05–S08'in rehber adımları S01–S04 ile aynı): omuz yana S06 (adım 39, kablo kısaltılıp lehimle eklenir), omuz öne-arka S05 (adım 41, S1 kaseti), dirsek S07 (adım 48, JR fişi), bilek S08 (adım 48, lehim; aynı adımda dirsekten sonra). S06 ve S08'de kayıt çelişkisi (uç türü konnektör, aşama notu lehim): durdurma maddesi kart ekine aittir (kart-ek.json), tahta dosyasında söz yok.",
+ "bakis": "onden",
+ "metinler": {
+  "giris": "Ekranda sol kol var (robota önden bakanın sol kolu): üst bantta omuzdaki iki servo, alt bantta dirsek ve bilek servosu; aradaki boşluk üst kol tüpü, gövde ekranın sağında. Hangi taraftan çalışıldığı kayıtta yok: tahta önden çizildi, yer temsilî. Kayda göre servo telleri gövde yan duvarındaki büyük yuvarlak delikten (Ø84, geçit 3) omza, bilek teli ön kolun ara duvar çentiğinden (geçit 4) geçer; ikisinin yeri tahtada temsilî. Her adımda tek tel parlar: o teli al, adımın talimatını oku, yanıp sönen halkadaki uca talimattaki gibi tak ya da bağla, büyük Taktım düğmesine bas.",
+  "kat_omuz": "Omuz: iki servo (önden, yer temsilî)",
+  "kat_kol": "Dirsek ve ön kol (önden, yer temsilî)",
+  "olcek": "Ölçekli değil, yer temsilî."
+ },
+ "katlar": [
+  {
+   "kimlik": "omuz",
+   "ad_anahtar": "kat_omuz",
+   "sinir_mm": {
+    "x0": -240,
+    "x1": -75,
+    "y0": 1225,
+    "y1": 1305
+   }
+  },
+  {
+   "kimlik": "kol",
+   "ad_anahtar": "kat_kol",
+   "sinir_mm": {
+    "x0": -257,
+    "x1": -75,
+    "y0": 945,
+    "y1": 1110
+   }
+  }
+ ],
+ "parcalar": {
+  "sol S1 (omuz öne-arka) servosu": {
+   "gorunus": "servo",
+   "kat": "omuz"
+  },
+  "sol S2 (omuz yana) servosu": {
+   "gorunus": "servo",
+   "kat": "omuz"
+  },
+  "sol dirsek servosu": {
+   "gorunus": "servo",
+   "kat": "kol",
+   "boyut": [
+    170,
+    80
+   ]
+  },
+  "sol bilek servosu": {
+   "gorunus": "servo",
+   "kat": "kol",
+   "boyut": [
+    170,
+    80
+   ]
+  }
+ },
+ "gecitler": [
+  {
+   "kimlik": "yarik",
+   "no": 1,
+   "ad": "gövdeye: omuz kaseti yarığı",
+   "kayit_gecis": "Omuz kaseti arka plakası yarığı",
+   "yer": {
+    "omuz": {
+     "x": -88,
+     "y": 1240
+    }
+   },
+   "hedef_bolgeler": [
+    "taban elektronik katı"
+   ],
+   "kablolar": [
+    "S05",
+    "S06",
+    "S07",
+    "S08"
+   ],
+   "dayanak": "rehber/veri/rehber-veri.json semalar[kol_kablo:sol:govde] (konum.json gecisler: Omuz kaseti arka plakası yarığı; tarif: sol kol aynası): kol kablosu omuz kasetinin arka plakasındaki yarıktan gövde içine, traversin arkasına (z −26) iner; oradan gövde direğinin arka yüzünden (konum.json: kol servo hatları arka yüzde) dağıtım kartı B'ye",
+   "not": "yarık 12 × 6 mm (kayıt); yarığın x / y yeri kayıtta yok, kablo gövde içinde x 0, y 1215, z −26 noktasına iner. Çizimde S1'in gövde yanında, x −88, y 1240 (temsilî)"
+  },
+  {
+   "kimlik": "oluk",
+   "no": 2,
+   "ad": "dirsek çatal oluğu",
+   "kayit_gecis": "Dirsek çatal oluğu ve Ø10 delik",
+   "yer": {
+    "omuz": {
+     "x": -185,
+     "y": 1232
+    },
+    "kol": {
+     "x": -185,
+     "y": 1085
+    }
+   },
+   "katlar_arasi": true,
+   "kablolar": [
+    "S07",
+    "S08"
+   ],
+   "dayanak": "tasarim/freecad/arayuz.py:912 (konum.json gecisler: Dirsek çatal oluğu ve Ø10 delik; iki kolda aynı): dirsek ve bilek kabloları kol çatalındaki oluktan üst kol tüpüne geçer; montaj rehberi adım 48: Ø10 delikten çıkan iki servo kablosu tüpe girer",
+   "not": "oluk x 182–188, y −178…−173,5 (omuz yereli; kayıt; sol kolda x aynası). Çizimde üst bantta tüpe giriş, alt bantta dirsek modülünün üstü; yükseklik temsilî"
+  },
+  {
+   "kimlik": "o84",
+   "no": 3,
+   "ad": "omuz duvarı deliği (Ø84)",
+   "kayit_gecis": "Omuz duvarı deliği (sol)",
+   "ara": true,
+   "yer": {
+    "omuz": {
+     "x": -149.5,
+     "y": 1232
+    }
+   },
+   "kablolar": [
+    "S06",
+    "S07",
+    "S08"
+   ],
+   "dayanak": "tasarim/freecad/arayuz.py:428 (konum.json gecisler: Omuz duvarı deliği (sol); gövde (K2) ↔ kol sol): sol kol servo hatları gövde yan duvarındaki büyük yuvarlak delikten omza geçer (sağın aynası)",
+   "not": "duvar x −152…−147 (kayıt), çizimde x −149,5; deliğin y yeri kayıtta yok, çizimde dirsek oluğunun üst bant girişiyle aynı hizada (y 1232, temsilî). S05 listede değil: S1 duvarın içinde (konum.json x −124,7); kayıtta açık değil (öneri)"
+  },
+  {
+   "kimlik": "centik",
+   "no": 4,
+   "ad": "ön kol ara duvar çentiği",
+   "kayit_gecis": "Ön kol ara duvar çentiği",
+   "ara": true,
+   "yer": {
+    "kol": {
+     "x": -179.5,
+     "y": 1015
+    }
+   },
+   "kablolar": [
+    "S08"
+   ],
+   "dayanak": "tasarim/freecad/arayuz.py:914 (konum.json gecisler: Ön kol ara duvar çentiği; iki kolda aynı): bilek servosu kablosu ön kolun ara duvarındaki çentikten geçer",
+   "not": "x 176,5–182,5 (omuz yereli; kayıt; sol kolda aynası), çizimde x −179,5; y kayıtta yok, çizimde dirsek ile bilek arasında (temsilî)"
+  }
+ ],
+ "tel_gecitleri": {
+  "S06": [
+   "o84",
+   "yarik"
+  ],
+  "S07": [
+   "oluk",
+   "o84",
+   "yarik"
+  ],
+  "S08": [
+   "centik",
+   "oluk",
+   "o84",
+   "yarik"
+  ]
+ },
+ "kaydir": {
+  "sol dirsek servosu": [
+   -80,
+   0
+  ],
+  "sol bilek servosu": [
+   -80,
+   0
+  ]
+ },
+ "uc_sonra": {
+  "u:S05.1b": "u:S06.3b",
+  "u:S05.2b": "u:S05.1b",
+  "u:S05.3b": "u:S05.2b"
+ }
+}

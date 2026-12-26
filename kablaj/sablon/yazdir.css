@@ -1,0 +1,531 @@
+/* yazdir.css: baskı (şartname §8, düzeltme turu K15). stil.css'ten sonra gömülür. Altbilgi @page kenar kutusunda (70-yazdir.js ekler).
+   Üstte: baskı bileşenlerinin EKRAN görünümü (Yazdır sayfası, etiket yazma listesi, sıkı kesim listesi önizlemesi).
+   Altta @media print: A4, siyah-beyaz okunur (renk her yerde sözcükle), en küçük yazı 8 pt, kalemle doldurulacak 4 mm kutular.
+   Kırılma (R11 sıkıştırma): tek kart baskısında tek damarlı kart bölünmez; föyde her kart, damar bloğu, uç kutusu ve KONTROL sayfa arasında
+   bölünebilir (A | B uçları .yz-ucikili tablo satırında; tek satırlar bölünmez; devam sayfasında thead "X01 (devam)", bölünen damarın devamında
+   .yz-dmr kimliği). Aşama föyünde kartlar yeni sayfada, kapı formu yeni sayfada, föyde anılan kurallar föy sonunda. Kaynak satırları, "Proje kaydı", ÖNCE BAK'taki DUR göndermesi,
+   çizim okuma notu ve ekran uyarıları basılmaz. Küçültme (zoom) yok. Çizim yazısı ≥ 7 pt (70-yazdir.js L.yuzBaskiSigdir). */
+.ekran-yok{display:none}
+
+/* ---------- ekran: Yazdır sayfası ---------- */
+.yzm-asama,.yzm-liste,.yzm-kisa{list-style:none;padding:0;margin:8px 0}
+.yzm-asama li,.yzm-liste li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 0;border-top:1px dashed var(--line)}
+.yzm-asama li:first-child,.yzm-liste li:first-child{border-top:0}
+.yzm-bag{margin-left:auto;display:inline-flex;gap:6px;flex-wrap:wrap}
+.yzm-kisa{list-style:decimal;padding-left:22px}
+.yzm-kisa li{margin:6px 0;line-height:1.45}
+.yzm-sec{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.yzm-sec label{display:flex;flex-direction:column;gap:4px;font-weight:600}
+.yzm-sec select{min-height:44px;font:inherit;font-weight:400;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:4px 8px;max-width:100%}
+.ne-basilir{border:2px solid var(--acc2)}
+.hz-yazdir{margin-left:8px;vertical-align:3px}
+/* baskı kabı: .yz-icerik (R11: eski adı .yz-govde, parça yüzü gövdesinin stroke kuralını alıyor, bütün çizim yazıları kontürlü basılıyordu) */
+.yz-icerik{min-width:0}
+.yzm-s{color:var(--mut);font-weight:400;white-space:nowrap}
+.yzm-setler{border:2px solid var(--acc2)}
+/* yalnız baskıda görünenler */
+.yz-yalniz,.yz-dmr,.yz-ctrlp-not{display:none}
+.yz-kapi-once{margin:6px 0 10px}
+.yz-kurallar{margin-top:12px}
+.yz-kural-liste{margin:4px 0;padding-left:0;list-style:none}
+.yz-kural-liste li{margin:4px 0;line-height:1.35}
+.yz-koneri{color:var(--mut)}
+.yz-yan-not,.yz-dustu-not{font-size:14px;color:var(--mut);margin:4px 8px}
+.yz-yan svg{display:block;margin:0 auto}
+/* damar bloğunun A | B tablosu (baskı için kurulur): ekranda uçlar alt alta, ekran kartıyla aynı */
+.yz-ucikili,.yz-ucikili>tbody,.yz-ucikili tr,.yz-ucikili td{display:block;width:auto}
+.yz-ucikili td+td{border-top:1px solid var(--line)}
+.yz-tekrar{font-style:italic;color:var(--mut)}
+.yz-kt{width:100%;border-collapse:collapse;table-layout:fixed}
+.yz-kt>thead{display:none}
+.yz-kt td{padding:0}
+.yz-kt td>.kablo-kart{margin-top:12px}
+.yz-imza{display:flex;flex-wrap:wrap;gap:6px 24px;margin:10px 0 4px;font-size:15px}
+.yz-bayrak{margin:10px 0 0;font-size:14px;overflow-wrap:anywhere}
+.yz-liste-sayfa .kb-baslik{margin-top:0}
+
+/* ---------- ekran: özet tablosu (aşama föyü önizlemesi) ---------- */
+.yzo-kap{overflow-x:auto}
+.yz-tablo{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+.yz-tablo th{text-align:left;font-size:12px;color:var(--mut);border-bottom:2px solid var(--line);padding:4px 6px;font-weight:700}
+.yz-tablo td{border-top:1px solid var(--line);padding:4px 6px;vertical-align:top}
+.yzo tr.yzo-ilk td{border-top:2px solid var(--ink)}
+.yzo-k small{display:block;font-size:12px;color:var(--mut)}
+.yzo-k small.yzo-dur{color:var(--no);font-weight:700}
+.yzo-p{color:var(--mut)}
+.yzo-ad{font-weight:800}
+.yzo-ok{font-weight:800;color:var(--mut)}
+.yzo-bosta{display:inline-block;font-size:12px;font-weight:700;border:1px dashed var(--uyar);color:var(--uyar);border-radius:4px;padding:0 4px}
+.yzo-karar .yzo-bosta{border:1.5px solid var(--no);color:var(--no)}
+.yzo-c{white-space:nowrap}
+.yzo-yok{display:inline-block;min-width:34px;color:var(--mut)}
+.yz-kutu{display:inline-flex;align-items:center;gap:3px;margin-right:6px;min-height:32px}
+.yz-kutu input{width:20px;height:20px;margin:0;accent-color:var(--ok)}
+
+/* ---------- ekran: sıkı kesim listesi (#yazdir/kesim önizlemesi, aşama föyü) ---------- */
+.yzk{margin:8px 0}
+.yzk-baslik{font-weight:700;font-size:15px;margin:14px 0 4px}
+.yzk-not{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.yzk-bas{font-size:14px;margin:12px 0 2px;padding-bottom:2px;border-bottom:2px solid var(--line)}
+.yzk-bas span{color:var(--mut)}
+.yzk-s{display:grid;grid-template-columns:70px 60px minmax(0,1fr) 120px 120px 90px;gap:2px 8px;align-items:center;padding:3px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.yzk-s.yzk-hazir{grid-template-columns:70px minmax(0,1fr) 120px minmax(0,1.4fr)}
+.yzk-d{font-weight:700}
+.yzk-ad,.yzk-n{min-width:0;overflow-wrap:anywhere}
+.yzk-n{font-size:13px;color:var(--mut)}
+.yzk-o .yazma input{width:100%;min-height:32px}
+.yzk-k{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mut)}
+.yzk-k input{width:20px;height:20px;margin:0;accent-color:var(--ok)}
+@media (max-width:640px){
+  .yzk-s{grid-template-columns:64px minmax(0,1fr) auto;row-gap:0}
+  .yzk-t{grid-column:2}.yzk-b{grid-column:3;grid-row:1}.yzk-o{grid-column:1 / 3}.yzk-k{grid-column:3;min-height:44px}
+  /* U12: kesim listesinde ölçülen boy kutusu ve "kesildi" kutusu telefonda ≥ 44 px, yazı 14 px */
+  .yzk-o .yazma,.yzk-o .yazma input{min-height:44px}
+  .yzk-k{font-size:14px;min-width:44px}
+  .yzk-k input{width:24px;height:24px}
+  .yzk-s.yzk-hazir{grid-template-columns:64px minmax(0,1fr) auto}
+  .yzk-hazir .yzk-n{grid-column:1 / -1}
+}
+
+/* ---------- ekran: etiket yazma listesi (Hazırlık ve #yazdir/etiket) ---------- */
+.ey-yontem{border-left:4px solid var(--acc2);background:var(--mavi-zemin);border-radius:6px;padding:6px 10px}
+.ey-bas{margin:16px 0 2px}
+.ey-liste{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.ey-s{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:4px 14px;padding:6px 10px;border-top:1px dashed var(--line);align-items:start}
+.ey-s:first-child{border-top:0}
+.ey-damar .ey-s{grid-template-columns:72px minmax(0,1.2fr) minmax(0,1fr)}
+.ey-k{font-weight:800;font-size:16px}
+.ey-c{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ey-damar .ey-c{flex-direction:row;flex-wrap:wrap;gap:2px 14px}
+.ey-m{font-size:15px;overflow-wrap:anywhere}
+.ey-u{display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.ey-u input{width:22px;height:22px;margin:0;flex:0 0 auto;accent-color:var(--ok)}
+.ey-u small{color:var(--mut)}
+@media (max-width:640px){
+  .ey-s,.ey-damar .ey-s{grid-template-columns:minmax(0,1fr);gap:2px}
+  .ey-u{min-height:44px}
+}
+
+/* ================================================================ baskı ================================================================ */
+@media print{
+  /* U12: sistem koyu temadayken (data-theme yok) de baskı renkleri geçerli olsun: :not() seçicisi stil.css'tekiyle aynı ağırlıkta, sonra gelir */
+  :root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--card:#fff;--ink:#000;--mut:#222;--line:#777;--gol:#f1f1f1;--sahne:#eee;--sil-dolgu:#eee;
+    --sari-zemin:#fff;--sari-kenar:#000;--sari-yazi:#000;--kirmizi-zemin:#fff;--yesil-zemin:#fff;--mavi-zemin:#fff;--tel-kenar:#000;--golge:none;
+    --acc2:#000;--vurgu:#000;--ok:#000;--no:#000;--uyar:#000;color-scheme:light}
+  html,body{background:#fff!important;color:#000}
+  body{font-size:8.5pt;line-height:1.16}
+  /* ekrana ait olanlar */
+  .serit,.alt-cubuk,.ara-sonuc,.tema-dugme,.suzgec,.ekran-yalniz,.yz-arac,.kayar-not,.ic-icerik,.kart-alt,.ust-yol,[data-say="kapi-serit"],.kapi-serit,
+  .btn,button,#aktar-metin,.aktar-durum,.dar-not,.sayac-satir,.baski-yok,.hz-yazdir,.yk-dugme,.ot-bag::after,
+  .ilr-uyari,.katla-dugme,.dur-hatirlat,.cizim-not .cn-oku{display:none!important}
+  /* kapı sayfası Ctrl+P: perdenin arkası kâğıtta görünür, enerji kutusu üstte kalır */
+  .ek-perde-ic[hidden]{display:block!important}.ek-perde-yazi{display:none!important}.ek-perde{border:0;padding:0}
+  /* yalnız baskıda: damar kimliği (bölünen damar bloğunun devamında), "nasıl takılır" kart göndermesi, Ctrl+P föy uyarısı */
+  .yz-yalniz{display:inline}
+  .yz-nerede-yazili{display:inline;margin:0 0 0 2mm}
+  .us-tamam .us-kutular{flex-basis:auto;display:inline-flex;padding-left:2mm}
+  .yz-dmr{display:inline;font-size:8.5pt;font-weight:800;border:1px solid #000;padding:0 1mm;margin-right:1mm}
+  html.yz-ctrlp .yz-ctrlp-not{display:block;border:2px solid #000;padding:1.5mm 2.5mm;font-size:10pt;font-weight:700;margin:0 0 2mm}
+  html.yz-ctrlp .kb-nerede,html.yz-ctrlp .pr-nerede{display:none!important}
+  /* çizim yazıları kontürsüz (kalıtılan stroke'a karşı ikinci güvence) */
+  svg text{stroke:none}
+  /* kaynak satırları ve "Proje kaydı" basılmaz (kablo notları basılır) */
+  details.kaynak-detay,details.kb-ayrinti{display:none!important}
+  .ekran-yok{display:block}
+  .sayfa,.sayfa.alt-cubuklu{max-width:none;margin:0;padding:0}
+  a{color:#000!important;text-decoration:none}
+  a,label,summary,.onay,input,.oz-et,.ey-u,.yz-kutu{min-height:0!important}
+  h1,h2,h3,h4,.bolum-baslik,.yz-grup,.kesim-bas,.yzk-bas,.ey-bas,details>summary{break-after:avoid}
+  .kb-baslik{font-size:16pt;margin:0 0 1mm}
+  h2{font-size:12pt;margin:3mm 0 1.5mm}
+  h3{font-size:10.5pt;margin:2.5mm 0 1mm}
+  h4{font-size:9.5pt}
+  p{margin:1.2mm 0}
+  small,.kucuk,.kref,.isr,.rozet .ad,.olc .ad,.cizim-not,.uy-alt,.yk-damga,.bc-alt{font-size:8pt}
+  .kucuk,small{color:#222}
+  .isr{padding:0 3px;border-color:#000!important;color:#000!important;vertical-align:1px}
+  .kart{border:1px solid #666;border-radius:4px;padding:2mm 2.5mm;margin:1.5mm 0;box-shadow:none;break-inside:avoid}
+  .kart.hz-bolum,section.kart,.asama-sayfa,.pr-sayfa .kart,.yz-parca .kart,.yz-parcalar .kart{break-inside:auto}
+  .bolum-baslik{margin:2mm 0 .7mm;font-size:8.5pt;color:#000;letter-spacing:.04em}
+  details{border-top:0;margin-top:1.5mm;padding-top:0}
+  details>summary{display:block;color:#000;font-weight:700;list-style:none}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary::before{content:none!important}
+  .rozet-diger>summary{display:none}
+  .uyari-liste{margin:1mm 0;padding-left:5mm}
+  .uyari-liste li{margin:.6mm 0}
+
+  /* kutular: 4 mm, kalemle işaretlenir */
+  .onay{gap:1.5mm;padding:.3mm 0}
+  .onay input,.ey-u input,.yz-kutu input,.yzk-k input,.etk input{-webkit-appearance:none;appearance:none;width:4mm;height:4mm;border:1.3px solid #000;border-radius:.6mm;
+    background:#fff;flex:0 0 auto;margin:0}
+  .onay input:checked,.ey-u input:checked,.yz-kutu input:checked,.yzk-k input:checked,.etk input:checked{background:#000}
+  .onay.buyuk{border:1.3px solid #000;padding:1mm 2.5mm;border-radius:3px}
+  .onay span{font-size:9pt}
+  .yazma input,.kyok input,.ktab-o .yazma input{min-height:0;height:5mm;border:0;border-bottom:1px solid #000;border-radius:0;background:transparent;padding:0 1mm;width:30mm;font-size:9pt}
+  input::placeholder{color:#888}
+  .teyit{grid-template-columns:minmax(0,1fr) 44mm;align-items:center;column-gap:3mm;padding:.4mm 0}
+  .teyit .yazma input{width:40mm}
+
+  /* rozet ve uyarı kutuları: renk yerine kenar biçimi */
+  .rozetler{margin:1mm 0;gap:1mm}
+  .rozet{border-color:#666;padding:.3mm 1.6mm;font-size:8.5pt;border-radius:3px}
+  .rozet.buyuk{font-size:9.5pt;padding:.6mm 2.2mm}
+  .rozet.tehlike{border:2px solid #000}
+  .rozet.guvenli{border:1px dashed #000}
+  .rozet.uyari{border:1.5px solid #000}
+  .kyok{border:1px solid #000;background:#fff;color:#000}
+  .sari-kutu{border:1.5px solid #000;background:#fff;color:#000;padding:.8mm 2.5mm;margin:1mm 0;border-radius:3px}
+  .sari-kutu h3{color:#000;margin:0 0 1mm;font-size:10pt}
+  .sari-kutu li,.once-uyari li{font-size:8.5pt}
+  .gecmezse,.cl-etki{border-left:3px solid #000;background:#fff}
+  .tehlike-yazi{color:#000;text-decoration:underline;font-weight:700}
+  .damga{background:#fff;border-left:3px solid #000}
+  .dur-kutu{border:2.5px solid #000;background:#fff;padding:1mm 2.5mm;margin:1.5mm 0;border-radius:3px;break-inside:avoid}
+  .dur-kutu h3{color:#000;font-size:10.5pt;margin:.5mm 0}
+  .dur-madde .onay span,.dur-kutu .uyari-liste li{font-size:9.5pt;font-weight:700}
+  .dur-madde .onay{padding:.6mm 0}
+  .dur-hatirlat{border-left:3pt solid #000;background:#fff;padding:1mm 2mm;margin:0 0 1.5mm;font-size:9pt}
+  .dur-hatirlat b{color:#000}
+  .karar-kutu,.iki-uclu{border:2px solid #000;background:#fff;padding:1mm 2mm;margin:1.2mm 2mm 0;font-size:9pt;border-radius:3px}
+  /* karar bekleyen: çift kalın kenar (DUR tek kalın, ŞİMDİ TAKMA kesik): siyah-beyazda ayırt edilir */
+  .karar-kutu{border:3.5px double #000}
+  .karar-kutu.uc-dur{border:2.5px solid #000}   /* uç DUR kutusu (sigorta çıkışının uç tipi) DUR biçiminde: tek kalın */
+  .karar-kutu b{color:#000}
+  .uc.karar{background:#fff;outline:3.5px double #000;outline-offset:-3px}
+  .uc.karar .uc-harf{background:#fff;color:#000;border:2px double #000}
+  .iki-uclu{margin:1.2mm 0 0}
+  .simdi-takma{border:2px dashed #000;background:#fff;padding:1mm 2mm;margin:0 0 1mm;font-size:9.5pt;border-radius:3px}
+  .simdi-takma b{color:#000}
+  .damar-uyari{border-left:3pt solid #000;background:#fff;margin:1.2mm 2mm 0;padding:1mm 2mm;font-size:9pt}
+  .kopru-kutu{border:1.5px dashed #000;background:#fff;margin:1.2mm 2mm 0;padding:1mm 2mm;font-size:9pt}
+  .damar-yazilim{padding:.4mm 2mm;font-size:8pt;color:#000}
+  .damar-yazilim .rozet{padding:0 1.5mm}
+  .ara-eleman{border:1.3px solid #000;background:#fff;padding:1mm 2mm;margin-top:1.2mm;font-size:9pt;border-radius:3px}
+  .ae-deger{font-size:10pt;border:1.5px solid #000;background:#fff}
+  .ae-kontrol{border-top:1px dashed #000}
+  .ek-kutu{border:1.3px solid #000;background:#fff;padding:1mm 2.5mm;margin-top:1.5mm}
+  .ek-kutu h4{font-size:9.5pt;margin:0 0 .5mm}
+  .ek-kutu dl>div{grid-template-columns:22mm minmax(0,1fr);gap:2mm}
+  .ek-kutu dt{font-size:8.5pt;color:#000}.ek-kutu dd{font-size:9pt}
+  .isr.simdi,.isr.karar,.isr.yazilim,.isr.dur-isr{background:#fff;border-width:1.3px}
+
+  /* ---------- kablo kartı ---------- */
+  .kablo-kart{break-inside:auto;margin:0;padding:1.5mm 2.5mm;font-size:8pt}
+  .kablo-kart .uc-son,.kablo-kart .uc-yapilis,.kablo-kart .uc-pabuc,.kablo-kart .uc-kayit,.kablo-kart .uc-ipucu,.kablo-kart .ortak-uc,.kablo-kart .uy-liste li,.kablo-kart .sari-kutu li,.kablo-kart .damar-alt .kucuk,.kablo-kart .uc-pin{font-size:8pt}
+  .kablo-kart .kb-baslik{font-size:15pt}
+  .kb-alt{font-size:9pt;margin:0}
+  .kb-ozet .bolum-baslik{margin:1.5mm 0 .8mm}
+  .ozet-liste{border-color:#666;border-radius:3px}
+  .oz{grid-template-columns:14mm 46mm minmax(0,1fr);gap:0 2mm;padding:.3mm 2mm;align-items:baseline;break-inside:avoid}
+  .oz-renk{flex-wrap:nowrap;gap:1mm}.oz-renk .sw{flex:0 0 auto}
+  .oz-et{grid-row:auto;font-size:9.5pt}
+  .oz-renk{font-size:8.5pt;color:#000}
+  .oz-parca{font-size:8.5pt;color:#222}
+  .oz-ad,.oz-ok{font-size:10pt}
+  .oz.oz-karar{background:#fff;outline:3px double #000;outline-offset:-1px}
+  .kb-kes{border:1.3px solid #000;border-radius:3px;padding:.5mm 3mm 1mm;margin:1mm 0}
+  .kb-kes .bolum-baslik{margin:1mm 0 .5mm}
+  .kes{font-size:10pt;gap:1mm 4mm}
+  .kes .olcu{font-size:14pt}
+  .kes-mod{font-size:10pt;border:1.5px solid #000;padding:0 2mm}
+  .kes-not{font-size:9pt;margin:1mm 0}
+  .kes .yazma input{width:28mm}
+  .cizim-kutu{overflow:visible;background:#fff;border:1px solid #888;padding:1mm;border-radius:3px}
+  .cizim-kutu svg{max-width:100%;height:auto;max-height:none;width:auto}
+  .cizim-not{display:block;font-size:8pt;margin-top:.8mm;color:#000;line-height:1.2}
+  .cizim-not>span{display:inline;margin-right:2mm}
+  .yz-cizim-yer{margin:1.5mm 0;font-size:8.5pt;border-left:3px solid #000;padding-left:2mm}
+  .yz-cizim-son{break-inside:avoid;margin-top:2mm}
+  .cizim-not .cn-onemli{font-size:8.5pt}
+  .ortak-tarif{border:1px solid #666;border-radius:3px;padding:.5mm 2.5mm 1mm;margin:1.5mm 0;background:#fff;break-inside:avoid}
+  .ot-madde{padding:1mm 0}
+  .ot-no{font-size:9.5pt}
+  .ot-bag{min-height:0;font-weight:700}
+  /* damar bloğu tam genişlik, A ucu | B ucu yan yana: damarlar arası bölünebilir, satır başına bir damar */
+  .damarlar,.damarlar.iki{grid-template-columns:1fr;gap:1.2mm}
+  /* R11 sıkıştırma: damar bloğu sayfa arasında bölünebilir (uç kutusu bölünmez; devamda .yz-dmr damar kimliği) */
+  /* A | B uçları tablo satırında (70-yazdir.js baskiDuzelt): satır sayfa arasında iki sütunu birlikte böler, üst üste binme yok.
+     flex ve ızgara denendi: bölünen satırdan sonrakini üstüne bindiriyor (R11 ölçümü). Uzun uç (ör. G07 A ucu) artık yeni sayfaya atlamıyor. */
+  .damar{border:1px solid #555;border-radius:3px;break-inside:auto;display:block}
+  .yz-ucikili{display:table;width:100%;table-layout:fixed;border-collapse:collapse;margin:0}
+  .yz-ucikili>tbody{display:table-row-group}
+  .yz-ucikili tr{display:table-row;break-inside:auto}
+  .yz-ucikili td{display:table-cell;width:50%;vertical-align:top;padding:0;border-top:0!important}
+  .yz-ucikili td+td{border-left:1px dashed #777}
+  .yz-ucikili .uc{border-top:0;break-inside:auto}
+  .damar>.ara-eleman{margin:0 2mm 1mm}
+  .uy-neden{display:none}
+  .damar-bas{background:#eee;padding:.6mm 2mm;gap:1mm 3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .damar-bas .etiket{font-size:11pt}
+  .damar-bas .dad{font-size:10pt}
+  .damar-bas .tel-renk{font-size:9.5pt;font-weight:700}
+  .uc{grid-template-columns:5.5mm minmax(0,1fr);gap:0 2mm;padding:.7mm 2mm;break-inside:auto}
+  .uc-son,.uc-kayit,.uc-yapilis,.uc-onay,.uc-pabuc,.uc-ipucu,.ortak-uc,.uy-liste li,.simdi-takma,.karar-kutu,.damar-uyari,.ara-eleman,.damar-bas,.damar-alt{break-inside:avoid}
+  .damar-bas{break-after:avoid}
+  .bolum-baslik+.damarlar{break-before:avoid}
+  .uc-harf{width:5mm;height:5mm;font-size:10pt;background:#000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .uc-parca{font-size:9pt;font-weight:700}
+  .uc-buyuk{font-size:11pt;line-height:1.1}
+  .uc-pin{font-size:8.5pt;border-color:#000;color:#000}
+  .uc-satir,.uc-satir.belirgin{font-size:8pt;margin-top:0;color:#000;gap:0 2mm}
+  .uc-son{font-size:8.5pt;margin-top:.4mm;gap:1.5mm}
+  /* kısa satırlar yan yana: uç türü, kayıt, yapılış (uzunsa kendiliğinden tam satır) */
+  .uc-son,.uc-kayit,.uc-yapilis{display:inline-flex;max-width:100%;margin-right:2.5mm;vertical-align:top}
+  .uc-son>span{flex:0 1 auto;min-width:0}
+  .uc-kayit,.uc-yapilis{display:inline-block}
+  .uc-son .simge{width:4mm;height:4mm}
+  .uc-son small{display:none}
+  .uc-pabuc,.uc-kayit,.uc-yapilis.kayittan{font-size:8.5pt;background:#fff;border-left:3px solid #000;padding:.2mm 1.5mm;margin-top:.5mm}
+  .uc-yapilis{font-size:8.5pt;line-height:1.16;margin-top:.4mm}
+  .uc-ipucu{font-size:8.5pt;border-left:2px solid #000;margin-top:.5mm}
+  .ortak-uc{border:1.3px solid #000;background:#fff;padding:.6mm 2mm;font-size:8.5pt;margin-top:.8mm}
+  .uc-rozetler{margin-top:.6mm;gap:1mm}
+  .uc-rozetler .rozet{font-size:8.5pt;padding:0 1.5mm}
+  .uc-onay{margin-top:.6mm}
+  .uc.bosta{background:#fff;outline:1.5px dashed #000;outline-offset:-1.5px}
+  .uc.bosta>div:last-child>*{opacity:1!important}
+  .uc.bosta .uc-harf{background:#fff;color:#000;border:1.5px dashed #000}
+  .uc-yigin{border:1px solid #666;padding:.6mm 2mm;margin-top:.6mm;background:#fff}
+  .uy-bas{font-size:9pt}
+  .uy-liste{margin:.8mm 0 0;padding-left:1.5mm;border-left:2px solid #000}
+  .uy-liste li{font-size:8.5pt;padding:.1mm 1.5mm;margin:.3mm 0;border-color:#888;background:#fff}
+  .uy-liste li.bu{border:1.8px solid #000;font-weight:700}
+  .uy-neden>summary{font-size:8pt}
+  .damar-alt{padding:.6mm 2mm 1mm;gap:.3mm 4mm;border-top:1px solid #888}
+  .damar-alt .kucuk{font-size:8.5pt}
+  /* R11 sıkıştırma: KONTROL bölünebilir (başlığı ilk maddesiyle kalır, madde bölünmez) */
+  .kb-kontrol{break-inside:auto}
+  .kb-kontrol>.bolum-baslik{break-after:avoid}
+  .kontrol-liste .onay,.kontrol-ozet,.kontrol-not{break-inside:avoid}
+  .kontrol-liste{grid-template-columns:1fr 1fr;gap:0 4mm}
+  .kontrol-liste .onay span{font-size:8.5pt}
+  .kontrol-ozet{font-size:9pt;margin:.3mm 0}
+  .kontrol-not{margin:0 0 .5mm}
+  .kb-notlar-kap{break-inside:avoid}
+  .kb-notlar{margin-top:1.2mm;border:1px solid #666;border-radius:3px;padding:.3mm 2.5mm .6mm}
+  .kb-notlar>summary{font-size:9pt}
+  .kb-notlar li{font-size:8.5pt}
+  .yz-bayrak{font-size:8.5pt;margin:.6mm 0 1mm;break-inside:avoid}
+  .nr-siluet svg{width:24mm}.nr-planlar svg{width:40mm}
+  /* silüetteki numara 24 mm genişlikte 5,2 pt çıkıyordu: kâğıtta numara ve hapı büyük (≥ 7 pt) */
+  .nr-siluet .sl-no{font-size:66px;fill:#fff}
+  .nr-siluet .sl-nokta{fill:#000;transform-box:fill-box;transform-origin:center;transform:scale(1.45,1.3)}
+  .yuz-kucuk{grid-template-columns:1fr 1fr;gap:2mm}
+  .yuz-kucuk .yk,.yuz-kucuk>a{overflow:visible;break-inside:avoid}
+  .yuz-kucuk .yk.yz-tam{grid-column:1 / -1}
+  .yk-cizim{display:block}
+  .yk-cizim.olcek-kucuk svg text{display:inline}.yk-cizim.olcek-kucuk::after{content:none}
+  /* yüz çizimi: 70-yazdir.js sığdırır (yazı ≥ 7 pt); yan basılan ve basılmayan */
+  .yz-yan{text-align:center}
+  .yz-yan-not,.yz-dustu-not{font-size:9pt;font-weight:700;color:#000;margin:.5mm 1mm 1mm}
+  .yz-dustu{border:1px dashed #000;padding:0}
+  .yz-yan-yer{font-size:9pt;font-weight:700;border-left:3px solid #000;padding-left:2mm}
+  .yz-yan-son{break-before:page;break-inside:avoid}
+  /* siyah-beyaz: bu kablonun ucu siyah, başka kablonun ucu gri, boş beyaz (lejant da aynı) */
+  .yz-pad.dolu{fill:#9a9a9a;stroke:#555}
+  .yz-pad.vurgu{fill:#000;stroke:#000;stroke-width:2.2}
+  .yz-pad.soluk{opacity:.6}
+  .lj{-webkit-print-color-adjust:exact;print-color-adjust:exact;border-color:#000}
+  .lj.vurgu{background:#000;border-color:#000}
+  .lj.dolu{background:#9a9a9a;border-color:#555}
+  .lj.bos{opacity:1;background:#fff}
+  .yz-lejant{font-size:8pt;color:#000}
+  .cizim-kutu,.yuz-kutu,.bara-kutu,.nerede,.kb-nerede{break-inside:avoid}
+  .yuz-kutu,.bara-kutu{overflow:visible;background:#fff;border:1px solid #888;padding:1mm}
+  .yuz-kutu svg,.yuz-kucuk svg,.nr-planlar svg{max-width:100%;height:auto}
+  .sw,svg,.ilerleme .cubuk i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tel-renk{font-weight:700}
+  /* devam sayfası başlığı: thead her sayfada tekrar eder; ilk sayfada kartın kendisi üstüne biner */
+  .yz-kt{table-layout:fixed;width:100%;border-collapse:collapse;margin:3mm 0 0}
+  .yz-kt>thead{display:table-header-group}
+  .yz-kt th{padding:0;font-weight:400;text-align:left}
+  /* tek damarlı (kısa) kart bölünmez; uzun kart föyde akar: önceki kartın bittiği sayfada başlar, başlığı özetiyle birlikte kalır */
+  .yz-kt>tbody>tr{break-inside:auto}
+  .yz-kt.yz-kt-kisa>tbody>tr{break-inside:avoid}
+  /* R11: föyde tek damarlı kart da bölünebilir (önceki sayfa boş kalmasın); tek kart baskısında bölünmez */
+  .yz-foy .yz-kt.yz-kt-kisa>tbody>tr,.yz-foy .yz-kt-kisa td>.kablo-kart{break-inside:auto}
+  .kb-bas,.kb-alt{break-after:avoid}
+  .kb-ozet{break-inside:avoid}
+  .yz-devam{height:6mm;box-sizing:border-box;padding:.8mm 2mm 0;font-size:9pt;border-bottom:1.5px solid #000;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .yz-devam b{font-size:10.5pt}
+  .yz-kt td>.kablo-kart{margin:-6mm 0 0;position:relative;background:#fff}
+  .yz-kt-kisa td>.kablo-kart{break-inside:avoid}
+  .yz-foy .yz-kt-kisa td>.kablo-kart{break-inside:auto}
+  .yz-kartlar{break-before:page}
+  .yz-kartlar>.yz-kt:first-child{margin-top:0}
+  .yz-icerik>.yz-kartlar:first-child{break-before:auto}
+  /* önceki kapı hatırlatması ve föy sonundaki kurallar */
+  .yz-kapi-once{margin:0 0 1.5mm;border:1.5px solid #000;padding:.8mm 2mm;break-inside:avoid}
+  .yz-kapi-once .onay span{font-size:9.5pt}
+  .yz-kurallar{margin-top:3mm;border:1px solid #666;border-radius:3px;padding:.5mm 2.5mm 1mm}
+  .yz-kurallar>.bolum-baslik{break-after:avoid}
+  .yz-kural-liste{margin:.5mm 0;padding:0;list-style:none;columns:2;column-gap:5mm}
+  .yz-kural-liste li{font-size:8pt;line-height:1.15;margin:0 0 .6mm;break-inside:avoid}
+  .yz-khepsi{font-weight:400;text-transform:none;letter-spacing:0}
+  .yz-kno{font-size:9.5pt}
+  .yz-koneri{color:#222}
+  .yz-kurallar-sayfa .kural-detay>summary{font-size:10pt}
+
+  /* ---------- aşama föyü ---------- */
+  .yz-foy .asama-sayfa{border:0;padding:0;margin:0}
+  .yz-foy .asama-sayfa .kb-baslik{font-size:16pt}
+  .as-amac{font-size:9.5pt}
+  .uc-liste-kutu{border:1px solid #666;border-left-width:3px;padding:1mm 3mm;background:#fff;border-radius:3px}
+  .uc-liste-kutu.bosta{border-left-style:dashed}
+  .uc-liste li{padding:.5mm 0;line-height:1.3;break-inside:avoid}
+  .uc-liste a{min-height:0}
+  .us-k{min-width:12mm}
+  .not-liste .onay,.kritik-liste li,.renk-liste li{break-inside:avoid}
+  /* kapanış turu: kablosuz föyde "Yapılacaklar" maddeleri sıkı (ekrandaki 6 px dolgu kâğıtta madde başına ≈ 3 mm boşluk açıyordu) */
+  .not-liste .onay{padding:.6mm 0}
+  .yzo-kap{overflow:visible;break-before:auto}
+  .yz-tablo{font-size:8.5pt;margin:1mm 0}
+  .yz-tablo th{font-size:8pt;color:#000;border-bottom:1.5px solid #000;padding:.6mm 1mm}
+  .yz-tablo td{border-top:.6px solid #999;padding:.6mm 1mm}
+  .yz-tablo tr{break-inside:avoid}
+  .yzo tr.yzo-ilk td{border-top:1.3px solid #000}
+  .yzo{table-layout:fixed}
+  .yzo th:nth-child(1){width:12mm}.yzo th:nth-child(2){width:13mm}.yzo th:nth-child(4){width:24mm}.yzo th:nth-child(5){width:23mm}
+  .yzo th:nth-child(6){width:17mm}.yzo th:nth-child(7){width:7mm}
+  .yzo-k b{font-size:10pt}.yzo-k small{font-size:8pt;color:#000}
+  .yzo-p{color:#222}.yzo-ad{font-size:9pt}
+  .yzo-bosta{font-size:8pt;border:1.2px dashed #000;color:#000;padding:0 1mm}
+  .yzo-karar .yzo-bosta{border:1.5px solid #000;color:#000}
+  .yzo-c{white-space:nowrap}
+  .yz-kutu{gap:.6mm;margin-right:1.5mm;font-size:8pt}
+  .yzo-yok{min-width:0;margin-right:1.5mm;font-size:8pt;color:#000}
+  .yzo-not{margin:.8mm 0 0}
+  .yz-kapi-bolum{break-before:page;break-inside:avoid}
+  .yz-kapi-bolum>.bolum-baslik{margin-top:0}
+
+  /* ---------- sıkı kesim listesi ---------- */
+  .yzk{columns:2;column-gap:5mm;column-rule:.5px solid #999;margin:1.5mm 0}
+  .yzk-baslik,.yzk-not{column-span:all}
+  .yzk-baslik{font-size:10.5pt;margin:2.5mm 0 .5mm;break-after:avoid}
+  .yzk-not{font-size:8pt;color:#000;margin:.5mm 0 1mm}
+  .yzk-bas{font-size:8.5pt;margin:1.1mm 0 .2mm;padding:0 0 .3mm;border-bottom:1.2px solid #000;break-inside:avoid}
+  .yzk-bas span{color:#222}
+  .yzk-s{grid-template-columns:11mm minmax(0,1fr) auto auto 13mm 4mm;gap:0 1.5mm;padding:.1mm 0;font-size:8pt;line-height:1.08;border-bottom:.5px solid #bbb;break-inside:avoid}
+  .yzk-s>*{grid-column:auto;grid-row:auto;min-height:0}
+  .yzk-t,.yzk-b{font-size:8pt;white-space:nowrap}
+  .yzk-t{white-space:normal;max-width:22mm}
+  .yzk-s.yzk-hazir{grid-template-columns:11mm 22mm 14mm minmax(0,1fr)}
+  .yzk-n{font-size:8pt;color:#000}
+  .yzk-o .yazma{display:block}
+  .yzk-o .yazma input{width:100%;height:3.6mm;font-size:8pt;padding:0}
+  .yzk-o .yazma input::placeholder{color:transparent}
+  .yzk-k span{display:none}
+  .kesim-once{font-size:8pt;padding:.8mm 2.5mm;line-height:1.15}
+  .kesim-once li{font-size:8pt}
+  .kesim-once h3{font-size:9.5pt}
+  .kesim-once .kural-liste{margin:.5mm 0;padding-left:5mm}
+  .kesim-once .kural-liste li{margin:.2mm 0}
+  .yzk-asama{margin-top:2mm}
+
+  /* ---------- etiket yazma listesi ---------- */
+  .ey-yontem{border-left:3px solid #000;background:#fff;padding:1mm 2.5mm;font-size:9pt}
+  .ey-bas{margin:2.5mm 0 .5mm}
+  .ey-liste{border:1px solid #666;border-radius:3px}
+  .ey-s{grid-template-columns:12mm minmax(0,1fr) minmax(0,1fr);gap:0 3mm;padding:.4mm 2mm;line-height:1.12;border-top:.6px solid #999;break-inside:avoid}
+  .ey-damar .ey-s{grid-template-columns:13mm minmax(0,1fr) minmax(0,1.15fr);padding:.25mm 2mm}
+  .ey-k{font-size:10pt}
+  .ey-m{font-size:9pt}
+  .ey-u{gap:1.5mm;font-size:8pt;margin-top:.2mm}
+  .ey-u small{font-size:8pt;color:#222}
+  .ey-damar .ey-c{gap:0 4mm}
+
+  /* ---------- kontrol kapısı ---------- */
+  .kapi-kart{break-inside:avoid}
+  .kapi-kart .kapi-baslik{font-size:13pt;margin:0}
+  .olcumler{border-color:#666;border-radius:3px;margin:1.5mm 0}
+  /* U12: üçüncü turda kapılara satır eklendi (kapı 5, 10, 13); satır dolgusu .5 → .3 mm, satır aralığı 1.12 → 1.08 */
+  .olc{grid-template-columns:6mm minmax(0,2fr) minmax(0,1fr) 46mm;padding:.3mm 2mm;gap:.2mm 2.5mm;break-inside:avoid;line-height:1.08}
+  .olc-bek,.olc-oku{grid-column:auto}
+  .olc-oku{flex-direction:row;flex-wrap:nowrap;align-items:flex-end;gap:2mm}
+  .olc-oku .yazma{flex:1 1 0;min-width:0}
+  .olc-oku>.onay{flex:0 0 auto}
+  .olc-oku .yazma{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-end;gap:1.5mm}
+  .olc-oku .yazma input{width:0;flex:1 1 0;min-width:10mm;height:4.5mm}
+  .olc-oku .yazma input::placeholder,.kes .yazma input::placeholder{color:transparent}
+  .olc-no{width:5mm;height:5mm;font-size:9pt;background:#fff;border:1px solid #000}
+  .olc-ne>b{font-size:8.5pt}
+  .olc-yer,.olc-kademe,.olc-zaman{font-size:8pt}
+  .olc-not{font-size:8.5pt;color:#000;font-weight:700}
+  .olc-bek{font-size:8.5pt}
+  .olc-blok-bas{font-size:8.5pt;padding:.6mm 2mm;background:#fff;border-top:1px solid #666;break-after:avoid}
+  .olc-blok-bas.enerjili{background:#fff;border-left:4px solid #000}
+  .olc-blok-bas.enerjili b{color:#000}
+  .olc-blok-bas.enerjisiz{background:#fff;border-left:3px dashed #000}
+  .olc-blok-bas.alt-adim{background:#fff;border-left:3px double #000;font-size:9.5pt}
+  .gecmezse{font-size:8.5pt;padding:.8mm 2mm}
+  .yz-imza{font-size:9.5pt;margin:2mm 0 1mm;gap:1mm 8mm}
+  .kapi-son{margin-top:1mm}
+
+  /* ---------- listeler, parça, hazırlık ---------- */
+  .liste,.ktab,.ut,.olcumler{border-color:#888}
+  .ls{padding:1mm 2mm;grid-template-columns:14mm minmax(0,1fr) auto;break-inside:avoid}
+  .ls .kd{font-size:10pt}
+  .ls .meta{font-size:8pt}
+  .ktab-s{grid-template-columns:28mm minmax(0,1fr) 34mm 24mm;padding:.8mm 2mm;break-inside:avoid}
+  .ktab-ad small,.ktab-boy small{font-size:8pt}
+  .ktab-boy{font-size:9pt}
+  .yz-uc .ktab-o:empty::after{content:"hazır ☐";font-size:8.5pt}
+  .uc-say li{break-inside:avoid}
+  .ut-grup,.ut-satir,.sap,.sig{break-inside:avoid}
+  .bara{gap:1.5mm;grid-auto-columns:minmax(0,1fr)}
+  .sap{min-width:0;padding:1mm;gap:1mm}
+  .pab{font-size:8.5pt;line-height:1.12;padding:.4mm 1mm;gap:1mm}
+  .bara .pab small,.bara .isr,.sap-alt,.sap-bas .kucuk{font-size:8pt}
+  .sap-no{font-size:14pt}
+  .ut-uc b{font-size:10pt}
+  .ut-satir{min-height:0;padding:.5mm 2mm;line-height:1.15}
+  .ut-uc{padding:1mm 2mm}
+  .ut-k .onay{min-height:0}
+  .ut-grup{grid-template-columns:25mm minmax(0,1fr)}
+  .yuz-kutu svg{max-height:190mm}
+  details.tg{border:1px solid #999;padding:0 2mm;break-inside:auto}
+  .asama-kart{padding:1.5mm 2mm;break-inside:avoid}
+  .devam{display:none}
+  .kritik-liste li{font-size:10pt}
+  .kural{break-inside:avoid}
+  .sozluk{grid-template-columns:1fr 1fr}
+  /* sözlük kâğıtta iki sütun, sıkı (Kurallar ve sözlük baskısı ≈ 8 → 5 sayfa) */
+  .sozcukler{display:block;columns:2;column-gap:5mm;column-rule:.5px solid #999;margin:1mm 0}
+  .sozcukler>div{break-inside:avoid;padding:.5mm 0;border-top:.5px dashed #999}
+  .sozcukler dt{font-size:8.5pt}
+  .sozcukler dd{font-size:8.5pt;line-height:1.15}
+  /* kapı: tek akış ve alet satırı sıkı (kapı 13 imzası ilk sayfada kalsın) */
+  .kapi-akis{border:1px solid #666;background:#fff;padding:.5mm 2mm;margin:0 0 1mm;border-radius:3px}
+  .kapi-akis ol{display:flex;flex-wrap:wrap;gap:0 5mm;margin:.2mm 0 0;padding-left:4mm}
+  .kapi-akis li{margin:0 4mm 0 0;font-size:8.5pt}
+  .kapi-alet{font-size:9pt;margin:.8mm 0}
+  .olc-kaynak{font-size:8pt;border-color:#000!important;background:#fff!important;color:#000!important}
+  /* uç malzemesi: satırlar sıkı */
+  .yz-uc .ut-satir{padding:.2mm 2mm;line-height:1.1}
+  .yz-uc .ut-uc{padding:.5mm 2mm}
+  .yz-uc .ktab-s{padding:.3mm 2mm;line-height:1.1}
+  .yz-kurallar-sayfa .kart{break-inside:auto}
+  /* Yazdır menüsü kâğıtta: seçim kutuları basılmaz */
+  .yzm-sec{display:none}
+  .yz-tekrar{font-style:italic;font-size:8.5pt;list-style:none}
+  .damar-genel{break-after:avoid}
+  .sagsol{width:36mm}
+  .ornek-cerceve{border:1.5px dashed #000;background:#fff}
+  .ornek-etk{background:#fff;border-left:3px solid #000;margin:2mm 0 1mm}
+  .ornek-etk b{background:#000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ornek-cerceve .kablo-kart{break-inside:auto}
+  .celiski,.soz,.ky-satir,.teyit,.etk,.ornek-etk,.ls{break-inside:avoid}
+
+  /* ---------- bütün rehber ---------- */
+  .yz-bolum{break-before:page}
+  .yz-asama-bolum{break-before:page}
+  .yz-bolum-ad{margin:0 0 1mm;font-size:8pt;border-bottom:1px solid #000}
+  .yz-kapak{padding:40mm 0 10mm}
+  .yz-kapak .kb-baslik{font-size:26pt}
+  .yz-icindekiler{columns:2;font-size:9pt}
+  .yz-grup{margin:3mm 0 1mm}
+  .yz-parcalar>.kart,.yz-parcalar>article{break-before:auto}
+}
+/* kablo tahtası ekran içindir: baskıda tahta ve düğmeler basılmaz (kart metni basılır) */
+@media print{.th-cerceve,.th-tahta,.th-kamera-dugme,.th-mini,.th-alt{display:none!important}}

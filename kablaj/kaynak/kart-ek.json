@@ -1,0 +1,3083 @@
+{
+ "aciklama": "Kablo kartı ekleri (K3 yapılış, K7 aşamaya göre uç, K8 KES / EK kutusu, K9 DUR notları, karar bekleyen damarlar, uyarılar). uclar.a / uclar.b fiziksel taraf A / B'dir (kablonun uc_a / uc_b parçası); damar düzeyindeki yapilis_a / yapilis_b ve asama_a / asama_b damarın a / b düğümüdür. Her metin sınıf damgası taşır; damgasız alanın sınıfı yanındaki *_sinif alanındadır.",
+ "surum": 1,
+ "tarih": "2026-11-28",
+ "kablolar": {
+  "G01": {
+   "dur": [
+    {
+     "metin": "DUR: akü XT60 çiftinde hangi ucun erkek, hangisinin dişi olacağı kayıtta yok. Öneri: sürekli gerilimli akü ucu dişi (XT60H-F), robot ucu erkek (XT60H-M). Proje sorumlusu onaylamadan lehimleme.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "DUR: akü ile ana sigorta arası sigortasız yol en çok 15 cm. G01 (≈ 100 mm) ile G02'nin (≈ 150 mm) tahmini toplamı 250 mm: yerinde ölç; 15 cm'yi aşıyorsa kesme, proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ],
+   "kes": {
+    "mod": "kes",
+    "metin": "tahmin ≈ 100 mm: önce yerinde ölç; kesme boyu = ölçülen + her uç için 20 mm; akü ile ana sigorta arası toplam (G01 + G02) en çok 15 cm: aşıyorsa kesme, proje sorumlusuna sor",
+    "sinif": "oneri"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 10,
+     "asama_sinif": "oneri",
+     "asama_notu": "akü pabuçları ilk enerjiden hemen önce takılır; o zamana kadar kutuplar bantlı",
+     "yapilis": "Sarı pabucu 12 AWG uca sık (deneme sıkması, çekme denemesi). Akü kutbu dişli burçtur: pabucu M5 cıvata + yaylı pulla burca bağla. Pabuçları aküye XT60 lehimlendikten sonra, en son tak: önce +, sonra −.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5,
+     "yapilis": "Akünün pabuçları takılıyken bu ucu lehimleme: önce XT60'ı lehimle, pabuçlar aküye en son (aşama 10) takılır. XT60'a lehim: makaronu önce tele geçir; teli ≈ 5 mm soy, kalayla; kontak kabını lehimle doldurup teli içine oturt. Lehimlerken karşı fişi takılı tut, plastik yumuşayıp kontak kaymasın. Soğuyunca makaronu kabın üstüne çek. + ve − XT60 gövdesindeki işarete göre.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "damarlar": {
+    "G01.1": {
+     "asama_a": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 10,
+      "sinif": "oneri"
+     }
+    },
+    "G01.2": {
+     "asama_a": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 10,
+      "sinif": "oneri"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Ana anahtar OFF iken de canlı: akünün pabuçları takılıyken bu kablo ve XT60'ın akü tarafındaki iki kontak HER ZAMAN akü gerilimindedir. XT60'ı ayırmak ya da ana anahtarı OFF yapmak bu kabloyu kesmez. Üstünde çalışmak için önce − pabucunu, sonra + pabucunu sök; sökülen pabucu ve akü kutbunu bantla.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Kayıtlı istisna: bu 12 AWG hattı ana sigorta (30 A) korur, kablonun taşıma sınırı (≈ 20 A) bunun altında. Şartı: ana hat demete sıkı bağlanmaz, ayrı döşenir; kılıfında ≥ 80 °C yazısı olmalı; ilk yük denemesinde (aşama 13) kılıf sıcaklığına bakılır. Şart tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Akü kutbuna yalnız bu çift bağlanır. Pabucu takarken önce + (G01.1), sonra − (G01.2); sökerken önce −.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Akü pabuçlarını aşama 10'da, ilk enerjiden hemen önce tak; bu aşamada yalnız XT60 ucunu lehimle, kutuplar bantlı kalsın.",
+     "sinif": "oneri"
+    }
+   ]
+  },
+  "G02": {
+   "dur": [
+    {
+     "metin": "DUR: akü ile ana sigorta arası sigortasız yol en çok 15 cm. G01 (≈ 100 mm) ile G02'nin (≈ 150 mm) tahmini toplamı 250 mm: yerinde ölç; 15 cm'yi aşıyorsa kesme, proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "DUR: akü XT60 çiftinde hangi ucun erkek, hangisinin dişi olacağı kayıtta yok. Öneri: sürekli gerilimli akü ucu dişi (XT60H-F), robot ucu erkek (XT60H-M). Proje sorumlusu onaylamadan lehimleme.",
+     "sinif": "oneri"
+    }
+   ],
+   "kes": {
+    "mod": "kes",
+    "metin": "tahmin ≈ 150 mm: önce yerinde ölç; kesme boyu = ölçülen + her uç için 20 mm; akü ile ana sigorta arası toplam (G01 + G02) en çok 15 cm: aşıyorsa kesme, proje sorumlusuna sor",
+    "sinif": "oneri"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5,
+     "yapilis": "XT60'a lehim: makaronu önce tele geçir; teli ≈ 5 mm soy, kalayla; kontak kabını lehimle doldurup teli içine oturt. Lehimlerken karşı fişi takılı tut, plastik yumuşayıp kontak kaymasın. Soğuyunca makaronu kabın üstüne çek. + ve − XT60 gövdesindeki işarete göre.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5,
+     "yapilis": "Ana sigorta yuvasının kendi kuyruğuna lehim: makaronu önce geçir, kuyrukla teli yan yana bükerek lehimle, makaronu ısıt. Kuyruğun kesiti 12 AWG'den inceyse dur, proje sorumlusuna sor.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Ana anahtar OFF iken de canlı: akü XT60'ta takılıyken bu kablo akü gerilimindedir; ana anahtar da mantar da kesmez. Üstünde çalışmadan önce aküyü XT60'tan ayır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kayıtlı istisna: bu 12 AWG hattı ana sigorta (30 A) korur, kablonun taşıma sınırı (≈ 20 A) bunun altında. Şartı: ana hat demete sıkı bağlanmaz, ayrı döşenir; kılıfında ≥ 80 °C yazısı olmalı; ilk yük denemesinde (aşama 13) kılıf sıcaklığına bakılır. Şart tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Ana sigorta yuvası iki uçludur: XT60 tarafı (giriş) ile ana anahtar tarafı (çıkış) ayrı kuyruktur; ikisini birbirine karıştırma.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "G03": {
+   "dur": [
+    {
+     "metin": "DUR: ana anahtarın saplama çapını ölç. Proje M5 varsayıyor, satıcı 3/8\" (≈ M10) yazıyor; M5 değilse bu pabuç saplamaya girmez: proje sorumlusuna sor.",
+     "sinif": "arastirma"
+    }
+   ],
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5,
+     "yapilis": "Ana sigorta yuvasının kendi kuyruğuna lehim: makaronu önce geçir, kuyrukla teli yan yana bükerek lehimle, makaronu ısıt. Kuyruğun kesiti 12 AWG'den inceyse dur, proje sorumlusuna sor.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 10,
+     "asama_sinif": "kayit",
+     "asama_notu": "anahtar ucu bantlı kalır"
+    }
+   },
+   "damarlar": {
+    "G03.1": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 10,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Ana anahtar OFF iken de canlı: akü XT60'ta takılıyken bu kablo akü gerilimindedir; ana anahtar da mantar da kesmez. Üstünde çalışmadan önce aküyü XT60'tan ayır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kayıtlı istisna: bu 12 AWG hattı ana sigorta (30 A) korur, kablonun taşıma sınırı (≈ 20 A) bunun altında. Şartı: ana hat demete sıkı bağlanmaz, ayrı döşenir; kılıfında ≥ 80 °C yazısı olmalı; ilk yük denemesinde (aşama 13) kılıf sıcaklığına bakılır. Şart tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Ana anahtarın iki saplaması ayrı uçtur: giriş saplaması akü tarafı (G03, G06), çıkış saplaması yük tarafı (G04, G07). Giriş ile çıkışa giden teli aynı saplamaya bağlama: anahtar devre dışı kalır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Ana anahtar ucu bu aşamada bantlı kalır, aşama 10'da giriş saplamasına bağlanır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Saplamada G03 altta, G06'nın pabucu üstte: bu sıra rehberin önerisi.",
+     "sinif": "oneri"
+    }
+   ]
+  },
+  "G04": {
+   "dur": [
+    {
+     "metin": "DUR: ana anahtarın saplama çapını ölç. Proje M5 varsayıyor, satıcı 3/8\" (≈ M10) yazıyor; M5 değilse bu pabuç saplamaya girmez: proje sorumlusuna sor.",
+     "sinif": "arastirma"
+    }
+   ],
+   "uclar": {
+    "a": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 10,
+     "asama_sinif": "kayit",
+     "asama_notu": "anahtar ucu bantlı kalır"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    }
+   },
+   "damarlar": {
+    "G04.1": {
+     "asama_a": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 10,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kayıtlı istisna: bu 12 AWG hattı ana sigorta (30 A) korur, kablonun taşıma sınırı (≈ 20 A) bunun altında. Şartı: ana hat demete sıkı bağlanmaz, ayrı döşenir; kılıfında ≥ 80 °C yazısı olmalı; ilk yük denemesinde (aşama 13) kılıf sıcaklığına bakılır. Şart tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Ana anahtarın iki saplaması ayrı uçtur: giriş saplaması akü tarafı (G03, G06), çıkış saplaması yük tarafı (G04, G07). Giriş ile çıkışa giden teli aynı saplamaya bağlama: anahtar devre dışı kalır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Ana anahtar ucu bu aşamada bantlı kalır, aşama 10'da çıkış saplamasına bağlanır; G04 altta, G07'nin pabucu üstte.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Sigorta kutusu giriş ucunun tipi ve 12 AWG alıp almadığı kayıtta yok: teslimde bak; yuvalar ortak baralı değilse her yuvaya G04 kesitinde kısa ara kablo, hepsi tek giriş klemensinden.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "G05": {
+   "dur": [
+    {
+     "metin": "DUR: akü XT60 çiftinde hangi ucun erkek, hangisinin dişi olacağı kayıtta yok. Öneri: sürekli gerilimli akü ucu dişi (XT60H-F), robot ucu erkek (XT60H-M). Proje sorumlusu onaylamadan lehimleme.",
+     "sinif": "oneri"
+    }
+   ],
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5,
+     "yapilis": "XT60'a lehim: makaronu önce tele geçir; teli ≈ 5 mm soy, kalayla; kontak kabını lehimle doldurup teli içine oturt. Lehimlerken karşı fişi takılı tut, plastik yumuşayıp kontak kaymasın. Soğuyunca makaronu kabın üstüne çek. + ve − XT60 gövdesindeki işarete göre.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kayıtlı istisna: bu 12 AWG hattı ana sigorta (30 A) korur, kablonun taşıma sınırı (≈ 20 A) bunun altında. Şartı: ana hat demete sıkı bağlanmaz, ayrı döşenir; kılıfında ≥ 80 °C yazısı olmalı; ilk yük denemesinde (aşama 13) kılıf sıcaklığına bakılır. Şart tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Akünün − dönüşü: XT60 takılıyken bu kablonun ucu bir + uca değerse kısa devre olur. Üstünde çalışmadan önce aküyü XT60'tan ayır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Yıldız barasının ortadaki (3.) saplamasına; yığında alttan 3. pabuç, iki köprü pabucunun üstüne. Köprülerin yığındaki yeri kayıtta yok, bu sıra rehberin önerisi.",
+     "sinif": "oneri"
+    }
+   ]
+  },
+  "G06": {
+   "dur": [
+    {
+     "metin": "DUR: şarj girişinin erkek mi dişi mi olacağı kayıtta çelişkili (parça kodu XT60E-F = dişi; kaydın notu 'erkek'; satın alma listesi XT60E-M = erkek). Bu uç akü gerilimindedir. Karar verilmeden bu konnektörü lehimleme: proje sorumlusuna sor.",
+     "sinif": "bilinmiyor"
+    },
+    {
+     "metin": "DUR: ana anahtarın saplama çapını ölç. Proje M5 varsayıyor, satıcı 3/8\" (≈ M10) yazıyor; M5 değilse bu pabuç saplamaya girmez: proje sorumlusuna sor.",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "DUR: şarj sigortası (7,5 A) ilk enerji 1 ve 2'de takılmaz; ne zaman takılacağı kayıtta yok: proje sorumlusuna sor. Takıldıktan sonra XT60E-F'nin pinleri hep gerilimlidir; kapağını tak.",
+     "sinif": "kayit"
+    }
+   ],
+   "uclar": {
+    "a": {
+     "parca_asamalari": {
+      "Ana anahtar": {
+       "bu_asamada": "bosta",
+       "takilacagi_asama": 10,
+       "sinif": "kayit",
+       "not": "anahtar ucu bantlı kalır"
+      },
+      "Yıldız barası": {
+       "bu_asamada": "tak",
+       "takilacagi_asama": 5,
+       "sinif": "kayit",
+       "not": null
+      }
+     }
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 10,
+     "asama_sinif": "kayit",
+     "asama_notu": "şarj girişi ucu etekte bağlanır",
+     "yapilis": "Şarj girişi panel konnektörüne lehim (cinsiyeti kararlaşınca): makaronu önce tele geçir; teli ≈ 5 mm soy, kalayla; kontak kabını lehimle doldurup teli içine oturt. Lehimlerken karşı fişi takılı tut, plastik yumuşayıp kontak kaymasın. Soğuyunca makaronu kabın üstüne çek. + ve − XT60 gövdesindeki işarete göre.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "damarlar": {
+    "G06.1": {
+     "yapilis_a": "Hat sigortası yuvasının bir kuyruğuna mavi pabucu sık; saplamaya bu pabuç girer. Öbür kuyruğa kablonun ucunu lehimle, makaronla ört. Yuva bu ucun dibinde durur; sigortayı takma, kartında yazan aşamada takılır.",
+     "yapilis_sinif": "kayit",
+     "asama_a": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 10,
+      "sinif": "kayit"
+     },
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 10,
+      "sinif": "kayit"
+     }
+    },
+    "G06.2": {
+     "asama_a": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 10,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Ana anahtar OFF iken de canlı: akü XT60'ta takılıyken bu kablo hat sigortası yuvasına kadar her zaman, şarj sigortası takılıyken şarj girişine kadar akü gerilimindedir; ana anahtar da mantar da kesmez. Üstünde çalışmadan önce aküyü XT60'tan ayır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Ana anahtarın iki saplaması ayrı uçtur: giriş saplaması akü tarafı (G03, G06), çıkış saplaması yük tarafı (G04, G07). Giriş ile çıkışa giden teli aynı saplamaya bağlama: anahtar devre dışı kalır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Hat sigortası yuvasının iki kuyruğu ayrı uçtur: biri kaynak tarafı, öbürü kablo. İkisini aynı noktaya bağlama: sigorta devre dışı kalır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Akü ayrı şarj ucuyla gelirse o kullanılır; bu kablo yapılmaz, proje sorumlusuna bildir.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "G07": {
+   "dur": [
+    {
+     "metin": "DUR: ana anahtarın saplama çapını ölç. Proje M5 varsayıyor, satıcı 3/8\" (≈ M10) yazıyor; M5 değilse bu pabuç saplamaya girmez: proje sorumlusuna sor.",
+     "sinif": "arastirma"
+    }
+   ],
+   "uclar": {
+    "a": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 10,
+     "asama_sinif": "kayit",
+     "asama_notu": "pabuç bantlı kalır"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    }
+   },
+   "damarlar": {
+    "G07.1": {
+     "yapilis_b": "Arayüz kartında akü bölücüsünün orta noktası pedine lehimle, makaronla ört; 22 AWG klemense girmez.",
+     "yapilis_sinif": "kayit",
+     "asama_a": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 10,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Ana anahtarın iki saplaması ayrı uçtur: giriş saplaması akü tarafı (G03, G06), çıkış saplaması yük tarafı (G04, G07). Giriş ile çıkışa giden teli aynı saplamaya bağlama: anahtar devre dışı kalır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "100 kΩ direnç ana anahtar ucunda, pabucun kovanında: direnç, bacaklar ve kovan makaronla tümüyle örtülü. Pabuç aşama 10'da çıkış saplamasına, G04'ün üstüne takılır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Sürekliliği ölçerken beklenen ≈ 100 kΩ'dur, bip değil.",
+     "sinif": "oneri"
+    }
+   ]
+  },
+  "G08": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Röle soketinin 30 kuyruğuna lehim + makaron. 30 (kontak) ile 86 (bobin +) yer değiştirirse acil stop röleyi bırakamaz: kapı 6'da 30 ↔ 86 ötmemeli.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "G09": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Röle soketinin 87 kuyruğuna lehim + makaron; bara ucu anahtarlı baranın 3. saplamasına.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "G10": {
+   "dur": [
+    {
+     "metin": "DUR: K2 rölesinin pimlerini lehimlemeden önce enerjisiz ölçerek bul: bobin boşta COM–NC öter, COM–NO ötmez. G10 COM'a; 5,6 Ω direnç NO'ya; NC boş kalır. Direnç NC'ye giderse anahtarlı bara acil stopta da direnç üzerinden beslenir.",
+     "sinif": "kayit"
+    }
+   ],
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    }
+   },
+   "damarlar": {
+    "G10.1": {
+     "yapilis_b": "K2 rölesinin COM pimine 12 AWG'yi doğrudan lehimle. Pim 12 AWG'yi taşımıyorsa kart üstünde kalın bakır şerit ya da tel köprü; 16 AWG ara köprü kullanılmaz.",
+     "yapilis_sinif": "kayit"
+    }
+   }
+  },
+  "G11": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Ön şarj kartı ucu 5,6 Ω direncin bacağına lehim + makaron; direnç K2 rölesinin NO pimine bağlı olmalı (G10 kartı). Kayıt yedek olarak direnç bacağına sarı pabuç + M5 diyor ama yöntemini yazmıyor: lehim tutmazsa dur, proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "G12": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 5,
+     "asama_sinif": "kayit",
+     "asama_notu": "bara ucu etiketli, bantlı"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 2
+    }
+   },
+   "damarlar": {
+    "G12.1": {
+     "asama_a": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 5,
+      "sinif": "kayit"
+     }
+    },
+    "G12.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 5,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Bu aşamada yalnız BTS ucunu bağla; bara uçlarını etiketle, bantla, boşta bırak: aşama 5'te bağlanır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "BTS güç klemensinin 12 AWG alıp almadığı kayıtta yok: dene; girmiyorsa çatal pabuç.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Bara ve sigorta kutusu ucu bu aşamada boşta kalır: o ucu şimdi yapma. Kabloyu tahminden uzun bırak; ucu aşama 5'te parça yerindeyken kısalt ve pabuçla (bu aşamada o ucun yolu ölçülemez).",
+     "sinif": "oneri"
+    }
+   ]
+  },
+  "G13": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 5,
+     "asama_sinif": "kayit",
+     "asama_notu": "bara ucu etiketli, bantlı"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 2
+    }
+   },
+   "damarlar": {
+    "G13.1": {
+     "asama_a": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 5,
+      "sinif": "kayit"
+     }
+    },
+    "G13.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 5,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Bu aşamada yalnız BTS ucunu bağla; bara uçlarını etiketle, bantla, boşta bırak: aşama 5'te bağlanır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "BTS güç klemensinin 12 AWG alıp almadığı kayıtta yok: dene; girmiyorsa çatal pabuç.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Bara ve sigorta kutusu ucu bu aşamada boşta kalır: o ucu şimdi yapma. Kabloyu tahminden uzun bırak; ucu aşama 5'te parça yerindeyken kısalt ve pabuçla (bu aşamada o ucun yolu ölçülemez).",
+     "sinif": "oneri"
+    }
+   ]
+  },
+  "M01": {
+   "kes": {
+    "mod": "motor-kesilmez",
+    "metin": "Motorun kendi kablosu: kesilmez. Yalnız BTS ucu yapılır (fiş varsa yalnız fiş kesilir, damarlar soyulup klemense girer); motor fişine dokunulmaz. Artan boy demet yanında katlanıp bağlanır.",
+    "sinif": "oneri"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 2,
+     "yapilis": "Motorun kendi kablosu: boyu kısaltılmaz. BTS ucunda fabrika fişi varsa yalnız fişi kes. M+ (kırmızı) ve M− (beyaz) damarlarını ≈ 7 mm soy ve bük (kalaylamadan); aynı yandaki iki motorun aynı damarlarını birlikte bükerek BTS M+ / M− klemensine sok, vidayı sık, çekerek dene. Klemens iki teli almazsa çatal pabuç.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 2
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Motor kablosu renkleri proje kuralına uymaz: motor − BEYAZ damardır; siyah damar enkoder GND'sidir (JGB37-520: 1 kırmızı M+, 2 beyaz M−, 3 sarı enkoder A, 4 yeşil enkoder B, 5 mavi enkoder VCC, 6 siyah enkoder GND).",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "Aynı yandaki iki motorun teli BTS'nin aynı M+ / M− klemensine paralel girer.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Ön motorun enkoder damarları (3–6) kullanılmaz: kesme; her birinin ucunu ayrı makaronla yalıt, katla, kablo bağıyla bağla.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Motorun kendi kablosu BTS'ye yetmezse dur: uzatma yöntemi kayıtta yok, proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "M02": {
+   "kes": {
+    "mod": "motor-kesilmez",
+    "metin": "Motorun kendi kablosu: kesilmez. Yalnız BTS ucu yapılır (fiş varsa yalnız fiş kesilir, damarlar soyulup klemense girer); motor fişine dokunulmaz. Artan boy demet yanında katlanıp bağlanır.",
+    "sinif": "oneri"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 2,
+     "yapilis": "Motorun kendi kablosu: boyu kısaltılmaz. BTS ucunda fabrika fişi varsa yalnız fişi kes. M+ (kırmızı) ve M− (beyaz) damarlarını ≈ 7 mm soy ve bük (kalaylamadan); aynı yandaki iki motorun aynı damarlarını birlikte bükerek BTS M+ / M− klemensine sok, vidayı sık, çekerek dene. Klemens iki teli almazsa çatal pabuç.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 2
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Motor kablosu renkleri proje kuralına uymaz: motor − BEYAZ damardır; siyah damar enkoder GND'sidir (JGB37-520: 1 kırmızı M+, 2 beyaz M−, 3 sarı enkoder A, 4 yeşil enkoder B, 5 mavi enkoder VCC, 6 siyah enkoder GND).",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "Aynı yandaki iki motorun teli BTS'nin aynı M+ / M− klemensine paralel girer.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Arka motorun enkoder damarları (3–6) kullanılır: kesme, etiketle; aşama 7'de N01 bunlara eklenir.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Motorun kendi kablosu BTS'ye yetmezse dur: uzatma yöntemi kayıtta yok, proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "M03": {
+   "kes": {
+    "mod": "motor-kesilmez",
+    "metin": "Motorun kendi kablosu: kesilmez. Yalnız BTS ucu yapılır (fiş varsa yalnız fiş kesilir, damarlar soyulup klemense girer); motor fişine dokunulmaz. Artan boy demet yanında katlanıp bağlanır.",
+    "sinif": "oneri"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 2,
+     "yapilis": "Motorun kendi kablosu: boyu kısaltılmaz. BTS ucunda fabrika fişi varsa yalnız fişi kes. M+ (kırmızı) ve M− (beyaz) damarlarını ≈ 7 mm soy ve bük (kalaylamadan); aynı yandaki iki motorun aynı damarlarını birlikte bükerek BTS M+ / M− klemensine sok, vidayı sık, çekerek dene. Klemens iki teli almazsa çatal pabuç.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 2
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Motor kablosu renkleri proje kuralına uymaz: motor − BEYAZ damardır; siyah damar enkoder GND'sidir (JGB37-520: 1 kırmızı M+, 2 beyaz M−, 3 sarı enkoder A, 4 yeşil enkoder B, 5 mavi enkoder VCC, 6 siyah enkoder GND).",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "Aynı yandaki iki motorun teli BTS'nin aynı M+ / M− klemensine paralel girer.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Ön motorun enkoder damarları (3–6) kullanılmaz: kesme; her birinin ucunu ayrı makaronla yalıt, katla, kablo bağıyla bağla.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Motorun kendi kablosu BTS'ye yetmezse dur: uzatma yöntemi kayıtta yok, proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "M04": {
+   "kes": {
+    "mod": "motor-kesilmez",
+    "metin": "Motorun kendi kablosu: kesilmez. Yalnız BTS ucu yapılır (fiş varsa yalnız fiş kesilir, damarlar soyulup klemense girer); motor fişine dokunulmaz. Artan boy demet yanında katlanıp bağlanır.",
+    "sinif": "oneri"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 2,
+     "yapilis": "Motorun kendi kablosu: boyu kısaltılmaz. BTS ucunda fabrika fişi varsa yalnız fişi kes. M+ (kırmızı) ve M− (beyaz) damarlarını ≈ 7 mm soy ve bük (kalaylamadan); aynı yandaki iki motorun aynı damarlarını birlikte bükerek BTS M+ / M− klemensine sok, vidayı sık, çekerek dene. Klemens iki teli almazsa çatal pabuç.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 2
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Motor kablosu renkleri proje kuralına uymaz: motor − BEYAZ damardır; siyah damar enkoder GND'sidir (JGB37-520: 1 kırmızı M+, 2 beyaz M−, 3 sarı enkoder A, 4 yeşil enkoder B, 5 mavi enkoder VCC, 6 siyah enkoder GND).",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "Aynı yandaki iki motorun teli BTS'nin aynı M+ / M− klemensine paralel girer.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Arka motorun enkoder damarları (3–6) kullanılır: kesme, etiketle; aşama 7'de N02 bunlara eklenir.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Motorun kendi kablosu BTS'ye yetmezse dur: uzatma yöntemi kayıtta yok, proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "G14": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 5,
+     "asama_sinif": "kayit",
+     "asama_notu": "bara ucu etiketli, bantlı"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 2
+    }
+   },
+   "damarlar": {
+    "G14.1": {
+     "yapilis_a": "Hat sigortası yuvasının bir kuyruğuna mavi pabucu sık; saplamaya bu pabuç girer. Öbür kuyruğa kablonun ucunu lehimle, makaronla ört. Yuva bu ucun dibinde durur; sigortayı takma, kartında yazan aşamada takılır.",
+     "yapilis_sinif": "kayit",
+     "asama_a": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 5,
+      "sinif": "kayit"
+     }
+    },
+    "G14.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 5,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Bu aşamada yalnız XL4016 girişini bağla; bara uçlarını etiketle, bantla, boşta bırak: aşama 5'te bağlanır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Hat sigortası yuvasının iki kuyruğu ayrı uçtur: biri kaynak tarafı, öbürü kablo. İkisini aynı noktaya bağlama: sigorta devre dışı kalır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Hat sigortası (7,5 A) ilk enerji 2'de (aşama 13) tek tek takılır; takılı değilken + damarında süreklilik yuvada kesilir, bu normaldir.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Bara ve sigorta kutusu ucu bu aşamada boşta kalır: o ucu şimdi yapma. Kabloyu tahminden uzun bırak; ucu aşama 5'te parça yerindeyken kısalt ve pabuçla (bu aşamada o ucun yolu ölçülemez).",
+     "sinif": "oneri"
+    }
+   ]
+  },
+  "G15": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 5,
+     "asama_sinif": "kayit",
+     "asama_notu": "bara ucu etiketli, bantlı"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 2
+    }
+   },
+   "damarlar": {
+    "G15.1": {
+     "yapilis_a": "Hat sigortası yuvasının bir kuyruğuna mavi pabucu sık; saplamaya bu pabuç girer. Öbür kuyruğa kablonun ucunu lehimle, makaronla ört. Yuva bu ucun dibinde durur; sigortayı takma, kartında yazan aşamada takılır.",
+     "yapilis_sinif": "kayit",
+     "asama_a": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 5,
+      "sinif": "kayit"
+     }
+    },
+    "G15.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 5,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Bu aşamada yalnız XL4016 girişini bağla; bara uçlarını etiketle, bantla, boşta bırak: aşama 5'te bağlanır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Hat sigortası yuvasının iki kuyruğu ayrı uçtur: biri kaynak tarafı, öbürü kablo. İkisini aynı noktaya bağlama: sigorta devre dışı kalır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Hat sigortası (7,5 A) ilk enerji 2'de (aşama 13) tek tek takılır; takılı değilken + damarında süreklilik yuvada kesilir, bu normaldir.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Bara ve sigorta kutusu ucu bu aşamada boşta kalır: o ucu şimdi yapma. Kabloyu tahminden uzun bırak; ucu aşama 5'te parça yerindeyken kısalt ve pabuçla (bu aşamada o ucun yolu ölçülemez).",
+     "sinif": "oneri"
+    }
+   ]
+  },
+  "G16": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    }
+   },
+   "damarlar": {
+    "G16.1": {
+     "yapilis_a": "Hat sigortası yuvasının bir kuyruğuna mavi pabucu sık; saplamaya bu pabuç girer. Öbür kuyruğa kablonun ucunu lehimle, makaronla ört. Yuva bu ucun dibinde durur; sigortayı takma, kartında yazan aşamada takılır.",
+     "yapilis_sinif": "kayit"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Hat sigortası yuvasının iki kuyruğu ayrı uçtur: biri kaynak tarafı, öbürü kablo. İkisini aynı noktaya bağlama: sigorta devre dışı kalır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Hat sigortası (5 A) ilk enerji 2'de (aşama 13) tek tek takılır; takılı değilken + damarında süreklilik yuvada kesilir, bu normaldir.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "SV1": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 2
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 5,
+     "asama_sinif": "kayit",
+     "asama_notu": "kart ucu etiketli, bantlı"
+    }
+   },
+   "damarlar": {
+    "SV1.1": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 5,
+      "sinif": "kayit"
+     }
+    },
+    "SV1.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 5,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kayıtlı istisna: XL4016 akım sınırı (≈ 10 A) bu 16 AWG hattın taşıma sınırının (≈ 8 A) üstünde. Şartı: dağıtım kartı klemensinde V+ ile GND arasında kısa devre denemesi (servolar ve uzatmalar sökülü, en çok 2 s, yanmaz zemin): XL4016 ilk 0,5 s'de en çok 10 A çekmeli, akımı kesmeli ya da düşürmeli, kablo 80 °C'nin altında kalmalı. Deneme yapılmazsa ya da tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kısa devre denemesi bu rehberde kapı 13'ün 3. alt adımında, servolar takılmadan önce yapılır; yöntemi orada.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Bu aşamada yalnız XL4016 A çıkışını bağla; dağıtım kartı ucunu etiketle, bantla: aşama 5'te bağlanır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "XL4016 A etiketli modül (A 6 V) olmalı; çıkış klemensinde + ucu yüz verisinde gösterilen yerde, kart baskısına bak.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "SV2": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 2
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 5,
+     "asama_sinif": "kayit",
+     "asama_notu": "kart ucu etiketli, bantlı"
+    }
+   },
+   "damarlar": {
+    "SV2.1": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 5,
+      "sinif": "kayit"
+     }
+    },
+    "SV2.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 5,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kayıtlı istisna: XL4016 akım sınırı (≈ 10 A) bu 16 AWG hattın taşıma sınırının (≈ 8 A) üstünde. Şartı: dağıtım kartı klemensinde V+ ile GND arasında kısa devre denemesi (servolar ve uzatmalar sökülü, en çok 2 s, yanmaz zemin): XL4016 ilk 0,5 s'de en çok 10 A çekmeli, akımı kesmeli ya da düşürmeli, kablo 80 °C'nin altında kalmalı. Deneme yapılmazsa ya da tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kısa devre denemesi bu rehberde kapı 13'ün 3. alt adımında, servolar takılmadan önce yapılır; yöntemi orada.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Bu aşamada yalnız XL4016 B çıkışını bağla; dağıtım kartı ucunu etiketle, bantla: aşama 5'te bağlanır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "XL4016 B etiketli modül (B 6 V) olmalı.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "SV3": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 3
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 3
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kayıtlı istisna: XL4016 akım sınırı (≈ 10 A) bu 16 AWG hattın taşıma sınırının (≈ 7,5 A) üstünde. Şartı: dağıtım kartı klemensinde V+ ile GND arasında kısa devre denemesi (servolar ve uzatmalar sökülü, en çok 2 s, yanmaz zemin): XL4016 ilk 0,5 s'de en çok 10 A çekmeli, akımı kesmeli ya da düşürmeli, kablo 80 °C'nin altında kalmalı. Deneme yapılmazsa ya da tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kısa devre denemesi bu rehberde kapı 13'ün 3. alt adımında, servolar takılmadan önce yapılır; yöntemi orada.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "XL4016 C etiketli modül (C 6 V) olmalı.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "G17": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 9,
+     "asama_sinif": "kayit",
+     "asama_notu": "kafa ucu boyundan geçirilir"
+    }
+   },
+   "damarlar": {
+    "G17.1": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 9,
+      "sinif": "kayit"
+     }
+    },
+    "G17.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 9,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kafa ucu aşama 9'da boyundan fişsiz geçirilir, kafa giriş klemensine sonra bağlanır; burada yalnız F3 sigortası ucu, yıldız ucu ve direk içi yol.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Boyun içinde pan ±90°, tilt ±13°'de kablo gerilmemeli.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "G18": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 5,
+     "asama_sinif": "kayit",
+     "asama_notu": "sigorta kutusu ucu etiketli, bantlı",
+     "parca_asamalari": {
+      "Sigorta kutusu": {
+       "bu_asamada": "bosta",
+       "takilacagi_asama": 5,
+       "sinif": "kayit",
+       "not": "sigorta kutusu ucu etiketli, bantlı"
+      },
+      "Yıldız barası": {
+       "bu_asamada": "bosta",
+       "takilacagi_asama": 5,
+       "sinif": "kayit",
+       "not": "bara ucu etiketli, bantlı"
+      }
+     }
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 2
+    }
+   },
+   "damarlar": {
+    "G18.1": {
+     "asama_a": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 5,
+      "sinif": "kayit"
+     }
+    },
+    "G18.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 5,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Bu aşamada yalnız XL4016 çevre girişini bağla; sigorta kutusu ve yıldız uçlarını etiketle, bantla: aşama 5'te bağlanır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "XL4016 çevre etiketli modül (ÇEVRE 5 V) olmalı: buna 6 V'luk modül takılırsa sonar bölücüsü ESP32'ye 3,6 V'un üstünde verir.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Bara ve sigorta kutusu ucu bu aşamada boşta kalır: o ucu şimdi yapma. Kabloyu tahminden uzun bırak; ucu aşama 5'te parça yerindeyken kısalt ve pabuçla (bu aşamada o ucun yolu ölçülemez).",
+     "sinif": "oneri"
+    }
+   ]
+  },
+  "G19": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 2
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 5,
+     "asama_sinif": "kayit",
+     "asama_notu": "kart ucu etiketli, bantlı"
+    }
+   },
+   "damarlar": {
+    "G19.1": {
+     "yapilis_a": "Hat sigortası yuvasının bir kuyruğunu XL4016 çevre OUT+ klemensine sok, sık, çekerek dene; öbür kuyruğa kablonun + damarını lehimle, makaronla ört. Sigortayı takma.",
+     "yapilis_sinif": "oneri",
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 5,
+      "sinif": "kayit"
+     }
+    },
+    "G19.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 5,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Bu aşamada yalnız XL4016 çevre çıkışını bağla; arayüz kartı ucunu etiketle, bantla: aşama 5'te bağlanır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Hat sigortası yuvasının iki kuyruğu ayrı uçtur: biri kaynak tarafı, öbürü kablo. İkisini aynı noktaya bağlama: sigorta devre dışı kalır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "2 A mini hat sigortası XL4016 çevre OUT+ ucunun dibinde; aşama 10'da, çevre çıkışı yüksüz ölçüldükten sonra takılır.",
+     "sinif": "oneri"
+    }
+   ]
+  },
+  "G20": {
+   "dur": [
+    {
+     "metin": "DUR: göğüs regülatöründe vidalı klemens yok, lehim pedi var (satıcı fotoğrafı); ters kutup koruması da yok. + ve − damarını pede lehimlemeden önce süreklilikle doğrula, pedin yanındaki yazıya göre bağla: karışırsa kart yanar.",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "DUR: göğüs regülatörünün yeri ve vidası kayıtta yok: kartı takmadan proje sorumlusuna sor; yer belli olunca G20 / G21'i ölç, kes.",
+     "sinif": "bilinmiyor"
+    }
+   ],
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    }
+   },
+   "damarlar": {
+    "G20.1": {
+     "yapilis_b": "Lehim pedi: teli ≈ 5 mm soy, kalayla, pede lehimle; açıkta bakır kalmasın, üstüne makaron. Pedin yanındaki baskıya göre (IN+) bağla.",
+     "yapilis_sinif": "oneri"
+    },
+    "G20.2": {
+     "yapilis_a": "Lehim pedi: teli ≈ 5 mm soy, kalayla, pede lehimle; açıkta bakır kalmasın, üstüne makaron. Pedin yanındaki baskıya göre (IN−) bağla.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "uyarilar": []
+  },
+  "G21": {
+   "dur": [
+    {
+     "metin": "DUR: göğüs regülatöründe vidalı klemens yok, lehim pedi var (satıcı fotoğrafı); ters kutup koruması da yok. + ve − damarını pede lehimlemeden önce süreklilikle doğrula, pedin yanındaki yazıya göre bağla: karışırsa kart yanar.",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "DUR: ekranın jak kutbunu aşama 1'de adaptör fişinden ölçtüğün sonuca göre yap; ölçmediysen lehimleme.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "DUR: göğüs regülatörünün yeri ve vidası kayıtta yok: kartı takmadan proje sorumlusuna sor; yer belli olunca G20 / G21'i ölç, kes.",
+     "sinif": "bilinmiyor"
+    }
+   ],
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 9
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 11,
+     "asama_sinif": "kayit",
+     "asama_notu": "ekran ucu enerjisizken takılır"
+    }
+   },
+   "damarlar": {
+    "G21.1": {
+     "yapilis_a": "Lehim pedi: teli ≈ 5 mm soy, kalayla, pede lehimle; açıkta bakır kalmasın, üstüne makaron. Pedin yanındaki baskıya göre (OUT+) bağla.",
+     "yapilis_sinif": "oneri",
+     "yapilis_b": "90° DC jak fişinin kapağını ve makaronu önce tele geçir; + damarını jakın aşama 1'de + çıkan kontağına (iç kontak + okunduysa iç kontağa) lehimle, kapağı vidala. Fiş ölçüsü ekran gelince belli olur.",
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 11,
+      "sinif": "kayit"
+     }
+    },
+    "G21.2": {
+     "yapilis_a": "Lehim pedi: teli ≈ 5 mm soy, kalayla, pede lehimle; açıkta bakır kalmasın, üstüne makaron. Pedin yanındaki baskıya göre (OUT−) bağla.",
+     "yapilis_sinif": "oneri",
+     "yapilis_b": "− damarını jak fişinin öbür kontağına (iç kontak + ise dış kontağa) lehimle.",
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 11,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Regülatörü ekrana bağlamadan önce 12 V'a ayarlı olmalı; ekranlı ilk açılışta F6 sigortası atmamalı (aşama 13).",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Ekran ucu aşama 11'de, enerji yokken takılır.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "G22": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 5
+    }
+   },
+   "damarlar": {
+    "G22.1": {
+     "yapilis_a": "Mavi pabuç hat sigortası yuvasının 16 AWG kuyruğuna sıkılır, 22 AWG tele değil; 22 AWG tel yuvanın öbür kuyruğuna lehim + makaron. Yuva bara ucunun dibinde.",
+     "yapilis_sinif": "kayit"
+    },
+    "G22.2": {
+     "yapilis_b": "22 AWG teli ≈ 5 cm 18 AWG siyah ara parçaya lehimle, makaronla ört; kırmızı pabuç ara parçaya sıkılır, yıldız saplamasına girer.",
+     "yapilis_sinif": "kayit"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Hat sigortası yuvasının iki kuyruğu ayrı uçtur: biri kaynak tarafı, öbürü kablo. İkisini aynı noktaya bağlama: sigorta devre dışı kalır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kutup: + damarı PC817 modülünün IN2 + klemensine, IN2 − klemensinden − damarı yıldız barasına. Ters bağlıyken enerji verme; modülde ters gerilim koruması olup olmadığı kayıtta yok.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Bara durumu hattının 2 A mini sigortası ilk enerji 2'de (aşama 13) takılır.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "A01": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 6
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 10,
+     "asama_sinif": "kayit",
+     "asama_notu": "mantar ucu etiketli, bantlı"
+    }
+   },
+   "damarlar": {
+    "A01.1": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 10,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Mantarın iki NC vidası ayrı uçtur: A01 birine, A02 öbürüne. İkisini aynı vidaya bağlama: acil stop devre dışı kalır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Mantar ucu aşama 10'da NC 1. vidaya bağlanır; o zamana kadar etiketli, bantlı.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "ACİL STOPTA ENERJİLİ: F5 sigortasından mantara giden tel mantara basılıyken de gerilimlidir.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "A02": {
+   "uclar": {
+    "a": {
+     "parca_asamalari": {
+      "Acil stop mantarı": {
+       "bu_asamada": "bosta",
+       "takilacagi_asama": 10,
+       "sinif": "kayit",
+       "not": "mantar ucu etiketli, bantlı"
+      },
+      "Acil stop düğümü (mantar NC çıkışı)": {
+       "bu_asamada": "tak",
+       "takilacagi_asama": 6,
+       "sinif": "kayit",
+       "not": null
+      }
+     }
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 6
+    }
+   },
+   "damarlar": {
+    "A02.1": {
+     "asama_a": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 10,
+      "sinif": "kayit"
+     },
+     "ara_eleman": {
+      "ne": "el acil stopu köprüsü: 2 pin 5,08 mm klemens, iki ucu kısa telle köprülü",
+      "yer": "mantar ile acil stop düğüm kartı arasında, güç panelinde",
+      "yontem": "Mantardan gelen parça klemensin bir ucuna, düğüm kartına giden parça öbür ucuna; iki uç kısa 18 AWG telle köprülü kalır. Köprü yoksa K1 rölesi çekmez.",
+      "sinif": "kayit"
+     }
+    },
+    "A02.2": {
+     "yapilis_b": "Röle soketi kuyruğuna (86) lehim + makaron: makaronu önce tele geçir, teli ≈ 6 mm soy, kuyrukla yan yana bükerek lehimle. Makaronu hemen büzme: önce kapı 6'daki K1 diyot bacağı satırını ölç, sonra makaronu eklemin üstüne çekip ısıt.",
+     "yapilis_sinif": "kayit"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Mantarın iki NC vidası ayrı uçtur: A01 birine, A02 öbürüne. İkisini aynı vidaya bağlama: acil stop devre dışı kalır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Mantar ucu aşama 10'da NC 2. vidaya bağlanır; düğüm kartı ve röle uçları bu aşamada.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "A03": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 6
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 6
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "1N4007 K1 rölesinin bobin uçlarının dibinde (soketin 86 / 85 kuyruklarının üstünde, lehim + makaron); bantlı uç (katot) 86'ya.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "A04": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 6
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 6
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "18 AWG uç 5,08 mm klemense: tak, çekerek dene.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "A05": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 6
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 6
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "1N4007 ön şarj kartında K2 rölesinin bobin uçlarının dibinde; bantlı uç (katot) bobin + ucuna.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "A06": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 6
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 6
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Düğüm ucu: düğüm kartında bir klemensin kuyruğuna (kart altı) lehim + makaron, klemense değil. − ucu arayüz kartının GND pedine lehim.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kutup: + damar düğüm kartından PC817 #1 IN1+ ucuna, − damar IN1− ucundan arayüz kartının GND pedine. Bağladıktan sonra enerjisizken süreklilikle bak: IN1− ↔ arayüz kartı GND öter, IN1+ ↔ arayüz kartı GND ötmez.",
+     "sinif": "oneri"
+    }
+   ]
+  },
+  "X01": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 4,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 4,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "damarlar": {
+    "X01.12": {
+     "karar_bekliyor": "PC817 modülünde çıkış tarafının ayrı VCC pini var mı kayıtta yok. Varsa yalnız ESP32 3V3 pinine bağlanır, yoksa bu damar yapılmaz; hangisi olacağı proje sorumlusunda. Hiçbir durumda 5 V'a bağlama.",
+     "uyari": "yalnız 3V3; 5 V'a bağlanırsa ESP32 girişine 5 V gider"
+    },
+    "X01.13": {
+     "karar_bekliyor": "Seri 1N5819'un yeri (arayüz kartı üstünde mi, damar üstünde mi) kayıtta yok: bu damarı bağlama, proje sorumlusuna sor. Yön kayıtlı: anot çevre 5 V tarafında, katot (bantlı uç) ESP32 VIN tarafında.",
+     "uyari": "diyotsuz bağlama",
+     "ara_eleman": {
+      "ne": "1N5819 seri diyot",
+      "yer": "kayıtta yok: karar bekliyor (bağlama, sor)",
+      "yontem": "Karar gelince: anot çevre 5 V tarafında, katot (bantlı uç) ESP32 VIN tarafında; diyot ve lehimler makaronla tümüyle örtülü.",
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Bağlantı çizimindeki satır sırası pin sırası değildir: her teli kart üstündeki yazıya göre tak.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "14 damar tek kablodur ama A ucu iki yere gider: 9., 10. ve 12. damar PC817 modülüne, öbürleri arayüz kartına; B uçlarının hepsi ESP32'de.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "X01.12 (3V3) ile X01.13 (5 V) ikisi de kırmızı: etiketsiz takma; X01.12 ↔ X01.13 ötmemeli.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "X01.5 / X01.6 (BTS IS) bölücü çıkışıdır; BTS tarafındaki IS uçları kapı 7'deki ölçümden önce bağlanmaz (B01 / B02).",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "B01": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "damarlar": {
+    "B01.3": {
+     "uyari": "R_EN ve L_EN aynı uçtur: ikisi birlikte bu damara",
+     "yapilis_a": "BTS kartında R_EN ile L_EN birleşir (kayıt: kart üstünde kısa köprü). Yapılış: iki kısa dişi jumper ucunu bu telin ucuna birlikte lehimle (Y ek), makaronla kapat; biri R_EN'e, öbürü L_EN'e.",
+     "yapilis_sinif": "oneri"
+    },
+    "B01.4": {
+     "uyari": "IS direnci kapı 7'de ölçülüp değer bildirilmeden arayüz kartına takma",
+     "yapilis_a": "BTS kartında R_IS ile L_IS birleşir (kayıt: kart üstünde kısa köprü). Yapılış: iki kısa dişi jumper ucunu bu telin ucuna birlikte lehimle (Y ek), makaronla kapat; biri R_IS'e, öbürü L_IS'e.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Bağlantı çizimindeki satır sırası pin sırası değildir: her teli kart üstündeki yazıya göre tak.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "BTS kartında pin adlarını kart üstü yazıya göre bağla; VCC'nin dış 5 V istediğini kart yazısından oku.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "B02": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "damarlar": {
+    "B02.3": {
+     "uyari": "R_EN ve L_EN aynı uçtur: ikisi birlikte bu damara. Damarın öbür ucu arayüz kartındaki BTS EN düğümüne gider; ESP32 GPIO13'e X01.11 üzerinden ulaşır.",
+     "yapilis_a": "BTS kartında R_EN ile L_EN birleşir (kayıt: kart üstünde kısa köprü). Yapılış: iki kısa dişi jumper ucunu bu telin ucuna birlikte lehimle (Y ek), makaronla kapat; biri R_EN'e, öbürü L_EN'e.",
+     "yapilis_sinif": "oneri"
+    },
+    "B02.4": {
+     "uyari": "IS direnci kapı 7'de ölçülüp değer bildirilmeden arayüz kartına takma",
+     "yapilis_a": "BTS kartında R_IS ile L_IS birleşir (kayıt: kart üstünde kısa köprü). Yapılış: iki kısa dişi jumper ucunu bu telin ucuna birlikte lehimle (Y ek), makaronla kapat; biri R_IS'e, öbürü L_IS'e.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Bağlantı çizimindeki satır sırası pin sırası değildir: her teli kart üstündeki yazıya göre tak.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "BTS kartında pin adlarını kart üstü yazıya göre bağla; VCC'nin dış 5 V istediğini kart yazısından oku.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "N01": {
+   "dur": [
+    {
+     "metin": "DUR: motor ucunda kayıt çelişkili: uç türü konnektör (dişi uç pine), aşama 7 notu uzatmanın motorun kendi kablosundaki enkoder damarına eklendiğini söylüyor. Doğrulanmadan motor ucunu takma / lehimleme; proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ],
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "damarlar": {
+    "N01.1": {
+     "uyari": "sarı tel → motorun sarı (3, enkoder A) damarı: uç adındaki renk motor telinin rengidir",
+     "yapilis_a": "Motor kablosunun (M02) sarı (3, enkoder A) damarına lehimle: makaronu önce geçir, damarları yan yana bük, lehimle, makaronu ısıt. Dört eki 10 mm arayla kaydır.",
+     "yapilis_sinif": "oneri"
+    },
+    "N01.2": {
+     "uyari": "mavi tel → motorun yeşil (4, enkoder B) damarı: uç adındaki renk motor telinin rengidir",
+     "yapilis_a": "Motor kablosunun (M02) yeşil (4, enkoder B) damarına lehimle: makaronu önce geçir, damarları yan yana bük, lehimle, makaronu ısıt.",
+     "yapilis_sinif": "oneri",
+     "ara_eleman": {
+      "ne": "1 kΩ seri direnç",
+      "yer": "ESP32 pinine yakın",
+      "yontem": "ESP32 ucuna 3–4 cm kala teli kes, direnci araya lehimle, direnç ve iki lehimi tek makaronla tümüyle ört; süreklilikte beklenen ≈ 1 kΩ",
+      "sinif": "oneri"
+     }
+    },
+    "N01.3": {
+     "uyari": "kırmızı tel → motorun mavi (5, enkoder VCC) damarı: uç adındaki renk motor telinin rengidir",
+     "yapilis_a": "Motor kablosunun (M02) mavi (5, enkoder VCC) damarına lehimle: makaronu önce geçir, damarları yan yana bük, lehimle, makaronu ısıt.",
+     "yapilis_sinif": "oneri"
+    },
+    "N01.4": {
+     "uyari": "siyah tel → motorun siyah (6, enkoder GND) damarı: uç adındaki renk motor telinin rengidir",
+     "yapilis_a": "Motor kablosunun (M02) siyah (6, enkoder GND) damarına lehimle: makaronu önce geçir, damarları yan yana bük, lehimle, makaronu ısıt.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Uzatma teli rengi motor damarının rengiyle aynı değil: sarı tel motorun sarı (3), mavi tel motorun yeşil (4), kırmızı tel motorun mavi (5), siyah tel motorun siyah (6) damarına. Uç adındaki renk motor telinin rengidir.",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "Bağlamadan önce enkoder çıkış türünü ölç: motor milini elle çevirirken A / B uçlarını izle (kayıtlı teyit). ESP32 modülü PSRAM'sız olmalı (GPIO16 / 17 kullanılıyor).",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "N02": {
+   "dur": [
+    {
+     "metin": "DUR: motor ucunda kayıt çelişkili: uç türü konnektör (dişi uç pine), aşama 7 notu uzatmanın motorun kendi kablosundaki enkoder damarına eklendiğini söylüyor. Doğrulanmadan motor ucunu takma / lehimleme; proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ],
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "damarlar": {
+    "N02.1": {
+     "uyari": "sarı tel → motorun sarı (3, enkoder A) damarı: uç adındaki renk motor telinin rengidir",
+     "yapilis_a": "Motor kablosunun (M04) sarı (3, enkoder A) damarına lehimle: makaronu önce geçir, damarları yan yana bük, lehimle, makaronu ısıt. Dört eki 10 mm arayla kaydır.",
+     "yapilis_sinif": "oneri",
+     "ara_eleman": {
+      "ne": "1 kΩ seri direnç",
+      "yer": "ESP32 pinine yakın",
+      "yontem": "ESP32 ucuna 3–4 cm kala teli kes, direnci araya lehimle, direnç ve iki lehimi tek makaronla tümüyle ört; süreklilikte beklenen ≈ 1 kΩ",
+      "sinif": "oneri"
+     }
+    },
+    "N02.2": {
+     "uyari": "mavi tel → motorun yeşil (4, enkoder B) damarı: uç adındaki renk motor telinin rengidir",
+     "yapilis_a": "Motor kablosunun (M04) yeşil (4, enkoder B) damarına lehimle: makaronu önce geçir, damarları yan yana bük, lehimle, makaronu ısıt.",
+     "yapilis_sinif": "oneri"
+    },
+    "N02.3": {
+     "uyari": "kırmızı tel → motorun mavi (5, enkoder VCC) damarı: uç adındaki renk motor telinin rengidir",
+     "yapilis_a": "Motor kablosunun (M04) mavi (5, enkoder VCC) damarına lehimle: makaronu önce geçir, damarları yan yana bük, lehimle, makaronu ısıt.",
+     "yapilis_sinif": "oneri"
+    },
+    "N02.4": {
+     "uyari": "siyah tel → motorun siyah (6, enkoder GND) damarı: uç adındaki renk motor telinin rengidir",
+     "yapilis_a": "Motor kablosunun (M04) siyah (6, enkoder GND) damarına lehimle: makaronu önce geçir, damarları yan yana bük, lehimle, makaronu ısıt.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Uzatma teli rengi motor damarının rengiyle aynı değil: sarı tel motorun sarı (3), mavi tel motorun yeşil (4), kırmızı tel motorun mavi (5), siyah tel motorun siyah (6) damarına. Uç adındaki renk motor telinin rengidir.",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "Bağlamadan önce enkoder çıkış türünü ölç: motor milini elle çevirirken A / B uçlarını izle (kayıtlı teyit). ESP32 modülü PSRAM'sız olmalı (GPIO16 / 17 kullanılıyor).",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "I01": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 4,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 4,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "PCA9685 V+ klemensi boş kalır; servo gücü dağıtım kartlarından.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "I02": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 4,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 4,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "PCA9685'in çıkış başlığından zincirleme; BNO055 X ekseni öne.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "P01": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 4,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 4,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Yalnız sinyal damarları bağlanır: PCA9685'in V+ klemensine ve kanal başlıklarının V+ pinine tel takılmaz; takılırsa XL4016 A / B / C çıkışları birbirine bağlanır. Kanal başlığında yalnız sinyal (PWM) pinine tak.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Bu rehberde sağ / sol, robota ÖNDEN bakan kişinin sağı / soludur (robotun kendi sağı / solu değildir). Kablo adları, etiketler ve kart üstü yazılar da böyledir. Kart üstündeki / etiketteki ada göre bağla (kural 7).",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "P02": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 4,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 4,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Yalnız sinyal damarları bağlanır: PCA9685'in V+ klemensine ve kanal başlıklarının V+ pinine tel takılmaz; takılırsa XL4016 A / B / C çıkışları birbirine bağlanır. Kanal başlığında yalnız sinyal (PWM) pinine tak.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Bu rehberde sağ / sol, robota ÖNDEN bakan kişinin sağı / soludur (robotun kendi sağı / solu değildir). Kablo adları, etiketler ve kart üstü yazılar da böyledir. Kart üstündeki / etiketteki ada göre bağla (kural 7).",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "P03": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Yalnız sinyal damarları bağlanır: PCA9685'in V+ klemensine ve kanal başlıklarının V+ pinine tel takılmaz; takılırsa XL4016 A / B / C çıkışları birbirine bağlanır. Kanal başlığında yalnız sinyal (PWM) pinine tak.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "Q01": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Sonar pin bloğu içe bakar; dört damar üç ayrı yere gider: Trig PCA9685'e, Echo ve VCC / GND arayüz kartına.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Bu rehberde sağ / sol, robota ÖNDEN bakan kişinin sağı / soludur (robotun kendi sağı / solu değildir). Kablo adları, etiketler ve kart üstü yazılar da böyledir. Kart üstündeki / etiketteki ada göre bağla (kural 7).",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "Q02": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Sonar pin bloğu içe bakar; dört damar üç ayrı yere gider: Trig PCA9685'e, Echo ve VCC / GND arayüz kartına.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "Q03": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7,
+     "yapilis": "Kayıtlı yöntem: dişi-dişi jumper kablosunun fabrika sıkılı dişi ucu kullanılır, 22 AWG tel lehim + makaronla uzatılır. Nasıl: makaronu önce 22 AWG tele geçir; jumper'ı ortadan kes, iki teli ≈ 6 mm soy, yan yana bük, lehimle; makaronu ekin üstüne çekip ısıt. Jumper kuyruğu en çok 5 cm kalsın; dişi ucu pine sonuna kadar it.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Sonar pin bloğu içe bakar; dört damar üç ayrı yere gider: Trig PCA9685'e, Echo ve VCC / GND arayüz kartına.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Bu rehberde sağ / sol, robota ÖNDEN bakan kişinin sağı / soludur (robotun kendi sağı / solu değildir). Kablo adları, etiketler ve kart üstü yazılar da böyledir. Kart üstündeki / etiketteki ada göre bağla (kural 7).",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "S01": {
+   "kes": {
+    "mod": "ek",
+    "metin": "Fişli uçlar kesilmez; iki 1 m uzatma ortadan birleştirilir (EK kutusu). Önce yerinde iple ölç; toplam boy = ölçü + her uç için 20 mm; ölçü tahmini %30'dan çok aşarsa dur, proje sorumlusuna sor.",
+    "sinif": "oneri"
+   },
+   "ek": {
+    "parca_sayisi": 2,
+    "yer": "Yolun sabit kısmında: eklemden (omuz lopu, dirsek), boyun tünelinden ve U kasetinden uzak. Ek yerini kesmeden önce kablo yerindeyken işaretle.",
+    "yontem": "İki 1 m uzatma: kart ucundakinin dişi fişi, servo ucundakinin erkek fişi kalır; iki uzatmayı birleştir: birleşecek iki ucu kes, toplam boy KES'teki boya eşit olacak kadar kısalt. Makaronları önce geçir; üç damarı aynı renk aynı renge, ekleri 10 mm arayla kaydırarak yan yana bükerek lehimle; her eke makaron, sonra üçünü örten geniş makaron.",
+    "fabrika_fisi": "ikisi",
+    "sinif": "oneri",
+    "kayitli": "ek U kasetine girmez"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 9
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 12,
+     "asama_sinif": "kayit",
+     "asama_notu": "servo ucu kol takılınca bağlanır"
+    }
+   },
+   "damarlar": {
+    "S01.1": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    },
+    "S01.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    },
+    "S01.3": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kayıtlı istisna: bu 22 AWG servo uzatmasını XL4016 akım sınırı (≈ 10 A) korur, kablonun taşıma sınırı (≈ 2,5 A) bunun altında. Şartı: tek bir 1 m uzatmanın servo ucunda V+ ile GND arasında kısa devre denemesi (servo takılı değil, en çok 2 s, yanmaz zemin): XL4016 ilk 0,5 s'de en çok 10 A çekmeli, akımı kesmeli ya da düşürmeli, uzatma 80 °C'nin altında kalmalı. Deneme bir kez yapılır, her uzatmada değil. Tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kısa devre denemesi bu uzatmada yapılmaz: bu rehberde kapı 13'ün 3. alt adımında, robotta döşenmemiş yedek bir uzatmayla yapılır; yöntemi orada. Kapı 12 geçtikten sonra, kapı 13'e başlamadan, enerji yokken bu uzatmanın dağıtım kartındaki fişini çıkar (kapı 13 servo fişlerini çıkık ister); ne zaman geri takılacağı kapı 13'te, servo hattı yükte ölçümünün önünde yazar.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Bu rehberde sağ / sol, robota ÖNDEN bakan kişinin sağı / soludur (robotun kendi sağı / solu değildir). Kablo adları, etiketler ve kart üstü yazılar da böyledir. Kart üstündeki / etiketteki ada göre bağla (kural 7).",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Servo fişinde kahverengi ya da siyah tel GND, kırmızı V+, turuncu, sarı ya da beyaz tel sinyaldir (üretici; teslimde bak).",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "Dağıtım kartındaki 3 pinli çıkışın pin sırası her çıkışta aynı; öneri sırası sinyal, V+, GND ve GND tarafı kart üstünde işaretli. Fişi koyu tel GND pinine gelecek yönde tak.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Kol içi kanal sırası (omuz öne-arka, omuz yana, dirsek, bilek) kablajda doğrulanacak diye işaretli: takmadan önce servonun hangi eklemde olduğuna bak.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Bu servonun ek yeri için ayrı karar yok: EK kutusundaki kurala uy, ek yerini kartına yaz.",
+     "sinif": "oneri"
+    }
+   ]
+  },
+  "S02": {
+   "dur": [
+    {
+     "metin": "DUR: kayıt çelişkili: servo ucunun uç türü konnektör (fiş), aşama 12 notu \"omuz yana servosunun kablosu kısaltılıp lehimle eklenir, dirsek servosu JR fişiyle takılır, bilek servosunun kablosu lehimle eklenir\" diyor. Doğrulanmadan takma / lehimleme; proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ],
+   "kes": {
+    "mod": "ek",
+    "metin": "Fişli uçlar kesilmez; iki 1 m uzatma ortadan birleştirilir (EK kutusu). Önce yerinde iple ölç; toplam boy = ölçü + her uç için 20 mm; ölçü tahmini %30'dan çok aşarsa dur, proje sorumlusuna sor.",
+    "sinif": "oneri"
+   },
+   "ek": {
+    "parca_sayisi": 2,
+    "yer": "Yolun sabit kısmında: eklemden (omuz lopu, dirsek), boyun tünelinden ve U kasetinden uzak. Ek yerini kesmeden önce kablo yerindeyken işaretle.",
+    "yontem": "İki 1 m uzatma: kart ucundakinin dişi fişi, servo ucundakinin erkek fişi kalır; iki uzatmayı birleştir: birleşecek iki ucu kes, toplam boy KES'teki boya eşit olacak kadar kısalt. Makaronları önce geçir; üç damarı aynı renk aynı renge, ekleri 10 mm arayla kaydırarak yan yana bükerek lehimle; her eke makaron, sonra üçünü örten geniş makaron. Servo ucu: uzatmanın erkek fişini kes; omuz yana servosunun kendi kablosunu kısaltıp uzatmaya aynı yöntemle lehimle (montaj rehberi adım 39).",
+    "fabrika_fisi": "a",
+    "sinif": "oneri",
+    "kayitli": "Omuz yana servosunun kablosu kısaltılıp eklenir, bilek kablosu lehimle eklenir, dirsek JR fişiyle takılır; ek U kasetine girmez."
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 9
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 12,
+     "asama_sinif": "kayit",
+     "asama_notu": "servo ucu kol takılınca bağlanır"
+    }
+   },
+   "damarlar": {
+    "S02.1": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    },
+    "S02.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    },
+    "S02.3": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kayıtlı istisna: bu 22 AWG servo uzatmasını XL4016 akım sınırı (≈ 10 A) korur, kablonun taşıma sınırı (≈ 2,5 A) bunun altında. Şartı: tek bir 1 m uzatmanın servo ucunda V+ ile GND arasında kısa devre denemesi (servo takılı değil, en çok 2 s, yanmaz zemin): XL4016 ilk 0,5 s'de en çok 10 A çekmeli, akımı kesmeli ya da düşürmeli, uzatma 80 °C'nin altında kalmalı. Deneme bir kez yapılır, her uzatmada değil. Tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kısa devre denemesi bu uzatmada yapılmaz: bu rehberde kapı 13'ün 3. alt adımında, robotta döşenmemiş yedek bir uzatmayla yapılır; yöntemi orada. Kapı 12 geçtikten sonra, kapı 13'e başlamadan, enerji yokken bu uzatmanın dağıtım kartındaki fişini çıkar (kapı 13 servo fişlerini çıkık ister); ne zaman geri takılacağı kapı 13'te, servo hattı yükte ölçümünün önünde yazar.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Bu rehberde sağ / sol, robota ÖNDEN bakan kişinin sağı / soludur (robotun kendi sağı / solu değildir). Kablo adları, etiketler ve kart üstü yazılar da böyledir. Kart üstündeki / etiketteki ada göre bağla (kural 7).",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Servo fişinde kahverengi ya da siyah tel GND, kırmızı V+, turuncu, sarı ya da beyaz tel sinyaldir (üretici; teslimde bak).",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "Dağıtım kartındaki 3 pinli çıkışın pin sırası her çıkışta aynı; öneri sırası sinyal, V+, GND ve GND tarafı kart üstünde işaretli. Fişi koyu tel GND pinine gelecek yönde tak.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Kol içi kanal sırası (omuz öne-arka, omuz yana, dirsek, bilek) kablajda doğrulanacak diye işaretli: takmadan önce servonun hangi eklemde olduğuna bak.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "S03": {
+   "kes": {
+    "mod": "ek",
+    "metin": "Fişli uçlar kesilmez; iki 1 m uzatma ortadan birleştirilir (EK kutusu). Önce yerinde iple ölç; toplam boy = ölçü + her uç için 20 mm; ölçü tahmini %30'dan çok aşarsa dur, proje sorumlusuna sor.",
+    "sinif": "oneri"
+   },
+   "ek": {
+    "parca_sayisi": 2,
+    "yer": "Yolun sabit kısmında: eklemden (omuz lopu, dirsek), boyun tünelinden ve U kasetinden uzak. Ek yerini kesmeden önce kablo yerindeyken işaretle.",
+    "yontem": "İki 1 m uzatma: kart ucundakinin dişi fişi, servo ucundakinin erkek fişi kalır; iki uzatmayı birleştir: birleşecek iki ucu kes, toplam boy KES'teki boya eşit olacak kadar kısalt. Makaronları önce geçir; üç damarı aynı renk aynı renge, ekleri 10 mm arayla kaydırarak yan yana bükerek lehimle; her eke makaron, sonra üçünü örten geniş makaron. Servo ucu: dirsek servosu JR fişiyle takılır.",
+    "fabrika_fisi": "ikisi",
+    "sinif": "oneri",
+    "kayitli": "Omuz yana servosunun kablosu kısaltılıp eklenir, bilek kablosu lehimle eklenir, dirsek JR fişiyle takılır; ek U kasetine girmez."
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 9
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 12,
+     "asama_sinif": "kayit",
+     "asama_notu": "servo ucu kol takılınca bağlanır"
+    }
+   },
+   "damarlar": {
+    "S03.1": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    },
+    "S03.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    },
+    "S03.3": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kayıtlı istisna: bu 22 AWG servo uzatmasını XL4016 akım sınırı (≈ 10 A) korur, kablonun taşıma sınırı (≈ 2,5 A) bunun altında. Şartı: tek bir 1 m uzatmanın servo ucunda V+ ile GND arasında kısa devre denemesi (servo takılı değil, en çok 2 s, yanmaz zemin): XL4016 ilk 0,5 s'de en çok 10 A çekmeli, akımı kesmeli ya da düşürmeli, uzatma 80 °C'nin altında kalmalı. Deneme bir kez yapılır, her uzatmada değil. Tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kısa devre denemesi bu uzatmada yapılmaz: bu rehberde kapı 13'ün 3. alt adımında, robotta döşenmemiş yedek bir uzatmayla yapılır; yöntemi orada. Kapı 12 geçtikten sonra, kapı 13'e başlamadan, enerji yokken bu uzatmanın dağıtım kartındaki fişini çıkar (kapı 13 servo fişlerini çıkık ister); ne zaman geri takılacağı kapı 13'te, servo hattı yükte ölçümünün önünde yazar.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Bu rehberde sağ / sol, robota ÖNDEN bakan kişinin sağı / soludur (robotun kendi sağı / solu değildir). Kablo adları, etiketler ve kart üstü yazılar da böyledir. Kart üstündeki / etiketteki ada göre bağla (kural 7).",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Servo fişinde kahverengi ya da siyah tel GND, kırmızı V+, turuncu, sarı ya da beyaz tel sinyaldir (üretici; teslimde bak).",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "Dağıtım kartındaki 3 pinli çıkışın pin sırası her çıkışta aynı; öneri sırası sinyal, V+, GND ve GND tarafı kart üstünde işaretli. Fişi koyu tel GND pinine gelecek yönde tak.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Kol içi kanal sırası (omuz öne-arka, omuz yana, dirsek, bilek) kablajda doğrulanacak diye işaretli: takmadan önce servonun hangi eklemde olduğuna bak.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "S04": {
+   "dur": [
+    {
+     "metin": "DUR: kayıt çelişkili: servo ucunun uç türü konnektör (fiş), aşama 12 notu \"omuz yana servosunun kablosu kısaltılıp lehimle eklenir, dirsek servosu JR fişiyle takılır, bilek servosunun kablosu lehimle eklenir\" diyor. Doğrulanmadan takma / lehimleme; proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ],
+   "kes": {
+    "mod": "ek",
+    "metin": "Fişli uçlar kesilmez; iki 1 m uzatma ortadan birleştirilir (EK kutusu). Önce yerinde iple ölç; toplam boy = ölçü + her uç için 20 mm; ölçü tahmini %30'dan çok aşarsa dur, proje sorumlusuna sor.",
+    "sinif": "oneri"
+   },
+   "ek": {
+    "parca_sayisi": 2,
+    "yer": "Yolun sabit kısmında: eklemden (omuz lopu, dirsek), boyun tünelinden ve U kasetinden uzak. Ek yerini kesmeden önce kablo yerindeyken işaretle.",
+    "yontem": "İki 1 m uzatma: kart ucundakinin dişi fişi, servo ucundakinin erkek fişi kalır; iki uzatmayı birleştir: birleşecek iki ucu kes, toplam boy KES'teki boya eşit olacak kadar kısalt. Makaronları önce geçir; üç damarı aynı renk aynı renge, ekleri 10 mm arayla kaydırarak yan yana bükerek lehimle; her eke makaron, sonra üçünü örten geniş makaron. Servo ucu: uzatmanın erkek fişini kes; bilek servosunun kablosunu uzatmaya aynı yöntemle lehimle (montaj rehberi adım 48).",
+    "fabrika_fisi": "a",
+    "sinif": "oneri",
+    "kayitli": "Omuz yana servosunun kablosu kısaltılıp eklenir, bilek kablosu lehimle eklenir, dirsek JR fişiyle takılır; ek U kasetine girmez."
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 9
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 12,
+     "asama_sinif": "kayit",
+     "asama_notu": "servo ucu kol takılınca bağlanır"
+    }
+   },
+   "damarlar": {
+    "S04.1": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    },
+    "S04.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    },
+    "S04.3": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kayıtlı istisna: bu 22 AWG servo uzatmasını XL4016 akım sınırı (≈ 10 A) korur, kablonun taşıma sınırı (≈ 2,5 A) bunun altında. Şartı: tek bir 1 m uzatmanın servo ucunda V+ ile GND arasında kısa devre denemesi (servo takılı değil, en çok 2 s, yanmaz zemin): XL4016 ilk 0,5 s'de en çok 10 A çekmeli, akımı kesmeli ya da düşürmeli, uzatma 80 °C'nin altında kalmalı. Deneme bir kez yapılır, her uzatmada değil. Tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kısa devre denemesi bu uzatmada yapılmaz: bu rehberde kapı 13'ün 3. alt adımında, robotta döşenmemiş yedek bir uzatmayla yapılır; yöntemi orada. Kapı 12 geçtikten sonra, kapı 13'e başlamadan, enerji yokken bu uzatmanın dağıtım kartındaki fişini çıkar (kapı 13 servo fişlerini çıkık ister); ne zaman geri takılacağı kapı 13'te, servo hattı yükte ölçümünün önünde yazar.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Bu rehberde sağ / sol, robota ÖNDEN bakan kişinin sağı / soludur (robotun kendi sağı / solu değildir). Kablo adları, etiketler ve kart üstü yazılar da böyledir. Kart üstündeki / etiketteki ada göre bağla (kural 7).",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Servo fişinde kahverengi ya da siyah tel GND, kırmızı V+, turuncu, sarı ya da beyaz tel sinyaldir (üretici; teslimde bak).",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "Dağıtım kartındaki 3 pinli çıkışın pin sırası her çıkışta aynı; öneri sırası sinyal, V+, GND ve GND tarafı kart üstünde işaretli. Fişi koyu tel GND pinine gelecek yönde tak.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Kol içi kanal sırası (omuz öne-arka, omuz yana, dirsek, bilek) kablajda doğrulanacak diye işaretli: takmadan önce servonun hangi eklemde olduğuna bak.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "S05": {
+   "kes": {
+    "mod": "ek",
+    "metin": "Fişli uçlar kesilmez; iki 1 m uzatma ortadan birleştirilir (EK kutusu). Önce yerinde iple ölç; toplam boy = ölçü + her uç için 20 mm; ölçü tahmini %30'dan çok aşarsa dur, proje sorumlusuna sor.",
+    "sinif": "oneri"
+   },
+   "ek": {
+    "parca_sayisi": 2,
+    "yer": "Yolun sabit kısmında: eklemden (omuz lopu, dirsek), boyun tünelinden ve U kasetinden uzak. Ek yerini kesmeden önce kablo yerindeyken işaretle.",
+    "yontem": "İki 1 m uzatma: kart ucundakinin dişi fişi, servo ucundakinin erkek fişi kalır; iki uzatmayı birleştir: birleşecek iki ucu kes, toplam boy KES'teki boya eşit olacak kadar kısalt. Makaronları önce geçir; üç damarı aynı renk aynı renge, ekleri 10 mm arayla kaydırarak yan yana bükerek lehimle; her eke makaron, sonra üçünü örten geniş makaron.",
+    "fabrika_fisi": "ikisi",
+    "sinif": "oneri",
+    "kayitli": "ek U kasetine girmez"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 9
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 12,
+     "asama_sinif": "kayit",
+     "asama_notu": "servo ucu kol takılınca bağlanır"
+    }
+   },
+   "damarlar": {
+    "S05.1": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    },
+    "S05.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    },
+    "S05.3": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kayıtlı istisna: bu 22 AWG servo uzatmasını XL4016 akım sınırı (≈ 10 A) korur, kablonun taşıma sınırı (≈ 2,5 A) bunun altında. Şartı: tek bir 1 m uzatmanın servo ucunda V+ ile GND arasında kısa devre denemesi (servo takılı değil, en çok 2 s, yanmaz zemin): XL4016 ilk 0,5 s'de en çok 10 A çekmeli, akımı kesmeli ya da düşürmeli, uzatma 80 °C'nin altında kalmalı. Deneme bir kez yapılır, her uzatmada değil. Tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kısa devre denemesi bu uzatmada yapılmaz: bu rehberde kapı 13'ün 3. alt adımında, robotta döşenmemiş yedek bir uzatmayla yapılır; yöntemi orada. Kapı 12 geçtikten sonra, kapı 13'e başlamadan, enerji yokken bu uzatmanın dağıtım kartındaki fişini çıkar (kapı 13 servo fişlerini çıkık ister); ne zaman geri takılacağı kapı 13'te, servo hattı yükte ölçümünün önünde yazar.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Bu rehberde sağ / sol, robota ÖNDEN bakan kişinin sağı / soludur (robotun kendi sağı / solu değildir). Kablo adları, etiketler ve kart üstü yazılar da böyledir. Kart üstündeki / etiketteki ada göre bağla (kural 7).",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Servo fişinde kahverengi ya da siyah tel GND, kırmızı V+, turuncu, sarı ya da beyaz tel sinyaldir (üretici; teslimde bak).",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "Dağıtım kartındaki 3 pinli çıkışın pin sırası her çıkışta aynı; öneri sırası sinyal, V+, GND ve GND tarafı kart üstünde işaretli. Fişi koyu tel GND pinine gelecek yönde tak.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Kol içi kanal sırası (omuz öne-arka, omuz yana, dirsek, bilek) kablajda doğrulanacak diye işaretli: takmadan önce servonun hangi eklemde olduğuna bak.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Bu servonun ek yeri için ayrı karar yok: EK kutusundaki kurala uy, ek yerini kartına yaz.",
+     "sinif": "oneri"
+    }
+   ]
+  },
+  "S06": {
+   "dur": [
+    {
+     "metin": "DUR: kayıt çelişkili: servo ucunun uç türü konnektör (fiş), aşama 12 notu \"omuz yana servosunun kablosu kısaltılıp lehimle eklenir, dirsek servosu JR fişiyle takılır, bilek servosunun kablosu lehimle eklenir\" diyor. Doğrulanmadan takma / lehimleme; proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ],
+   "kes": {
+    "mod": "ek",
+    "metin": "Fişli uçlar kesilmez; iki 1 m uzatma ortadan birleştirilir (EK kutusu). Önce yerinde iple ölç; toplam boy = ölçü + her uç için 20 mm; ölçü tahmini %30'dan çok aşarsa dur, proje sorumlusuna sor.",
+    "sinif": "oneri"
+   },
+   "ek": {
+    "parca_sayisi": 2,
+    "yer": "Yolun sabit kısmında: eklemden (omuz lopu, dirsek), boyun tünelinden ve U kasetinden uzak. Ek yerini kesmeden önce kablo yerindeyken işaretle.",
+    "yontem": "İki 1 m uzatma: kart ucundakinin dişi fişi, servo ucundakinin erkek fişi kalır; iki uzatmayı birleştir: birleşecek iki ucu kes, toplam boy KES'teki boya eşit olacak kadar kısalt. Makaronları önce geçir; üç damarı aynı renk aynı renge, ekleri 10 mm arayla kaydırarak yan yana bükerek lehimle; her eke makaron, sonra üçünü örten geniş makaron. Servo ucu: uzatmanın erkek fişini kes; omuz yana servosunun kendi kablosunu kısaltıp uzatmaya aynı yöntemle lehimle (montaj rehberi adım 39).",
+    "fabrika_fisi": "a",
+    "sinif": "oneri",
+    "kayitli": "Omuz yana servosunun kablosu kısaltılıp eklenir, bilek kablosu lehimle eklenir, dirsek JR fişiyle takılır; ek U kasetine girmez."
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 9
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 12,
+     "asama_sinif": "kayit",
+     "asama_notu": "servo ucu kol takılınca bağlanır"
+    }
+   },
+   "damarlar": {
+    "S06.1": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    },
+    "S06.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    },
+    "S06.3": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kayıtlı istisna: bu 22 AWG servo uzatmasını XL4016 akım sınırı (≈ 10 A) korur, kablonun taşıma sınırı (≈ 2,5 A) bunun altında. Şartı: tek bir 1 m uzatmanın servo ucunda V+ ile GND arasında kısa devre denemesi (servo takılı değil, en çok 2 s, yanmaz zemin): XL4016 ilk 0,5 s'de en çok 10 A çekmeli, akımı kesmeli ya da düşürmeli, uzatma 80 °C'nin altında kalmalı. Deneme bir kez yapılır, her uzatmada değil. Tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kısa devre denemesi bu uzatmada yapılmaz: bu rehberde kapı 13'ün 3. alt adımında, robotta döşenmemiş yedek bir uzatmayla yapılır; yöntemi orada. Kapı 12 geçtikten sonra, kapı 13'e başlamadan, enerji yokken bu uzatmanın dağıtım kartındaki fişini çıkar (kapı 13 servo fişlerini çıkık ister); ne zaman geri takılacağı kapı 13'te, servo hattı yükte ölçümünün önünde yazar.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Bu rehberde sağ / sol, robota ÖNDEN bakan kişinin sağı / soludur (robotun kendi sağı / solu değildir). Kablo adları, etiketler ve kart üstü yazılar da böyledir. Kart üstündeki / etiketteki ada göre bağla (kural 7).",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Servo fişinde kahverengi ya da siyah tel GND, kırmızı V+, turuncu, sarı ya da beyaz tel sinyaldir (üretici; teslimde bak).",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "Dağıtım kartındaki 3 pinli çıkışın pin sırası her çıkışta aynı; öneri sırası sinyal, V+, GND ve GND tarafı kart üstünde işaretli. Fişi koyu tel GND pinine gelecek yönde tak.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Kol içi kanal sırası (omuz öne-arka, omuz yana, dirsek, bilek) kablajda doğrulanacak diye işaretli: takmadan önce servonun hangi eklemde olduğuna bak.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "S07": {
+   "kes": {
+    "mod": "ek",
+    "metin": "Fişli uçlar kesilmez; iki 1 m uzatma ortadan birleştirilir (EK kutusu). Önce yerinde iple ölç; toplam boy = ölçü + her uç için 20 mm; ölçü tahmini %30'dan çok aşarsa dur, proje sorumlusuna sor.",
+    "sinif": "oneri"
+   },
+   "ek": {
+    "parca_sayisi": 2,
+    "yer": "Yolun sabit kısmında: eklemden (omuz lopu, dirsek), boyun tünelinden ve U kasetinden uzak. Ek yerini kesmeden önce kablo yerindeyken işaretle.",
+    "yontem": "İki 1 m uzatma: kart ucundakinin dişi fişi, servo ucundakinin erkek fişi kalır; iki uzatmayı birleştir: birleşecek iki ucu kes, toplam boy KES'teki boya eşit olacak kadar kısalt. Makaronları önce geçir; üç damarı aynı renk aynı renge, ekleri 10 mm arayla kaydırarak yan yana bükerek lehimle; her eke makaron, sonra üçünü örten geniş makaron. Servo ucu: dirsek servosu JR fişiyle takılır.",
+    "fabrika_fisi": "ikisi",
+    "sinif": "oneri",
+    "kayitli": "Omuz yana servosunun kablosu kısaltılıp eklenir, bilek kablosu lehimle eklenir, dirsek JR fişiyle takılır; ek U kasetine girmez."
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 9
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 12,
+     "asama_sinif": "kayit",
+     "asama_notu": "servo ucu kol takılınca bağlanır"
+    }
+   },
+   "damarlar": {
+    "S07.1": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    },
+    "S07.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    },
+    "S07.3": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kayıtlı istisna: bu 22 AWG servo uzatmasını XL4016 akım sınırı (≈ 10 A) korur, kablonun taşıma sınırı (≈ 2,5 A) bunun altında. Şartı: tek bir 1 m uzatmanın servo ucunda V+ ile GND arasında kısa devre denemesi (servo takılı değil, en çok 2 s, yanmaz zemin): XL4016 ilk 0,5 s'de en çok 10 A çekmeli, akımı kesmeli ya da düşürmeli, uzatma 80 °C'nin altında kalmalı. Deneme bir kez yapılır, her uzatmada değil. Tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kısa devre denemesi bu uzatmada yapılmaz: bu rehberde kapı 13'ün 3. alt adımında, robotta döşenmemiş yedek bir uzatmayla yapılır; yöntemi orada. Kapı 12 geçtikten sonra, kapı 13'e başlamadan, enerji yokken bu uzatmanın dağıtım kartındaki fişini çıkar (kapı 13 servo fişlerini çıkık ister); ne zaman geri takılacağı kapı 13'te, servo hattı yükte ölçümünün önünde yazar.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Bu rehberde sağ / sol, robota ÖNDEN bakan kişinin sağı / soludur (robotun kendi sağı / solu değildir). Kablo adları, etiketler ve kart üstü yazılar da böyledir. Kart üstündeki / etiketteki ada göre bağla (kural 7).",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Servo fişinde kahverengi ya da siyah tel GND, kırmızı V+, turuncu, sarı ya da beyaz tel sinyaldir (üretici; teslimde bak).",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "Dağıtım kartındaki 3 pinli çıkışın pin sırası her çıkışta aynı; öneri sırası sinyal, V+, GND ve GND tarafı kart üstünde işaretli. Fişi koyu tel GND pinine gelecek yönde tak.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Kol içi kanal sırası (omuz öne-arka, omuz yana, dirsek, bilek) kablajda doğrulanacak diye işaretli: takmadan önce servonun hangi eklemde olduğuna bak.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "S08": {
+   "dur": [
+    {
+     "metin": "DUR: kayıt çelişkili: servo ucunun uç türü konnektör (fiş), aşama 12 notu \"omuz yana servosunun kablosu kısaltılıp lehimle eklenir, dirsek servosu JR fişiyle takılır, bilek servosunun kablosu lehimle eklenir\" diyor. Doğrulanmadan takma / lehimleme; proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ],
+   "kes": {
+    "mod": "ek",
+    "metin": "Fişli uçlar kesilmez; iki 1 m uzatma ortadan birleştirilir (EK kutusu). Önce yerinde iple ölç; toplam boy = ölçü + her uç için 20 mm; ölçü tahmini %30'dan çok aşarsa dur, proje sorumlusuna sor.",
+    "sinif": "oneri"
+   },
+   "ek": {
+    "parca_sayisi": 2,
+    "yer": "Yolun sabit kısmında: eklemden (omuz lopu, dirsek), boyun tünelinden ve U kasetinden uzak. Ek yerini kesmeden önce kablo yerindeyken işaretle.",
+    "yontem": "İki 1 m uzatma: kart ucundakinin dişi fişi, servo ucundakinin erkek fişi kalır; iki uzatmayı birleştir: birleşecek iki ucu kes, toplam boy KES'teki boya eşit olacak kadar kısalt. Makaronları önce geçir; üç damarı aynı renk aynı renge, ekleri 10 mm arayla kaydırarak yan yana bükerek lehimle; her eke makaron, sonra üçünü örten geniş makaron. Servo ucu: uzatmanın erkek fişini kes; bilek servosunun kablosunu uzatmaya aynı yöntemle lehimle (montaj rehberi adım 48).",
+    "fabrika_fisi": "a",
+    "sinif": "oneri",
+    "kayitli": "Omuz yana servosunun kablosu kısaltılıp eklenir, bilek kablosu lehimle eklenir, dirsek JR fişiyle takılır; ek U kasetine girmez."
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 9
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 12,
+     "asama_sinif": "kayit",
+     "asama_notu": "servo ucu kol takılınca bağlanır"
+    }
+   },
+   "damarlar": {
+    "S08.1": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    },
+    "S08.2": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    },
+    "S08.3": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 12,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kayıtlı istisna: bu 22 AWG servo uzatmasını XL4016 akım sınırı (≈ 10 A) korur, kablonun taşıma sınırı (≈ 2,5 A) bunun altında. Şartı: tek bir 1 m uzatmanın servo ucunda V+ ile GND arasında kısa devre denemesi (servo takılı değil, en çok 2 s, yanmaz zemin): XL4016 ilk 0,5 s'de en çok 10 A çekmeli, akımı kesmeli ya da düşürmeli, uzatma 80 °C'nin altında kalmalı. Deneme bir kez yapılır, her uzatmada değil. Tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kısa devre denemesi bu uzatmada yapılmaz: bu rehberde kapı 13'ün 3. alt adımında, robotta döşenmemiş yedek bir uzatmayla yapılır; yöntemi orada. Kapı 12 geçtikten sonra, kapı 13'e başlamadan, enerji yokken bu uzatmanın dağıtım kartındaki fişini çıkar (kapı 13 servo fişlerini çıkık ister); ne zaman geri takılacağı kapı 13'te, servo hattı yükte ölçümünün önünde yazar.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Bu rehberde sağ / sol, robota ÖNDEN bakan kişinin sağı / soludur (robotun kendi sağı / solu değildir). Kablo adları, etiketler ve kart üstü yazılar da böyledir. Kart üstündeki / etiketteki ada göre bağla (kural 7).",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Servo fişinde kahverengi ya da siyah tel GND, kırmızı V+, turuncu, sarı ya da beyaz tel sinyaldir (üretici; teslimde bak).",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "Dağıtım kartındaki 3 pinli çıkışın pin sırası her çıkışta aynı; öneri sırası sinyal, V+, GND ve GND tarafı kart üstünde işaretli. Fişi koyu tel GND pinine gelecek yönde tak.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Kol içi kanal sırası (omuz öne-arka, omuz yana, dirsek, bilek) kablajda doğrulanacak diye işaretli: takmadan önce servonun hangi eklemde olduğuna bak.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "S09": {
+   "kes": {
+    "mod": "ek",
+    "metin": "Fişli uçlar kesilmez; iki 1 m uzatma ortadan birleştirilir (EK kutusu). Önce yerinde iple ölç; toplam boy = ölçü + her uç için 20 mm; ölçü tahmini %30'dan çok aşarsa dur, proje sorumlusuna sor.",
+    "sinif": "oneri"
+   },
+   "ek": {
+    "parca_sayisi": 2,
+    "yer": "Yolun sabit kısmında: eklemden (omuz lopu, dirsek), boyun tünelinden ve U kasetinden uzak. Ek yerini kesmeden önce kablo yerindeyken işaretle.",
+    "yontem": "İki 1 m uzatma: kart ucundakinin dişi fişi, servo ucundakinin erkek fişi kalır; iki uzatmayı birleştir: birleşecek iki ucu kes, toplam boy KES'teki boya eşit olacak kadar kısalt. Makaronları önce geçir; üç damarı aynı renk aynı renge, ekleri 10 mm arayla kaydırarak yan yana bükerek lehimle; her eke makaron, sonra üçünü örten geniş makaron.",
+    "fabrika_fisi": "ikisi",
+    "sinif": "oneri",
+    "kayitli": "ek U kasetine girmez"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 9
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 9
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kayıtlı istisna: bu 22 AWG servo uzatmasını XL4016 akım sınırı (≈ 10 A) korur, kablonun taşıma sınırı (≈ 2,25 A) bunun altında. Şartı: tek bir 1 m uzatmanın servo ucunda V+ ile GND arasında kısa devre denemesi (servo takılı değil, en çok 2 s, yanmaz zemin): XL4016 ilk 0,5 s'de en çok 10 A çekmeli, akımı kesmeli ya da düşürmeli, uzatma 80 °C'nin altında kalmalı. Deneme bir kez yapılır, her uzatmada değil. Tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kısa devre denemesi bu uzatmada yapılmaz: bu rehberde kapı 13'ün 3. alt adımında, robotta döşenmemiş yedek bir uzatmayla yapılır; yöntemi orada. Kapı 12 geçtikten sonra, kapı 13'e başlamadan, enerji yokken bu uzatmanın dağıtım kartındaki fişini çıkar (kapı 13 servo fişlerini çıkık ister); ne zaman geri takılacağı kapı 13'te, servo hattı yükte ölçümünün önünde yazar.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Servo fişinde kahverengi ya da siyah tel GND, kırmızı V+, turuncu, sarı ya da beyaz tel sinyaldir (üretici; teslimde bak).",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "Dağıtım kartındaki 3 pinli çıkışın pin sırası her çıkışta aynı; öneri sırası sinyal, V+, GND ve GND tarafı kart üstünde işaretli. Fişi koyu tel GND pinine gelecek yönde tak.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Bu servonun ek yeri için ayrı karar yok: EK kutusundaki kurala uy, ek yerini kartına yaz.",
+     "sinif": "oneri"
+    }
+   ]
+  },
+  "S10": {
+   "kes": {
+    "mod": "ek",
+    "metin": "Fişli uçlar kesilmez; iki 1 m uzatma ortadan birleştirilir (EK kutusu). Önce yerinde iple ölç; toplam boy = ölçü + her uç için 20 mm; ölçü tahmini %30'dan çok aşarsa dur, proje sorumlusuna sor.",
+    "sinif": "oneri"
+   },
+   "ek": {
+    "parca_sayisi": 2,
+    "yer": "Yolun sabit kısmında: eklemden (omuz lopu, dirsek), boyun tünelinden ve U kasetinden uzak. Ek yerini kesmeden önce kablo yerindeyken işaretle.",
+    "yontem": "İki 1 m uzatma: kart ucundakinin dişi fişi, servo ucundakinin erkek fişi kalır; iki uzatmayı birleştir: birleşecek iki ucu kes, toplam boy KES'teki boya eşit olacak kadar kısalt. Makaronları önce geçir; üç damarı aynı renk aynı renge, ekleri 10 mm arayla kaydırarak yan yana bükerek lehimle; her eke makaron, sonra üçünü örten geniş makaron.",
+    "fabrika_fisi": "ikisi",
+    "sinif": "oneri",
+    "kayitli": "ek U kasetine girmez"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 9
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 9
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kayıtlı istisna: bu 22 AWG servo uzatmasını XL4016 akım sınırı (≈ 10 A) korur, kablonun taşıma sınırı (≈ 2,25 A) bunun altında. Şartı: tek bir 1 m uzatmanın servo ucunda V+ ile GND arasında kısa devre denemesi (servo takılı değil, en çok 2 s, yanmaz zemin): XL4016 ilk 0,5 s'de en çok 10 A çekmeli, akımı kesmeli ya da düşürmeli, uzatma 80 °C'nin altında kalmalı. Deneme bir kez yapılır, her uzatmada değil. Tutmazsa istisna düşer: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kısa devre denemesi bu uzatmada yapılmaz: bu rehberde kapı 13'ün 3. alt adımında, robotta döşenmemiş yedek bir uzatmayla yapılır; yöntemi orada. Kapı 12 geçtikten sonra, kapı 13'e başlamadan, enerji yokken bu uzatmanın dağıtım kartındaki fişini çıkar (kapı 13 servo fişlerini çıkık ister); ne zaman geri takılacağı kapı 13'te, servo hattı yükte ölçümünün önünde yazar.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Servo fişinde kahverengi ya da siyah tel GND, kırmızı V+, turuncu, sarı ya da beyaz tel sinyaldir (üretici; teslimde bak).",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "Dağıtım kartındaki 3 pinli çıkışın pin sırası her çıkışta aynı; öneri sırası sinyal, V+, GND ve GND tarafı kart üstünde işaretli. Fişi koyu tel GND pinine gelecek yönde tak.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Bu servonun ek yeri için ayrı karar yok: EK kutusundaki kurala uy, ek yerini kartına yaz.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Boyundan geçer: tilt hareketinde büküm serbest kalmalı; ek boyun tünelinde olmaz.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "K01": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kafa giriş kartında + uçları ve − uçları kart üstünde ≥ 18 AWG tel köprüyle birleşir (lehim); delikli plaket pedi akım yolu değildir.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "K02": {
+   "dur": [
+    {
+     "metin": "DUR: SY8205'te vidalı klemens yok, lehimlenebilir büyük ped var (satıcı açıklaması). Bu uç lehim + makaronla yapılır. Pedlerin yanındaki IN / OUT baskısını oku.",
+     "sinif": "arastirma"
+    }
+   ],
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    }
+   },
+   "damarlar": {
+    "K02.1": {
+     "yapilis_b": "Lehim pedi: teli ≈ 5 mm soy, kalayla, pede lehimle; açıkta bakır kalmasın, üstüne makaron. Pedin yanındaki baskıya göre (IN+) bağla.",
+     "yapilis_sinif": "oneri"
+    },
+    "K02.2": {
+     "yapilis_b": "Lehim pedi: teli ≈ 5 mm soy, kalayla, pede lehimle; açıkta bakır kalmasın, üstüne makaron. Pedin yanındaki baskıya göre (IN−) bağla.",
+     "yapilis_sinif": "oneri"
+    }
+   }
+  },
+  "K03": {
+   "dur": [
+    {
+     "metin": "DUR: D24V50F5 çıkışını yüksüz ölçmeden (4,80–5,20 V, kapı 8) USB-C ucunu Pi'ye takma. Çıkış aralık dışındaysa girişi yeniden ölç; yine tutmazsa modülü kullanma, proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ],
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Pi stres ve en yüksek ses denemesinde get_throttled = 0x0 olmalı.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Kayıtlı istisna: D24V50F5'in akım sınırı belgelenmediği için bu kablo kafa 5 V istisnasıyla kalınlaştırıldı.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Pi ucu (USB-C test kartı): dört VBUS pedi (A4, A9, B4, B9) kartta birleşik değilse kısa kalaylı tel köprüyle birleştir, + damarını köprüye lehimle; dört GND pedi (A1, A12, B1, B12) için de aynısı. Lehimden sonra A4 ↔ B9 ve A1 ↔ B12 öter.",
+     "sinif": "oneri"
+    }
+   ]
+  },
+  "K04": {
+   "dur": [
+    {
+     "metin": "DUR: SY8205'te vidalı klemens yok, lehimlenebilir büyük ped var (satıcı açıklaması). Bu uç lehim + makaronla yapılır. Pedlerin yanındaki IN / OUT baskısını oku.",
+     "sinif": "arastirma"
+    },
+    {
+     "metin": "DUR: SY8205 çıkışını yüksüz ölçmeden (4,75–5,25 V, kapı 8) bu kabloyu lehimleme.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "DUR: ekranın Touch VBUS ↔ Power VBUS ölçümü OL çıkmadan takma (kural 15).",
+     "sinif": "kayit"
+    }
+   ],
+   "kes": {
+    "mod": "hazir-kesilmez",
+    "metin": "Boyu kesilmez; yalnız USB-A fişi kesilir. Kesik uç SY8205 çıkış pedine lehimlenir; micro B fişe dokunulmaz.",
+    "sinif": "arastirma"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    }
+   },
+   "damarlar": {
+    "K04.1": {
+     "yapilis_a": "USB-A fişini kes, dış kılıfı ≈ 30 mm soy. VBUS damarını micro B fişin VBUS pininden süreklilikle bul (VBUS sıranın uç pinlerinden biridir, pin düzeni Başla sayfasında; USB'de genelde kırmızı); veri damarlarını kısa kes, makaronla tek tek yalıt. VBUS'u SY8205 OUT+ pedine lehimle, makaronla ört.",
+     "yapilis_sinif": "oneri"
+    },
+    "K04.2": {
+     "yapilis_a": "GND damarını micro B fişin GND pininden süreklilikle bul (genelde siyah); SY8205 OUT− pedine lehimle, makaronla ört.",
+     "yapilis_sinif": "oneri"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Kablonun üstündeki kesit yazısını oku: 24 AWG'den inceyse ya da yazı yoksa kablo 18 AWG ve micro B fişle yeniden yapılır; micro B fiş listede yok: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "K05": {
+   "dur": [
+    {
+     "metin": "DUR: D24V50F5 çıkışını yüksüz ölçmeden (kapı 8) lehimleme. Çıkış aralık dışındaysa girişi yeniden ölç; yine tutmazsa modülü kullanma, proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ],
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Pi stres ve en yüksek ses masa denemesi geçmezse kaynak ucu SY8205'e alınır; karar proje sorumlusunun.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "U01": {
+   "kes": {
+    "mod": "hazir-kesilmez",
+    "metin": "Hazır kablo: kesilmez, iki ucu fişli; yalnız takılır. Boy sipariş kontrolü içindir.",
+    "sinif": "kayit"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    }
+   },
+   "uyarilar": []
+  },
+  "U03": {
+   "kes": {
+    "mod": "hazir-kesilmez",
+    "metin": "Hazır kablo: kesilmez, iki ucu fişli; yalnız takılır. Boy sipariş kontrolü içindir.",
+    "sinif": "kayit"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 9
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 13,
+     "asama_sinif": "kayit",
+     "asama_notu": "hub ucu boşta"
+    }
+   },
+   "damarlar": {
+    "U03.1": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 13,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Ürün henüz seçilmedi: gelen uzatmanın erkek fişi en çok 13 × 7 mm olmalı; boyundan HDMI'den (H02) önce geçer. Tünel deneme parçasından geçmezse dur, proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Hub ucu aşama 13'te takılır.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "U04": {
+   "dur": [
+    {
+     "metin": "DUR: ekranın Touch VBUS ↔ Power VBUS ölçümü OL çıkmadan bu kabloyu Pi'ye takma (kural 15).",
+     "sinif": "kayit"
+    }
+   ],
+   "kes": {
+    "mod": "hazir-kesilmez",
+    "metin": "Hazır kablo: kesilmez, iki ucu fişli; yalnız takılır. Boy sipariş kontrolü içindir.",
+    "sinif": "kayit"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    }
+   },
+   "uyarilar": []
+  },
+  "U05": {
+   "kes": {
+    "mod": "hazir-kesilmez",
+    "metin": "Hazır kablo: kesilmez, iki ucu fişli; yalnız takılır. Boy sipariş kontrolü içindir.",
+    "sinif": "kayit"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 13,
+     "asama_sinif": "kayit",
+     "asama_notu": "hub ucu boşta"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 11
+    }
+   },
+   "damarlar": {
+    "U05.1": {
+     "karar_bekliyor": "Kayıt 2 m kablo + ekran ucunda 90° micro B adaptör diyor; satın alma listesindeki ürün 'adaptör değil, 90° kablo, boy sayfada yok'. Gelen parçaya bak, hangisinin takılacağını proje sorumlusuna sor.",
+     "uyari": "2 m kablonun artan ≈ 1,3 m'sinin nerede toplanacağı kayıtta yok",
+     "asama_a": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 13,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Hub'da hangi fiziksel portun '1' olduğu kayıtta yok: seçtiğin portu hub'ın yanına ve kartına yaz.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Hub ucu aşama 13'e kadar boşta. Dokunmatik (ekran) ucu karar bekliyor: hangi parçanın takılacağı (adaptör ya da 90° kablo) kararlaşmadan bu ucu bağlama.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "U06": {
+   "dur": [
+    {
+     "metin": "DUR: ESP32 kartında VBUS→VIN diyodu varsa 1N5819 eklenmez; kartın üstüne bak, emin değilsen proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ],
+   "kes": {
+    "mod": "hazir-kesilmez",
+    "metin": "Hazır kablo: boyuna kesilmez. Yalnız VBUS damarı bir yerden kesilip araya 1N5819 lehimlenir; fişlere dokunulmaz.",
+    "sinif": "kayit"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 13,
+     "asama_sinif": "kayit",
+     "asama_notu": "hub ucu boşta"
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 7
+    }
+   },
+   "damarlar": {
+    "U06.1": {
+     "asama_a": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 13,
+      "sinif": "kayit"
+     },
+     "ara_eleman": {
+      "ne": "1N5819 seri diyot (VBUS damarında)",
+      "yer": "ESP32 ucuna ≈ 10 cm (yer kayıtta yok, öneri)",
+      "yontem": "anot hub (Pi) tarafında, katot ESP32 tarafında; lehimler makaronla örtülü",
+      "sinif": "oneri"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Diyot ekleme: ESP32 ucuna ≈ 10 cm kala dış kılıfı 3 cm boyunca dikkatle aç. VBUS damarını micro B fişin VBUS pininden süreklilikle bul (genelde kırmızı); yalnız onu kes. 1N5819'u araya lehimle: anot (bantsız uç) hub tarafına, katot (bantlı uç) ESP32 tarafına. Her lehime makaron, sonra açılan kılıfın üstüne geniş makaron; öbür damarlara dokunma.",
+     "sinif": "oneri"
+    },
+    {
+     "metin": "Diyot yönü aşama 9'da diyot kademesiyle ölçülür. Hub ucu aşama 13'te takılır.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "H01": {
+   "kes": {
+    "mod": "hazir-kesilmez",
+    "metin": "Hazır kablo: kesilmez, iki ucu fişli; yalnız takılır. Boy sipariş kontrolü içindir.",
+    "sinif": "kayit"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Şeridin fişlere hangi yüzle takılacağı kayıtta yok: üretici talimatına bak. HDMI 0, Pi kartında 'HDMI0' baskısıyla okunur.",
+     "sinif": "arastirma"
+    }
+   ]
+  },
+  "H02": {
+   "kes": {
+    "mod": "hazir-kesilmez",
+    "metin": "Hazır kablo: kesilmez, iki ucu fişli; yalnız takılır. Boy sipariş kontrolü içindir.",
+    "sinif": "kayit"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 9
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 11,
+     "asama_sinif": "kayit",
+     "asama_notu": "ekran ucu enerjisizken takılır"
+    }
+   },
+   "damarlar": {
+    "H02.1": {
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 11,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Dış çapı en çok 6 mm olmalı (kumpasla ölç); boyundan U03'ten sonra geçer. Tünelden geçmezse dur, proje sorumlusuna sor.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "90° HDMI adaptörün ağzının hangi yöne bakacağı kayıtta yok: ekranı yerinde tutup bak.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Ekran ucu aşama 11'de takılır.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "C01": {
+   "kes": {
+    "mod": "hazir-kesilmez",
+    "metin": "Hazır kablo: kesilmez, iki ucu fişli; yalnız takılır. Boy sipariş kontrolü içindir.",
+    "sinif": "kayit"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    }
+   },
+   "damarlar": {
+    "C01.1": {
+     "karar_bekliyor": "Pi 5'te iki kamera / ekran soketi var (CAM/DISP 0 ve 1); hangisi kullanılacak kayıtta yok. Öneri: 0; proje sorumlusuna sor. FPC'nin temas yüzü kart baskısına göre.",
+     "uyari": "soket seçilmeden takma"
+    }
+   }
+  },
+  "AU1": {
+   "dur": [
+    {
+     "metin": "DUR: bağlamadan önce fiş kılıfı ↔ ReSpeaker USB GND ≤ 1 Ω olmalı (kapı 8).",
+     "sinif": "kayit"
+    }
+   ],
+   "kes": {
+    "mod": "hazir-kesilmez",
+    "metin": "Hazır kablo: boyuna kesilmez. Kablonun iki ucu da fişliyse L olmayan (düz) fişi kes; o uç bölücüye lehimlenir. ReSpeaker ucundaki L fişe dokunulmaz.",
+    "sinif": "kayit"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    }
+   },
+   "damarlar": {
+    "AU1.1": {
+     "yapilis_b": "Kesik ucu ≈ 20 mm soy. Sol kanal damarını fişin ucuyla (tip) süreklilikle bul; sağ kanal damarını kısa kes, makaronla yalıt. Sol kanalı 10 kΩ'un girişine lehimle, makaronla ört.",
+     "yapilis_sinif": "oneri",
+     "uyari": "sol kanal fişin ucudur; sağ kanal kullanılmaz"
+    },
+    "AU1.2": {
+     "yapilis_b": "Kalkanı (örgü) fişin gövdesiyle süreklilikle doğrula, bük, bölücünün GND'sine lehimle, makaronla ört.",
+     "yapilis_sinif": "oneri",
+     "uyari": "kalkan yalnız PAM8403 GND'sine"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Ses seviyesinin ve jak yönünün nasıl ölçüleceği kayıtta yok: proje sorumlusuna sor.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "AU2": {
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    },
+    "b": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 8
+    }
+   },
+   "damarlar": {
+    "AU2.1": {
+     "karar_bekliyor": "Bölücünün alt direnci ses seviyesi ölçümüyle seçilir; değeri ve ölçüm yolu rehberde yok: proje sorumlusuna sor.",
+     "uyari": "alt direnç seçilmeden lehimleme"
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Bölücü PAM8403 giriş pedlerinin dibinde, kablo üstünde, makaronla örtülü.",
+     "sinif": "kayit"
+    }
+   ]
+  },
+  "AU3": {
+   "kes": {
+    "mod": "kes",
+    "metin": "Kordondan tek parça kes: önerilen boy 1030 mm, yerinde dene. Boyundan fişsiz geçtiği için ek yapılmaz; kordon iki ayrı 1 m parça gelirse yetmez: dur, proje sorumlusuna sor.",
+    "sinif": "kayit"
+   },
+   "uclar": {
+    "a": {
+     "bu_asamada": "tak",
+     "takilacagi_asama": 9
+    },
+    "b": {
+     "bu_asamada": "bosta",
+     "takilacagi_asama": 11,
+     "asama_sinif": "kayit",
+     "asama_notu": "hoparlör ucu kutbuyla bağlanır"
+    }
+   },
+   "damarlar": {
+    "AU3.1": {
+     "yapilis_a": "Çizgili ya da yazılı damarı + say; iki ucu süreklilikle eşleştir. PAM8403 L+ pedine lehimle, makaronla ört.",
+     "yapilis_b": "Aynı damarı hoparlörün + işaretli ucuna lehimle, makaronla ört.",
+     "yapilis_sinif": "oneri",
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 11,
+      "sinif": "kayit"
+     }
+    },
+    "AU3.2": {
+     "yapilis_a": "Öbür damarı PAM8403 L− pedine lehimle.",
+     "yapilis_b": "Hoparlörün − ucuna lehimle.",
+     "yapilis_sinif": "oneri",
+     "asama_b": {
+      "bu_asamada": "bosta",
+      "takilacagi_asama": 11,
+      "sinif": "kayit"
+     }
+    }
+   },
+   "uyarilar": [
+    {
+     "metin": "Boyundan fişsiz geçer; tilt ve pan hareketinde büküm serbest kalmalı.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "Hoparlör ucu aşama 11'de kutbuyla bağlanır.",
+     "sinif": "kayit"
+    },
+    {
+     "metin": "PAM8403'ün L− ve R− çıkışı GND değildir (köprü çıkış): L− ya da R−'yi GND'ye ya da birbirine bağlama; hoparlörün iki ucu yalnız L+ ve L−'ye.",
+     "sinif": "arastirma"
+    }
+   ]
+  }
+ }
+}

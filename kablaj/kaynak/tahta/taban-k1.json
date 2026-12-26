@@ -1,0 +1,254 @@
+{
+ "kimlik": "taban-k1",
+ "bolge": "taban (K1)",
+ "ad": "taban güç paneli",
+ "hazir": true,
+ "sinif": "oneri",
+ "aciklama": "taban (K1) güç paneli ve altındaki akü: üstten bakış, robotun önü aşağıda. Yerleşim, geçitler ve bu bölgeye özgü sözler rehberin önerisidir.",
+ "bakis": "ustten",
+ "metinler": {
+  "giris": "Ekranda robotun tabanı var. Her adımda tek tel parlar: o teli al, yanıp sönen halkadaki uca tak, büyük Taktım düğmesine bas.",
+  "kat_alt": "Panelin altında (üstten görünmez): akü",
+  "kat_panel": "Güç paneli (üst kat)",
+  "once_baslik": "Akü pabuçlarından önce",
+  "once_giris": "Kayda göre bu aşamada akü pabuçları en son takılır. Önce başka bölgedeki bu uçları bağla, sonra {olcum}.",
+  "once_eksik": "Listede işaretlenmemiş uç var: {n}. Yine de akü adımına geç?",
+  "aku_not": "Akünün üstündeki + / − işaretine bak; çizimdeki yer temsilî."
+ },
+ "katlar": [
+  {
+   "kimlik": "panel",
+   "konum_kat": "güç paneli (arka)",
+   "ad_anahtar": "kat_panel",
+   "sinir_mm": {
+    "x0": -135,
+    "z0": -250,
+    "x1": 135,
+    "z1": 24
+   },
+   "raf_w": 250
+  },
+  {
+   "kimlik": "alt",
+   "konum_kat": "alt kat",
+   "ad_anahtar": "kat_alt",
+   "sinir_mm": {
+    "x0": -135,
+    "z0": -210,
+    "x1": 135,
+    "z1": -20
+   },
+   "raf_w": 250
+  }
+ ],
+ "parcalar": {
+  "Akü": {
+   "gorunus": "aku",
+   "kat": "alt"
+  },
+  "XT60 (akü tarafı)": {
+   "gorunus": "xt60",
+   "kat": "alt",
+   "raf": 1
+  },
+  "XT60 (robot tarafı)": {
+   "gorunus": "xt60",
+   "kat": "alt",
+   "raf": 2
+  },
+  "Göğüs regülatörü": {
+   "gorunus": "modul",
+   "kat": "panel",
+   "raf": 1,
+   "boyut": [
+    170,
+    130
+   ]
+  },
+  "Sigorta kutusu": {
+   "gorunus": "sigorta-kutusu"
+  },
+  "Röle K1": {
+   "gorunus": "role"
+  },
+  "Acil stop düğümü (mantar NC çıkışı)": {
+   "gorunus": "delikli-kart",
+   "boyut": [
+    130,
+    110
+   ]
+  },
+  "Anahtarlı bara": {
+   "gorunus": "bara"
+  },
+  "Yıldız barası": {
+   "gorunus": "bara"
+  },
+  "Ana sigorta yuvası": {
+   "gorunus": "sigorta-yuvasi"
+  },
+  "Dağıtım kartı C (kafa)": {
+   "gorunus": "delikli-kart",
+   "boyut": [
+    250,
+    150
+   ]
+  },
+  "Ön şarj kartı": {
+   "gorunus": "delikli-kart",
+   "boyut": [
+    200,
+    140
+   ]
+  },
+  "XL4016 C": {
+   "gorunus": "modul",
+   "boyut": [
+    200,
+    130
+   ]
+  }
+ },
+ "gecitler": [
+  {
+   "kimlik": "aku-yarik",
+   "no": 1,
+   "ad": "akü kablo yarıkları",
+   "kayit_gecis": "Akü kablo yarıkları",
+   "yer": {
+    "panel": {
+     "x": 0,
+     "z": -37
+    },
+    "alt": {
+     "x": 0,
+     "z": -24
+    }
+   },
+   "katlar_arasi": true,
+   "not": "x kayıtta yok (yalnız z ≈ −37): ortada çizildi"
+  },
+  {
+   "kimlik": "govde",
+   "no": 2,
+   "ad": "gövdeye: etek üst plakası açıklığı",
+   "kayit_gecis": "Etek üst plakası gövde açıklığı",
+   "yer": {
+    "panel": {
+     "x": 0,
+     "z": 12
+    }
+   },
+   "hedef_bolgeler": [
+    "gövde (K2)",
+    "boyun",
+    "kafa içi",
+    "göğüs"
+   ]
+  },
+  {
+   "kimlik": "on",
+   "no": 3,
+   "ad": "ön kenar: elektronik katı",
+   "kayit_gecis": null,
+   "yer": {
+    "panel": {
+     "x": -40,
+     "z": 24
+    }
+   },
+   "hedef_bolgeler": [
+    "taban elektronik katı"
+   ],
+   "sinif": "ayni-plaka",
+   "ayni_plaka_kat": "elektronik katı (ön)",
+   "dayanak": "konum.json taban_plani: güç paneli (arka) ve elektronik katı (ön) aynı üst plakada (y 174,5; kat ayrımı z 24); arada delik yok"
+  },
+  {
+   "kimlik": "anahtar",
+   "no": 4,
+   "ad": "üstte: etek üst plakası (ana anahtar yanı)",
+   "kayit_gecis": null,
+   "yer": {
+    "panel": {
+     "x": -117,
+     "z": -205
+    }
+   },
+   "hedef_bolgeler": [
+    "etek (F1)"
+   ],
+   "sinif": "bilinmiyor"
+  },
+  {
+   "kimlik": "mantar",
+   "no": 5,
+   "ad": "acil stop plaka deliği",
+   "kayit_gecis": "Acil stop plaka deliği",
+   "yer": {
+    "panel": {
+     "x": 117,
+     "z": -205
+    }
+   },
+   "hedef_parcalar": [
+    "Acil stop mantarı"
+   ]
+  },
+  {
+   "kimlik": "alt-kat",
+   "no": 6,
+   "ad": "alt kata",
+   "kayit_gecis": null,
+   "sinif": "bilinmiyor",
+   "yer": {
+    "panel": {
+     "x": 40,
+     "z": 24
+    }
+   },
+   "hedef_bolgeler": [
+    "taban alt kat"
+   ]
+  }
+ ],
+ "tamamlanacak_yer": {
+  "5": {
+   "G12": "G11",
+   "G13": "G11",
+   "G14": "G11",
+   "G15": "G11",
+   "G18": "G17"
+  }
+ },
+ "tamamlanacak_dayanak": "aşama 5 'neden bu sırada' metni: önce röle yolu G08–G11, sonra bara uçları G12–G15 ve G16, en son G17, G18, G20",
+ "kaydir": {},
+ "yol_duzelt": {},
+ "once_adimi": {
+  "10": {
+   "not_basi": "Sıra, kapı",
+   "yer": {
+    "kablo": "G01"
+   },
+   "dayanak": "aşama 10 sira_gerekcesi: önce mantar ve ana anahtar uçları, G01'in akü pabuçları en son; aşama notu: sıra kapı 10'daki alt adımlarla aynı"
+  }
+ },
+ "olcum_adimi": {
+  "10": [
+   {
+    "alt_adim": 1,
+    "yer": {
+     "kablo": "G01"
+    },
+    "dayanak": "kapı 10 alt adım 1 (kaynaksız ölçümler), G01'in akü pabuçlarından önce (alt adım 3 aküyle, G01'in pabuçları takılı)"
+   },
+   {
+    "alt_adim": 2,
+    "yer": {
+     "kablo": "G01"
+    },
+    "dayanak": "kapı 10 alt adım 2 tezgâh kaynağıyla, robota akü takılmadan"
+   }
+  ]
+ }
+}
