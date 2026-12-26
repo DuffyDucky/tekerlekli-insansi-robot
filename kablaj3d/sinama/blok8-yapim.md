@@ -94,7 +94,7 @@ Ders 2'de koşu üç kez takılıp kaldığı yerden sürdürüldü, yeniden den
 
 Söz dökümü: `blok8-arac/metin-10.md`, `metin-11.md`. Çıktılar `blok8-arac/n-*.txt`. Betikler: `blok8-arac/uret.sh`, `son.sh`, `gerile.sh`, `kare.sh`.
 
-## Düzeltme adayı: pin adları (27.12.2026, `sinama/blok8d-aday/index.html`, canlıda değil)
+## Düzeltme adayı: pin adları (27.12.2026, `sinama/blok8d-aday/index.html`, canlıda)
 Yönetim'in denemesinde ders 11'de "Echo" adı Gnd'nin siyah telinin üstünde duruyordu. Eski etiket sınaması yalnız örtülmeyi ölçüyordu, adın hangi telin üstünde durduğunu ölçmüyordu. `blokB-arac/etiket.cjs` sınamasına **PIN** kuralı eklendi: pin adının ortasında başka bir ucun teli ya da başlığı çizilmişse (yüzde 25'ten çok) kalır. O uca bağlı tel sayılmaz.
 
 | Ders | Bulunan | Düzeltme |
@@ -118,6 +118,8 @@ Sınama (aday md5 `a67d3a6bea890f499d4118c42e4f3541`, çıktılar `blok8d-arac/n
 | Ders 7 kırpılma ve örtülme, dört boy; etiket dört boy | kalan 0; 1280 ve 1870 etiket turu iki parça koştu |
 | Ders 10 etiket dört boy; gösteri ve gerçek fare 1280×720 | kalan 0 (bu turlar son kaydırmadan önceki adayla; o kaydırma yalnız ders 11'i değiştirdi) |
 | Ders 9 etiket dört boy, ders 8 etiket yalnız 1280×720 | kalan 0 |
+
+Canlıya alındı (27.12): eski sayfa `yedek-blok8d-oncesi/` (md5 `faa012a0…`); canlıya alma 78 / 0, başlangıç sayfası mantık 655 / 0, tarayıcı 236 / 0.
 
 Ders 1–6'da PIN kuralı çalışmıyor (başka dünya sınıfı). Ders 1–5'te bu tür pin adı (`yazilar`) hiç yok. Ders 6'nın pin adı yazan 14 adımının ilk karesine 1280×720'de gözle bakıldı: hiçbir ad telin üstünde değil.
 
