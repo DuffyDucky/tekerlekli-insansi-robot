@@ -120,3 +120,103 @@ Düzeltme: ilk raporda "Boyunun bitiş kartındaki Sıradaki bölüm artık ete�
 - Eski bölümlerin tarayıcı turu yalnız tabloda adı geçenlerde koştu; bozma denemeleri yeniden koşulmadı.
 
 Görüntüler: `blok9-aday/ekran/` altında beş kare (saydam yer ve bant, itiş, 1 numara somunda, vida ve alyan, bitmiş hâl). Yeniden çekmek için `bash sinama/blok9-arac/kare.sh`.
+
+---
+
+# Kalan bantlar, birinci tur: kalıp, etek orta sol, etek ön sağ (27.12.2026)
+
+**Hiçbir şey canlıya konmadı.** Aday: `blok9-aday/index.html`, md5 `2793027930e0fd99517560f6ea12a1c4`. Canlı `0ea8ba5e2645c664d663c0eb210b7a8a` aynı. Yukarıdaki bölümler ilk bandın kaydıdır; sayılar değiştiyse bu bölüm geçerlidir.
+
+Bölümde artık 24 iş var: ilk bandın 10 işi, orta sol 4, ön sağ 10.
+
+## İkinci acemi denetiminin dört düzeltmesi
+| İstenen | Yapılan | Nasıl korunuyor |
+|---|---|---|
+| Bekleyen bant tekerden ve saydam yerden uzakta | Masadaki yeri uzağa alındı. İç yüz işinin sonunda altı kabartmanın altısı da açıkta | Tarayıcı: her bandın başlangıç karesinde iki takım numara arası en az 24 px (ölçülen en az: 1280×720'de 123 px, 1254×627'de 76 px), numara panel altında değil, altı kabartma ışınla sayılıyor |
+| Kalın yerin kalınlığı | Köşede bandın gerçek ağından alınan kesit: "duvar 3 mm, kalın yer 8 mm". Bant iç yüzünü biraz eğik gösteriyor | Dünya: kesitin eni ağdan ölçülüyor |
+| Köşedeki yazı | "Mor: bandın deliği. Gri: somun." Renk adı banda göre değişiyor (Pembe, Sarı) | Mantık |
+| Sözler numaraların üstünde | Bildirim numaralardan kaçıyor; çevirirken numaralar durana kadar görünmüyor, sonra boş yerinde beliriyor (yoksa dönen bandın üstünden kayıyordu); "basılı tut, sür" tutulan yerin hemen üstünde ya da altında, orada numara varsa bandın üstünde | Tarayıcı, üç bantta |
+
+"Bana göster" başındaki donma: sebebi ses aygıtının ilk açılışıydı (429 ms). Yükleme ekranına alındı. Köşedeki görüntünün ilk açılışındaki yaklaşık 0,17 saniyelik ikinci takılmaya bakılmadı.
+
+## Kalıp: denetimin "Kalıbın sınırları" tablosu
+Kalıp dört dosya: `kabuk-olcu.js` (ortak ölçüler), `kabuk-kalip.js` (mantık), `kabuk-dunya.js` (üç boyut), `kabuk-etk.js` (el hareketi). Dördü de eteğin dosyalarını okumaz, Montaj 12 ve 13 kendi bant kayıtlarıyla kullanır.
+
+| Sınır | Durum |
+|---|---|
+| Her bandın braket deliği var | Kapandı. Braketsiz bant kurulur; yapay bir dolguyla sınanıyor. Gerçek dolgu ikinci turda |
+| Geliş yönü dikey olamaz | Kapandı, altı yön ve delik bakışında dört duruş ayrı. **Etekte gerekmiyor:** ölçüme göre iki dolgu da düz önden / arkadan girer. Montaj 12 ve 13 için kalıpta duruyor |
+| Vida ekseni +x, baş yüzünün işareti | Kapandı: paylar delik yönü boyunca hesaplanıyor. Sola bakan (orta sol) gerçek bantta, z'ye bakan yalnız çizim ve numarada denendi |
+| Durum tek sayı, tek vida | Kapandı: bant başına `{ sec, yer, v: [...], tc }`. Vida: yok, elle, sıkı, gevşetilmiş, yeniden sıkı |
+| Vida hemen sıkılıyor | Kapandı: hepsi elle, sonra kenarlar, en son braket. Sırayı bozan sebebiyle dönüyor |
+| Kısa vida hiçbir deliğe girmez, alyan yalnız brakete | Kapandı: ilk kenar vidası üç delikten hangisine götürülürse oraya takılıyor, kalan ikisi tek harekette |
+| Kenar deliği hep "komşu gelince" | Kapandı: `dudak` (üste binen, şimdi vidalanır) ve `gomme` (bekler) ayrı |
+| Yanlış duruşta hep braket ucu | Kapandı: bandın kendi sözü olabiliyor. Ön sağda ilk çarptığı parça sonar, üretim üç duruşta da ölçüyor |
+| `orta` etek dosyasından | Kapandı, `kabuk-olcu.js` |
+| Her kenar deliğinde pirinç somun | Kapandı, delik kaydından |
+| Renk hep mor | Kapandı, kayıttan: mor, pembe, sarı |
+| Numara yalnız sağa ya da sola | Kapandı: aynı kenardakiler birbirini itiyor. Ön yüzdeki 5 ve 6 üst üste gelmiyor (sınanıyor) |
+| Kenarlar hep ön ve arka | Kapandı: kenar adı ve yeri kayıttan (ön sağda "yan kenar", "orta kenar") |
+| Tek bant kimliği, tek masa, tek yol | Kapandı: bant listesinden dönüyor |
+| İtme tek düz çizgi | Kapandı: yol parça listesi. Ön sağ iki parça, yapay bant üç parça |
+| `it:os`, tek yön sorusu | Kapandı |
+
+Bölüme bağlı kalan: hangi bantların birbirini gevşeteceği, takozların ne zaman çekileceği ve sözler. Bunlar `etek.js` içinde.
+
+## Yeni iki bant
+| Bant | Kullanıcı ne yapıyor | Tuzak |
+|---|---|---|
+| Orta sol | Masadaki iki banttan seçer, çevirir, yanını bulur, iter, M3×14 takar, sıkar | Yanında ön sağ durur: orta sola tutulursa arka tekere çarpar (ölçüldü) |
+| Ön sağ | Seçer; önden getirir; son 10 mm'yi ayrıca bastırır; M3×14 elle; bir M3×6'yı istediği kenar deliğine; kalan ikisi; orta sağın vidasını yarım tur gevşetir; üç kenar vidasını sıkar; braket vidasını sıkar; orta sağın takozunu çeker | Yanında ön sol durur: sağ köşeye ancak baş aşağı döner, 1 numara somundan 55 mm kaçar |
+
+- Adayların ikisi de gri ve eşit halkalı; renk ancak doğru seçince geliyor. Klavyede Enter cevabı tutmuyor, Tab ile geziliyor.
+- İlk bandın "komşu gelince gevşet" sözü gerçek iş oldu. "Takozu çek, dönüyor mu" denemesinin karşılığı da: bağlı bantta takoz çekilince dönmüyor.
+- Ön sağda sayılar ölçümden: önden gelirken 9 mm kala perçin somuna değer, duvarın 0,8 mm açılması yeter; yukarıdan 83 mm, yandan 74 mm kala sağdaki sonara çarpar. Esnetme "öneri", önce K55 kuponu.
+- Alyan denetimi 2 mm alyanın kısa ucuyla (50 mm kol) her vidada tam tur buluyor. 80 mm kollu alyan 2 numarada yere değer; sözde yazılı.
+
+## Kararlar
+- Kayıt sürümü 2. Eski kayıt taşınıyor: takılmış ilk bant takılı kalıyor, sıradaki iş "masadan etek orta solu seç" oluyor.
+- Kart "Etek (n / 8 bant)" diyor; sekiz bant bitmeden ✓ ve "Bitti" yok.
+- Takoz işinde saydam yerde yalnız 1 numara yazıyor (1254×627'deki örtüşme kapandı).
+- Üretim bütün bantları `etek-yollar.json` ve CAD ile karşılaştırıyor; delik, yol, takoz ya da sıra tutmazsa duruyor.
+- Köşe bandının modelinde düz yüzde görünen kopuk çizikler ayıklanıyor. Çizgi, iki yanındaki yüzler gerçekten kırılıyorsa kalıyor; orta sağda hiçbir çizgi eksilmedi.
+- 1254×627'de ön sağın vida işlerinde bakış alçaldı ve kart yazısı tek satıra indi: tepsideki M3×6 ile 2 mm alyan artık seçiliyor (32×32 pikselde %7'den %14'e, %8'den %24'e).
+- Tam bozma koşusu iki boş denetim buldu: dünya sınamasında tepsi boş bir gruptu (hiçbir şeye değemezdi), ön sağın kenar yazıları ada göre değil sıraya göre bakılıyordu. İkisi de düzeltildi; tepsi yerleri ve yazılar zaten doğruydu.
+
+## Ayrı iş: 4. bölümün `oncekiler` denetimi
+`parca-esle.js` ile düzeltildi: 127 yerine 133 parça görüyor (üç M6×14 cıvata, üç çekiç somun). 3. ve 4. bölümün üretilen verisi **aynı**, ders metni değişmedi. Bu altıdan dördü (üç cıvata, bir çekiç somun) sayfanın gömülü çiziminde de eksikmiş, şimdi orada: 212'den 216 parçaya çıktı.
+
+## Sınama
+Tarayıcı satırlarının hepsi son adayla koşuldu; sayılar "geçti / kaldı".
+
+| Takım | 1254×627 | 1280×720 | 1870×861 |
+|---|---|---|---|
+| Etek fare | 34 / 0 | 34 / 0 | 34 / 0 |
+| Etek acemi (fareyle, ipucusuz) | 112 / 0 | 112 / 0 | 112 / 0 |
+| Etek tuzak | 208 / 0 | 208 / 0 | koşulmadı |
+| Etek klavye · durum · çekme | koşulmadı | 30 / 0 · 31 / 0 · 11 / 0 | koşulmadı |
+| Omuz ve alt kat fare (ortak dosya değişti) | koşulmadı | 50 / 0 ve 41 / 0 | koşulmadı |
+
+| Tarayıcısız | Sonuç |
+|---|---|
+| Etek mantığı | 253.530 / 0 |
+| Eski on bölümün mantığı | hepsi 0 kaldı |
+| Bütün dünyalar | 51.795 / 0 |
+| Etek bozmaları | 128 bozma. Tam koşuda 126'sı yakalandı; kaçan ikisi sınama düzeltilince tek tek koşuldu, ikisi de yakalandı. Tam koşu ondan sonra yinelenmedi |
+| Eski kaydın taşınması | 53 / 0 |
+
+Sınamanın kendisinde düzeltilen: seçim işinde "aday panelin altında" ölçüsünün payı 20'den 8 px'e indi (kartın kutusu, kapalı bildirimin boş yerini de sayıyordu); bildirim denetimi, henüz görünmeyen bildirimi saymıyor.
+
+## Kapanmayanlar
+- Köşedeki görüntünün ilk açılışındaki yaklaşık 0,17 saniyelik takılma incelenmedi.
+- Orta sağın braket vidası bu turun sonunda yarım tur gevşek kalıyor; arka sağ gelince yeniden sıkılacak. Durum (`tam`) kalıpta var, işi ikinci turda. Bitiş kartı bunu söylüyor.
+- Orta solun takozu yerinde kalıyor; sol komşuları gelince çekilecek.
+- Ön sağın yan kenarındaki 1, 2 ve 3 numara itiş işinin bakışında dar açıda; numaraları yanında yazılı, delikler vida işinde açıkta.
+- Eski kusur: elektronik katı fare turu 42/1 (tepside %7 görünen iki küçük parça). Bu turda koşulmadı.
+
+## Denenmedi
+- Gerçek parça: hiçbir bant basılmadı. Esnetme, gevşetme sırası, 33 ya da 34 mm tahta öneridir.
+- Kablolar CAD'de yok; "yolunda kablo kalmasın" yalnız söz.
+- Dokunmatik ekran, Edge dışında tarayıcı.
+
+Yeni görüntüler: `blok9-aday/ekran/` altında `6-hangi-bant.png` (seçim), `7-son-on-mm.png` (ön sağın ikinci itişi), `8-uc-bant.png` (bitmiş hâl).

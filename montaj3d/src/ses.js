@@ -2,7 +2,10 @@
 // Kısa sesler, hepsi WebAudio ile üretilir (dosya yok).
 let c = null, ana = null, ac = true; const surekli = {};
 try { ac = localStorage.getItem('lale-montaj3d-ses') !== '0'; } catch {}
-function hazir() { if (!ac) return false; if (!c) { const A = window.AudioContext; if (!A) return false; c = new A(); ana = c.createGain(); ana.gain.value = 0.55; ana.connect(c.destination); } if (c.state === 'suspended') c.resume(); return true; }
+function kur() { if (c) return true; const A = window.AudioContext; if (!A) return false; c = new A(); ana = c.createGain(); ana.gain.value = 0.55; ana.connect(c.destination); return true; }
+/** Ses aygıtını yükleme ekranında açar: ilk açılış yaklaşık 0,4 sn sürüyor, ilk hareketi donduruyordu */
+export function sesHazirla() { try { if (ac) kur(); } catch {} }
+function hazir() { if (!ac || !kur()) return false; if (c.state === 'suspended') c.resume(); return true; }
 function gurultu(sure, f, q, g, tur = 'bandpass', gec = 0) { const n = Math.floor(c.sampleRate * sure), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2; const s = c.createBufferSource(), y = c.createBiquadFilter(), k = c.createGain(); s.buffer = b; y.type = tur; y.frequency.value = f; y.Q.value = q; k.gain.value = g; s.connect(y).connect(k).connect(ana); s.start(c.currentTime + gec); }
 function ton(f, sure, g, tur = 'sine', f2 = f, gec = 0) { const o = c.createOscillator(), k = c.createGain(), t = c.currentTime + gec; o.type = tur; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f2, t + sure); k.gain.setValueAtTime(0, t); k.gain.linearRampToValueAtTime(g, t + 0.004); k.gain.exponentialRampToValueAtTime(0.0001, t + sure); o.connect(k).connect(ana); o.start(t); o.stop(t + sure + 0.02); }
 const SES = {

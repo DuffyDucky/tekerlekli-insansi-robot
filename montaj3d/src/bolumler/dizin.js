@@ -11,4 +11,4 @@ import { OMUZ } from './omuz-bolum.js';
 import { BOYUN } from './boyun-bolum.js';
 import { ETEK } from './etek-bolum.js';
 export const BOLUMLER = [HAZIRLIK, ISKELET, ALT_PLAKA, ARKA_SAG, OBUR_UC, ALT_KAT, GUC_KATI, ELEKTRONIK_KATI, OMUZ, BOYUN, ETEK];
-export const SIRADA = ['Kafa', 'Eteğin öbür bantları', 'Gövde, göğüs ve omuz bantları'];
+export const SIRADA = ['Kafa', 'Eteğin kalan beş bandı', 'Gövde, göğüs ve omuz bantları'];

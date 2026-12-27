@@ -21,7 +21,10 @@ export const GOVDE = {
   catal: { ad: 'Egme catali', bb: [-30.0, 1444.88, -30.0, 30.0, 1493.88, 44.5] },
   tilt: { ad: 'Tilt servosu MG996R', bb: [-12.7, 1469.03, -11.95, 23.9, 1488.73, 41.65] },
   tiltMil: { ad: 'Tilt servosu cikis mili', bb: [23.9, 1472.38, 18.5, 30.2, 1485.38, 31.5] },
-  etekOS: { ad: 'Etek orta sag', bb: [38.0, 35.0, -99.5, 260.0, 262.0, 99.5] },   // parts.json'daki kutusu yanlış: ağdan ölçüldü (etek-veri.js)
+  etekOS: { ad: 'Etek orta sag', bb: [38.0, 35.0, -99.5, 260.0, 262.0, 99.5] },   // etek bantlarının parts.json'daki kutusu yanlış: ağdan ölçüldü (etek-veri.js)
+  etekOL: { ad: 'Etek orta sol', bb: [-260.0, 35.0, -99.5, -38.0, 262.0, 99.5] },
+  etekNS: { ad: 'Etek on sag', bb: [26.0, 35.0, 87.5, 260.0, 262.0, 262.5] },
+  etekNL: { ad: 'Etek on sol', bb: [-260.0, 35.0, 87.5, -38.0, 262.0, 262.5] },
   thorn: { ad: 'Tilt horn 25T aluminyum disk', bb: [26.9, 1466.38, 12.5, 30.2, 1491.38, 37.5] },
 };
 export const orta = (k) => [0, 1, 2].map((i) => (GOVDE[k].bb[i] + GOVDE[k].bb[i + 3]) / 2), yari = (k) => [0, 1, 2].map((i) => (GOVDE[k].bb[i + 3] - GOVDE[k].bb[i]) / 2);

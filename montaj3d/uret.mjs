@@ -20,6 +20,7 @@ import { elektronikKatiVeri } from './src/bolumler/elektronik-kati-veri.js';
 import { omuzVeri } from './src/bolumler/omuz-veri.js';
 import { boyunVeri } from './src/bolumler/boyun-veri.js';
 import { etekVeri } from './src/bolumler/etek-veri.js';
+import { onceTakilan } from './src/bolumler/parca-esle.js';
 import { GOVDE } from './src/bolumler/govde-cad.js';
 
 const KOK = path.dirname(fileURLToPath(import.meta.url)), ROBOT = process.env.LALE_ROBOT || path.dirname(KOK);
@@ -30,7 +31,7 @@ const json = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 export class Uyusmazlik extends Error {}
 const sart = (k, m) => { if (!k) throw new Uyusmazlik(m); };
 export const sade = (s) => s.replace(/[şŞıİğĞüÜöÖçÇâ]/g, (c) => ({ ş: 's', Ş: 'S', ı: 'i', İ: 'I', ğ: 'g', Ğ: 'G', ü: 'u', Ü: 'U', ö: 'o', Ö: 'O', ç: 'c', Ç: 'C', â: 'a' }[c])).replace(/[–—]/g, '-').trim();
-export const kaynaklariOku = () => ({ rehber: json(path.join(ROBOT, 'rehber/veri/rehber-veri.json')), parts: json(path.join(CAD, 'parts.json')) });
+export const kaynaklariOku = () => ({ rehber: json(path.join(ROBOT, 'rehber/veri/rehber-veri.json')), parts: json(path.join(CAD, 'parts.json')), etekYollar: json(path.join(ROBOT, 'montaj3d/referans/etek-yollar.json')) });
 
 // ------------------------------------------------------------------------------------------------ 1. kayıt → adet, boy, yer
 export function veriKur({ rehber, parts }) {
@@ -56,10 +57,7 @@ export function veriKur({ rehber, parts }) {
 /** Yeni bölümlerin verisi (kayıt ve CAD denetimiyle): { kimlik: veri } */
 export function bolumVeri(k = kaynaklariOku()) { const a = { sart, sade, agOku, ...k }; const plaka = plakaVeri(a), obur = oburUcVeri(a, { veri: veriKur(k), plaka, onceki: oncekiler(k).l, ucgenler, onbellek: ONBELLEK }), alt = altKatVeri(a, { plaka, tahrik: obur }), guc = gucKatiVeri(a, { altKat: alt }), elk = elektronikKatiVeri(a, { gucKati: guc }), omuz = omuzVeri(a, { elektronikKati: elk, ucgenler }), boyun = boyunVeri(a, { omuz, ucgenler }); return { hazirlik: hazirlikVeri(a), iskelet: iskeletVeri(a), 'alt-plaka': plaka, 'obur-uc': obur, 'alt-kat': alt, 'guc-kati': guc, 'elektronik-kati': elk, omuz, boyun, etek: etekVeri(a, { boyun, ucgenler }) }; }
 /** Bu işten önce takılmış parçalar (kayıttaki 1-5. adımlar) */
-export function oncekiler({ rehber, parts }) {
-  const ad = new Map(rehber.parcalar.map((p) => [p.id, sade(p.ad)])), s = new Set(); for (const a of rehber.adimlar) if (+a.no >= 1 && +a.no <= 5) for (const p of [...a.parcalar, ...a.baglantilar]) for (const i of p.ids) s.add(ad.get(i));
-  const l = parts.filter((q) => s.has(sade(q.ad))); return { l, eksik: [...s].filter((a) => !parts.some((q) => sade(q.ad) === a)) };
-}
+export const oncekiler = (k) => ({ l: onceTakilan({ sart, sade, ...k }, 6), eksik: [] });   // eşleşmeyen tek ad bile üretimi durdurur (parca-esle.js)
 export function agOku() { const oku = (f, T) => { const b = fs.readFileSync(path.join(CAD, f)); return new T(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); }; return { V: oku('v.bin', Float32Array), N: oku('n.bin', Int16Array), I: oku('i.bin', Uint32Array) }; }
 export function ucgenler({ V, I }, l) { const o = new Float64Array(l.reduce((a, q) => a + q.ni, 0) * 3); let k = 0; for (const q of l) for (let i = q.i0; i < q.i0 + q.ni; i++) for (let c = 0; c < 3; c++) o[k++] = V[(q.v0 + I[i]) * 3 + c]; return o; }
 

@@ -24,7 +24,7 @@ export class OrtakEtk extends Etkilesim {
   nesneAdi(id) { return this.dunya.adi(id, this.S); }
   dunyaNesnesi() { const r = this.isin(); let en = 1e9, bul = null; for (const o of Object.values(this.dunya.n)) { if (!o.g.visible) continue; const h = r.intersectObject(o.g, true).find((q) => q.object.visible); if (h && h.distance < en) { en = h.distance; bul = this.nesneAdi(o.id); } } return bul; }
   merkez(l) { return l.faz === 'cevir' ? l.bas : this.dunya.tutId(l); }
-  tersSoz(l) { return l.is.tip === 'kilit' ? 'Ters yön: somun bu yöne dönmez. Ok yönünde çevir.' : 'Ters yön: bu gevşetir. Ok yönünde çevir.'; }
+  tersSoz(l) { return l.ters ? 'Ters yön: bu sıkar. Ok yönünde çevir, saat yönünün tersine.' : l.is.tip === 'kilit' ? 'Ters yön: somun bu yöne dönmez. Ok yönünde çevir.' : 'Ters yön: bu gevşetir. Ok yönünde çevir.'; }
   tutKural(n, S, o, D, soyle) {
     const bu = nesneOf(o, S) === n; if (bu && o.el === 'incele') return this.incele(o);
     if (!bu && this.B.tiklanir?.(n)) { const r = this.montaj.kontrol(n, 'tak'); return r.sonuc === 'oldu' ? this.dogrudan(r.is, n) : soyle(r.soz); }
@@ -80,7 +80,7 @@ export class OrtakEtk extends Etkilesim {
   // ---- daire: vida, kilit (T-somun), alyan, toplu (alyan sıradakine kendi atlar)
   cevirBasla(l, is, h) {
     const D = this.dunya, tp = is.tip === 'toplu' ? D.toplu(is, this.S) : null, y = !tp && is.arac !== 'alyan' && D.vidaYuz(h, l.id), c = tp ? tp[0] : y ? { bas: y.p.clone(), d: y.d.clone() } : D.uc(h), m = is.tip === 'toplu' ? D.topluMerkez(tp) : null, bize = m && this.kam.position.clone().sub(m).normalize(), oto = !!is.hizli?.(this.S); D.serbest.add(l.id); for (const id of D.donen(is, this.S)) D.serbest.add(id);
-    Object.assign(l, { faz: 'cevir', is, hedef: h, P: { ...D.vidaYol(is), tur: is.tur }, k: 0, ters: false, arac: is.arac === 'alyan', elA: 0, aci: null, gir: 0, yanlis: 0, tersT: 0, sesA: 0, uc: c, tp, bas: (m || c.bas).clone(), d: (m ? bize : c.d).clone(), /* toplu: vidalar ayrı yönlere bakar, el her birine başından bakar: hep saat yönü */ d0: { p: D.n[l.id].p.clone(), q: D.n[l.id].q.clone() }, oto, buldu: oto ? 1 : 0 }); cal('klik'); this.ilerledi?.();
+    Object.assign(l, { faz: 'cevir', is, hedef: h, P: { ...D.vidaYol(is), tur: is.tur }, k: 0, /* gevşetme: el ve alyan saat yönünün tersine */ ters: !!is.ters, arac: is.arac === 'alyan', elA: 0, aci: null, gir: 0, yanlis: 0, tersT: 0, sesA: 0, uc: c, tp, bas: (m || c.bas).clone(), d: (m ? bize : c.d).clone(), /* toplu: vidalar ayrı yönlere bakar, el her birine başından bakar: hep saat yönü */ d0: { p: D.n[l.id].p.clone(), q: D.n[l.id].q.clone() }, oto, buldu: oto ? 1 : 0 }); cal('klik'); this.ilerledi?.();
   }
   cevirDon(l, f) { if (!l.oto) super.cevirDon(l, f); }
   faz_cevir(l, dt) { if (l.oto && l.gir >= 1) { l.k = Math.min(1, l.k + dt / 0.5); l.sesA += dt; if (l.sesA > 0.09) { l.sesA = 0; cal('tik'); } } super.faz_cevir(l, dt); }
@@ -88,7 +88,7 @@ export class OrtakEtk extends Etkilesim {
     const D = this.dunya, is = l.is, P = l.P; l.gir = Math.min(1, l.gir + dt * 4.5); const koy = (d) => D.koy(l.id, l.gir < 1 ? ara(l.d0, d, yum(l.gir)) : d);
     if (is.tip === 'kilit') { koy(D.vidaDurus(l.hedef, 0, l.id)); D.kilit(l.id, l.k); return; }
     if (is.tip === 'vida') { const d = D.vidaDurus(l.hedef, P.d0 + (P.d1 - P.d0) * l.k, l.id); d.q.multiply(Qe(X, donme(P, l.k, false))); koy(d); return; }
-    const alyan = (c, w) => { const y = c.yay, psi = y ? y[0] + y[1] - (w % y[1]) : 90 - w; return D.alyanDurus(l.id, c.bas, c.d, psi, { uzun: c.uzun, yuva: c.yuva, kalk: 0, u: c.u, v: c.v }); };
+    const alyan = (c, w) => { const y = c.yay, psi = l.ters ? (y ? y[0] + (w % y[1]) : 90 + w) : y ? y[0] + y[1] - (w % y[1]) : 90 - w; return D.alyanDurus(l.id, c.bas, c.d, psi, { uzun: c.uzun, yuva: c.yuva, kalk: 0, u: c.u, v: c.v }); };
     if (is.tip === 'toplu') { // her vida: önce oraya geç, sonra çevir
       const n = l.tp.length, t = Math.min(n - 1e-6, l.k * n), i = Math.floor(t), f = t - i, c = l.tp[i], g = Math.min(1, f / 0.38), w = Math.max(0, f - 0.3) / 0.7; l.sira = l.k >= 1 ? n : i; D.topluKare(is, i, w, l.tp); const poz = (c, w) => (l.arac ? alyan(c, w * 100) : D.vidaDurus(c.h, P.d0 + (P.d1 - P.d0) * w, l.id, c)); let d = poz(c, w); if (g < 1 && i > 0) { d = ara(poz(l.tp[i - 1], 1), d, yum(g)); d.p.addScaledVector(c.d || c.yuz.d, Math.sin(g * Math.PI) * 26); } else if (!l.arac) d.q.multiply(Qe(X, donme(P, w, false))); koy(d); return; }
     const w = l.elA / der; D.vidaKare(is, l.k); koy(alyan(l.uc, w));

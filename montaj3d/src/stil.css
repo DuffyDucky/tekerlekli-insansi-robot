@@ -45,6 +45,7 @@ canvas{display:block}
 .bekler .goster,.bekler .gec,.bekler .neden,.bekler .neden-k{display:none!important}
 .mesaj{align-self:center;max-width:100%;padding:11px 18px;border-radius:10px;background:var(--iyi);color:#fff;font-size:18px;line-height:1.35;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .18s,transform .18s;box-shadow:0 5px 20px rgba(20,26,32,.24);text-wrap:pretty}
 .mesaj.acik{opacity:1;transform:translate(var(--mx,0px),var(--my,0px))}
+.mesaj.bekle{opacity:0;transition:none}
 .mesaj.ret{background:#ffe3b0;color:#4a2a00}
 .et{position:absolute;left:0;top:0;padding:2px 9px;border-radius:5px;background:rgba(30,35,39,.88);color:#fff;font-size:15px;font-weight:600;white-space:nowrap}
 .et.hedef{background:var(--vurgu)}
@@ -175,4 +176,8 @@ canvas{display:block}
 @media (min-width:1700px) and (min-height:840px){.bolum-sec>*{max-width:900px}.bolum-sec h1{font-size:36px}.bolum-sec h2{font-size:25px}.bolum-sec li p,.bolum-sec .giris{font-size:19px}.bolum-sec li .durum{font-size:16.5px}}
 /* 1. ve 2. bölüm: nötr bildirim, sahnedeki sabit yön yazıları */
 .mesaj.notr{background:#4b5a63}
+/* etek: köşedeki yakın görüntünün yazısı iki üç satır, görüntüye yer kalsın */
+.kose.uzun{height:176px}
+@media (max-width:1100px),(max-height:640px){.kose.uzun{height:158px}}
+@media (min-width:1700px) and (min-height:900px){.kose.uzun{height:226px}}
 .et.yonet{background:none;padding:0;color:#17252d;font-weight:800;letter-spacing:.06em;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 0 7px #fff}
