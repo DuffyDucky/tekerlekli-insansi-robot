@@ -25,6 +25,10 @@ export const GOVDE = {
   etekOL: { ad: 'Etek orta sol', bb: [-260.0, 35.0, -99.5, -38.0, 262.0, 99.5] },
   etekNS: { ad: 'Etek on sag', bb: [26.0, 35.0, 87.5, 260.0, 262.0, 262.5] },
   etekNL: { ad: 'Etek on sol', bb: [-260.0, 35.0, 87.5, -38.0, 262.0, 262.5] },
+  etekND: { ad: 'Etek dolgu seridi on', bb: [-50.0, 35.0, 70.0, 38.0, 262.0, 262.5] },
+  etekAS: { ad: 'Etek arka sag', bb: [26.0, 35.0, -262.5, 260.0, 262.0, -87.5] },
+  etekAD: { ad: 'Etek dolgu seridi arka', bb: [-50.0, 35.0, -262.5, 38.0, 262.0, -70.0] },
+  etekAL: { ad: 'Etek arka sol', bb: [-260.0, 35.0, -262.5, -38.0, 262.0, -87.5] },
   thorn: { ad: 'Tilt horn 25T aluminyum disk', bb: [26.9, 1466.38, 12.5, 30.2, 1491.38, 37.5] },
 };
 export const orta = (k) => [0, 1, 2].map((i) => (GOVDE[k].bb[i] + GOVDE[k].bb[i + 3]) / 2), yari = (k) => [0, 1, 2].map((i) => (GOVDE[k].bb[i + 3] - GOVDE[k].bb[i]) / 2);

@@ -1,4 +1,4 @@
-// Seçilen anların görüntüsü:  bash sinama/blok9-arac/kare.sh [en] [boy]   (aday; 1280×720'de numaralılar blok9-aday/ekran/ altına (5, yalnız ilk bant takılıyken çekildi, yeniden çekilmez), öbürleri ve öbür boylar geçici klasöre)
+// Seçilen anların görüntüsü:  bash sinama/blok9-arac/kare.sh [en] [boy]   (aday; 1280×720'de numaralılar blok9-aday/ekran/ altına (5 ilk bant, 8 üç bant takılıyken çekildi, yeniden çekilmez), öbürleri ve öbür boylar geçici klasöre)
 // Bölüm __sinama ile o işe götürülür; tutma, itme ve çevirme güvenilir fare olaylarıyla yapılır (yol etk.yol'dan okunur, tur-bolum.mjs gibi).
 import { spawn, spawnSync } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
 const [W = 1280, BOY = 720] = process.argv.slice(2).map(Number), G0 = process.env.LALE_GECICI, HTML = process.env.LALE_HTML, G = W === 1280 ? G0 : path.join(G0, 'k' + W), EK = W === 1280 ? path.join(path.dirname(HTML), 'ekran') : G, prof = path.join(G0, 'edge-kare' + process.pid), bek = (m) => new Promise((f) => setTimeout(f, m)); for (const k of [EK, G]) fs.mkdirSync(k, { recursive: true });
@@ -16,5 +16,6 @@ try {
   await git('sik:os'); await foto(G, 'k-sik-ilk'); await yap((q) => q.f === 'cevir' && q.k > 0.4); await foto(EK, '4-vida-ve-alyan'); await birak();
   await git('gor'); await foto(G, 'k-gor-ilk'); await yap((q) => q.eg > 6.4); await foto(G, 'k-gor-son'); await fare('mouseMoved', p.x + 30, p.y + 40, 1); await bek(400); await foto(G, 'k-gor-dondu'); await birak();
   await git('sec:ns'); await foto(EK, '6-hangi-bant'); await git('it:ns:2'); await yap((q) => q.f === 'kay' && q.k > 0.45); await foto(EK, '7-son-on-mm'); await birak();
-  await git('SON'); await bek(1800); await foto(G, 'k-bitis'); await tik('/Takılı hâline bak/'); await bek(1800); await foto(EK, '8-uc-bant'); ws.close();
+  await git('it:nd'); await foto(EK, '9-on-dolgu'); await git('kv:nl'); await foto(EK, '10-on-sol-kenari'); await git('sec:as'); await foto(EK, '11-arka-sag-hangisi'); await git('ms:as'); await yap((q) => q.f === 'cevir' && q.k > 0.4); await foto(EK, '12-mantarin-somunu'); await birak(); await git('it:as'); await foto(EK, '13-arka-sag-ve-mantar'); await git('tel:as'); await foto(EK, '14-kontak-ve-teller');
+  await git('SON'); await bek(1800); await foto(G, 'k-bitis'); await tik('/Takılı hâline bak/'); await bek(1800); await foto(EK, '15-alti-bant'); ws.close();
 } finally { spawnSync('taskkill', ['/PID', String(e.pid), '/T', '/F']); await bek(600); try { fs.rmSync(prof, { recursive: true, force: true }); } catch {} }

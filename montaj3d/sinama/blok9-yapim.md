@@ -220,3 +220,66 @@ Sınamanın kendisinde düzeltilen: seçim işinde "aday panelin altında" ölç
 - Dokunmatik ekran, Edge dışında tarayıcı.
 
 Yeni görüntüler: `blok9-aday/ekran/` altında `6-hangi-bant.png` (seçim), `7-son-on-mm.png` (ön sağın ikinci itişi), `8-uc-bant.png` (bitmiş hâl).
+
+# Kalan bantlar, ikinci tur (altı bant): ön dolgu, ön sol, arka sağ + acil stop (27.12.2026)
+
+Aday `8626b009ab89c3822fb5e5124476891a`, 48 iş, kart "6 / 8 bant". Canlı sayfa değişmedi (`0ea8ba5e2645c664d663c0eb210b7a8a`).
+
+## Yapılan
+| Bant | Kullanıcı ne yapıyor | Tuzak |
+|---|---|---|
+| Ön dolgu | Seçer, önden iter, sağ kenarına iki M3×6 takar ve sıkar. Braketi yok, 1 numarası yok | Yanında arka dolgu durur: sonar deliği yok, ince dili ters yanda |
+| Ön sol | Seçer, önden getirir, son 10 mm'yi bastırır, 1 numara ve beş kenar vidası; orta solun vidasını yarım tur gevşetir | Yanında arka sağ durur. Asıl tehlike tersi: ön sol yarım tur dönünce arka sağın yerine de girer ve dört vidası tutar |
+| Arka sağ | Seçer; acil stopu geçici kutusundan söküp banda takar (baş üstte, somun ve kontak altta), bandı sağ yandan iter, vidalar, orta sağın gevşek vidasını yeniden sıkar, A01 ile A02'yi bağlar, iki takozu çeker | Yanında arka sol durur: üstündeki büyük delik ana anahtarın |
+
+- Bütün sayılar CAD ağından ve `etek-yollar.json`'dan; üretim ikisini de karşılaştırıyor, tutmazsa duruyor.
+- Acil stopun çizimi yeni dosyada: `src/modeller/acil-stop-parca.js`. Somunun ölçüsü kayıtta yok, çizim temsilî ve öyle yazıyor.
+- "Mantar yeniden sınanmadan robot çalıştırılmaz" ve "mantar robotu gerilimsiz yapmaz" işte, parça adında ve bitişte yazılı.
+- `govde-cad.js`'e üç bandın CAD kaydı girdi; o dosyayı kullanan omuz ve alt kat bölümleri bu yüzden yeniden koşuldu.
+
+## Kalıp denetimi (`blok9-denetim-kalip.md`): kaynakta tek tek bakıldı
+| Madde | Durum |
+|---|---|
+| K1 braketsiz bantta kayıt geçersiz | Kapandı: "bağlı" tanımı kalıpta, braket yoksa bütün kenar vidaları |
+| K2 dolgu itilirken çökme | Kapandı: braketsiz bantta başvuru deliği ilk kenar deliği |
+| K3 dolgu hiç bitmiş sayılmıyor | Kapandı: aynı "bağlı" tanımı |
+| Ö1 doğru alyana yanlış sebep | Kapandı: söz artık boş delikleri söylüyor |
+| Ö2 yol parçaları tek doğrultuda | **Açık, montaj 12–13 öncesi.** Etekte gerekmiyor: sekiz bandın yolu tek doğrultu. Göğüs ve omuz bantları önce yandan sonra aşağı iner, kurulamaz |
+| Ö3 alyan ve M3 gömülü | Sözde ve mantıkta kapandı (vida kaydından okunuyor). **3B'de açık, montaj 12–13 öncesi:** vida modeli, diş adımı ve gevşeme payı hâlâ M3 |
+| Ö4 bölüme özel ölçü kalıpta | Kapandı: somun, flanş ve sac bandın kaydından. Diş adımı Ö3 ile aynı kalıntı |
+| Ö5 yeniden sıkma işi yok | Kapandı: `tamSik`; orta sağ arka sağla yeniden sıkılıyor |
+| Ö6 tek bozuk bant bütün kaydı siliyor | Kapandı: `onar` sağlam bantları tutuyor, kullanıcıya söylüyor |
+| Ö7 sözler orta banda göre | Kapandı: duruş sözleri bant başına, komşu adı delikten |
+| Ö8 dolguda olmayan vidaya bakış | Kapandı |
+| Ö9 korunmayan sözler | Kapandı: denetçinin bozmaları listeye girdi, hepsi yakalanıyor |
+| k1–k5 | Kapandı |
+
+## Sınama
+Tarayıcı satırlarının hepsi bu adayla; sayılar "geçti / kaldı".
+
+| Takım | 1254×627 | 1280×720 | 1870×861 |
+|---|---|---|---|
+| Etek fare | 58 / 0 | 58 / 0 | 58 / 0 |
+| Etek acemi | 230 / 0 | 230 / 0 | 230 / 0 |
+| Etek tuzak | koşulmadı | 381 / 0 | koşulmadı |
+| Etek klavye · durum · çekme | koşulmadı | 57 / 0 · 31 / 0 · 15 / 0 | koşulmadı |
+| Omuz fare | koşulmadı | 50 / 0 | koşulmadı |
+| Alt kat fare | koşulmadı | 41 / 0 | koşulmadı |
+
+| Tarayıcısız | Sonuç |
+|---|---|
+| Etek mantığı | 1.901.824 / 0, eski on bölümün mantığı 0 kaldı |
+| Bütün dünyalar | 55.139 / 0 |
+| Etek bozmaları | 216. Tam koşuda 210'u yakalandı; kaçan altısına sınama eklendi, altısı da tek tek yakalandı |
+
+Mantık, dünya ve bozma `8852480d` adayının kaynağıyla koşuldu. Sonra yalnız `etek-bolum.js` (bakış ve yazı yerleri) ile `tur-bolum.mjs` değişti; o değişikliği tarayıcı koşuları gördü.
+
+## Kapanmayanlar
+- Yukarıdaki Ö2, Ö3 ve Ö4 kalıntısı: gövde bantlarına başlamadan.
+- Sekiz bandın son ikisi (arka dolgu, arka sol) sonraki turda.
+- Köşedeki görüntünün ilk açılışındaki yaklaşık 0,17 saniyelik takılma.
+
+## Denenmedi
+- Gerçek parça: hiçbir bant basılmadı. Esnetme, gevşetme sırası ve takoz boyu öneridir.
+- Acil stopun markası kesin değil; boyun, somun ve kontak ölçüsü gelince bakılacak. Bandın altından tel bağlamaya elin sığdığı ölçülmedi.
+- Dokunmatik ekran, Edge dışında tarayıcı.

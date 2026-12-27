@@ -4,8 +4,8 @@ import { V, mal } from '../yardim.js';
 import { cadParca } from '../modeller/cad-parca.js';
 import { gomme } from '../modeller/hazirlik-parca.js';
 import { durus, Q, PI } from './ortak-dunya.js';
-import { orta, FLANS, SOMUN_ICTE, M3 } from './kabuk-olcu.js';
-import { braketDeligi } from './kabuk-kalip.js';
+import { orta, BINEN, GOMME_R, M3 } from './kabuk-olcu.js';
+import { basvuruNo } from './kabuk-kalip.js';
 const X_ = V(1, 0, 0), Y_ = V(0, 1, 0), DIK = Q();
 /** Kenar çizgisi gerçek mi: orta noktasına değen, ince kıymık olmayan üçgenler aynı yöne bakıyorsa düz yüzün üstünde çiziktir (2 mm'den kısası gözle seçilmez, bakılmaz) */
 function duzde(geo) {
@@ -16,7 +16,7 @@ function duzde(geo) {
 function cizikAt(ham, ag) {
   const cizik = duzde(ag), P0 = ham.attributes.position, ad0 = (i) => [P0.getX(i), P0.getY(i), P0.getZ(i)].map((v) => Math.round(v * 20)).join(), tek = new Map(); for (let i = 0; i < P0.count; i += 2) { const k = [ad0(i), ad0(i + 1)].sort().join('|'); if (!tek.has(k) && !cizik(V(P0.getX(i), P0.getY(i), P0.getZ(i)), V(P0.getX(i + 1), P0.getY(i + 1), P0.getZ(i + 1)))) tek.set(k, [i, i + 1].flatMap((j) => [P0.getX(j), P0.getY(j), P0.getZ(j)])); } /* ağın yarığında aynı çizgi iki kez gelir: bir kez sayılır */ const geo = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([...tek.values()].flat(), 3));
   const P = geo.attributes.position, ad = (i) => [P.getX(i), P.getY(i), P.getZ(i)].map((v) => Math.round(v * 20)).join(), bag = new Map(), kok = (k) => { while (bag.get(k) !== k) k = bag.get(k); return k; }, say = new Map(); for (let i = 0; i < P.count; i += 2) { const a = ad(i), b = ad(i + 1); for (const k of [a, b]) { if (!bag.has(k)) bag.set(k, k); say.set(k, (say.get(k) || 0) + 1); } bag.set(kok(a), kok(b)); }
-  const boy = new Map(), acik = new Set(), al = []; for (let i = 0; i < P.count; i += 2) { const k = kok(ad(i)); boy.set(k, (boy.get(k) || 0) + V(P.getX(i) - P.getX(i + 1), P.getY(i) - P.getY(i + 1), P.getZ(i) - P.getZ(i + 1)).length()); } for (const [k, n] of say) if (n === 1) acik.add(kok(k)); for (let i = 0; i < P.count; i += 2) { const k = kok(ad(i)); if (boy.get(k) >= (acik.has(k) ? 60 : 6)) /* en küçük delik Ø3,4: çevresi 10 mm */ for (const j of [i, i + 1]) al.push(P.getX(j), P.getY(j), P.getZ(j)); } return new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(al, 3));
+  const boy = new Map(), acik = new Set(), al = []; for (let i = 0; i < P.count; i += 2) { const k = kok(ad(i)); boy.set(k, (boy.get(k) || 0) + V(P.getX(i) - P.getX(i + 1), P.getY(i) - P.getY(i + 1), P.getZ(i) - P.getZ(i + 1)).length()); } for (const [k, n] of say) if (n === 1) acik.add(kok(k)); for (let i = 0; i < P.count; i += 2) { const k = kok(ad(i)); if (boy.get(k) >= (acik.has(k) ? 60 : 9)) /* en küçük delik Ø3,4: çevresi 10,7 mm; altı ağın kıymığıdır */ for (const j of [i, i + 1]) al.push(P.getX(j), P.getY(j), P.getZ(j)); } return new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(al, 3));
 }
 /** Ağın kenar çizgileri: iç yüzdeki kalın yer ve kabartmalar düz renkte seçilmiyordu */
 const kenarCiz = (geo, renk, o) => new THREE.LineSegments(cizikAt(new THREE.EdgesGeometry(geo, 28), geo), new THREE.LineBasicMaterial({ color: renk, transparent: true, depthWrite: false, ...o }));
@@ -34,16 +34,16 @@ export function delikKesit(b, no, model) {
   const g = new THREE.Group(), m = new THREE.Mesh(kes, new THREE.MeshStandardMaterial({ color: b.renk, emissive: b.renk, emissiveIntensity: 0.3, roughness: 0.8, side: THREE.DoubleSide, transparent: true, opacity: 0.7, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })), c = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(l), new THREE.LineBasicMaterial({ color: b.koyu[0] })); m.renderOrder = 6; c.renderOrder = 7; g.add(m, c); g.visible = false; model.add(g); return g;
 }
 /** Aynı görüntüdeki perçin somun: braketle aynı gri olunca seçilmiyordu; flanşı (dış R, iç r) açık çelik, deliğinin içinde dişler görünür (gerçek adım 0,5 mm bu boyda seçilmez, çizgiler iki kat aralıklı). +X dışa, orijin flanşın dış yüzü */
-export function kesitSomun(R, r, adim) {
-  const g = new THREE.Group(), L = 5, me = (o) => new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.2, emissiveIntensity: 0.35, ...o }), h = (a, b, x, m) => { const k = new THREE.Mesh(a ? new THREE.RingGeometry(a, b, 48) : new THREE.CircleGeometry(b, 48), m); k.rotation.y = PI / 2; k.position.x = x; g.add(k); }, koyu = me({ color: '#4a5157' });
-  h(r + 0.4, R - 0.15, 0.04, me({ color: '#d5dade', emissive: '#9aa3ab' })); h(R - 0.15, R, 0.04, koyu); h(r, r + 0.4, 0.04, me({ color: '#8d969d', emissive: '#6d767d' }));   // havşa ve kenar: düz halka değil, dişli metal parça okunsun
+export function kesitSomun(R, r, adim, pirinc) {
+  const g = new THREE.Group(), L = 5, me = (o) => new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.2, emissiveIntensity: 0.35, ...o }), h = (a, b, x, m) => { const k = new THREE.Mesh(a ? new THREE.RingGeometry(a, b, 48) : new THREE.CircleGeometry(b, 48), m); k.rotation.y = PI / 2; k.position.x = x; g.add(k); }, koyu = me({ color: pirinc ? '#6b4c12' : '#4a5157' }), [ac, ac2, orta_, orta2] = pirinc ? ['#e8c46a', '#a8842f', '#b98f35', '#8a6a22'] : ['#d5dade', '#9aa3ab', '#8d969d', '#6d767d'];
+  h(r + 0.4, R - 0.15, 0.04, me({ color: ac, emissive: ac2 })); h(R - 0.15, R, 0.04, koyu); h(r, r + 0.4, 0.04, me({ color: orta_, emissive: orta2 }));   // havşa ve kenar: düz halka değil, dişli metal parça okunsun
   for (let x = 0; x < L; x += adim) for (const [k, renk] of [[0, '#b9c1c7'], [0.5, '#30363b']]) { const d = new THREE.Mesh(new THREE.CylinderGeometry(r, r, adim / 2, 32, 1, true).rotateZ(PI / 2), new THREE.MeshBasicMaterial({ color: renk, side: THREE.BackSide })); d.position.x = 0.03 - x - (k + 0.25) * adim; g.add(d); }
   h(0, r, 0.03 - L, new THREE.MeshBasicMaterial({ color: '#15181b' })); g.visible = false; return g;
 }
-/** Braketin perçin somunu, bandın deliğinin arkasında: flanşın dış yüzü ve dışa yönü (CAD) */
-export const somunYeri = (b) => { const h = b.delik.find((x) => x.no === braketDeligi(b)); return { p: h.p.map((v, i) => +(v - h.n[i] * SOMUN_ICTE).toFixed(2)), n: h.n }; };
+/** Başvuru deliğinin arkasındaki somunun dış yüzü ve dışa yönü (CAD): braketin perçin somunu; braketsiz bantta komşunun pirinç somunu */
+export const somunYeri = (b) => { const h = b.delik.find((x) => x.no === basvuruNo(b)), ic = h.is === 'braket' ? b.somun.ic : BINEN; return { p: h.p.map((v, i) => +(v - h.n[i] * ic).toFixed(2)), n: h.n, pirinc: h.is !== 'braket' }; };
 /** Köşedeki görüntünün somunu, yerinde */
-export function yerliSomun(b, F) { const g = kesitSomun(FLANS, 1.5, 2 * M3.adim), y = somunYeri(b), d = durus(V(...y.p).applyQuaternion(F.q).add(F.p), V(...y.n).applyQuaternion(F.q), Y_); g.position.copy(d.p); g.quaternion.copy(d.q); return g; }
+export function yerliSomun(b, F) { const y = somunYeri(b), g = kesitSomun(y.pirinc ? GOMME_R : b.somun.flans, y.pirinc ? 1.5 : b.somun.r, 2 * M3.adim, y.pirinc), d = durus(V(...y.p).applyQuaternion(F.q).add(F.p), V(...y.n).applyQuaternion(F.q), Y_); g.position.copy(d.p); g.quaternion.copy(d.q); return g; }
 /** Bandın no numaralı delikten geçen düşey kesiti: ağın o düzlemdeki gerçek çizgisi, içi dolu. Kalın yerin duvardan ne kadar kalın olduğu burada görünür. Bandın modeline takılır, yalnız köşedeki görüntüde açılır */
 export function bantKesiti(b, no, model) {
   const geo = model.userData.ag.geometry, h = b.delik.find((x) => x.no === no), o = orta(b), p = V(...h.p.map((v, i) => v - o[i])), n = V(...h.n), t = n.clone().cross(Y_).normalize(), P = geo.attributes.position, I = geo.index, v = V(0, 0, 0), nk = [...Array(P.count).keys()].map((i) => { v.fromBufferAttribute(P, i).sub(p); return [v.dot(n), v.y, v.dot(t) + 0.0037]; }), ad = (q) => `${Math.round(q[0] * 50)},${Math.round(q[1] * 50)}`, bag = new Map(), ekle = (a, c) => { const k = ad(a); if (!bag.has(k)) bag.set(k, { q: a, l: [] }); bag.get(k).l.push(c); };
