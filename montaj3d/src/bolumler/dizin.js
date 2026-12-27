@@ -9,5 +9,6 @@ import { GUC_KATI } from './guc-kati-bolum.js';
 import { ELEKTRONIK_KATI } from './elektronik-kati-bolum.js';
 import { OMUZ } from './omuz-bolum.js';
 import { BOYUN } from './boyun-bolum.js';
-export const BOLUMLER = [HAZIRLIK, ISKELET, ALT_PLAKA, ARKA_SAG, OBUR_UC, ALT_KAT, GUC_KATI, ELEKTRONIK_KATI, OMUZ, BOYUN];
-export const SIRADA = ['Baş ve kabuk'];
+import { ETEK } from './etek-bolum.js';
+export const BOLUMLER = [HAZIRLIK, ISKELET, ALT_PLAKA, ARKA_SAG, OBUR_UC, ALT_KAT, GUC_KATI, ELEKTRONIK_KATI, OMUZ, BOYUN, ETEK];
+export const SIRADA = ['Kafa', 'Eteğin öbür bantları', 'Gövde, göğüs ve omuz bantları'];

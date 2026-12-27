@@ -1,7 +1,7 @@
 // Etkileşim: fare (ve onu taklit eden sanal imleç: klavye, "Bana göster", sınama) → tutma, taşıma, çevirme, hizalama, çekme.
 // Karar vermez: her denemeyi duruma (montaj.kontrol / montaj.dene) sorar. Fare yaklaşımı kablaj3d/src/etkilesim.js'den.
 // Bölüm alt sınıf yazar (bolumler/arka-sag-etk.js, bolumler/ortak-etk.js) ve şunları verir: tutKural, tasi, hedefler, nesneAdi, dunyaNesnesi, incele, inceleYon, merkez, cevirBasla, cevirPoz, tersSoz, ek, cevir;
-// isteğe bağlı: secimli (birden çok yer varken önerilenin üstünden geçerken takılmasın, orada yavaşlayınca otursun), tasiKoy, somutla, vardiEk, birakEk, bosaltEk, ayniKalir, cevrilir, cevrilmeli, daireR, oturmaSesi, enAlt, zemin ve UZAK, YAKALA, BOS, OKLU tabloları. this.B: bölüm.
+// isteğe bağlı: secimli (birden çok yer varken önerilenin üstünden geçerken takılmasın, orada yavaşlayınca otursun), tasiKoy, somutla, vardiEk, birakEk, bosaltEk, ayniKalir, cevrilir, cevrilmeli, cevirSoz (gösterirken her çevirmenin sözü), uzaklik, daireR, oturmaSesi, enAlt, zemin ve UZAK, YAKALA, BOS, OKLU tabloları. this.B: bölüm.
 import * as THREE from 'three';
 import { V } from './yardim.js';
 import { hizli } from './cevirme.js';
@@ -63,12 +63,14 @@ export class Etkilesim {
     if (l.k >= 1 && !l.buldu) { l.buldu = 0.001; cal('halka'); this.arayuz.mesaj(this.oldu(l.is), '', 0); } if (l.buldu) { l.buldu += dt * this.hiz; const T = Qe(V(0, 0, 0), 0).setFromUnitVectors(n, c.clone().add(V(0, -0.3, 0).applyQuaternion(this.kam.quaternion)).normalize()); /* biraz eğik: düz metal yüz ışığı göze vurmasın */ l.q.premultiply(Qe(V(0, 1, 0), 0).slerp(T, Math.min(1, dt * 5))); if (l.buldu > 2.4 && !l.bitti) { l.bitti = true; this.tamam(l); } }
   }
   faz_tasi(l, dt) {
-    const D = this.dunya, kk = Math.max(0, 1 - l.yol / 140), m = { x: this.p.x + l.fark.x * kk, y: this.p.y + l.fark.y * kk }; let en = 1e9, h = null; const o = this.montaj.oneri()?.is, on = o && nesneOf(o, this.S) === l.nesne ? o.hedef : null; for (const a of l.H) { const e = this.ekran(D.hedefNokta(a, l.nesne)); let d = Math.hypot(e.x - m.x, e.y - m.y); if (a === on) d -= 14; if (d < en) { en = d; h = a; } } l.h = h; l.d = en;
+    const D = this.dunya, kk = Math.max(0, 1 - l.yol / 140), m = { x: this.p.x + l.fark.x * kk, y: this.p.y + l.fark.y * kk }; let en = 1e9, h = null; const o = this.montaj.oneri()?.is, on = o && nesneOf(o, this.S) === l.nesne ? o.hedef : null; for (const a of l.H) { let d = this.uzaklik(a, l, m); if (a === on) d -= 14; if (d < en) { en = d; h = a; } } l.h = h; l.d = en;
     const T = h && D.hedefNokta(h, l.nesne), e0 = T && this.ekran(T), u0 = T ? Math.max(120, Math.hypot(e0.x - l.s0.x, e0.y - l.s0.y)) : 1, k = T ? yum(sik(1 - (en - 16) / (u0 * 0.75))) : 0, w = this.nokta(m.x, m.y, l.der0 + ((T ? this.derinlik(T) : l.der0) - l.der0) * k); w.y = Math.max(w.y, this.enAlt());
-    if (this.tasiKoy(l, w)) { /* bölüm kendi taşıdı */ } else {
+    if (this.tasiKoy(l, w, dt)) { /* bölüm kendi taşıdı */ } else {
       const yk = h && D.yaklas(l.nesne, h, this.UZAK[l.nesne.split(':')[0]] ?? 22, this.ek(l.nesne, h, l)), a = { p: w.clone().add(l.p0.clone().sub(l.m0)), q: l.q0 }; let d = a; if (yk) { const b = { p: yk.p.clone().add(w.clone().sub(T)), q: yk.q }; d = ara(a, b, k); } d.p.y = Math.max(d.p.y, this.enAlt(l.nesne)); const c = D.n[l.id], f = 1 - Math.exp(-dt * 26); D.koy(l.id, { p: c.p.clone().lerp(d.p, f), q: c.q.clone().slerp(d.q, f) }); }
     if (l.red && (h !== l.red || en > 70)) l.red = null; if (h && en < (this.YAKALA[l.nesne] || this.YAKALA[l.nesne.split(':')[0]] || 30) * (l.genis && h === on ? 1.7 : 1) && !l.red && l.t > 0.12) { let hizP = Math.hypot(this.p.x - l.son.x, this.p.y - l.son.y) / Math.max(dt, 0.004); if (!l.genis && this.secimli?.(l)) { hizP = l.hz = (l.hz ?? 999) * 0.7 + hizP * 0.3; if (hizP >= 130) l.durT = 0; } /* tek karelik duraklama durmak sayılmasın */ /* yanlış yerin üstünden geçerken uyarma, orada durunca uyar */ if ((h === on && !(h.startsWith('kap:') && hizP > 380) && !this.secimli?.(l)) || hizP < 130) l.durT = (l.durT || 0) + dt; if (l.durT > (h === on ? 0.05 : 0.28)) { l.durT = 0; this.vardi(l, h); } } else l.durT = 0;
   }
+  /** Taşınan nesnenin (ekrandaki yeri m) hedefe uzaklığı, px. Bölüm değiştirebilir: hedefi nokta değil alan olan parça */
+  uzaklik(h, l, m) { const e = this.ekran(this.dunya.hedefNokta(h, l.nesne)); return Math.hypot(e.x - m.x, e.y - m.y); }
   /** Nesne hedefe vardı */
   vardi(l, h) {
     const r = this.montaj.kontrol(l.nesne, h), D = this.dunya; if (r.sonuc === 'ret') { l.red = h; this.arayuz.mesaj(r.soz, 'ret', 6500); cal('ret'); this.ilerledi?.(); return; }
@@ -123,7 +125,7 @@ export class Etkilesim {
     const c = this.ekran(this.merkez(l)), R = l.faz === 'cevir' ? 74 : this.daireR(l), a = Math.atan2(p.y - c.y, p.x - c.x), s = this.yuzYon(l) * (l.faz === 'hizala' ? Math.sign(l.artik ?? l.a) || 1 : l.ters ? -1 : 1), w = a + s * (l.faz === 'hizala' ? 1.9 : 6.2) * dt, r = Math.hypot(p.x - c.x, p.y - c.y), r2 = r + sik(R - r, -300 * dt, 300 * dt); return { x: c.x + Math.cos(w) * r2, y: c.y + Math.sin(w) * r2 };
   }
   async jest() {
-    if (this.kilit || this.sanal || !this.oneri()) return; this.sanal = true; this.dur = false; this.bekleyen = null; const bek = (ms) => new Promise((r) => setTimeout(r, ms / this.hiz)), hedef = this.yol(this.p), n0 = this.montaj.gecmis.length; while (this.cevrilmeli()) { this.cevir(1); await bek(260); this.arayuz.mesajKapat(); }
+    if (this.kilit || this.sanal || !this.oneri()) return; this.sanal = true; this.dur = false; this.bekleyen = null; const bek = (ms) => new Promise((r) => setTimeout(r, ms / this.hiz)), hedef = this.yol(this.p), n0 = this.montaj.gecmis.length; let cv = 0; while (this.cevrilmeli() && !this.dur) { this.cevir(1); const s = this.cevirSoz?.(++cv); if (s) this.arayuz.mesaj(s, 'notr', 0); await bek(s ? 1100 : 260); this.arayuz.mesajKapat(); }
     for (let i = 0; i < 40 && !this.dur; i++) { const e = this.yol(this.p), u = Math.hypot(e.x - this.p.x, e.y - this.p.y); if (u < 2) break; const a = Math.min(1, Math.max(14, u * 0.22) / u); this.p = { x: this.p.x + (e.x - this.p.x) * a, y: this.p.y + (e.y - this.p.y) * a }; await bek(16); } void hedef; await bek(160); if (this.dur || !this.bas()) { this.sanal = false; return; }
     let t = performance.now(); const son = t + 30000; while (!this.dur && (this.el || this.bekleyen) && this.montaj.gecmis.length === n0 && performance.now() < son) { await bek(16); const s = performance.now(), d = Math.min(0.05, (s - t) / 1000) * this.hiz; t = s; if (this.el) this.p = this.yol(this.p, d * 0.85); } if (this.el && !this.el.buldu && this.montaj.gecmis.length === n0) this.birak(true); this.sanal = false;
   }

@@ -1,4 +1,4 @@
-// Gövde ve boyun parçalarının CAD adı ve kutusu [x0, y0, z0, x1, y1, z1] (mm). Kutular üretimde CAD ile karşılaştırılır (omuz-veri.js, boyun-veri.js); ağları uret.mjs govdePaket ile sayfaya girer.
+// Gövde ve boyun parçalarının CAD adı ve kutusu [x0, y0, z0, x1, y1, z1] (mm). Kutular üretimde CAD ile karşılaştırılır (omuz-veri.js, boyun-veri.js, etek-veri.js); ağları uret.mjs govdePaket ile sayfaya girer.
 export const GOVDE = {
   braketK: { ad: 'Govde braketi sag y400', bb: [20.0, 400.0, -15.0, 111.86, 450.0, 15.0] },
   braketO: { ad: 'Govde braketi sag y530', bb: [20.0, 530.25, -15.0, 115.0, 580.25, 15.0] },
@@ -21,6 +21,7 @@ export const GOVDE = {
   catal: { ad: 'Egme catali', bb: [-30.0, 1444.88, -30.0, 30.0, 1493.88, 44.5] },
   tilt: { ad: 'Tilt servosu MG996R', bb: [-12.7, 1469.03, -11.95, 23.9, 1488.73, 41.65] },
   tiltMil: { ad: 'Tilt servosu cikis mili', bb: [23.9, 1472.38, 18.5, 30.2, 1485.38, 31.5] },
+  etekOS: { ad: 'Etek orta sag', bb: [38.0, 35.0, -99.5, 260.0, 262.0, 99.5] },   // parts.json'daki kutusu yanlış: ağdan ölçüldü (etek-veri.js)
   thorn: { ad: 'Tilt horn 25T aluminyum disk', bb: [26.9, 1466.38, 12.5, 30.2, 1491.38, 37.5] },
 };
 export const orta = (k) => [0, 1, 2].map((i) => (GOVDE[k].bb[i] + GOVDE[k].bb[i + 3]) / 2), yari = (k) => [0, 1, 2].map((i) => (GOVDE[k].bb[i + 3] - GOVDE[k].bb[i]) / 2);

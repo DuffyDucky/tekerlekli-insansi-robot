@@ -38,7 +38,7 @@ export function ortakSayfa(X, o) {
     if (etk.sanal || etk.klavye) arayuz.el(etk.p.x, etk.p.y, !!etk.el); bitir();
   }
   function incele(l, et, E, t) {
-    const s = E(l.orta), w = etk.inceleYol(l), yakin = w.kalan < 26; if (l.buldu) { o.buldu?.(l, et, E); return; } if (l.k > 0.02) arayuz.ilerleme(etk.p.x, etk.p.y, 22, l.k, MAVI); if (w.kalan > 0) arayuz.ok(s.x + w.x * 56, s.y + w.y * 56, w.x, w.y, yakin ? 34 : 62, yakin ? YESIL : TURUNCU, t); if (yakin) et.push({ yazi: w.kalan > 0 ? 'az kaldı' : 'işte burası', x: s.x, y: s.y + 90, sinif: 'iyi' });
+    const s = E(l.orta), w = etk.inceleYol(l), yakin = w.kalan < 26; if (l.buldu) { o.buldu?.(l, et, E); return; } if (l.k > 0.02) arayuz.ilerleme(etk.p.x, etk.p.y, 22, l.k, MAVI); if (w.kalan > 0) arayuz.ok(s.x + w.x * 56, s.y + w.y * 56, w.x, w.y, yakin ? 34 : 62, yakin ? YESIL : TURUNCU, t); if (yakin) et.push({ yazi: w.kalan > 0 ? 'az kaldı' : o.bakYazi?.(l) || 'işte burası', x: s.x, y: s.y + 90, sinif: 'iyi' });
   }
   /** Vidanın başını hiçbir parçanın kapatmadığı yan (yoksa ilki) */
   const isin = new THREE.Raycaster(); function acikYan(p, d, id) { const L = (Math.abs(d.y) > 0.7 ? [[0.35, 0, 0.9], [-0.35, 0, 0.9], [0.9, 0, 0.35], [-0.9, 0, 0.35], [0.35, 0, -0.9], [-0.35, 0, -0.9]] : [[0, 0.75, 0.25], [0, 0.75, -0.25], [0.25, 0.75, 0], [-0.25, 0.75, 0], [0, -0.75, 0.25], [0, -0.75, -0.25]]).map((a) => V(...a)); return L.find((y) => { const k = p.clone().addScaledVector(d, 92).addScaledVector(y, 62), u = p.clone().sub(k), m = u.length(); isin.set(k, u.normalize()); return Object.values(dunya.n).every((o) => { if (!o.g.visible || o.id === id) return true; const h = isin.intersectObject(o.g, true).find((q) => q.object.visible); return !h || h.distance > m - 9; }); }) || L[0]; }
