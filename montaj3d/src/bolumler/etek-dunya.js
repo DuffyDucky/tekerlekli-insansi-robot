@@ -4,11 +4,11 @@ import * as THREE from 'three';
 import { V, mal, kutu } from '../yardim.js';
 import { OrtakDunya, matla, durus, kat, eksenler, Q } from './ortak-dunya.js';
 import { OS, BANTLAR, ADAYLAR, AS, AL, ACIL, TEL, SALTER, GTEL, SALTER_KUTU, SALTER_MASA, GECICI, ACIL_MASA, bant, BRAKET, TAKOZ, ELLE, DENEME, TEPSI, TEZGAH, TAKOZ_MASA, orta, hesap } from './etek-olcu.js';
-import { M3, CEP, GEVSEK } from './kabuk-olcu.js';
-import { braketDeligi, basvuruNo, dudakNo, vidaAl, takili as yerinde_ } from './kabuk-kalip.js';
+import { CEP, vidaOlc, gevsek } from './kabuk-olcu.js';
+import { braketDeligi, basvuruNo, dudakNo, vidaAl, takili as yerinde_, parcaYon, vidaKaydi } from './kabuk-kalip.js';
 import { ROBOT, TABLO } from './alt-kat-olcu.js';
 import { durusu, simdiki, sirada } from './etek.js';
-import { bantModel, bantRenk, bantKesiti, delikKesit, yerliSomun, somunYeri, bantSaydam, saydamYer, bantDurus, bantYeri, delikYeri } from './kabuk-dunya.js';
+import { bantModel, bantRenk, bantKesiti, delikKesit, yerliSomun, somunYeri, bantSaydam, saydamYer, bantDurus, bantYeri, bantYolda, delikYeri } from './kabuk-dunya.js';
 import { bitenRobot, tepsi } from './guc-kati-dunya.js';
 import { BoyunDunya } from './boyun-dunya.js';
 import { dikler } from '../sigma.js';
@@ -41,7 +41,7 @@ export class EtekDunya extends OrtakDunya {
     /** Bant başına: saydamlık, saydam yeri, köşedeki görüntünün delik kesiti ve somunu */ this.b = {};
     for (const b of [...BANTLAR, ...ADAYLAR]) {
       const id = 'kb_' + b.k, no = braketDeligi(b), bn = basvuruNo(b), q = this.b[b.k] = { a: 1 }; e(id, bantModel(b)); if (!BANTLAR.includes(b)) continue; q.saydam = saydamYer(b); { const s = bantYeri(b, this.F); q.saydam.position.copy(s.p); q.saydam.quaternion.copy(s.q); sahne.s.add(q.saydam); }
-      q.kesit = delikKesit(b, bn, this.n[id].g); q.somun = yerliSomun(b, this.F); sahne.s.add(q.somun); if (no !== null) { e('vi_' + b.k, matla({ grup: bombe(M3, b.vida.boy) })); } for (const n of dudakNo(b)) e(`kv_${b.k}_${n}`, matla({ grup: bombe(M3, b.kisa.boy) })); b.takoz.forEach((_, i) => e(`tk_${b.k}_${i}`, tahta(b, i)));
+      q.kesit = delikKesit(b, bn, this.n[id].g); q.somun = yerliSomun(b, this.F); sahne.s.add(q.somun); if (no !== null) { e('vi_' + b.k, matla({ grup: bombe(vidaOlc(b.vida), b.vida.boy) })); } for (const n of dudakNo(b)) e(`kv_${b.k}_${n}`, matla({ grup: bombe(vidaOlc(b.kisa), b.kisa.boy) })); b.takoz.forEach((_, i) => e(`tk_${b.k}_${i}`, tahta(b, i)));
     }
     e('mb', mantar({ cap: ACIL.cap, bas: ACIL.bas })); e('ms', halkaSomun({ cap: ACIL.cap })); e('mk', kontak({ k: ACIL.kontak, o: ACIL.delik, uc: ACIL.uc, un: ACIL.un })); { const g = geciciKutu(), y = GECICI.p[1]; g.add(kutu(80, y, 70, mal('#d8b27a', { roughness: 0.75 }), 0, -y / 2, 0, 3)); e('mkutu', g); }   // kutu, altındaki yükseltmeyle
     e('sw', anahtar(SALTER)); { const g = anahtarKutusu(SALTER_KUTU), y = SALTER_KUTU.p[1]; g.add(kutu(80, y, 70, mal('#d8b27a', { roughness: 0.75 }), 0, -y / 2, 0, 3)); e('skutu', g); }
@@ -102,18 +102,18 @@ export class EtekDunya extends OrtakDunya {
   /** Tel ucunun duruşu: vidada (uzak: önünde) ya da sigorta kutusunun üstünde yatık */
   telYer(k, S, uzak = 0, no) { if (k > 2) return this.gTelYer(k, S, uzak, no); no ??= k; const y = S.ac === 0 || S.ac === 4 || uzak !== 0 ? this.ucYeri(no) : null; if (y) return durus(y.p.addScaledVector(y.n, 2 + uzak), y.n.negate(), Y_); return durus(this.cad(...TEL[k].dinlen), V(0, 0, -1), Y_); }
   telCiz() { for (const k of [3, 4, 5]) { const t = this.teller[k]; t.ag.visible = this.n['tu_' + k].g.visible; if (t.ag.visible) { t.yol = this.gTelYolu(k); t.ciz(t.yol); } } for (const k of [1, 2]) { const t = this.teller[k], o = this.n['tu_' + k]; t.ag.visible = o.g.visible; if (!t.ag.visible) continue; t.yol = telYolu(this.cad(...TEL[k].bas), this.cad(...TEL[k].cik), o.p.clone(), X_.clone().applyQuaternion(o.q), this.F.p.y + TEPE); t.ciz(t.yol); } }
-  /** Yolunda, yerine mm kala */
-  yolda(b, mm) { const y = bantYeri(b, this.F); y.p.addScaledVector(V(...b.it).applyQuaternion(this.F.q), mm); return y; }
+  /** Yolunun i. parçasında, yerine mm kala (i yoksa son parça) */
+  yolda(b, mm, i) { return bantYolda(b, this.F, mm, i); }
   takozYeri(cek = 0, b = OS, i = 0) { const t = b.takoz[i], c = V(...t.cek); return { p: this.cad(...t.p).addScaledVector(c, cek), q: durus(V(0, 0, 0), c, Y_).q }; }
   /** Vidanın başının altındaki açıklık: canlı (çevrilirken) ya da durumuna göre */
-  acik_(id, S) { const { t, k, no } = this.ay(id), b = bant(k); return this.acO[id] ?? [ELLE, ELLE, 0, GEVSEK, 0][Math.max(0, vidaAl(b, S.b[k], t === 'vi' ? braketDeligi(b) : no))]; }
+  acik_(id, S) { const { t, k, no } = this.ay(id), b = bant(k); return this.acO[id] ?? [ELLE, ELLE, 0, gevsek(b.vida), 0][Math.max(0, vidaAl(b, S.b[k], t === 'vi' ? braketDeligi(b) : no))]; }
   hedefDurus(id, S) {
     const { t, k, no } = this.ay(id), b = k && t !== 'tu' && bant(k), x = b && this.x(k, S), T = V(...TEZGAH[simdiki(S).k].tepsi); switch (t) {
       case 'mb': case 'ms': case 'mk': return this.acilYer(t, S); case 'mkutu': return this.kutuYeri(); case 'sw': return this.salterDur(S); case 'skutu': return this.skutuYeri(); case 'tu': return this.telYer(+k, S);
       case 'robot': return this.F; case 'br': return { p: this.brD.p.clone(), q: this.brD.q.clone() }; case 'tepsi': return { p: T, q: I_() };
-      case 'kb': return !x ? this.adayda(k, S) : yerinde_(b, x) ? bantYeri(b, this.F, k === 'os' ? this.egik : 0) : x.yer ? this.yolda(b, b.yolu[x.yer - 1][1]) : simdiki(S) === b ? this.masada(durusu(S, k), b) : this.adayda(k, S);
+      case 'kb': return !x ? this.adayda(k, S) : yerinde_(b, x) ? bantYeri(b, this.F, k === 'os' ? this.egik : 0) : x.yer ? this.yolda(b, b.yolu[x.yer - 1][1], x.yer - 1) : simdiki(S) === b ? this.masada(durusu(S, k), b) : this.adayda(k, S);
       case 'tk': return k === 'os' && !S.tak ? { p: V(TAKOZ_MASA[0], TABLO + 0.1, TAKOZ_MASA[2]), q: I_() } : this.takozYeri(x.tc ? YANDA + (b.takoz[no].ek || 0) : k === 'os' && this.egik > 0 ? TAKOZ.cek : 0, b, no);
-      case 'vi': case 'kv': { const l = dudakNo(b), ara = Math.max(10.5, Math.min(13, 42 / (l.length - 1))), i = t === 'kv' ? l.indexOf(no) * ara : 0, yat = TEZGAH[simdiki(S).k].yat, y = yat && V(yat[0], 0, yat[1]).normalize(), p = V(YER[t][0] + (y ? 0 : i), M3.basR + 0.1, YER[t][1]).add(T); if (y && t === 'kv') p.addScaledVector(y, i - Math.max(21, ara * (l.length - 1) / 2)).add(V(21, 0, 0)); /* sıra da bakışa yan: vidalar birbirinin arkasında kalmaz */ return durus(p, y || (t === 'vi' ? V(0.5, 0, -0.86).normalize() : V(0, 0, -1)), Y_); } case 'alyan2': case 'alyan25': case 'alyan3': return durus(V(YER[t][0], { alyan2: 1.6, alyan25: 1.9, alyan3: 2.2 }[t], YER[t][1]).add(T), X_, Z_);
+      case 'vi': case 'kv': { const l = dudakNo(b), ara = Math.max(10.5, Math.min(13, 42 / (l.length - 1))), i = t === 'kv' ? l.indexOf(no) * ara : 0, yat = TEZGAH[simdiki(S).k].yat, y = yat && V(yat[0], 0, yat[1]).normalize(), p = V(YER[t][0] + (y ? 0 : i), vidaOlc(t === 'vi' ? b.vida : b.kisa).basR + 0.1, YER[t][1]).add(T); if (y && t === 'kv') p.addScaledVector(y, i - Math.max(21, ara * (l.length - 1) / 2)).add(V(21, 0, 0)); /* sıra da bakışa yan: vidalar birbirinin arkasında kalmaz */ return durus(p, y || (t === 'vi' ? V(0.5, 0, -0.86).normalize() : V(0, 0, -1)), Y_); } case 'alyan2': case 'alyan25': case 'alyan3': return durus(V(YER[t][0], { alyan2: 1.6, alyan25: 1.9, alyan3: 2.2 }[t], YER[t][1]).add(T), X_, Z_);
     } return { p: V(0, 0, 0), q: I_() };
   }
   /** Vida bandın üstünde gider: bant dönünce o da döner */
@@ -132,11 +132,11 @@ export class EtekDunya extends OrtakDunya {
     const y = delikYeri(b, no, this.cer('kb_' + k)); return { p: no === braketDeligi(b) ? y.p.addScaledVector(y.n, -CEP) : y.p, d: y.n, y: Y_.clone() };
   }
   uc(h) {
-    const c = this.V.sigma?.[h], y = c && this.vidaYuz(h); if (!y) return null; const [u, v] = c.yay && c.yay[1] < 360 ? dikler(y.d.toArray()).map((q) => V(...q)) : [Y_.clone(), y.d.clone().cross(Y_).normalize()], o = this.ucDunya({ p: V(0, 0, 0), q: I_() }, y.p.clone().addScaledVector(y.d, M3.basH + this.acik_(this.vidaId(h), this.S)), y.d.clone(), u, v, M3.yuva, c); o.uzun = !c.kisa; o.bas0 = o.bas.clone(); return (this.sonUc = o);
+    const c = this.V.sigma?.[h], y = c && this.vidaYuz(h); if (!y) return null; const [, k, no] = h.split(':'), m = vidaOlc(vidaKaydi(bant(k), +no)), [u, v] = c.yay && c.yay[1] < 360 ? dikler(y.d.toArray()).map((q) => V(...q)) : [Y_.clone(), y.d.clone().cross(Y_).normalize()], o = this.ucDunya({ p: V(0, 0, 0), q: I_() }, y.p.clone().addScaledVector(y.d, m.basH + this.acik_(this.vidaId(h), this.S)), y.d.clone(), u, v, m.yuva, c); o.uzun = !c.kisa; o.bas0 = o.bas.clone(); return (this.sonUc = o);
   }
-  vidaYol(is) { return is.id === 'ms:as' ? { d0: 18, d1: 0, adim: 6 } : is.id === 'som' ? { d0: OS.vida.boy, d1: OS.vida.boy - DENEME, adim: M3.adim } : is.nesne.startsWith('alyan') ? { d0: 1, d1: 0, adim: 1 } : { d0: is.nesne === OS.kisa.nesne ? H.kisaAcik : H.vidaAcik, d1: ELLE, adim: M3.adim }; }
+  vidaYol(is) { const adim = vidaOlc(is.nesne === OS.kisa.nesne ? OS.kisa : OS.vida).adim; return is.id === 'ms:as' ? { d0: 18, d1: 0, adim: 6 } : is.id === 'som' ? { d0: OS.vida.boy, d1: OS.vida.boy - DENEME, adim } : is.nesne.startsWith('alyan') ? { d0: 1, d1: 0, adim: 1 } : { d0: is.nesne === OS.kisa.nesne ? H.kisaAcik : H.vidaAcik, d1: ELLE, adim }; }
   /** Alyanla sıkarken vida ilerler, gevşetirken geri çıkar; alyan da onunla */
-  vidaKare(is, k) { const id = this.vidaId(is.hedef), [a, e] = is.ters ? [0, GEVSEK] : is.id.startsWith('tam:') ? [GEVSEK, 0] : [ELLE, 0]; this.acO[id] = a + (e - a) * k; if (this.sonUc) this.sonUc.bas.copy(this.sonUc.bas0).addScaledVector(this.sonUc.d, (e - a) * k); this.anaYenile(); }
+  vidaKare(is, k) { const id = this.vidaId(is.hedef), g = gevsek(bant(is.hedef.split(':')[1]).vida), [a, e] = is.ters ? [0, g] : is.id.startsWith('tam:') ? [g, 0] : [ELLE, 0]; this.acO[id] = a + (e - a) * k; if (this.sonUc) this.sonUc.bas.copy(this.sonUc.bas0).addScaledVector(this.sonUc.d, (e - a) * k); this.anaYenile(); }
   /** Tek harekette birkaç vida: elle takılacak kalanlar ya da sırayla sıkılacak kenar vidaları */
   toplu(is, S) { const k = is.id.split(':')[1], b = bant(k), l = dudakNo(b).map((no) => `dl:${k}:${no}`); return is.nesne.startsWith('alyan') ? l.map((h) => ({ ac: this.vidaId(h), ...this.uc(h) })) : l.filter((h) => !vidaAl(b, S.b[k], +h.split(':')[2])).map((h) => ({ id: this.vidaId(h), h, ac: ELLE, yuz: this.vidaYuz(h) })); }
   donen(is, S) { return is.tip === 'toplu' && !is.nesne.startsWith('alyan') ? this.toplu(is, S).slice(1).map((c) => c.id) : []; }
@@ -144,12 +144,12 @@ export class EtekDunya extends OrtakDunya {
   // ------------------------------------------------------------ yaklaşma, hedef
   yaklas(n, h, uzak = 0) {
     const [t, k] = h.split(':'); if (n.startsWith('alyan')) { const c = this.uc(h); return c && this.alyanDurus(n, c.bas, c.d, 60, { uzun: c.uzun, yuva: c.yuva, kalk: uzak, u: c.u, v: c.v }); }
-    if (t === 'yol') { const b = bant(k); return { p: this.yolda(b, b.yolu[0][0] + uzak).p, q: bantDurus(b, durusu(this.S, k)) }; } if (t === 'otur') return this.yolda(bant(k), 0); if (n === 'mantar') { const m = this.mantarYeri(), y = Y_.clone().applyQuaternion(m.q); return { p: m.p.addScaledVector(y, h === 'pd' ? uzak : -ACIL.bas.h - ACIL.plaka - 40 - uzak), q: m.q }; } if (n === 'anahtar') { const m = this.salterYeri(); return { p: m.p.addScaledVector(Y_.clone().applyQuaternion(m.q), h === 'sa' ? -uzak : SALTER.plaka + SALTER.govde.h + SALTER.sap.h + 12 + uzak), q: m.q }; } if (t === 'sp') return this.telYer(+n.split(':')[1], this.S, uzak + 0.01, +k); if (n === 'msomun') return this.vidaDurus(h, (h === 'pd' ? ACIL.bas.h + 8 : 18) + uzak); if (t === 'tb') return this.telYer(+n.split(':')[1], this.S, uzak + 0.01, +k); if (h === 'ta') return this.takozYeri(uzak); if (this.vidaYuz(h)) return this.vidaDurus(h, (h === 'ps' ? OS.vida.boy : n === OS.kisa.nesne ? OS.kisa.boy : H.vidaAcik) + uzak); return null;
+    if (t === 'yol') { const b = bant(k); return { p: this.yolda(b, b.yolu[0][0] + uzak, 0).p, q: bantDurus(b, durusu(this.S, k)) }; } if (t === 'otur') return this.yolda(bant(k), 0); if (n === 'mantar') { const m = this.mantarYeri(), y = Y_.clone().applyQuaternion(m.q); return { p: m.p.addScaledVector(y, h === 'pd' ? uzak : -ACIL.bas.h - ACIL.plaka - 40 - uzak), q: m.q }; } if (n === 'anahtar') { const m = this.salterYeri(); return { p: m.p.addScaledVector(Y_.clone().applyQuaternion(m.q), h === 'sa' ? -uzak : SALTER.plaka + SALTER.govde.h + SALTER.sap.h + 12 + uzak), q: m.q }; } if (t === 'sp') return this.telYer(+n.split(':')[1], this.S, uzak + 0.01, +k); if (n === 'msomun') return this.vidaDurus(h, (h === 'pd' ? ACIL.bas.h + 8 : 18) + uzak); if (t === 'tb') return this.telYer(+n.split(':')[1], this.S, uzak + 0.01, +k); if (h === 'ta') return this.takozYeri(uzak); if (this.vidaYuz(h)) return this.vidaDurus(h, (h === 'ps' ? OS.vida.boy : n === OS.kisa.nesne ? OS.kisa.boy : H.vidaAcik) + uzak); return null;
   }
   hedefNokta(h, n) {
     if (n?.startsWith('alyan')) { const c = this.uc(h); if (c) return c.bas.clone(); } if (h === 'cek' || h === 'sec') return this.tut(n); if (h === 'pd' || h === 'pa') { const f = this.vidaYuz(h); return f.p.addScaledVector(f.d, h === 'pd' ? 14 : n === 'mantar' ? 60 : 8); } if (h === 'sa' || h === 'su') { const m = this.salterYeri(); return m.p.addScaledVector(Y_.clone().applyQuaternion(m.q), h === 'su' ? 14 : -SALTER.plaka - SALTER.govde.h - 20); } const [t, k, y] = h.split(':'); if (t === 'sp') return this.sapYeri(+k); if (t === 'tb') return this.ucYeri(+k).p; if (t === 'yol') return this.cad(...bant(k).yan[y]); if (t === 'otur') { const b = bant(k), d = this.yolda(b, 0); return V(...b.tut[1]).applyQuaternion(d.q).add(d.p); } if (h === 'ta') return kat(this.takozYeri(), { p: this.tutYerel('tk_os_0'), q: I_() }).p; const f = this.vidaYuz(h); return f ? f.p.clone().addScaledVector(f.d, 1) : V(0, 0, 0);
   }
-  kayYol(is, h) { const b = bant(h.split(':')[1]), [bas, son] = b.yolu[is.parca || 0]; return { a: this.yolda(b, bas), b: this.yolda(b, son), yon: V(...b.it).applyQuaternion(this.F.q).negate(), boy: bas - son }; }
+  kayYol(is, h) { const b = bant(h.split(':')[1]), i = is.parca || 0, [bas, son] = b.yolu[i]; return { a: this.yolda(b, bas, i), b: this.yolda(b, son, i), yon: V(...parcaYon(b, i)).applyQuaternion(this.F.q).negate(), boy: bas - son }; }
   /** İterken bant yarı saydam: braketin ucu ve perçin somun görünsün, braket numarasının ona denk geldiği an okunsun */
   kayKoy(l, k, gir) { super.kayKoy(l, k, gir); this.kayda = this.ay(l.id).k; }
   cekYol(is) { if (is.id === 'sok:al') /* halka saplamadan aşağı çıkar */ return { yon: V(0, -1, 0), son: 24 }; if (is.nesne.startsWith('tel')) return { yon: this.ucYeri(+is.nesne.split(':')[1]).n, son: 45 }; const z = is.nesne.startsWith('takoz') && bant(is.nesne.split(':')[1] || 'os').takoz[0]; return z ? { yon: V(...z.cek), son: TAKOZ.cek + (z.ek || 0) } : { yon: X_.clone(), dayan: true }; }

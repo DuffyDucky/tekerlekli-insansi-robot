@@ -1,4 +1,4 @@
-// Yeni bölümlerin bozma denemesi:  node sinama/bozma-bolum.mjs [iskelet|alt-plaka|obur-uc|alt-kat|…|boyun|etek] [süz]
+// Yeni bölümlerin bozma denemesi:  node sinama/bozma-bolum.mjs [iskelet|alt-plaka|obur-uc|alt-kat|…|boyun|etek|govde] [süz, | ile birkaç tane]
 // Kaynağın geçici kopyası tek yerinden bozulur, bölümün mantık sınaması her bozuğu YAKALAMALI. Eski 76 bozma (3. bölüm): bozma.mjs. Asıl dosyalara dokunulmaz, sırayla koşar.
 import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), BOL = process.argv[2], GEC = path.join(process.env.LALE_GECICI || os.tmpdir(), 'lale-montaj3d-bozma-' + (BOL || 'hepsi') + (process.env.PARCA || '').replace('/', '-')), Y = 'src/bolumler/', I = Y + 'iskelet.js', IO = Y + 'iskelet-olcu.js', P = Y + 'alt-plaka.js', PO = Y + 'alt-plaka-olcu.js', IB = Y + 'iskelet-bolum.js', PB = Y + 'alt-plaka-bolum.js', PD = Y + 'alt-plaka-dunya.js', KL = Y + 'kaliplar.js', D = 'src/duzeltme-iskelet.js', U = Y + 'obur-uc.js', UO = Y + 'obur-uc-olcu.js', UD = Y + 'obur-uc-dunya.js', UB = Y + 'obur-uc-bolum.js', A = Y + 'alt-kat.js', AO = Y + 'alt-kat-olcu.js', AD = Y + 'alt-kat-dunya.js', AB = Y + 'alt-kat-bolum.js', AV = Y + 'alt-kat-veri.js', H = Y + 'hazirlik.js', HO = Y + 'hazirlik-olcu.js', HD = Y + 'hazirlik-dunya.js', HB = Y + 'hazirlik-bolum.js', G = Y + 'guc-kati.js', GO = Y + 'guc-kati-olcu.js', GD = Y + 'guc-kati-dunya.js', GB = Y + 'guc-kati-bolum.js', E = Y + 'elektronik-kati.js', EO = Y + 'elektronik-kati-olcu.js', ED = Y + 'elektronik-kati-dunya.js', EB = Y + 'elektronik-kati-bolum.js', SP = 'src/modeller/sonar-parca.js';
@@ -6,8 +6,117 @@ const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), BO
 const [PI_, PN] = (process.env.PARCA || '0/1').split('/').map(Number);
 /** bölüm → [ad, dosya, aranan (tek yerde), yerine, 'dunya': dunya-bolum.mjs yakalar] */
 const B = {
+  // blok 10: gövde bantları. VERI olanlar CAD ölçümünü yeniden koşar, öbürleri ölçülmüş veriyi kullanır (HIZLI)
+  govde: [
+    ["somunsuz bant seçiliyor", Y + 'govde.js', "gerek((S) => S.som, 'Bandı eline", "gerek(() => true, 'Bandı eline"],
+    ["kartonsuz itiliyor", Y + 'govde.js', "gerek((S) => S.kar, `Altı boş", "gerek(() => true, `Altı boş"],
+    ["alt sağ yön sormadan", Y + 'govde.js', "'kar'), yonlu(AS))", "'kar'))"],
+    ["alt sağ bağlanmadan alt sol", Y + 'govde.js', "once(bagliDegil(AS), yonlu(AL))", "yonlu(AL)"],
+    ["alt kat gevşekken üst kat", Y + 'govde.js', "kat = (n) => gerek((S) => katBitti(n, S),", "kat = (n) => gerek(() => true,"],
+    ["tek yarı takılıyken sıkılıyor", Y + 'govde.js', "gerek((S) => yerinde(b, S) && hepsi(b, S), `${b.ad} daha takılı değil", "gerek(() => true, `${b.ad} daha takılı değil"],
+    ["1 numara boşken kısalar sıkılıyor", Y + 'govde.js', "gerek((S) => v1(b, S) > 0, `", "gerek(() => true, `"],
+    ["kenarlar gevşekken 1 numara", Y + 'govde.js', "gerek((S) => hepsi(b, S, 2), `", "gerek(() => true, `"],
+    ["bant seçilmeden hoparlör", Y + 'govde.js', "gerek((S) => S.b.os.sec, 'Hoparlör", "gerek(() => true, 'Hoparlör"],
+    ["hoparlörsüz kelepçe", Y + 'govde.js', "gerek((S) => S.hop > 0, 'Kelepçe", "gerek(() => true, 'Kelepçe"],
+    ["kelepçesiz vida", Y + 'govde.js', "gerek((S) => S.hop > 1, 'Bu vidalar", "gerek(() => true, 'Bu vidalar"],
+    ["kelepçe vidasız sıkılıyor", Y + 'govde.js', "gerek((S) => S.hop > 2, 'Sıkılacak", "gerek(() => true, 'Sıkılacak"],
+    ["hoparlörsüz orta sağ", Y + 'govde.js', "gerek((S) => S.hop > 3, 'Hoparlör daha", "gerek(() => true, 'Hoparlör daha"],
+    ["lehimsiz kapanıyor", Y + 'govde.js', "ara: gerek((S) => S.lh, 'Hoparlörün", "ara: gerek(() => true, 'Hoparlörün"],
+    ["bant tabladayken lehim", Y + 'govde.js', "gerek((S) => S.b.os.yer > 0, 'Bant", "gerek(() => true, 'Bant"],
+    ["gevşek bantla son deneme", Y + 'govde.js', "gerek((S) => [OS, OL].every((b) => yerinde(b, S) && hepsi(b, S, 2)), 'Vidalar", "gerek(() => true, 'Vidalar"],
+    ["ters kutup sebepsiz", Y + 'govde.js', "if (n === 'tel:1' && h === 'lu:2') return", "if (false) return"],
+    ["ikinci damar lehimlenmiyor", Y + 'govde.js', "if (n === 'tel:2' && h === 'lu:2' && !S.lh) return", "if (false) return"],
+    ["ikinci kelepçe deliği ölü", Y + 'govde.js', "if (h === 'hk:2') { const is", "if (false) { const is"],
+    ["uzatmada tek vida takılıyor", Y + 'govde.js', "b.toplu ? is.yap : sar(", "false ? is.yap : sar("],
+    ["örtülü delik hedef", Y + 'govde.js', "return d?.is === 'gomme' && yerinde(bant(d.es.bant), S);", "return false;"],
+    ["yön sorusu kapalıyken dönüyor", Y + 'govde.js', "yonIsi(this.S) ? DURUS : 1", "DURUS"],
+    ["bant doğru duruşta bekliyor", Y + 'govde.js', "S.yon = y ? MASADA : 0;", "S.yon = 0;"],
+    ["1 numara kısalardan önce", Y + 'govde.js', "'ks:us', 'ks:ul', 'sik:us', 'sik:ul'", "'ks:us', 'sik:us', 'ks:ul', 'sik:ul'"],
+    ["uzatma adayı sebepsiz", Y + 'govde.js', "'us:vs': `", "'us:vx': `"],
+    ["yanlış numarayı seçtiriyor", Y + 'govde.js', "Üstünde 1 yazanı seç.", "Üstünde 2 yazanı seç."],
+    ["bozuk kayıt: kartonsuz bant", Y + 'govde.js', "(S.b.as.yer && !S.kar)", "false"],
+    ["bozuk kayıt: tek yarı sıkı", Y + 'govde.js', "cift(US, UL) || son1", "son1"],
+    ["bozuk kayıt: 1 numara erken sıkı", Y + 'govde.js', "son1([US, UL])", "false"],
+    ["bozuk kayıt: bant tabladayken lehimli", Y + 'govde.js', "(S.lh && !S.b.os.yer)", "false"],
+    ["bozuk kayıt: lehimsiz kapanmış", Y + 'govde.js', "(S.b.os.yer > 1 && !S.lh)", "false"],
+    ["bozuk kayıt: açık yön", Y + 'govde.js', "|| (!yonIsi(S) && S.yon)", ""],
+    ["onarmada eş sıkı kalıyor", Y + 'govde.js', "(v === 'siki' && !kal(bant(q.es)) ? 'elle' : v)", "v"],
+    ["kablo uyarısı yok", Y + 'govde.js', " Direkten geçen bütün kablolar döşenmiş olsun, kol kabloları da: bantlar kapanınca oraya kablo sokulmaz.", ""],
+    ["akü uyarısı yok", Y + 'govde.js', "Akü fişi ayrı, ana anahtar OFF, şarj kablosu çıkık olsun.", "Hazır ol."],
+    ["lehimde akü uyarısı yok", Y + 'govde.js', " Akü fişi ayrı kalsın.', n: 'Kablonun", "', n: 'Kablonun"],
+    ["ikinci kişi sözü yok", Y + 'govde.js', " Bandı ikinci bir kişi tutsun ya da altına destek koy.", ""],
+    ["sürtünce zorla diyor", Y + 'govde.js', "Takılırsa zorlama: çek, kenarı temizle, yeniden it.", "Takılırsa bastır."],
+    ["yoklanan braket solda", Y + 'govde.js', "Sağ elinin yanındaki en alt", "Sol elinin yanındaki en alt"],
+    ["uzatmaya kısa vida diyor", Y + 'govde.js', "Uzatma 1 sağın 1 numarasına M5×18 tak", "Uzatma 1 sağın 1 numarasına M3×6 tak"],
+    ["kısalara 3 mm alyan", Y + 'govde.js', "toLocaleLowerCase('tr')} kısa vidasını 2 mm alyanla", "toLocaleLowerCase('tr')} kısa vidasını 3 mm alyanla"],
+    ["kelepçeye 2 mm alyan", Y + 'govde.js', "İki vidayı 2,5 mm alyanla", "İki vidayı 2 mm alyanla"],
+    ["işaretleme sözü yok", Y + 'govde.js', " Bantları baskıdan çıkınca işaretlemediysen ayırmadan takma (öneri).", ""],
+    // CAD ölçümü
+    ["VERI bandın kutusu", Y + 'govde-cad.js', "bb: [-12, 263, -85, 125, 488.5, 85]", "bb: [-12, 263, -85, 126, 488.5, 85]"],
+    ["VERI dikiş deliği 1 mm yanda", Y + 'govde-olcu.js', "G: [[47.85, 482.5, 83.5]", "G: [[48.85, 482.5, 83.5]"],
+    ["VERI pirinç somunun ağzı alçak", Y + 'govde-olcu.js', "[47.85, 482.5, 83.5], [123.5,", "[47.85, 482.5, 83.25], [123.5,"],
+    ["VERI braket deliği 10 mm yukarıda", Y + 'govde-olcu.js', "brk(1, 121.86, 425,", "brk(1, 121.86, 435,"],
+    ["VERI eşi yanlış numara", Y + 'govde-olcu.js', "altK[0] === 'a' ? 0 : 3", "altK[0] === 'a' ? 0 : 2"],
+    ["VERI göğüs somunu eksik", Y + 'govde-olcu.js', "{ p: [s * 98, 1011, -86.5], n: [0, 0, -1] }", "{ p: [s * 98, 1016, -86.5], n: [0, 0, -1] }"],
+    ["VERI perçin somun içeride", Y + 'govde-olcu.js', "somun: { ic: 9,", "somun: { ic: 8,"],
+    ["VERI braket vidası kısa", Y + 'govde-olcu.js', "dis: 'M5', boy: 18", "dis: 'M5', boy: 16"],
+    ["VERI önden çarpma yeri", Y + 'govde-olcu.js', "as: { on: 104,", "as: { on: 90,"],
+    ["VERI baş aşağı çarpma yeri", Y + 'govde-olcu.js', "us: { ust: 172, on: 168, ic: 135, ters: 108 }", "us: { ust: 172, on: 168, ic: 135, ters: 90 }"],
+    ["VERI sürtünme yolu", Y + 'govde-olcu.js', "kayma: 51", "kayma: 30"],
+    ["VERI orta bandın kelepçe deliği", Y + 'govde-olcu.js', "1: [76, 995.24, 82.58]", "1: [76, 994.7, 82.58]"],
+    ["VERI kelepçe vidası fazla giriyor", Y + 'govde-olcu.js', "tutunma: 5", "tutunma: 8"],
+    ["VERI hoparlör kablosu kısa", Y + 'govde-olcu.js', "boy: 1030", "boy: 900"],
+    ["VERI aralık kablodan uzun", Y + 'govde-olcu.js', "ACIK = 120", "ACIK = 220"],
+    ["VERI karton kalın", Y + 'govde-olcu.js', "KARTON = { h: 1,", "KARTON = { h: 2,"],
+    ["VERI uzatmaların yazısı karışmış", Y + 'govde-olcu.js', "'ul', 'as', 'vs', '1')", "'ul', 'as', 'vs', '2')"],
+    ["VERI kelepçeye 3 mm alyan", Y + 'govde-olcu.js', "alyan: 'alyan25', nesne", "alyan: 'alyan3', nesne"],
+    ["VERI üstten kenar yolu", Y + 'govde-olcu.js', "yolu: [[200, ACIK], [ACIK, 0]]", "yolu: [[200, ACIK], [100, 0]]"],
+    // üç boyutlu yan
+    ["tepsi hep sağda", Y + 'govde-dunya.js', "this.cad(isaret(b) * x, b.bb[1] - h,", "this.cad(x, b.bb[1] - h,", 'dunya'],
+    ["tabla hep sağda", Y + 'govde-dunya.js', "this.cad(isaret(b) * x, b.bb[1], (", "this.cad(x, b.bb[1], (", 'dunya'],
+    ["tabla her katta alçakta", Y + 'govde-dunya.js', "* x, b.bb[1], (YERLESIM", "* x, 263, (YERLESIM", 'dunya'],
+    ["tepsinin direği havada", Y + 'govde-dunya.js', "Math.max(1, y - 8)", "Math.max(1, y - 60)", 'dunya'],
+    ["tablanın ayağı havada", 'src/modeller/hoparlor-parca.js', "Math.max(1, L - 13)", "Math.max(1, L - 80)", 'dunya'],
+    ["karton eteğe gömülü", Y + 'govde-dunya.js', "0, KARTON.h / 2, 0, 0)));", "0, 0, 0, 0)));", 'dunya'],
+    ["iki karton da sağda", Y + 'govde-dunya.js', "(i ? -1 : 1) * (x0 + x1)", "(x0 + x1)", 'dunya'],
+    ["saydam yer hep açık", Y + 'govde-dunya.js', "q.saydam.visible = yonIsi(S) === 'it:' + b.k;", "q.saydam.visible = true;", 'dunya'],
+    ["sıkılı vida gevşek duruyor", Y + 'govde-dunya.js', "> 1 ? 0 : ELLE); }", "> 2 ? 0 : ELLE); }", 'dunya'],
+    ["kelepçe vidası gevşek duruyor", Y + 'govde-dunya.js', "S.hop > 3 ? 0 : ELLE", "S.hop > 4 ? 0 : ELLE", 'dunya'],
+    ["kısa vida plastiğe gömülü", Y + 'govde-dunya.js', "(t === 'vi' ? CEP : 0)", "CEP", 'dunya'],
+    ["uzun vidanın başı dışarıda", Y + 'govde-dunya.js', "(t === 'vi' ? CEP : 0)", "0", 'dunya'],
+    ["hoparlör tepside kalıyor", Y + 'govde-dunya.js', "if (t === 'hp' || t === 'kl') return { id: 'kb_os'", "if (t === 'hp') return { id: 'kb_os'", 'dunya'],
+    ["lehimli tel bantla gitmiyor", Y + 'govde-dunya.js', "if (t === 'tu') return { id: 'kb_os', d: durus(yerel(HOP.uc[k])", "if (t === 'tu') return { id: 'kb_os', d: durus(yerel(HOP.uc[3 - k])", 'dunya'],
+    ["hoparlör tepsiye gömülü", Y + 'govde-dunya.js', "0.2 - k[id]", "0.2", 'dunya'],
+    ["adayların rengi cevabı veriyor", Y + 'govde-dunya.js', "b, !x.yer && !(x.sec && gelen(S) === b));", "b, false);", 'dunya'],
+    ["karışan bant görünmüyor", Y + 'govde-dunya.js', " || (sor && !!s.aday?.includes(k))", "", 'dunya'],
+    ["iki aday üst üste", Y + 'govde-dunya.js', "k === s.k ? YERLESIM.sehpa : YERLESIM.aday", "YERLESIM.sehpa", 'dunya'],
+    ["masada hep doğru duruş", Y + 'govde-dunya.js', "this.masada(durusu(S, k), b)", "this.masada(0, b)", 'dunya'],
+    ["ikinci parça baştan itiyor", Y + 'govde-dunya.js', "[bas, son] = b.yolu[i]", "[bas, son] = b.yolu[0]", 'dunya'],
+    ["itiş yönü dışarı", Y + 'govde-dunya.js', ".applyQuaternion(this.F.q).negate(), boy", ".applyQuaternion(this.F.q), boy", 'dunya'],
+    ["yarı yolda yerine oturuyor", Y + 'govde-dunya.js', "this.yolda(b, b.yolu[x.yer - 1][1], x.yer - 1)", "this.yolda(b, 0, x.yer - 1)", 'dunya'],
+    ["kelepçe vidası hep birinci delikte", Y + 'govde-dunya.js', "is.hedef === 'hk:2' ? ['hk:2', 'hk:1'] : ['hk:1', 'hk:2']", "['hk:1', 'hk:2']", 'dunya'],
+    ["tepside vidalar üst üste", Y + 'govde-dunya.js', "+ i * 9.5", "+ i * 4", 'dunya'],
+    ["sayı etiketi içeride", Y + 'govde-dunya.js', "b.bb[5] - o[2] + 0.25", "b.bb[5] - o[2] - 4", 'dunya'],
+    ["braket yerinden kaymış", Y + 'govde-dunya.js', "return { p: this.brD.p.clone(), q", "return { p: this.brD.p.clone().add(V(0, 5, 0)), q", 'dunya'],
+    ["sıkarken arkadan bakılıyor", Y + 'govde-bolum.js', "sik: [[1, 0.35, 0.6], 440]", "sik: [[-1, 0.35, 0.6], 440]", 'dunya'],
+    ["lehime dıştan bakılıyor", Y + 'govde-bolum.js', "lh: [[-0.45, 0.6, -0.8], 380]", "lh: [[0.45, 0.6, 0.8], 380]", 'dunya'],
+    ["solda sağdan bakılıyor", Y + 'govde-bolum.js', "isBandi(is).it[0] < 0 ?", "false ?", 'dunya'],
+    ["küçük robotta yan hep sağ", Y + 'govde-bolum.js', "s < 0 ? 'SOL' : 'SAĞ', V(430", "'SAĞ', V(430", 'dunya'],
+    ["iterken köşede kesit yok", Y + 'govde-bolum.js', "dunya.kayda && bant(dunya.kayda)", "null", 'dunya'],
+    ["ilk aday cevabı ele veriyor", Y + 'govde-bolum.js', ".map((b) => 'aday:' + b.k).sort()", ".map((b) => 'aday:' + b.k)", 'dunya'],
+    ["bakışta tanımsız alan", Y + 'govde-bolum.js', "KARTON.kutu;\n", "KARTON.kutuu;\n", 'dunya'],
+    ["ön ile arka yazısı ters", Y + 'govde-bolum.js', "['ÖN', c(70 * s, y, 260)]", "['ÖN', c(70 * s, y, -260)]", 'dunya'],
+  ],
   // blok 9: etek, sekiz bant, acil stop ve ana anahtar
   etek: [
+    ["etekten sonrası kopuk", Y + 'etek-bolum.js', " sonraki: { kimlik: 'govde', ad: 'Gövde' },", ""],
+    ["kalıp: yolun sonraki parçası unutulmuş", Y + 'kabuk-kalip.js', "o = s ? yolKay(b, s[0], i + 1) : [0, 0, 0]", "o = [0, 0, 0]"],
+    ["kalıp: parçanın yönü okunmuyor", Y + 'kabuk-kalip.js', "b.yolu[i][2] || b.it", "b.it"],
+    ["kalıp: M5 yerine M3 ölçüsü", Y + 'kabuk-olcu.js', "BOMBE[+v.dis.slice(1)]", "BOMBE[3]"],
+    ["kalıp: yarım tur bir tam adım", Y + 'kabuk-olcu.js', "vidaOlc(v).adim / 2", "vidaOlc(v).adim"],
+    ["kalıp: itiş yönü bandın ilk yönü", Y + 'etek-dunya.js', "yon: V(...parcaYon(b, i))", "yon: V(...b.it)", 'dunya'],
+    ["kalıp: M5 başının yuvası M3 gibi", Y + 'etek-dunya.js', "u, v, m.yuva, c)", "u, v, 1.04, c)", 'dunya'],
+    ["kalıp: yarı yolda son parçada duruyor", Y + 'etek-dunya.js', "b.yolu[x.yer - 1][1], x.yer - 1)", "b.yolu[x.yer - 1][1])", 'dunya'],
     ["yön sormadan giriyor", Y + 'etek.js', "Önce bandın altındaki takozu koy.', 'tak'), yonlu(OS))", "Önce bandın altındaki takozu koy.', 'tak'))"],
     ["takozsuz bant", Y + 'etek.js', "gerek((S) => S.tak, 'Bandı altından", "gerek(() => true, 'Bandı altından"],
     ["yoklanmamış somunla bant", Y + 'etek.js', "gerek((S) => S.som, 'Bant gelince", "gerek(() => true, 'Bant gelince"],
@@ -51,7 +160,7 @@ const B = {
     ["saydam yer hep açık", Y + 'etek-dunya.js', "q.saydam.visible = b === s && x.sec && !x.yer && S.brk && S.som && (b !== AS || S.ac > 2) && (b !== AL || S.an > 1);", "q.saydam.visible = true;", 'dunya'],
     ["önden itiliyor", Y + 'etek-olcu.js', "it: [1, 0, 0], yolu: [[150, 0]], bb: GOVDE.etekOS.bb", "it: [0, 0, 1], yolu: [[150, 0]], bb: GOVDE.etekOS.bb", 'dunya'],
     ["takoz havada", Y + 'etek-dunya.js', "V(...t.cek); return { p: this.cad(...t.p)", "V(...t.cek); return { p: this.cad(t.p[0], 12, t.p[2])", 'dunya'],
-    ["vida sıkılınca da gevşek", Y + 'etek-dunya.js', "[ELLE, ELLE, 0, GEVSEK, 0]", "[ELLE, ELLE, ELLE, GEVSEK, 0]", 'dunya'],
+    ["vida sıkılınca da gevşek", Y + 'etek-dunya.js', "[ELLE, ELLE, 0, gevsek(b.vida), 0]", "[ELLE, ELLE, ELLE, gevsek(b.vida), 0]", 'dunya'],
     ["takozsuz dönmüyor", Y + 'etek-dunya.js', "this.egik = H.don * k * k;", "this.egik = 0;", 'dunya'],
     ["dışı içi ters gösteriliyor", Y + 'etek-dunya.js', "bak === 'ic' ? -1 : 1", "bak === 'ic' ? 1 : -1", 'dunya'],
     ["banda soldan bakılıyor", Y + 'etek-bolum.js', "it: [[1, 0.42, 0.42], 900]", "it: [[-1, 0.42, 0.42], 900]", 'dunya'],
@@ -124,10 +233,10 @@ const B = {
     ["orta solun takozu serbest", Y + 'etek.js', "Bu takoz etek orta solu tutuyor, iki köşesi de bağlanana kadar kalsın.", "Bu takozu çekebilirsin."],
     ["adayların rengi cevabı veriyor", Y + 'etek-dunya.js', "bantRenk(this.n['kb_' + b.k].g, b, !sirada(b, S));", "bantRenk(this.n['kb_' + b.k].g, b, false);", 'dunya'],
     ["karışan bant görünmüyor", Y + 'etek-dunya.js', "|| (sor && !!s.aday?.includes(k))", "", 'dunya'],
-    ["ikinci parça baştan itiyor", Y + 'etek-dunya.js', "b.yolu[is.parca || 0]", "b.yolu[0]", 'dunya'],
-    ["ilk parçadan sonra yerine oturuyor", Y + 'etek-dunya.js', "x.yer ? this.yolda(b, b.yolu[x.yer - 1][1])", "x.yer ? this.yolda(b, 0)", 'dunya'],
+    ["ikinci parça baştan itiyor", Y + 'etek-dunya.js', "[bas, son] = b.yolu[i]", "[bas, son] = b.yolu[0]", 'dunya'],
+    ["ilk parçadan sonra yerine oturuyor", Y + 'etek-dunya.js', "x.yer ? this.yolda(b, b.yolu[x.yer - 1][1], x.yer - 1)", "x.yer ? this.yolda(b, 0)", 'dunya'],
     ["itilirken bütün bantlar saydamlaşıyor", Y + 'etek-dunya.js', "a = this.kayda === b.k ||", "a = this.kayda ||", 'dunya'],
-    ["gevşetirken vida içeri", Y + 'etek-dunya.js', "is.ters ? [0, GEVSEK]", "is.ters ? [0, -GEVSEK]", 'dunya'],
+    ["gevşetirken vida içeri", Y + 'etek-dunya.js', "is.ters ? [0, g]", "is.ters ? [0, -g]", 'dunya'],
     ["kenar vidaları bir arada sıkılıyor", Y + 'etek-dunya.js', "const k = j < i ? 1 : j === i ? w : 0; this.acO", "const k = w; this.acO", 'dunya'],
     ["götürülen vida başka deliğin", Y + 'etek-dunya.js', "id = `kv_${k}_${no}`; return n === 'm36'", "id = `kv_${k}_2`; return n === 'm36'", 'dunya'],
     ["orta sola sağdan bakılıyor", Y + 'etek-bolum.js', "is.id.endsWith(':ol') ?", "false ?", 'dunya'],
@@ -480,7 +589,9 @@ const B = {
 /** cpSync Türkçe harfli yolda sessizce çöküyor (node 24) */
 const kopya = (a, b) => { fs.mkdirSync(b, { recursive: true }); for (const e of fs.readdirSync(a, { withFileTypes: true })) e.isDirectory() ? kopya(path.join(a, e.name), path.join(b, e.name)) : fs.copyFileSync(path.join(a, e.name), path.join(b, e.name)); };
 const oku = (n) => fs.readFileSync(n, 'utf8').replace(/\r\n/g, '\n'), kur = () => { fs.rmSync(GEC, { recursive: true, force: true }); fs.mkdirSync(GEC, { recursive: true }); kopya(path.join(KOK, 'src'), path.join(GEC, 'src')); fs.copyFileSync(path.join(KOK, 'uret.mjs'), path.join(GEC, 'uret.mjs')); fs.writeFileSync(path.join(GEC, 'package.json'), '{"type":"module"}'); };
-const kos = (b, d) => { const r = spawnSync(process.execPath, [path.join(KOK, d ? 'sinama/dunya-bolum.mjs' : `sinama/mantik-${b}.mjs`)], { env: { ...process.env, LALE_KAYNAK: GEC, LALE_ROBOT: path.dirname(KOK), LALE_SINIR: process.env.LALE_SINIR || '400' }, encoding: 'utf8', timeout: 180000 }), c = (r.stdout || '') + (r.stderr || ''); return { kod: r.status, ilk: (/KALDI: .*|\w*Error: .*|\w*Uyusmazlik: .*|Uyusmazlik.*/.exec(c) || [c.trim().split('\n').pop()])[0] }; };
-let kacan = 0, say = 0; const t0 = Date.now(); for (const [b, l] of Object.entries(B)) { if (BOL && b !== BOL) continue; kur(); const t = kos(b); if (t.kod !== 0) { console.log(`${b}: bozulmamış kopya geçmiyor: ${t.ilk}`); process.exit(2); } console.log(b + ': bozulmamış kopya geçti');
-  for (const [sira, [ad, dosya, a, y, d]] of l.entries()) { if (sira % PN !== PI_ || (process.argv[3] && !ad.includes(process.argv[3]))) continue; say++; kur(); const f = path.join(GEC, dosya), s = oku(f), n = s.split(a).length - 1; if (n !== 1) { kacan++; console.log(`HEDEF ${n} YERDE  ${ad}`); continue; } fs.writeFileSync(f, s.replace(a, () => y)); const r = kos(b, d); if (r.kod === 0) { kacan++; console.log('KAÇTI     ' + ad); } else console.log(`yakalandı  ${ad}  ←  ${r.ilk.slice(0, 110)}`); } }
-fs.rmSync(GEC, { recursive: true, force: true }); console.log(`${say} bozuktan ${say - kacan} yakalandı (${((Date.now() - t0) / 1000).toFixed(0)} sn)`); process.exit(kacan ? 1 : 0);
+/** Yalnız kural, dünya ya da sayfa bozulduysa CAD ölçümü yeniden koşmaz: ölçüm bu dosyaları okumaz */
+const HIZLI = /govde(-dunya|-bolum)?\.js$|hoparlor-parca\.js$/, OLCULEN = GEC + '-veri.json';
+const kos = (b, d, f = '') => { const r = spawnSync(process.execPath, [path.join(KOK, d ? `sinama/dunya-${b === 'govde' ? b : 'bolum'}.mjs` : `sinama/mantik-${b}.mjs`)], { env: { ...process.env, LALE_KAYNAK: GEC, LALE_ROBOT: path.dirname(KOK), LALE_SINIR: process.env.LALE_SINIR || '400', ...(b === 'govde' && HIZLI.test(f) ? { LALE_VERI: OLCULEN } : {}) }, encoding: 'utf8', timeout: 180000 }), c = (r.stdout || '') + (r.stderr || ''); return { kod: r.status, ilk: (/KALDI: .*|\w*Error: .*|\w*Uyusmazlik: .*|Uyusmazlik(?!\().*/.exec(c) || [c.trim().split('\n').pop()])[0] }; };
+let kacan = 0, say = 0; const t0 = Date.now(); for (const [b, l] of Object.entries(B)) { if (BOL && b !== BOL) continue; kur(); fs.rmSync(OLCULEN, { force: true }); for (const w of b === 'govde' ? ['', 'dunya'] : ['']) { const t = kos(b, w, 'govde.js'); if (t.kod !== 0) { console.log(`${b}: bozulmamış kopya geçmiyor: ${t.ilk}`); process.exit(2); } } console.log(b + ': bozulmamış kopya geçti');
+  for (const [sira, [ad, dosya, a, y, d]] of l.entries()) { if (sira % PN !== PI_ || (process.argv[3] && !process.argv[3].split('|').some((x) => ad.includes(x)))) continue; say++; kur(); const f = path.join(GEC, dosya), s = oku(f), n = s.split(a).length - 1; if (n !== 1) { kacan++; console.log(`HEDEF ${n} YERDE  ${ad}`); continue; } fs.writeFileSync(f, s.replace(a, () => y)); const r = kos(b, d, f); if (r.kod === 0) { kacan++; console.log('KAÇTI     ' + ad); } else console.log(`yakalandı  ${ad}  ←  ${r.ilk.slice(0, 110)}`); } }
+fs.rmSync(OLCULEN, { force: true }); fs.rmSync(GEC, { recursive: true, force: true }); console.log(`${say} bozuktan ${say - kacan} yakalandı (${((Date.now() - t0) / 1000).toFixed(0)} sn)`); process.exit(kacan ? 1 : 0);

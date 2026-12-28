@@ -4,8 +4,8 @@ import { V, mal } from '../yardim.js';
 import { cadParca } from '../modeller/cad-parca.js';
 import { gomme } from '../modeller/hazirlik-parca.js';
 import { durus, Q, PI } from './ortak-dunya.js';
-import { orta, BINEN, GOMME_R, M3 } from './kabuk-olcu.js';
-import { basvuruNo } from './kabuk-kalip.js';
+import { orta, BINEN, GOMME_R, M3, vidaOlc } from './kabuk-olcu.js';
+import { basvuruNo, yolKay } from './kabuk-kalip.js';
 const X_ = V(1, 0, 0), Y_ = V(0, 1, 0), DIK = Q();
 /** Kenar çizgisi gerçek mi: orta noktasına değen, ince kıymık olmayan üçgenler aynı yöne bakıyorsa düz yüzün üstünde çiziktir (2 mm'den kısası gözle seçilmez, bakılmaz) */
 function duzde(geo) {
@@ -20,9 +20,9 @@ function cizikAt(ham, ag) {
 }
 /** Ağın kenar çizgileri: iç yüzdeki kalın yer ve kabartmalar düz renkte seçilmiyordu */
 const kenarCiz = (geo, renk, o) => new THREE.LineSegments(cizikAt(new THREE.EdgesGeometry(geo, 28), geo), new THREE.LineBasicMaterial({ color: renk, transparent: true, depthWrite: false, ...o }));
-/** Bandın modeli: ağ + kenar deliklerinin arkasındaki pirinç somunlar (ağızları dış yüzde) + kenar çizgileri. Malzemesi kendinin: iterken saydamlaşır */
+/** Bandın modeli: ağ + kenar deliklerinin arkasındaki pirinç somunlar (ağızları dış yüzde; ek: bu bölümde boş kalan, numarasız olanlar) + kenar çizgileri. Malzemesi kendinin: iterken saydamlaşır */
 export function bantModel(b) {
-  const g = new THREE.Group(), o = orta(b), m = mal(b.renk, { roughness: 0.72 }).clone(); m.polygonOffset = true; m.polygonOffsetFactor = m.polygonOffsetUnits = 1; const a = cadParca(b.kod, m), c = kenarCiz(a.geometry, b.koyu[0], { opacity: 0.7 }); g.userData = { ag: a, cizgi: c }; g.add(a); for (const d of b.delik) if (d.is === 'gomme') { const s = gomme(), y = durus(V(...d.p.map((v, i) => v - o[i])), V(...d.n), Math.abs(d.n[1]) > 0.9 ? X_ : Y_); s.position.copy(y.p); s.quaternion.copy(y.q); g.add(s); } g.add(c); return g;
+  const g = new THREE.Group(), o = orta(b), m = mal(b.renk, { roughness: 0.72 }).clone(); m.polygonOffset = true; m.polygonOffsetFactor = m.polygonOffsetUnits = 1; const a = cadParca(b.kod, m), c = kenarCiz(a.geometry, b.koyu[0], { opacity: 0.7 }); g.userData = { ag: a, cizgi: c }; g.add(a); for (const d of [...b.delik.filter((d) => d.is === 'gomme'), ...(b.ek || [])]) { const s = gomme(), y = durus(V(...d.p.map((v, i) => v - o[i])), V(...d.n), Math.abs(d.n[1]) > 0.9 ? X_ : Y_); s.position.copy(y.p); s.quaternion.copy(y.q); g.add(s); } g.add(c); return g;
 }
 /** Bandın rengi: seçilmemiş aday gri durur, seçilince kendi rengini alır */
 export function bantRenk(g, b, gri) { const { ag, cizgi } = g.userData; ag.material.color.set(gri ? '#b9bdc0' : b.renk); cizgi.material.color.set(gri ? '#4a5157' : b.koyu[0]); }
@@ -33,7 +33,7 @@ export function delikKesit(b, no, model) {
   const kes = geo.clone().setIndex(yer), kenar = new THREE.EdgesGeometry(kes, 28), K = kenar.attributes.position, l = [], ic = Math.min(...yer.map((j) => olc[j].r)); for (let i = 0; i < K.count; i += 2) { const c = [0, 1].map((k) => V(0, 0, 0).fromBufferAttribute(K, i + k)); if (c.every((v) => { q.copy(v).sub(p); const d = q.dot(n); return d < dip + 0.1 && q.addScaledVector(n, -d).length() < ic + 0.1; })) l.push(...c); }
   const g = new THREE.Group(), m = new THREE.Mesh(kes, new THREE.MeshStandardMaterial({ color: b.renk, emissive: b.renk, emissiveIntensity: 0.3, roughness: 0.8, side: THREE.DoubleSide, transparent: true, opacity: 0.7, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })), c = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(l), new THREE.LineBasicMaterial({ color: b.koyu[0] })); m.renderOrder = 6; c.renderOrder = 7; g.add(m, c); g.visible = false; model.add(g); return g;
 }
-/** Aynı görüntüdeki perçin somun: braketle aynı gri olunca seçilmiyordu; flanşı (dış R, iç r) açık çelik, deliğinin içinde dişler görünür (gerçek adım 0,5 mm bu boyda seçilmez, çizgiler iki kat aralıklı). +X dışa, orijin flanşın dış yüzü */
+/** Aynı görüntüdeki perçin somun: braketle aynı gri olunca seçilmiyordu; flanşı (dış R, iç r) açık çelik, deliğinin içinde dişler görünür (gerçek adım bu boyda seçilmez, çizgiler iki kat aralıklı). +X dışa, orijin flanşın dış yüzü */
 export function kesitSomun(R, r, adim, pirinc) {
   const g = new THREE.Group(), L = 5, me = (o) => new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.2, emissiveIntensity: 0.35, ...o }), h = (a, b, x, m) => { const k = new THREE.Mesh(a ? new THREE.RingGeometry(a, b, 48) : new THREE.CircleGeometry(b, 48), m); k.rotation.y = PI / 2; k.position.x = x; g.add(k); }, koyu = me({ color: pirinc ? '#6b4c12' : '#4a5157' }), [ac, ac2, orta_, orta2] = pirinc ? ['#e8c46a', '#a8842f', '#b98f35', '#8a6a22'] : ['#d5dade', '#9aa3ab', '#8d969d', '#6d767d'];
   h(r + 0.4, R - 0.15, 0.04, me({ color: ac, emissive: ac2 })); h(R - 0.15, R, 0.04, koyu); h(r, r + 0.4, 0.04, me({ color: orta_, emissive: orta2 }));   // havşa ve kenar: düz halka değil, dişli metal parça okunsun
@@ -43,7 +43,7 @@ export function kesitSomun(R, r, adim, pirinc) {
 /** Başvuru deliğinin arkasındaki somunun dış yüzü ve dışa yönü (CAD): braketin perçin somunu; braketsiz bantta komşunun pirinç somunu */
 export const somunYeri = (b) => { const h = b.delik.find((x) => x.no === basvuruNo(b)), ic = h.is === 'braket' ? b.somun.ic : BINEN; return { p: h.p.map((v, i) => +(v - h.n[i] * ic).toFixed(2)), n: h.n, pirinc: h.is !== 'braket' }; };
 /** Köşedeki görüntünün somunu, yerinde */
-export function yerliSomun(b, F) { const y = somunYeri(b), g = kesitSomun(y.pirinc ? GOMME_R : b.somun.flans, y.pirinc ? 1.5 : b.somun.r, 2 * M3.adim, y.pirinc), d = durus(V(...y.p).applyQuaternion(F.q).add(F.p), V(...y.n).applyQuaternion(F.q), Y_); g.position.copy(d.p); g.quaternion.copy(d.q); return g; }
+export function yerliSomun(b, F) { const y = somunYeri(b), g = kesitSomun(y.pirinc ? GOMME_R : b.somun.flans, y.pirinc ? 1.5 : b.somun.r, 2 * (y.pirinc ? M3 : vidaOlc(b.vida)).adim, y.pirinc), d = durus(V(...y.p).applyQuaternion(F.q).add(F.p), V(...y.n).applyQuaternion(F.q), Y_); g.position.copy(d.p); g.quaternion.copy(d.q); return g; }
 /** Bandın no numaralı delikten geçen düşey kesiti: ağın o düzlemdeki gerçek çizgisi, içi dolu. Kalın yerin duvardan ne kadar kalın olduğu burada görünür. Bandın modeline takılır, yalnız köşedeki görüntüde açılır */
 export function bantKesiti(b, no, model) {
   const geo = model.userData.ag.geometry, h = b.delik.find((x) => x.no === no), o = orta(b), p = V(...h.p.map((v, i) => v - o[i])), n = V(...h.n), t = n.clone().cross(Y_).normalize(), P = geo.attributes.position, I = geo.index, v = V(0, 0, 0), nk = [...Array(P.count).keys()].map((i) => { v.fromBufferAttribute(P, i).sub(p); return [v.dot(n), v.y, v.dot(t) + 0.0037]; }), ad = (q) => `${Math.round(q[0] * 50)},${Math.round(q[1] * 50)}`, bag = new Map(), ekle = (a, c) => { const k = ad(a); if (!bag.has(k)) bag.set(k, { q: a, l: [] }); bag.get(k).l.push(c); };
@@ -62,6 +62,8 @@ export function saydamYer(b) {
 export function bantDurus(b, yon) { const it = Math.abs(b.it[1]) > 0.7 ? V(b.delik[0]?.n[0] || 0, 0, b.delik[0]?.n[2] || 0).normalize() : V(...b.it), e = [null, Y_, it, it.clone().cross(Y_)][yon]; return e ? Q().setFromAxisAngle(e, PI) : DIK.clone(); }
 /** Yerine oturmuş bandın duruşu. F: robotun duruşu, a: braket vidasının çevresinde dönmüş açı (derece; braketsiz bant dönmez) */
 export function bantYeri(b, F, a = 0) { const o = V(...orta(b)), h = b.delik.find((x) => x.is === 'braket'), d = h ? V(...h.p) : o.clone(), q = h && a ? Q().setFromAxisAngle(V(...h.n), a * PI / 180) : Q(); return { p: o.sub(d).applyQuaternion(q).add(d).applyQuaternion(F.q).add(F.p), q: F.q.clone().multiply(q) }; }
+/** Yolun i. parçasında yerine mm kala (verilmezse son parça) */
+export function bantYolda(b, F, mm, i) { const y = bantYeri(b, F); y.p.add(V(...yolKay(b, mm, i)).applyQuaternion(F.q)); return y; }
 /** Numaralı deliğin dünyadaki yeri ve dışa yönü; d: bandın duruşu */
 export function delikYeri(b, no, d) { const h = b.delik.find((x) => x.no === no), o = orta(b); return { p: V(...h.p.map((v, i) => v - o[i])).applyQuaternion(d.q).add(d.p), n: V(...h.n).applyQuaternion(d.q) }; }
 /** Bandın kutusunun sekiz köşesi, d duruşunda */

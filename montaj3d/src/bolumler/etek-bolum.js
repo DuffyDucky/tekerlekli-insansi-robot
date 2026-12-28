@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { V } from '../yardim.js';
 import * as K from './etek.js';
-import { braketDeligi, basvuruNo, dudakNo, vidali, vidaAl, takili } from './kabuk-kalip.js';
+import { braketDeligi, basvuruNo, dudakNo, vidali, vidaAl, takili, parcaYon } from './kabuk-kalip.js';
 import { kabukEtk } from './kabuk-etk.js';
 import { ortakSayfa } from './ortak-sayfa.js';
 import { ALYAN } from '../duzeltme.js';
@@ -51,7 +51,7 @@ function sayfa(X) {
     if (serbest && bitenSoz) { if (arayuz.mesajK.textContent === bitenSoz) arayuz.mesajKapat(); bitenSoz = ''; }   // biten işin yeşil sözü okundu: yeni işin üstünü örtmesin
     const a = is.id, b = simdi(), [tur] = a.split(':'); if ((a === 'brk' || a === 'som') && l?.faz !== 'cevir') { ekle('perçin somun', somun(OS), 'kucuk', 0, 34); if (!l) ekle('sonra takılacak bant', KB(OS).p, 'kucuk'); }
     if (tur === 'it' && !is.parca && (!l || l.faz === 'tasi')) for (const [k, y] of Object.entries(b.yol)) ekle(y.ad, dunya.hedefNokta(`yol:${b.k}:${k}`, 'kabuk:' + b.k), 'kucuk', 0, /^(ust|sol|sag)$/.test(k) ? -32 : 32);
-    if (is.yerinde && (serbest || l?.faz === 'kay')) { const p = dunya.tut('kabuk:' + b.k), q = E(p), y = etk.yonPx(p, V(...b.it).negate()), boy = b.yolu[is.parca][0]; if (serbest) arayuz.ok(q.x, q.y, y.x, y.y, 50, '#ff6a2b', t); ekle(l ? `yerine ${Math.max(0, Math.round(boy * (1 - l.k)))} mm` : `yerine ${boy} mm`, c(b.bb[3], b.bb[4], b.bb[2]), 'olcu', 0, -20); if (b !== AL) ekle('en son burası, hafif dışa aç (öneri)', delikYeri(b, braketDeligi(b), KB(b)).p, 'kucuk', 152 * yan(b), 2); }
+    if (is.yerinde && (serbest || l?.faz === 'kay')) { const p = dunya.tut('kabuk:' + b.k), q = E(p), y = etk.yonPx(p, V(...parcaYon(b, is.parca)).negate()), boy = b.yolu[is.parca][0]; if (serbest) arayuz.ok(q.x, q.y, y.x, y.y, 50, '#ff6a2b', t); ekle(l ? `yerine ${Math.max(0, Math.round(boy * (1 - l.k)))} mm` : `yerine ${boy} mm`, c(b.bb[3], b.bb[4], b.bb[2]), 'olcu', 0, -20); if (b !== AL) ekle('en son burası, hafif dışa aç (öneri)', delikYeri(b, braketDeligi(b), KB(b)).p, 'kucuk', 152 * yan(b), 2); }
     if (a === 'sok:al') { ekle('ana anahtarın geçici kutusu', dunya.skutuYeri().p, 'kucuk', 0, 26); for (const [ad, p] of dunya.sapYazi()) ekle(ad, p, 'kucuk', 0, 40); } else if (tur === 'sok') { ekle('acil stopun geçici kutusu', dunya.kutuYeri().p, 'kucuk', 0, 26); ekle('F5', c(...TEL[1].bas), 'kucuk', 0, 20); }
     if (tur === 'mn' && (!l || l.faz === 'tasi')) { ekle('üstten', dunya.hedefNokta('pd', 'mantar'), 'kucuk', 0, -34); ekle('alttan', dunya.hedefNokta('pa', 'mantar'), 'kucuk', 0, 32); } if (tur === 'ms' && (!l || l.faz === 'tasi')) { ekle('alttan', dunya.hedefNokta('pa', 'msomun'), 'kucuk', 0, 34); ekle('üstten', dunya.hedefNokta('pd', 'msomun'), 'kucuk', 0, -34); }
     if (tur === 'an' && (!l || l.faz === 'tasi')) { ekle('üstten', dunya.hedefNokta('su', 'anahtar'), 'kucuk', 0, -34); ekle('alttan', dunya.hedefNokta('sa', 'anahtar'), 'kucuk', 0, 32); }
@@ -83,7 +83,7 @@ function gorunenDelik({ dunya, sahne, etk, arayuz }) {
   }).map((h) => h.no);
 }
 export const ETEK = {
-  kimlik: 'etek', no: 11, ad: 'Etek', kartAd: K.kartAd, tamam: K.tamam, bitmisSoz: K.bitmisSoz, cumle: 'Robotun altını saran eteğin sekiz bandını biçiminden tanır, yerine iter ve vidalarsın. Acil stop ile ana anahtar da arka köşelerle birlikte yerine taşınır.', once: 'Kabuktan önce bitecekler: kafa (10. bölüm, daha hazır değil), kablaj 12, 13, 14 ve ilk enerji (kablaj 17). Bu bölümü şimdiden deneyebilirsin.', anahtar: 'lale-montaj3d-etek', durum, govdeCad: true, gorunenDelik,
+  kimlik: 'etek', no: 11, ad: 'Etek', sonraki: { kimlik: 'govde', ad: 'Gövde' }, kartAd: K.kartAd, tamam: K.tamam, bitmisSoz: K.bitmisSoz, cumle: 'Robotun altını saran eteğin sekiz bandını biçiminden tanır, yerine iter ve vidalarsın. Acil stop ile ana anahtar da arka köşelerle birlikte yerine taşınır.', once: 'Kabuktan önce bitecekler: kafa (10. bölüm, daha hazır değil), kablaj 12, 13, 14 ve ilk enerji (kablaj 17). Bu bölümü şimdiden deneyebilirsin.', anahtar: 'lale-montaj3d-etek', durum, govdeCad: true, gorunenDelik,
   Montaj: K.Montaj, ISLER: K.ISLER, SOKME: K.SOKME, ASAMALAR: K.ASAMALAR, Dunya: EtekDunya, Etk, sayfa, hedefler: K.hedefler, takiliSoz: K.takiliSoz, sirasiz: K.sirasiz, asamali: true, tiklanir: K.tiklanir, talimat: K.talimat, neden: K.neden, uyari: K.uyari, oldu: K.oldu, bitis: K.bitis, nedenSigmaz: K.nedenSigmaz, buyuk: K.buyuk, TERIM: K.TERIM, TERIM_BICIM: K.TERIM_BICIM, SAG: K.SAG,
   adi: (n) => K.adi(n), cumleAdi: (n) => K.cumleAdi(n), yarim: (S) => S.brk, zemin: (n) => n === 'tepsi' || n === 'robot', imlecYok: (n) => n === 'tepsi' || n === 'robot', mini: ['Robotta burası'], katmanlar: ['mini', 'plaka', 'takoz', 'teker'], kamera: { enUzak: 3200, enAlcak: -50 }, sahne: { tezgahY: -60, kur: tezgah },
 };

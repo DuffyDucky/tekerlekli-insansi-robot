@@ -53,7 +53,7 @@ export const M5 = { d: 5, adim: 0.8, basR: 4.25, basH: 5, alyan: 4, yuva: 2.5, p
 /** M2,5 imbus (DIN 912): dk / 2, k, alyan 2, yuva (en az) */
 export const M25 = { d: 2.5, adim: 0.45, basR: 2.25, basH: 2.5, alyan: 2, yuva: 1.1, pulR: 3, pulIc: 1.35, pulH: 0.5 };
 /** Bombe başlı (ISO 7380): dk / 2, k, alyan, yuva derinliği (en az) */
-export const BOMBE = { 3: { d: 3, adim: 0.5, basR: 2.85, basH: 1.65, alyan: 2, yuva: 1.04 }, 6: { d: 6, adim: 1, basR: 5.25, basH: 3.3, alyan: 4, yuva: 2.08 } };
+export const BOMBE = { 3: { d: 3, adim: 0.5, basR: 2.85, basH: 1.65, alyan: 2, yuva: 1.04 }, 5: { d: 5, adim: 0.8, basR: 4.75, basH: 2.75, alyan: 3, yuva: 1.56 }, 6: { d: 6, adim: 1, basR: 5.25, basH: 3.3, alyan: 4, yuva: 2.08 } };
 /** Alyan kolları: RS Hex Key Chart [14] (2,5 ve 3 duzeltme.js'de, aynı kaynak). e: köşeden köşeye (ISO 2936 en çok) */
 export const ALYAN_EK = { 4: { s: 4, e: 4.53, kisa: 25, uzun: 70 }, 5: { s: 5, e: 5.67, kisa: 28, uzun: 80 } };
 /** Naylon burç: Robotistan 8 mm M3 dişi-dişi, altıgen [18]; anahtar ağzı CAD'den (taban, 5,5), kaynağı yok */

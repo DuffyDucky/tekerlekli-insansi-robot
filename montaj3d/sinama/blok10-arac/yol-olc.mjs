@@ -1,0 +1,20 @@
+// Gövde bantlarının (montaj 12) yolları CAD ağından:  node sinama/blok10-arac/yol-olc.mjs   Hangi yönden kaç mm kala neye çarpar, yanlış duruşta ilk çarptığı parça. Yalnız okur, ekrana yazar.
+import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), al = (p) => import(pathToFileURL(path.join(KOK, p)).href);
+const { kaynaklariOku, agOku, ucgenler, sade } = await al('uret.mjs'), { izgara, carpan, kutusu } = await al('src/carpisma.js'), { onceTakilan } = await al('src/bolumler/parca-esle.js');
+const k = kaynaklariOku(), A = agOku(), ag = (l) => ucgenler(A, Array.isArray(l) ? l : [l]), bul = (re) => k.parts.filter((p) => re.test(p.ad)), sart = (a, m) => { if (!a) throw new Error(m); };
+const no = +k.rehber.adimlar.find((a) => a.kod === 'F2').no, once = onceTakilan({ sart, sade, ...k }, no), E = once.map((p) => { const u = ag(p); return { ad: p.ad, t: u, bb: kutusu(u), get g() { return (this.iz ||= izgara(u)).g; } }; });
+console.log('önce takılan', E.length, 'gövde:', E.filter((e) => /^Govde/.test(e.ad)).map((e) => e.ad).join(' | '));
+const B = [['as', /^Govde alt bandi sag$/, 1], ['al', /^Govde alt bandi sol$/, -1], ['us', /^Govde uzatma bandi 1 sag$/, 1], ['ul', /^Govde uzatma bandi 1 sol$/, -1], ['vs', /^Govde uzatma bandi 2 sag$/, 1], ['vl', /^Govde uzatma bandi 2 sol$/, -1], ['os', /^(Govde orta bandi sag|Hoparlor.*|Kopuk ped \(hoparlor kelepcesi\)|Isil gomme somun M3 \(hoparlor boss\).*)$/, 1], ['ol', /^Govde orta bandi sol$/, -1]];
+/** Dikişte bantlar yüz yüze, sıfır payla oturur (dikis-olc.mjs): ön ve arka yarı ayrı ayrı PAY kadar dışa ve yukarı açılır, yine de giriyorsa gerçekten çarpıyordur. */
+const PAY = 0.05, yari = (t, z) => { const o = []; for (let i = 0; i < t.length; i += 9) { const m = [t[i + 2], t[i + 5], t[i + 8]]; if (z > 0 ? Math.max(...m) > 20 : Math.min(...m) < -20) for (let j = 0; j < 9; j++) o.push(t[i + j]); } return izgara(Float64Array.from(o)); };
+const girer = (pi, d, l, pay = PAY) => { pi.y ||= [1, -1].map((z) => [z, yari(pi.t, z)]); for (const [z, y] of pi.y) for (const o of l) if (carpan(y, [d[0] + Math.sign(d[0]) * pay * (Math.abs(d[0]) < 1), d[1] + pay, d[2] + z * pay], [o])) return o.ad; return null; };
+const tur = (t, p, e) => t.map((v, i) => (i % 3 === e ? v : 2 * p[i % 3] - v)), ilk = (pi, yon, l, bas, pay) => { for (let q = bas; q >= 0; q -= 5) { const c = girer(pi, yon.map((v) => v * q), l, pay); if (!c) continue; for (let u = q + 4; u > q; u--) { const e = girer(pi, yon.map((v) => v * u), l, pay); if (e) return `${e} · ${u} mm`; } return `${c} · ${q} mm`; } return 'boş'; };
+const Y = { it: [1, 0, 0], ust: [0, 1, 0], alt: [0, -1, 0], on: [0, 0, 1], arka: [0, 0, -1] }, AG = {}, sec = process.argv[2]?.split(',');
+B.forEach(([ad, re, s], n) => {
+  const t = AG[ad] = ag(bul(re)); if (sec && !sec.includes(ad)) return; const pi = izgara(t), m = kutusu(t), o = [0, 1, 2].map((i) => (m[i] + m[i + 3]) / 2), l = [...E, ...B.slice(0, n).map(([x, r2]) => ({ ad: x, ...izgara(AG[x] ||= ag(bul(r2))) }))];
+  console.log(`== ${ad} ${bul(re).length} parça, kutu ${m.map((v) => v.toFixed(1))}`); for (const [y, v] of Object.entries(Y)) console.log(`  ${y}: ${ilk(pi, [v[0] * s, v[1], v[2]], l, y === 'it' ? 160 : 420)}`); console.log('  karşı yandan:', ilk(pi, [-s, 0, 0], l, 420));
+  console.log('  yerinde:', girer(pi, [0.01 * s, 0, 0], l), '· bir mm içeri:', girer(pi, [-1.2 * s, 0, 0], l), '· bir mm aşağı:', girer(pi, [0, -1.2, 0], l)); [[1, 'içi dışa'], [0, 'baş aşağı'], [2, 'ikisi']].forEach(([e, a]) => console.log(`  ${a}: ${ilk(izgara(tur(t, o, e)), [s, 0, 0], l, 260)}`));
+});
+const hal = (n) => [...E, ...B.slice(0, n).map(([x]) => ({ ad: x, ...izgara(AG[x]) }))];
+for (const [yer, aday, s, n] of [['as', 'al', 1, 0], ['us', 'vs', 1, 2], ['os', 'ol', 1, 6]]) if (!sec) { AG[aday] ||= ag(bul(B.find(([x]) => x === aday)[1])); const a = kutusu(AG[aday]), b = kutusu(AG[yer]), t = aday === 'vs' ? AG[aday].map((v, i) => (i % 3 === 1 ? v + b[1] - a[1] : v)) : tur(AG[aday], [0, 0, 0], 1); console.log(`aday ${aday} → ${yer}: ${ilk(izgara(t), [s, 0, 0], hal(n), 200)}`); }

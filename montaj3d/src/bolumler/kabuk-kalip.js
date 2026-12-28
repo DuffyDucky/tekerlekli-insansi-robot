@@ -12,6 +12,12 @@ export const vidali = (b) => b.delik.filter((d) => d.is !== 'gomme');
 export const braketDeligi = (b) => b.delik.find((d) => d.is === 'braket')?.no ?? null;
 export const dudakNo = (b) => b.delik.filter((d) => d.is === 'dudak').map((d) => d.no);
 export const bantIlk = (b) => ({ sec: !b.aday, yer: 0, v: vidali(b).map(() => 'yok'), tc: false });
+/** Yol parçasının geldiği yön: parçada yazıyorsa onunki ([baş, son, yön]), yoksa bandınki. Göğüs ve omuz bantları önce yandan gelir, sonra aşağı iner */
+export const parcaYon = (b, i = 0) => b.yolu[i][2] || b.it;
+/** Bandın i. yol parçasında, o parçanın sonuna göre yazılan mm'deyken yerinden kayması (CAD ekseni): sonraki parçaların başı üstüne eklenir */
+export function yolKay(b, mm, i = b.yolu.length - 1) { const y = parcaYon(b, i), s = b.yolu[i + 1], k = s ? mm - b.yolu[i][1] : mm, o = s ? yolKay(b, s[0], i + 1) : [0, 0, 0]; return o.map((v, n) => v + y[n] * k); }
+/** Deliğe giren vidanın kaydı: braket deliğinde uzun, kenarda kısa */
+export const vidaKaydi = (b, no) => (no === braketDeligi(b) ? b.vida : b.kisa);
 /** x = S.b[k] */
 export const takili = (b, x) => x.yer === b.yolu.length;
 export const vidaAl = (b, x, no) => { const i = vidali(b).findIndex((d) => d.no === no); return i < 0 ? -1 : VIDA.indexOf(x.v[i]); };
@@ -50,7 +56,7 @@ export const tamSik = (b, { asama, engel, ...soz }) => isle('tam:' + b.k, { asam
 /** Kenar vidalarını sırayla sık */
 export const kenarSik = (b, { asama, engel, ...soz }) => sikma({ id: 'ks:' + b.k, asama, alyan: b.kisa.alyan, hedef: `dl:${b.k}:${dudakNo(b)[0]}`, sayac: dudakNo(b).length, engel, bitti: (S) => dudaklar(b, x_(b)(S), 2), yap: (S) => { for (const no of dudakNo(b)) vidaKoy(b, x_(b)(S), no, 2); }, ...soz });
 /** Braket vidasını sık: her bantta en son */
-export const braketSik = (b, { asama, ...soz }) => { const no = braketDeligi(b), kenar = dudakNo(b).length > 0; return isle('sik:' + b.k, { asama, nesne: b.vida.alyan, hedef: `dl:${b.k}:${no}`, el: 'cevir', arac: 'alyan', tip: 'alyan', tur: 1.2, bitti: (S) => vidaAl(b, x_(b)(S), no) > 1, engel: (S) => en((q) => vidaAl(b, x_(b)(q), no) > 0, 'Sıkılacak vida yok. Önce onu elle tak.', 'vida:' + b.k)(S) || (kenar ? en((q) => dudaklar(b, x_(b)(q), 2), `${no} numara en son sıkılır: önce sıkarsan bant yerinden oynayamaz, kenar vidaları eğri çeker. Önce kenardakileri sık.`, 'ks:' + b.k)(S) : null), yap: (S) => vidaKoy(b, x_(b)(S), no, 2) }, soz); };
+export const braketSik = (b, { asama, engel, ...soz }) => { const no = braketDeligi(b), kenar = dudakNo(b).length > 0; return isle('sik:' + b.k, { asama, nesne: b.vida.alyan, hedef: `dl:${b.k}:${no}`, el: 'cevir', arac: 'alyan', tip: 'alyan', tur: 1.2, bitti: (S) => vidaAl(b, x_(b)(S), no) > 1, engel: (S) => en((q) => vidaAl(b, x_(b)(q), no) > 0, 'Sıkılacak vida yok. Önce onu elle tak.', 'vida:' + b.k)(S) || (kenar ? en((q) => dudaklar(b, x_(b)(q), 2), `${no} numara en son sıkılır: önce sıkarsan bant yerinden oynayamaz, kenar vidaları eğri çeker. Önce kenardakileri sık.`, 'ks:' + b.k)(S) : null) || engel?.(S) || null, yap: (S) => vidaKoy(b, x_(b)(S), no, 2) }, soz); };
 // ------------------------------------------------------------ denenebilecek yerler ve ret sebepleri
 /** Nesnenin gidebileceği yerler: bant için bütün yaklaşma yanları, vida için bütün boş numaralar. Hangisi olduğunu kullanıcı bulur */
 export function bantHedefler(b, n, x) {
@@ -60,10 +66,10 @@ export function bantHedefler(b, n, x) {
 }
 /** Yanlış yaklaşma, yanlış delik, yanlış vida, yanlış alyan: sebep + ne yapmalı. Uymuyorsa null. kala: kısa vidanın ucu somuna bu kadar kala biter (yazıyla), x: bandın durumu, dip: kenar deliğinin derinliği, komsu(k): somunu altta kalan bandın adı, '…nın' hâliyle */
 export function bantYanlis(b, n, h, { kala, x, dip, komsu = () => 'komşu bandın' }) {
-  const [t, k, y] = h.split(':'), no = braketDeligi(b), d = b.delik.find((q) => q.no === +y); if (k !== b.k) return null; if (t === 'yol' && n === 'kabuk:' + k) return b.yol[y]?.soz || null; if (t !== 'dl') return null; const uzun = vidaAd(b.vida), geri = no === null ? `Bu bandın braketi yok, uzun vida burada hiç gerekmez: ${vidaAd(b.kisa)} olanı al.` : `Bu vidayı ${no} numaraya tak.`, kisa = vidaAd(b.kisa), vida = x ? vidaAl(b, x, no) > 0 : false;
-  if (n === b.kisa.nesne) return +y === no ? `${kisa} burada kısa: ucu somuna ${kala} mm kala biter, vida boşa döner. ${uzun} olanı al.` : d?.is === 'gomme' ? `Doğru, bu deliğe ${kisa} girecek, ama komşu bant gelince. ${vida || no === null ? 'O zamana kadar boş kalsın, vidayı tepsiye geri koy.' : `Şimdi boş bırak, ${uzun} vidayı ${no} numaraya tak.`}` : null;
-  if (n === b.vida.nesne) return +y === no || !d ? null : d.is === 'gomme' ? `${y} numaranın dibi kapalı, ${dip} mm derin: ${uzun} dibe dayanır, zorlarsan pirinç somunu söker. ${geri}` : `${y} numaranın arkasında ${komsu(d.es.bant)} pirinç somunu var, dibi kapalı: ${uzun} dibe dayanır, somunu söker. ${geri}`;
-  const dogru = d && d.is !== 'gomme' && (d.is === 'braket' ? b.vida : b.kisa).alyan; return dogru && n.startsWith('alyan') && n !== dogru ? `${alyanAd(n)} mm alyan bu başın yuvasına girmez. ${alyanAd(dogru)} mm olanı al.` : null;
+  const [t, k, y] = h.split(':'), no = braketDeligi(b), d = b.delik.find((q) => q.no === +y); if (k !== b.k) return null; if (t === 'yol' && n === 'kabuk:' + k) return b.yol[y]?.soz || null; if (t !== 'dl') return null; const uzun = vidaAd(b.vida), geri = no === null ? `Bu bandın braketi yok, uzun vida burada hiç gerekmez: ${vidaAd(b.kisa)} olanı al.` : `Bu vidayı ${no} numaraya tak.`, kisa = vidaAd(b.kisa), vida = x ? vidaAl(b, x, no) > 0 : false, ayri = b.vida.dis !== b.kisa.dis; /* braket vidası daha kalınsa kenar deliğine hiç girmez, kısa vida da braket deliğinde boşta kalır */
+  if (n === b.kisa.nesne) return +y === no ? ayri ? `${kisa} bu deliğe ince ve kısa gelir, braketin somununa tutunmaz. ${uzun} olanı al.` : `${kisa} burada kısa: ucu somuna ${kala} mm kala biter, vida boşa döner. ${uzun} olanı al.` : d?.is === 'gomme' ? `Doğru, bu deliğe ${kisa} girecek, ama komşu bant gelince. ${vida || no === null ? 'O zamana kadar boş kalsın, vidayı tepsiye geri koy.' : `Şimdi boş bırak, ${uzun} vidayı ${no} numaraya tak.`}` : null;
+  if (n === b.vida.nesne) return +y === no || !d ? null : ayri ? `${uzun} bu deliğe kalın gelir, girmez: ${y} numara ${b.kisa.dis} vida için. ${geri}` : d.is === 'gomme' ? `${y} numaranın dibi kapalı, ${dip} mm derin: ${uzun} dibe dayanır, zorlarsan pirinç somunu söker. ${geri}` : `${y} numaranın arkasında ${komsu(d.es.bant)} pirinç somunu var, dibi kapalı: ${uzun} dibe dayanır, somunu söker. ${geri}`;
+  const dogru = d && d.is !== 'gomme' && (d.is === 'braket' ? b.vida : b.kisa).alyan; return dogru && n.startsWith('alyan') && n !== dogru ? `${alyanAd(n)} mm alyan bu başın yuvasın${+alyanAd(n).replace(',', '.') < +alyanAd(dogru).replace(',', '.') ? 'da boşa döner, köşelerini yer' : 'a girmez'}. ${alyanAd(dogru)} mm olanı al.` : null;
 }
 /** Alyan hangi kenar vidasına götürülürse götürülsün iş aynıdır: elle takılı kenarların hepsi sırayla sıkılır. Uyuyorsa işin kimliği */
 export const kenarSikiyor = (b, n, h, x) => { const [t, k, no] = h.split(':'); return t === 'dl' && k === b.k && n === b.kisa.alyan && dudakNo(b).includes(+no) && vidaAl(b, x, +no) === 1 ? 'ks:' + k : null; };

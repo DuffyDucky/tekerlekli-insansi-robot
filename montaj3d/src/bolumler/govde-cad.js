@@ -29,6 +29,19 @@ export const GOVDE = {
   etekAS: { ad: 'Etek arka sag', bb: [26.0, 35.0, -262.5, 260.0, 262.0, -87.5] },
   etekAD: { ad: 'Etek dolgu seridi arka', bb: [-50.0, 35.0, -262.5, 38.0, 262.0, -70.0] },
   etekAL: { ad: 'Etek arka sol', bb: [-260.0, 35.0, -262.5, -38.0, 262.0, -87.5] },
+  govdeAS: { ad: 'Govde alt bandi sag', bb: [-12, 263, -85, 125, 488.5, 85] },   // gövde bantları ve hoparlör (govde-veri.js): kutular ağdan
+  govdeAL: { ad: 'Govde alt bandi sol', bb: [-125, 263, -85, 0, 488.5, 85] },
+  govdeUS: { ad: 'Govde uzatma bandi 1 sag', bb: [-12, 476.5, -85, 125, 646, 85] },
+  govdeUL: { ad: 'Govde uzatma bandi 1 sol', bb: [-125, 476.5, -85, 0, 646, 85] },
+  govdeVS: { ad: 'Govde uzatma bandi 2 sag', bb: [-12, 634, -85, 125, 803.5, 85] },
+  govdeVL: { ad: 'Govde uzatma bandi 2 sol', bb: [-125, 634, -85, 0, 803.5, 85] },
+  govdeOS: { ad: 'Govde orta bandi sag', bb: [-12, 791.5, -88, 149.81, 1018.41, 126.19] },
+  govdeOL: { ad: 'Govde orta bandi sol', bb: [-149.81, 791.5, -88, 0, 1018.41, 126.19] },
+  hopOn: { ad: 'Hoparlor kabi on halka', bb: [22.01, 963.78, 81.67, 67.99, 1005.47, 113.8] },
+  hop: { ad: 'Hoparlor 40 x 20', bb: [25.01, 966.41, 72.5, 64.99, 1010.64, 111.83] },
+  hopArka: { ad: 'Hoparlor kabi arka (flansli)', bb: [10.01, 967.79, 70.78, 79.99, 1013.1, 108.06] },
+  hopKel: { ad: 'Hoparlor kelepcesi', bb: [10, 984.26, 77.83, 80, 1000.65, 95.28] },
+  hopPed: { ad: 'Kopuk ped (hoparlor kelepcesi)', bb: [35, 990.17, 80.29, 55, 998.93, 86.84] },
   thorn: { ad: 'Tilt horn 25T aluminyum disk', bb: [26.9, 1466.38, 12.5, 30.2, 1491.38, 37.5] },
 };
 export const orta = (k) => [0, 1, 2].map((i) => (GOVDE[k].bb[i] + GOVDE[k].bb[i + 3]) / 2), yari = (k) => [0, 1, 2].map((i) => (GOVDE[k].bb[i + 3] - GOVDE[k].bb[i]) / 2);
