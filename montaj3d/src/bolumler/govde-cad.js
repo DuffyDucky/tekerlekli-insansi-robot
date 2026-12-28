@@ -42,6 +42,14 @@ export const GOVDE = {
   hopArka: { ad: 'Hoparlor kabi arka (flansli)', bb: [10.01, 967.79, 70.78, 79.99, 1013.1, 108.06] },
   hopKel: { ad: 'Hoparlor kelepcesi', bb: [10, 984.26, 77.83, 80, 1000.65, 95.28] },
   hopPed: { ad: 'Kopuk ped (hoparlor kelepcesi)', bb: [35, 990.17, 80.29, 55, 998.93, 86.84] },
+  gogusGS: { ad: 'Gogus bandi sag', bb: [-12, 1005, -88, 152, 1240, 129.23] },   // göğüs ve omuz bantları, ekran, çerçeve (gogus-veri.js): kutular ağdan
+  gogusGL: { ad: 'Gogus bandi sol', bb: [-152, 1005, -88, 0, 1240, 129.23] },
+  gogusTA: { ad: 'Gogus ekrani VESA tasiyici', bb: [-50, 1059.72, 20, 50, 1159.72, 83.76] },
+  gogusEK: { ad: 'Gogus ekrani 11,6 in HDMI 1920x1080 kasali', bb: [-142.32, 1023.25, 48.27, 142.32, 1206.93, 123.93] },
+  gogusCS: { ad: 'Gogus ekrani cercevesi sag', bb: [0.1, 1016.74, 65.8, 147.07, 1218.77, 127.09] },
+  gogusCL: { ad: 'Gogus ekrani cercevesi sol', bb: [-147.07, 1016.74, 65.8, -0.1, 1218.77, 127.09] },
+  gogusMS: { ad: 'Omuz bandi sag', bb: [-12, 1198, -80.87, 152, 1300, 75.33] },
+  gogusML: { ad: 'Omuz bandi sol', bb: [-152, 1198, -80.87, 0, 1300, 75.33] },
   thorn: { ad: 'Tilt horn 25T aluminyum disk', bb: [26.9, 1466.38, 12.5, 30.2, 1491.38, 37.5] },
 };
 export const orta = (k) => [0, 1, 2].map((i) => (GOVDE[k].bb[i] + GOVDE[k].bb[i + 3]) / 2), yari = (k) => [0, 1, 2].map((i) => (GOVDE[k].bb[i + 3] - GOVDE[k].bb[i]) / 2);

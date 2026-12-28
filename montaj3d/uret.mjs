@@ -21,6 +21,7 @@ import { omuzVeri } from './src/bolumler/omuz-veri.js';
 import { boyunVeri } from './src/bolumler/boyun-veri.js';
 import { etekVeri } from './src/bolumler/etek-veri.js';
 import { govdeVeri } from './src/bolumler/govde-veri.js';
+import { gogusVeri } from './src/bolumler/gogus-veri.js';
 import { onceTakilan } from './src/bolumler/parca-esle.js';
 import { GOVDE } from './src/bolumler/govde-cad.js';
 
@@ -56,7 +57,7 @@ export function veriKur({ rehber, parts }) {
   return { adet, boy, yer, kayit: rehber.surum || '' };
 }
 /** Yeni bölümlerin verisi (kayıt ve CAD denetimiyle): { kimlik: veri } */
-export function bolumVeri(k = kaynaklariOku()) { const a = { sart, sade, agOku, ...k }; const plaka = plakaVeri(a), obur = oburUcVeri(a, { veri: veriKur(k), plaka, onceki: oncekiler(k).l, ucgenler, onbellek: ONBELLEK }), alt = altKatVeri(a, { plaka, tahrik: obur }), guc = gucKatiVeri(a, { altKat: alt }), elk = elektronikKatiVeri(a, { gucKati: guc }), omuz = omuzVeri(a, { elektronikKati: elk, ucgenler }), boyun = boyunVeri(a, { omuz, ucgenler }), etek = etekVeri(a, { boyun, ucgenler }); let govde; /* istenince ölçülür: öbür bölümlerin sınaması beklemesin, üretim hepsini ister */ return { hazirlik: hazirlikVeri(a), iskelet: iskeletVeri(a), 'alt-plaka': plaka, 'obur-uc': obur, 'alt-kat': alt, 'guc-kati': guc, 'elektronik-kati': elk, omuz, boyun, etek, get govde() { return (govde ||= govdeVeri(a, { etek, ucgenler })); } }; }
+export function bolumVeri(k = kaynaklariOku()) { const a = { sart, sade, agOku, ...k }; const plaka = plakaVeri(a), obur = oburUcVeri(a, { veri: veriKur(k), plaka, onceki: oncekiler(k).l, ucgenler, onbellek: ONBELLEK }), alt = altKatVeri(a, { plaka, tahrik: obur }), guc = gucKatiVeri(a, { altKat: alt }), elk = elektronikKatiVeri(a, { gucKati: guc }), omuz = omuzVeri(a, { elektronikKati: elk, ucgenler }), boyun = boyunVeri(a, { omuz, ucgenler }), etek = etekVeri(a, { boyun, ucgenler }); let govde, gogus; /* istenince ölçülür: öbür bölümlerin sınaması beklemesin, üretim hepsini ister */ return { hazirlik: hazirlikVeri(a), iskelet: iskeletVeri(a), 'alt-plaka': plaka, 'obur-uc': obur, 'alt-kat': alt, 'guc-kati': guc, 'elektronik-kati': elk, omuz, boyun, etek, get govde() { return (govde ||= govdeVeri(a, { etek, ucgenler })); }, get gogus() { return (gogus ||= gogusVeri(a, { govde: this.govde, ucgenler })); } }; }
 /** Bu işten önce takılmış parçalar (kayıttaki 1-5. adımlar) */
 export const oncekiler = (k) => ({ l: onceTakilan({ sart, sade, ...k }, 6), eksik: [] });   // eşleşmeyen tek ad bile üretimi durdurur (parca-esle.js)
 export function agOku() { const oku = (f, T) => { const b = fs.readFileSync(path.join(CAD, f)); return new T(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); }; return { V: oku('v.bin', Float32Array), N: oku('n.bin', Int16Array), I: oku('i.bin', Uint32Array) }; }

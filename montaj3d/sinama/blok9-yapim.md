@@ -315,7 +315,7 @@ Kritik yok. Ölçüler ve durum makinesi denetçinin kendi betiğiyle tuttu.
 
 | Madde | Ne yapıldı |
 |---|---|
-| Ö1 G06 bant kapanınca erişilemez | İşlendi: önceden söyleniyor, bağlıysa söküldüğü ve G03'ün üstüne döndüğü yazıyor |
+| Ö1 G06 bant kapanınca erişilemez | İşlendi: önceden söyleniyor. 28.12 kararından sonra koşulsuz: G06 bağlı gelir, sökülür, G03'ün üstüne döner |
 | Ö2 0 V ölçümü ve kapak | İşlendi: "0 okumadan saplamaya dokunma" |
 | Ö3 şaseye kaçak ölçümü | İşlendi: bitişte ayrı satır |
 | Ö4 adlar kutuda kalıyor | İşlendi: saplamaların yanına da yazılıyor |
@@ -345,7 +345,7 @@ Hepsi bu adayla; sayılar "geçti / kaldı".
 
 ## Karar bekleyen
 - **Ana anahtarın iki saplamasını ne örtecek?** GİRİŞ akü takılıyken OFF'ta da gerilimli, altında geçici kutudaki gibi bir kapağa yer yok. Bölüm "karar verilmeden akü fişini takma" diyor.
-- **İlk şarj arka soldan önce mi yapılacak?** Önce yapılırsa G06 bant açıkken bağlanır. Sonraya kalırsa bandı sökmek gerekir.
+- ~~İlk şarj arka soldan önce mi yapılacak?~~ **Kapandı (28.12): evet, önce.** Kablaj 17'den sonra, arka sol bant takılmadan. G06 bölüme bağlı gelir.
 
 ## Kapanmayanlar
 - Kalıp denetiminin Ö2'si ve Ö3'ün 3B kısmı: montaj 12–13 öncesi.
