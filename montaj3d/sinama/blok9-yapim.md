@@ -283,3 +283,80 @@ Mantık, dünya ve bozma `8852480d` adayının kaynağıyla koşuldu. Sonra yaln
 - Gerçek parça: hiçbir bant basılmadı. Esnetme, gevşetme sırası ve takoz boyu öneridir.
 - Acil stopun markası kesin değil; boyun, somun ve kontak ölçüsü gelince bakılacak. Bandın altından tel bağlamaya elin sığdığı ölçülmedi.
 - Dokunmatik ekran, Edge dışında tarayıcı.
+
+# Kalan bantlar, üçüncü tur (sekiz bandın sonu): arka dolgu, arka sol + ana anahtar (28.12.2026)
+
+Aday `4ad099b0f88977f8455dbcf12abd2def`, 64 iş, kart "8 / 8 bant", bitiş kartı yazıldı. Canlı sayfa değişmedi (`0ea8ba5e2645c664d663c0eb210b7a8a`).
+
+## Yapılan
+| Bant | Kullanıcı ne yapıyor | Tuzak |
+|---|---|---|
+| Arka dolgu | Seçer, arkadan iter, sağ kenarına üç M3×6 takar ve sıkar. Braketi yok | Yanında arka sol durur. Deliğin arkasında pirinç somun yoksa arka sağın yerine ön sol takılmış demektir: yanlışlık burada ortaya çıkar, iş bunu söylüyor |
+| Arka sol | Ana anahtarı geçici kutusundan söker, masada banda alttan takar, bandı soldan 90 mm kalana kadar getirir, G03'ü GİRİŞ'e, G04 ile G07'yi ÇIKIŞ'a bağlar, bandı kapatır, 1 numara ve altı kenar vidası, orta solun gevşek vidasını yeniden sıkar, takozları çeker | Son bant, seçecek yanlış aday kalmadı. Yanlış saplama, telsiz kapatma ve anahtarı üstten sokma sebebiyle reddediliyor |
+
+- Arka sol iki parçada geliyor, çünkü yerine oturunca saplamalara el girmiyor. Açıkta dururken altında uzun takoz var (öneri).
+- G04'ün 200 mm'si geçici kutuya yetiyor, banda yetmiyor: yaklaşık 400 mm yenisi (öneri). G03 ile G07 90 mm açığa tahmin boylarla yaklaşık 7 mm payla yetiyor.
+- Saplamaların verev dizilişi ve hangisinin GİRİŞ olduğu temsilî. Verev seçildi ki aralıktan ikisi de görünsün.
+- Kalıba tek ek: iki parçalı itişin arasına engel konabiliyor (`ara`). Seçilecek adayı olmayan bant da artık sorunsuz sıraya giriyor.
+- Yeni dosya: `src/modeller/ana-anahtar-parca.js`.
+
+## Kareye bakınca düzelen
+- Kutudaki G03 arka dolgunun içinden, takılı G04 arka solun duvarından geçiyordu.
+- Bağlanacak tellerin ucu bandın arkasında saklıydı; şimdi arkadaki aralıktan dışarı sarkıyor.
+- GİRİŞ saplaması bandın kenarının arkasında kalıyordu.
+- Tepsideki kenar vidaları talimat kartının altındaydı.
+- Seçim halkası arka solun yan kenarına, boşluğa düşüyordu.
+- Küçük ekranda (1254×627) arka bantların kenar vidası tepside zor seçiliyordu (en çok %7–10 görünür); bakış ve tepsi yeri değişti, artık %12–13.
+
+İlk üçü için kalıcı sınama eklendi; sonuncusunu tur denetliyor (sınır %12).
+
+## Bağımsız denetim (`blok9-denetim-son-iki.md`)
+Kritik yok. Ölçüler ve durum makinesi denetçinin kendi betiğiyle tuttu.
+
+| Madde | Ne yapıldı |
+|---|---|
+| Ö1 G06 bant kapanınca erişilemez | İşlendi: önceden söyleniyor, bağlıysa söküldüğü ve G03'ün üstüne döndüğü yazıyor |
+| Ö2 0 V ölçümü ve kapak | İşlendi: "0 okumadan saplamaya dokunma" |
+| Ö3 şaseye kaçak ölçümü | İşlendi: bitişte ayrı satır |
+| Ö4 adlar kutuda kalıyor | İşlendi: saplamaların yanına da yazılıyor |
+| Ö5 "elin alttan girer" yanlış | İşlendi: 78 mm'lik aralık, alttan teker kapatıyor |
+| Ö6 103 mm kesin deniyor | İşlendi: iki kayıttan küçüğü (97) ve "tahmin" |
+| Ö7 fazla G04 tekere sarkar | İşlendi |
+| Ö8 kaçan dokuz bozma | İşlendi: dokuzu da listede, ayrıca dokuz yeni bozma |
+| k1 kart 8 / 8'i braket vidasında gösteriyor | Bilerek kaldı: kart takılı bandı sayar. "Bitti" yalnız her iş bitince |
+| k2–k5 | İşlendi |
+
+## Sınama
+Hepsi bu adayla; sayılar "geçti / kaldı".
+
+| Takım | 1254×627 | 1280×720 | 1870×861 |
+|---|---|---|---|
+| Etek fare | 74 / 0 | 74 / 0 | 74 / 0 |
+| Etek acemi | 297 / 0 | 297 / 0 | 297 / 0 |
+| Etek tuzak | koşulmadı | 503 / 0 | koşulmadı |
+| Etek klavye · durum · çekme | koşulmadı | 74 / 0 · 31 / 0 · 19 / 0 | koşulmadı |
+
+| Tarayıcısız | Sonuç |
+|---|---|
+| Etek mantığı | 4.334.121 / 0 |
+| Eski on bölümün mantığı | hepsi 0 kaldı |
+| Bütün dünyalar | 59.100 / 0 |
+| Etek bozmaları | 299 / 299. İlk koşuda üçü kaçtı (iki söz, halkanın saplamadaki yeri); üç denetim eklendi, üçü tek tek yinelendi. Öbür 296 yinelenmedi: ürün değişmedi, sınamalar yalnız sıkılaştı |
+
+## Karar bekleyen
+- **Ana anahtarın iki saplamasını ne örtecek?** GİRİŞ akü takılıyken OFF'ta da gerilimli, altında geçici kutudaki gibi bir kapağa yer yok. Bölüm "karar verilmeden akü fişini takma" diyor.
+- **İlk şarj arka soldan önce mi yapılacak?** Önce yapılırsa G06 bant açıkken bağlanır. Sonraya kalırsa bandı sökmek gerekir.
+
+## Kapanmayanlar
+- Kalıp denetiminin Ö2'si ve Ö3'ün 3B kısmı: montaj 12–13 öncesi.
+- Anahtarın banda nasıl tutturulacağı kayıtta yok. Saplama ile alttaki cıvata başı arası hesapta en kötü 0,5 mm.
+- G06 çizilmedi: şarj girişinin yeri CAD'de yok. XT60'ın hangi banda geleceği de belirsiz.
+- `kamera.js` içindeki `sigdir` son kaydırmadan sonra yeniden bakmıyor: nokta kameraya çok yakınsa çerçevenin dışında kalabiliyor. 1870×861'de arka solun kenar vidası böyle ekranın altına düştü; en az uzaklık büyütülerek düzeldi. Ortak dosya öbür bölümleri de etkilediği için ona dokunulmadı.
+- Köşedeki görüntünün ilk açılışındaki yaklaşık 0,17 saniyelik takılma.
+
+## Denenmedi
+- Gerçek parça: hiçbir bant basılmadı, anahtar elde değil. Uzun takoz, 90 mm açık durma, 400 mm tel ve sıkma sırası öneridir.
+- Elin 78 mm'lik aralığa sığması.
+- Dokunmatik ekran, Edge dışında tarayıcı.
+
+Görüntüler: `blok9-aday/ekran/` altında `16`–`25`.
