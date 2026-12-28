@@ -1,0 +1,7 @@
+ADAY 15147c6e 28.12 07:02 son adım 48
+bellek 4466 MB, başla
+kadran-dcv15:0 2s, olc-sifir15:0 5s, olc-sifir15:1 9s, f6-cek:0 12s, y5-gevset:0 17s, y5-cek:0 20s, ortu-cek:0 23s, yuk15:0 27s, prob15:0 31s, prob15:1 35s, volt15:0 39s, akim15:0 43s, kiskac15:0 46s, kiskac15:1 49s, ac15:0 52s, kapat15:0 58s, g20-y5:0 62s, y5-sik:0 66s, g20-f6:0 70s, kadran-adp:0 73s, olc-kutup15:0 77s, olc-kutup15:1 80s, g21-out:0 84s, g21-lehim:0 88s, g21-lehim:1 92s, g21-direk:0 96s, jak-kapak:0 100s, jak-arti:0 103s, jak-lehim:0 107s, jak-lehim:1 111s, kadran-jak:0 114s, olc-jak:0 117s, olc-jak:1 122s, jak-etiket:0 125s, kadran-kart:0 129s, olc-kart:0 133s, olc-kart:1 138s, kadran-damar:0 141s, olc-damar:0 144s, olc-damar:1 148s, kes:0 152s, diyot:0 155s, dy-lehim:0 159s, dy-lehim:1 163s, kadran-diyot15:0 166s, olc-diyot:0 169s, olc-diyot:1 172s, olc-diyot:2 174s, olc-diyot:3 178s, esp-tak:0 182s, dur-a:0 187s, ek-hdmi:0 190s, ek-12v:0 194s, ek-touch:0 197s, f6-sigorta:0 201s, dur-b:0 205s, hub-giris:0 209s, hub-p1:0 213s, hub-p2:0 216s, hub-ac:0 219s, pay:0 223s, 
+gogus-usb|0|48|420 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 61 {"cevir":6,"olc":16,"cek":3,"gevset":1,"koy":9,"ayarla":2,"kiskac":2,"bas":3,"bagla":11,"sik":1,"isitbakir":3,"lehim":3,"kes":1} şimdi no 48 null 0
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 48
+BİTTİ 28.12 07:05

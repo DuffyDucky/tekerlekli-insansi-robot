@@ -6,7 +6,7 @@ import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { ders3Kur, ders4Kur } from './uret-bloka.mjs';
-import { ders7Kur } from './uret-blokb.mjs'; import { ders8Kur, ders9Kur } from './uret-blokc.mjs'; import { ders10Kur, ders11Kur } from './uret-blokd.mjs';
+import { ders7Kur } from './uret-blokb.mjs'; import { ders8Kur, ders9Kur } from './uret-blokc.mjs'; import { ders10Kur, ders11Kur } from './uret-blokd.mjs'; import { ders14Kur, ders15Kur } from './uret-blokf.mjs';
 import { kartDenetle } from './uret-kart.mjs';
 
 const KOK = path.dirname(fileURLToPath(import.meta.url));
@@ -72,9 +72,9 @@ export function veriKur({ kayit, yuz, yolMetni }) {
   const yolN02 = [[85, 112, 40], [85, 155, 40], [25, 155, zk], [25, 184, zk], [38, 184, 110], [38, 184, 90]];
   const dl = /motor_kablo_delik=\(\(\d+\.\d, \d+\.\d\), \((\d+\.\d), (\d+\.\d)\)\)/.exec(yolMetni.arayuz); sart(dl && +dl[1] === 80 && +dl[2] === 36, 'motor kablo deliği yeri değişmiş');
 
-  const d2 = ders2Kur({ kablo, parca, uclar, sart, kayit }), d3 = ders3Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar }), d4 = ders4Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar }), d7 = ders7Kur({ kablo, parca, sart, espUclar: uclar.filter((u) => u.parca === 'esp') }), d8 = ders8Kur({ kablo, sart }), d9 = ders9Kur({ kablo, sart }), d10 = ders10Kur({ kablo, sart, kayit }), d11 = ders11Kur({ kablo, sart });
+  const d2 = ders2Kur({ kablo, parca, uclar, sart, kayit }), d3 = ders3Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar }), d4 = ders4Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar }), d7 = ders7Kur({ kablo, parca, sart, espUclar: uclar.filter((u) => u.parca === 'esp') }), d8 = ders8Kur({ kablo, sart }), d9 = ders9Kur({ kablo, sart }), d10 = ders10Kur({ kablo, sart, kayit }), d11 = ders11Kur({ kablo, sart }), d14 = ders14Kur({ kablo, sart, kayit }), d15 = ders15Kur({ kablo, sart, kayit });
 
-  return { kayit: { surum: kayit.surum, tarih: kayit.tarih }, teller, uclar, d2, d3, d4, d7, d8, d9, d10, d11, yolM04, yolN02, delik: [80, 93, 36], kesik: kk.slice(1).map(Number),
+  return { kayit: { surum: kayit.surum, tarih: kayit.tarih }, teller, uclar, d2, d3, d4, d7, d8, d9, d10, d11, d14, d15, yolM04, yolN02, delik: [80, 93, 36], kesik: kk.slice(1).map(Number),
     makaron: { M04: M04.renk.makaron, N02: N02.renk.makaron, M04c: M04.renk.cizim, N02c: N02.renk.cizim },
     teyit: [...new Set([...M04.teyit, ...N02.teyit])] };
 }
@@ -207,12 +207,15 @@ function kumele(vb, nb, ib, h) {
 
 // ------------------------------------------------------------------------------------------------ robot haritası
 /** 73 kablo: adı, rengi kayıttan; yolu harita-uret.py'nin çıktısından (kaynak değiştiyse DURUR); dersi dizin.js PLAN'dan */
-export function haritaVeri({ kayit, yollar, PLAN, DERSLER, imza, adlar }) {
+/** Ders verilerindeki `bekleyen` kablolar: ders biter, kablo yalnız yerini alır. Kimlik ve sebep dersin verisinden gelir */
+export const bekleyenler = (DERSLER, veri) => DERSLER.flatMap((d) => (d.veri(veri).bekleyen || []).map((b) => ({ ...b, ders: d.no, adimlar: b.adimlar.filter((id) => d.ADIMLAR.some((a) => a.id === id)), kac: b.adimlar.length })));
+export function haritaVeri({ kayit, yollar, PLAN, DERSLER, imza, adlar, bekleyen }) {
   for (const [f, i] of Object.entries(yollar.imza)) sart(imza(f) === i, `harita yolları eski (${f} değişmiş): py -3 harita-uret.py`);
   const dersi = new Map(); for (const p of PLAN) for (const k of p.kablolar) { sart(!dersi.has(k), k + ' iki derste'); dersi.set(k, p.no); }
   sart(kayit.kablolar.length === 73 && dersi.size === 73, `73 kablo bekleniyordu: kayıt ${kayit.kablolar.length}, ders planı ${dersi.size}`);
   for (const d of DERSLER) sart(PLAN[d.no - 1]?.ad === d.ad, `ders ${d.no} adı planla tutmuyor: ${d.ad}`);
-  const out = kayit.kablolar.map((k) => { const y = yollar.yollar[k.kimlik]; sart(y && dersi.has(k.kimlik), k.kimlik + ': yolu ya da dersi yok'); sart(adlar[k.kimlik], k.kimlik + ': haritadaki sade adı yok (src/harita-adlar.json)'); return { k: k.kimlik, is: adlar[k.kimlik], ad: k.ad, ...(/tasarlanmış yol yok/.test(k.boy_not || '') && { cizim: 1 }) /* kayıt: yolu CAD’de tasarlanmamış */, n: k.damarlar.length, r: k.renk.cizim, ders: dersi.get(k.kimlik), ...y }; });
+  sart(Array.isArray(bekleyen), 'bekleyen kablo listesi verilmedi'); const bekler = new Map(); for (const b of bekleyen) { sart(dersi.get(b.kablo) === b.ders, `bekleyen ${b.kablo}, ${b.ders}. dersin planında yok`); sart(b.sebep && b.kac && b.adimlar.length === b.kac, `bekleyen ${b.kablo}: sebebi ya da ders adımı yok`); bekler.set(b.kablo, b.sebep); }
+  const out = kayit.kablolar.map((k) => { const y = yollar.yollar[k.kimlik]; sart(y && dersi.has(k.kimlik), k.kimlik + ': yolu ya da dersi yok'); sart(adlar[k.kimlik], k.kimlik + ': haritadaki sade adı yok (src/harita-adlar.json)'); return { k: k.kimlik, is: adlar[k.kimlik], ad: k.ad, ...(/tasarlanmış yol yok/.test(k.boy_not || '') && { cizim: 1 }) /* kayıt: yolu CAD’de tasarlanmamış */, n: k.damarlar.length, r: k.renk.cizim, ders: dersi.get(k.kimlik), ...(bekler.has(k.kimlik) && { bekler: bekler.get(k.kimlik) }), ...y }; });
   sart(out.reduce((a, k) => a + k.n, 0) === 175, '175 damar bekleniyordu'); return out;
 }
 
@@ -223,7 +226,7 @@ async function uret() {
   const { DERSLER, PLAN } = await import('./src/dersler/dizin.js');
   for (const d of DERSLER) { const hata = d.denetle(d.ADIMLAR, d.veri(veri)); sart(!hata.length, d.ad + ': adım verisi kayıtla uyuşmuyor:\n  ' + hata.join('\n  ')); }
   const cad = cadKur();
-  const harita = haritaVeri({ kayit: json(path.join(ROBOT, 'planlama/adim3/kablolar.json')), yollar: json(path.join(KOK, 'src/harita-yollar.json')), adlar: json(path.join(KOK, 'src/harita-adlar.json')), PLAN, DERSLER, imza: (f) => zlib.crc32(fs.readFileSync(path.join(ROBOT, f))) });
+  const harita = haritaVeri({ kayit: json(path.join(ROBOT, 'planlama/adim3/kablolar.json')), yollar: json(path.join(KOK, 'src/harita-yollar.json')), adlar: json(path.join(KOK, 'src/harita-adlar.json')), PLAN, DERSLER, bekleyen: bekleyenler(DERSLER, veri), imza: (f) => zlib.crc32(fs.readFileSync(path.join(ROBOT, f))) });
   const esbuild = createRequire(path.join(NPM, 'package.json'))('esbuild');
   console.log(`kart devresi: ${await kartDenetle({ KOK, NPM, esbuild, sart })} uç gerçekler dosyasında, ölçüm modelinde ve 3B kartta aynı`);
   const paket = await esbuild.build({ entryPoints: [path.join(KOK, 'src/ana.js')], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', charset: 'utf8',

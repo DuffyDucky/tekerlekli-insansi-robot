@@ -386,3 +386,25 @@ Dayanak: Yönetim'in 26.12.2026 kararı "A ve a" (seçenekler: `sinama/blok8-ele
 
 ### 15.3 Yeni ortak parçalar
 `dunya-panel.js` (kaynak + ince dişi uç + boş uca ölçü ve kıskaç), `panel-olcer.js` (iki dersin ağı), `uret-blokd.mjs` (kayıttan damarlar), `blokD-parca.js` (göğüs regülatörü, çıkış örtüsü, HC-SR04). `gucDenetle`'ye `HER` (her işte ek kural) ve `sahne.kaldirilan` (masadan kalkan parçanın telleri) eklendi.
+
+## 16. Blok F: "Boyun ve gövde" (ders 14), "Göğüs ve USB" (ders 15) (27.12.2026)
+
+Dayanak: Yönetim'in 27.12.2026 kararı. Gerçekler: `referans/blokF-gercekler.md`. Bu bölümdeki kararlar teknik ve geçicidir; ekranda "öneri" yazar. Kayıt (`kablolar.json`) değişmedi.
+
+### 16.1 Kararlar
+1. **U03 kesilir (öneri).** Hazır USB uzatmanın dişi ucuna yakın kesilir, kesik uç yukarıdan aşağı iner, dört damar eki gövdede yapılır. Sebep: USB fişi boyun tünelinden geçmiyor (bilgisayar modeli; deneme parçası basılmadı).
+2. **H02'nin tünel adımı "bekle" ile biter.** Ürün seçilmedi. Ders yerini gösterir, etiketi koydurur, kablo takılmış saymaz.
+3. **S10 kesik uçla iner**, eki tünelin altında yapılır. Erkek servo fişi tünele sığmaz.
+4. **G17 kafa ucu fişsiz geçer**, uçları en son yapılır. Y4'e dördüncü pabuç olarak girer, Y4 dolar. F3 dişi ucu son iştir; F3 ders 17'ye kadar boş kalır.
+5. **Kafa kartlarının yeri temsilî.** Tek dosya: `src/dersler/kafa-yer.js`. Montaj 10 bitince yalnız o dosya değişir. Ekranda "temsilî" yazar.
+6. **Ders 15 tek ders, üç bölüm:** A ders 17'den sonra ve montaj 11'den önce; B ekran günü; C kapak günü. Bölüm sonunda "dur" ekranı var.
+7. **G21, yüklü ölçümden sonra lehimlenir.** Sıra: ölçüm, ekran, F6'ya 3 A. F6 yuvası ders 15'in ikinci bölümüne kadar boş.
+8. U06 diyodundan önce ESP32 kartında diyot aranır. Kartta varsa kablo kesilmez. Ders "yok" sonucuyla akar, öbür sonucu sözle anlatır.
+9. Ekran jakının kutbu kullanıcının kendi adaptöründen ölçülür. Derste iç kontak artıdır; "sende eksi çıkarsa dur, sor" der.
+10. Ekran ve mikrofon kartının ürün adı iki derste de geçmez.
+
+11. **Haritada yeri ayrılan kablo "bitti" sayılmaz.** Ders bitince H02 "yeri ayrıldı, bekliyor" der, ayrı renktedir ve "Yapılan kablo" sayısına girmez. Kimliği ve sebebi dersin verisindeki `bekleyen` listesinden gelir (`uret-blokf.mjs`). Ürün seçilip ders değişince listeden silmek yeter.
+12. **G17 ve S10 haritada boyun tünelinden geçer.** Noktalar CAD'deki üç kablonun (HDMI, hub uzatması, hoparlör) ortak yolundan okunur (`harita-uret.py`). Kafa giriş kartı modelde olmadığı için G17'nin son parçası kesik çizgidir.
+
+### 16.2 Dosyalar
+`harita-durum.js` (haritadaki kablonun durumu, sözü ve sayacı), `sinama/blokF-arac/` (tarayıcı turları: `sirala.sh`, tek Edge kapısı `kos.sh`, `ozet.sh`; kadraj denetimi `cerceve.cjs`: her işte tutma yeri, hedef ve yazılar panellerin ya da ölçü aletinin altında mı; bölünebilir tam bozma: `bozma.sh`), `govde-olcer.js` (iki dersin ölçü ağı), `dunya-govde.js` (fişler, elle çevrilen boyun, çekilen tel uçları), `govde-denetle.js` (dersin kendi üretim denetimi: sökülen tel ve takılan sigorta burada serbest), `kafa-yer.js`, `blokF-parca.js`, `uret-blokf.mjs`.

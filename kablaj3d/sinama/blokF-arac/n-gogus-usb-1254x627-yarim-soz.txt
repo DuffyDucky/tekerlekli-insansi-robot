@@ -1,0 +1,7 @@
+ADAY 15147c6e 28.12 08:24 son adım 48
+bellek 4780 MB, başla
+gogus-usb|0|48|420 yarım iş 2 KUSUR 0 durduğu yer 48/48 115 sn
+  2 × alet:anahtar · Somun anahtarı somunda bekliyor. Halkadan tut, ok yönünde çevirmeye devam et.
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 48
+BİTTİ 28.12 08:26

@@ -1,0 +1,21 @@
+ADAY 15147c6e 28.12 10:45 son adım 57
+bellek 4551 MB, başla
+sag-surucu|0|57|420 1280x720 iş 94 KALAN 0 durduğu yer 50/57 420 sn
+  cek      yarıda bırakılan 15, gösterle biten 15, baştan başlayan 0, yarıda kendisi biten 0
+  tasi     yarıda bırakılan 57, gösterle biten 57, baştan başlayan 0, yarıda kendisi biten 10
+  tut      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  cevir    yarıda bırakılan 6, gösterle biten 6, baştan başlayan 0, yarıda kendisi biten 0
+  don      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  soy      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  kadran   yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  undefined yarıda bırakılan 0, gösterle biten 0, baştan başlayan 0, yarıda kendisi biten 1
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 50
+bellek 4544 MB, başla
+sag-surucu|50|57|420 1280x720 iş 24 KALAN 0 durduğu yer 57/57 128 sn
+  tasi     yarıda bırakılan 19, gösterle biten 19, baştan başlayan 0, yarıda kendisi biten 2
+  cek      yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  gez      yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 57
+BİTTİ 28.12 10:54

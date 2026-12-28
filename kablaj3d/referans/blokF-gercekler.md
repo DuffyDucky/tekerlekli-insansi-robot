@@ -149,9 +149,9 @@ HDMI’de tek tek damar bağlanmaz, pin tablosu gerekmez.
 
 | Kablo | Sırayla | CAD’de |
 |---|---|---|
-| **G17** | F3 (−20; 215; −203) → Y4 yakını → elektronik katı → direk **ön** yüzü (−24; 262…1215; 26) → travers altından **arkaya** → alt çıkış (z −30) → tünel → kafa | Direk yolu var. **Çizim tünele girmiyor**, pan servosunda (0; 1325; 20) bitiyor |
+| **G17** | F3 (−20; 215; −203) → Y4 yakını → elektronik katı → direk **ön** yüzü (−24; 262…1215; 26) → travers altından **arkaya** → alt çıkış (z −30) → tünel → kafa | Direk yolu var. CAD çizimi tünele girmiyor, pan servosunda (0; 1325; 20) bitiyor. **Haritada düzeltildi (28.12.2026):** tünelden geçer, kafa giriş kartında (K01’in başı) biter; ön → arka geçişi ve son parça kesik çizgi |
 | **S09** | Kart C (112; 201; −77) → direk **arka** yüzü (−6; 262…1215; −26) → pan servosu (0; 1334; 10) | Uçlar şema, direk var |
-| **S10** | Kart C → direk arka yüzü (6; …; −26) → alt çıkış → tünel → tilt servosu (6; 1491; 15) | Uçlar şema, **tünel çizilmemiş** |
+| **S10** | Kart C → direk arka yüzü (6; …; −26) → alt çıkış → tünel → tilt servosu (6; 1491; 15) | Uçlar şema, CAD’de tünel çizilmemiş. **Haritada düzeltildi (28.12.2026):** tünelden geçer |
 | **U03** | Pi (46; 1530; −30) → tabla geçişi → tünel → travers arkası → hub (47,5; 1161; −71) | Var; hub’ın 130 mm kablosu yola dahil |
 | **H02** | Pi (−3; 1522; 25) → tabla geçişi → tünel → direğin solu → ekran portu (−110; 1119; 82) | Var; port yeri [T] |
 | **AU3** | PAM8403 (−125; 1551; −3) → tabla geçişi → tünel → sağ ön → hoparlör (49; 984; 74) | Var |
@@ -264,8 +264,8 @@ Hepsi enerjisiz, akü ayrık (son iki satır dışında).
 | 14-g | G17: F3 ucu ↔ kafa GND | sürekli ötmez | Kafa kartları bağlıysa kondansatörler yüzünden bir an ötebilir [Ç] |
 | 15-a | Adaptör fişinin kutbu | + ya da eksi işareti, kâğıda | Adaptör prizde; yalnız ölçü aleti |
 | 15-b | OUT+ ↔ jak +, OUT− ↔ jak − ; çapraz | öter ; susar | Jak takılı değilken |
-| 15-c | U06 VBUS, diyot kademesi: hub ucu kırmızı prob, ESP32 ucu siyah prob ; tersi | 0,15–0,45 V ; OL | Listedeki ölçü aletinde ekranda 080–450 (mV) ; ters yönde yalnız `1` (`blokB-gercekler.md:78-79`). Kablo iki uçtan da boşta |
-| 15-d | ESP32 kartı: VBUS → VIN, diyot kademesi | değer çıkarsa kartta diyot var, ek diyot takılmaz | Kabloyu **kesmeden** önce |
+| 15-c | U06 VBUS, diyot kademesi: hub ucu kırmızı prob, ESP32 ucu siyah prob ; tersi | 0,15–0,45 V ; geçmez | Listedeki ölçü aletinde ekranda 080–450 (mV) ; ters yönde yalnız `1` (`blokB-gercekler.md:78-79`). İki yönde de 0’a yakın: diyot kısa devre. İki yönde de `1`: ek kopuk. İlk yönde `1`, tersinde sayı: diyot ters. Kablo iki uçtan da boşta |
+| 15-d | ESP32 kartı: fişin VBUS metali (kırmızı prob) → VIN (siyah prob), diyot kademesi | kartta diyot **yoksa** 0’a yakın (düz yol) ; **varsa** 080–450 (mV) | Kabloyu **kesmeden** önce, fiş ESP32’de takılı. 080–450 çıkarsa ek diyot takılmaz, kablo kesilmez. Yalnız `1` “diyot yok” demek değildir: fiş tam girmemiş ya da yol yok, yeniden ölç (düzeltildi 28.12.2026) |
 | 15-e | Regülatör, tezgâh kaynağı 12,8 V, sınır 2 A, çıkışta 24 Ω (≥ 10 W) | 11,4–12,6 V; çıkış ≈ 0,5 A, 6 W [H]; giriş ≈ 0,6–0,7 A [T] | Direnç ısınır, elleme. G20’nin iki teli F6 ve Y5’ten çıkarılmış olmalı [Ö] |
 | 15-f | Kaynak kapalı, çıkış ≈ 0 V, sonra ekran | – | Sıra bozulmaz: ölçüm → ekran → F6’ya 3 A |
 
@@ -291,7 +291,7 @@ Kayıtlı kapılar: K9-1…K9-5 (sira 1290-1337), K11-1…K11-4 (sira 1770-1816)
 - Kafanın değişmesi **uç adlarını değiştirmez**: Pi USB 3 ve micro HDMI 1 aynı kaldı [K: elektrik 63, kablolar].
 - Yazım şartı [Ö]: tabla geçişinin üstü ayrı bir “kafa kartları” yakın planı olsun, ekranda “kartların yeri temsilî” yazsın, konumlar **tek veri dosyasında** dursun. Montaj 10 bitince yalnız o dosya, dört kafa ucunun kamerası ve G17’nin son boyu yenilenir.
 - Risk: Pi’nin yönü değişirse U03 ve H02’nin çıkış tarafı değişir. Sahne dışı veri (pin, renk, sıra, ölçüm) etkilenmez.
-- Ek iş: G17 ve S10’un haritadaki yolu da tünele sokulmalı (§ 6-2).
+- Ek iş: G17 ve S10’un haritadaki yolu tünele sokuldu (28.12.2026, `harita-uret.py`; § 6-2).
 
 ### 5.2 Ders 15
 
@@ -318,7 +318,7 @@ Kayıtlı kapılar: K9-1…K9-5 (sira 1290-1337), K11-1…K11-4 (sira 1770-1816)
 | # | Kaynaklar | Güvenli geçici çözüm [Ö] |
 |---|---|---|
 | 1 | U03 ve H02 “hazır, sonlandırma işi yok” (kablolar 7355, 7714) ↔ fişler tünelden geçmiyor (F10p) | § 3.4 yöntemi. Kayıt değişmez; ders “öneri, deneme parçasında dene” der |
-| 2 | G17 ve S10’un harita yolu tünele girmiyor (yollar) ↔ beş kablo tünelden iner (ön-karar § 4) | Derste tünelden çizilir. Harita yolu bu iş açılınca düzeltilir |
+| 2 | G17 ve S10’un harita yolu tünele girmiyor (yollar) ↔ beş kablo tünelden iner (ön-karar § 4) | Derste tünelden çizilir. Harita yolu 28.12.2026’da `harita-uret.py` ile düzeltildi; öbür 71 kablonun yolu değişmedi |
 | 3 | “Fişli uçlar kesilmez” (kart-ek) ↔ U03 kesiliyor | Yalnız U03 için sapma. S10’da zaten ek var: kural bozulmuyor |
 | 4 | F3 çıkışı “vidalı klemens” (yuzler) ↔ ders 8 ve 9 dişi uç kullanıyor | Dişi uç. Kutu gelince bakılır. 18 AWG’ye uygun 6,4 mm dişi uç alım listesinde yok |
 | 5 | G21 ucu “modul-vidali” (kablolar 3152) ↔ lehim pedi (yuzler 2737) | Ped |

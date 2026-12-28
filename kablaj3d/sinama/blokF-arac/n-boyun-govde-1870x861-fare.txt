@@ -1,0 +1,7 @@
+ADAY 15147c6e 28.12 06:58 son adım 45
+bellek 4576 MB, başla
+kadran-dcv14:0 2s, olc-sifir14:0 5s, olc-sifir14:1 9s, deneme:0 13s, s9-makaron:0 17s, s9-kirmizi:0 20s, s9-siyah:0 24s, s9-lehim:0 28s, s9-lehim:1 32s, kadran-s9:0 35s, olc-s9:0 38s, olc-s9:1 41s, olc-s9:2 44s, s9-direk:0 48s, s9-kart:0 51s, s9-motor:0 55s, g17-direk:0 58s, u03-tunel:0 62s, don-1:0 66s, h02-bekle:0 70s, s10-tunel:0 73s, au3-tunel:0 77s, g17-tunel:0 80s, don-son:0 84s, u3-kirmizi:0 88s, u3-yesil:0 92s, u3-lehim:0 95s, u3-lehim:1 99s, kadran-u3:0 102s, olc-u3:0 105s, olc-u3:1 109s, olc-u3:2 113s, s10-kart:0 116s, s10-motor:0 120s, u03-pi:0 124s, h02-yer:0 127s, kadran-au:0 131s, olc-au:0 133s, olc-au:1 138s, au-arti:0 142s, au-eksi:0 145s, au-lehim:0 149s, au-lehim:1 153s, kadran-amfi:0 156s, olc-amfi:0 159s, olc-amfi:1 164s, g17-kafa:0 167s, y4-gevset:0 172s, g17-y4:0 176s, y4-sik:0 181s, kadran-g17:0 184s, olc-g17:0 188s, olc-g17:1 191s, olc-g17:2 194s, g17-f3:0 198s, f3-etiket:0 202s, alt-etiket:0 206s, 
+boyun-govde|0|45|420 1870x861 GERÇEK FAREYLE OLMAYAN 0 yapılan 57 {"cevir":6,"olc":15,"koy":8,"bagla":18,"isitbakir":3,"lehim":3,"don":2,"gevset":1,"sik":1} şimdi no 45 null 0
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 45
+BİTTİ 28.12 07:02

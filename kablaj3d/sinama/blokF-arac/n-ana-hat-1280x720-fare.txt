@@ -1,0 +1,7 @@
+ADAY 15147c6e 28.12 10:28 son adım 33
+bellek 3922 MB, başla
+yuva:0 3s, sigorta-cikar:0 6s, makaron:0 9s, g02-arti:0 13s, g02-lehim:0 17s, g02-lehim:1 21s, g02-yuva:0 25s, yakin:0 29s, kutu:0 33s, kadran-ses8:0 36s, olc-anahtar:0 39s, olc-anahtar:1 42s, olc-anahtar:2 44s, olc-anahtar:3 47s, pabuc-sec:0 51s, g03-giris:0 54s, g04-cikis:0 58s, g07-cikis:0 61s, sw-somun:0 65s, sw-somun:1 70s, kapak:0 73s, olc-giris:0 76s, olc-giris:1 80s, kopru:0 83s, g04-kutu:0 87s, g05-yildiz:0 90s, panel-arti:0 94s, g06-yildiz:0 98s, yb-somun:0 103s, ilk-sarj:0 106s, olc-arti:0 110s, olc-arti:1 116s, olc-eksi:0 119s, olc-eksi:1 122s, olc-eksi:2 127s, olc-yol:0 131s, olc-yol:1 134s, olc-yol:2 137s, olc-yol:3 139s, aku-fis:0 144s, aku-arti:0 148s, aku-eksi:0 152s, kadran-dcv8:0 155s, olc-aku:0 158s, olc-aku:1 162s, kapakla:0 166s, 
+ana-hat|0|33|420 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 46 {"koy":10,"cek":1,"bagla":11,"isitbakir":1,"lehim":1,"cevir":2,"olc":13,"don":4,"sik":3} şimdi no 33 null 0
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 33
+BİTTİ 28.12 10:31

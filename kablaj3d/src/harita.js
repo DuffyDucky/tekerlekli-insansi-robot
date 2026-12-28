@@ -6,8 +6,9 @@ import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import KABLOLAR from 'veri:harita';
 import { PLAN } from './dersler/dizin.js';
 import { cadOku, cadCoz } from './sahne.js';
+import { kabloDurum, DURUM_SOZU, sayac } from './harita-durum.js';
 
-const HAZIR = '#1473e6', SOLUK = '#7f8c94', YANAN = '#14181b' /* kalın siyah: kayıttaki dokuz kablo renginin hiçbiriyle karışmaz */, FOV = 24;
+const HAZIR = '#1473e6', SOLUK = '#7f8c94', BEKLER = '#0b8a8f' /* yeri ayrıldı, daha takılmadı */, YANAN = '#14181b' /* kalın siyah: kayıttaki dokuz kablo renginin hiçbiriyle karışmaz */, FOV = 24;
 export const DURUM = { tasarim: '', kismen: 'Kesik çizgili bölüm yaklaşık: orası tasarlanmadı.', sema: 'Yolu tasarlanmadı: çizgi yaklaşık yeri gösterir.' };
 /** Kayıtta “tasarlanmış yol yok” diyen kablo haritada çizilmişse nereden geldiği söylenir */
 export const yolSozu = (k) => [k.d !== 'sema' && k.cizim ? 'Yol çizimden, robotta ölçülmedi.' : '', DURUM[k.d]].filter(Boolean).join(' ');
@@ -34,12 +35,12 @@ export class Harita {
   }
   /** Ekran kartı ya da veri yoksa liste tek başına yeter */
   yok(e) { console.warn('harita açılamadı', e); this.kapat(); this.kok.parentNode?.classList.remove('haritali'); this.kok.remove(); }
-  durum(k) { return this.is.bitti.has(k.ders) ? 'bitti' : PLAN[k.ders - 1].hazir ? 'hazir' : 'sirada'; }
+  durum(k) { return kabloDurum(k, this.is.bitti, PLAN); }
   bilgiYaz(o) {
-    const b = this.bilgi, say = (d) => KABLOLAR.filter((k) => this.durum(k) === d).length; b.textContent = '';
-    if (!o) { el('b', '', `Yapılan kablo: ${say('bitti')} / ${KABLOLAR.length}`, b); el('p', '', 'Bir kablonun üstüne gel: hangi derste olduğu yanar. Tıklayınca dersi açılır. Sürükleyince robot döner.', b); return; }
-    const p = PLAN[o.no - 1], son = this.is.bitti.has(o.no) ? 'bitti' : p.hazir ? 'hazır, tıkla ve aç' : 'sırada, daha açılmıyor';
-    if (o.kablo) { el('b', '', `${o.kablo.is} (${o.kablo.k})`, b); el('p', '', `${p.no}. ders: ${p.ad} (${son}). ${o.kablo.n === 1 ? 'Tek tel' : o.kablo.n + ' tel'}. ${yolSozu(o.kablo)}`, b); el('p', 'kayit', `Kayıttaki adı: ${o.kablo.ad}`, b); }
+    const b = this.bilgi; b.textContent = '';
+    if (!o) { el('b', '', sayac(KABLOLAR, this.is.bitti, PLAN), b); el('p', '', 'Bir kablonun üstüne gel: hangi derste olduğu yanar. Tıklayınca dersi açılır. Sürükleyince robot döner.', b); return; }
+    const p = PLAN[o.no - 1];
+    if (o.kablo) { el('b', '', `${o.kablo.is} (${o.kablo.k})`, b); el('p', '', `${p.no}. ders: ${p.ad} (${DURUM_SOZU[this.durum(o.kablo)]}). ${this.durum(o.kablo) === 'bekler' ? o.kablo.bekler + ' ' : ''}${o.kablo.n === 1 ? 'Tek tel' : o.kablo.n + ' tel'}. ${yolSozu(o.kablo)}`, b); el('p', 'kayit', `Kayıttaki adı: ${o.kablo.ad}`, b); }
     else { el('b', '', `${p.no}. ders: ${p.ad}`, b); const n = p.kablolar.length; el('p', '', (n ? `${n} kablo: ${p.kablolar.slice(0, 3).map((k) => `${KABLOLAR.find((q) => q.k === k).is} (${k})`).join(', ')}${n > 3 ? ` ve ${n - 3} kablo daha` : ''}.` : 'Bu derste robota kablo takılmaz, tezgâhta çalışılır.') + (p.hazir ? '' : ' Sırada, daha açılmıyor.'), b); }
   }
   async kur() {
@@ -56,15 +57,15 @@ export class Harita {
       const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 40), new THREE.LineBasicMaterial({ color: '#5b6a73', transparent: true, opacity: kabuk ? 0.16 : 0.22, depthWrite: false })); e.renderOrder = kabuk ? 3 : 1; s.add(e);
     }
     const mal = (color, linewidth, opacity, kesik) => new LineMaterial({ color, linewidth, transparent: true, opacity, dashed: kesik, dashSize: 13, gapSize: 9, depthTest: false, depthWrite: false }); this.mal = {};
-    this.malAl = (ad, renk, kesik) => { const [w, o] = { yanan: [6.5, 1], bitti: [3.4, 1], hazir: [4, 1], sirada: [1.8, 0.75], sonuk: [1.5, 0.35] }[ad]; return (this.mal[ad + renk + kesik] ||= mal(renk, w, o, kesik)); };
+    this.malAl = (ad, renk, kesik) => { const [w, o] = { yanan: [6.5, 1], bitti: [3.4, 1], bekler: [3.4, 1], hazir: [4, 1], sirada: [1.8, 0.75], sonuk: [1.5, 0.35] }[ad]; return (this.mal[ad + renk + kesik] ||= mal(renk, w, o, kesik)); };
     // üst üste giden kablolar ayırt edilsin: her birine birkaç milimetrelik kendi payı
     this.cizgi = KABLOLAR.map((k, i) => { const pay = new THREE.Vector3(((i * 2) % 5 - 2) * 3.2, 0, ((i * 3) % 7 - 3) * 2.4), par = parcala(k).map(({ kesik, nokta }) => { for (const n of nokta) n.add(pay); const g = new LineGeometry(); g.setPositions(nokta.flatMap((n) => n.toArray())); const l = new Line2(g, this.malAl('sirada', SOLUK, kesik)); if (kesik) l.computeLineDistances(); l.frustumCulled = false; s.add(l); return { l, kesik, nokta }; }); return { k, par }; });
     const b = el('div', 'bakis', undefined, this.kap); this.dugme = {}; for (const [ad, [yazi]] of Object.entries(BAKIS)) { const d = el('button', 'dug', yazi, b); d.type = 'button'; d.onclick = () => this.git(ad); this.dugme[ad] = d; }
-    const a = el('div', 'anahtar'); this.kok.insertBefore(a, this.bilgi); for (const [renk, w, yazi, kesik] of [['#c4242b', 3.4, 'yapıldı (kendi rengi)'], [HAZIR, 4, 'dersi hazır'], [SOLUK, 2, 'sırada'], [YANAN, 6.5, 'gösterdiğin ders'], [SOLUK, 2, 'şematik: yeri yaklaşık', 1]]) { const li = el('div', '', undefined, a); li.innerHTML = `<svg viewBox="0 0 30 8" aria-hidden="true"><path d="M1 4H29" stroke="${renk}" stroke-width="${w}" ${kesik ? 'stroke-dasharray="6 4"' : ''}/></svg>`; el('span', '', yazi, li); }
+    const a = el('div', 'anahtar'); this.kok.insertBefore(a, this.bilgi); for (const [renk, w, yazi, kesik] of [['#c4242b', 3.4, 'yapıldı (kendi rengi)'], [HAZIR, 4, 'dersi hazır'], [SOLUK, 2, 'sırada'], ...(KABLOLAR.some((k) => this.durum(k) === 'bekler') ? [[BEKLER, 3.4, 'yeri ayrıldı, bekliyor']] : []), [YANAN, 6.5, 'gösterdiğin ders'], [SOLUK, 2, 'şematik: yeri yaklaşık', 1]]) { const li = el('div', '', undefined, a); li.innerHTML = `<svg viewBox="0 0 30 8" aria-hidden="true"><path d="M1 4H29" stroke="${renk}" stroke-width="${w}" ${kesik ? 'stroke-dasharray="6 4"' : ''}/></svg>`; el('span', '', yazi, li); }
     this.fare(); this.boyutO = new ResizeObserver(() => this.boyut()); this.boyutO.observe(this.kap); this.git('robot', true); this.boya(); window.__harita = this;
   }
   boya() {
-    for (const { k, par } of this.cizgi || []) { const y = this.yanan === k.ders, d = this.durum(k), ad = y ? 'yanan' : d !== 'sirada' ? d : this.yanan ? 'sonuk' : 'sirada', renk = y ? YANAN : d === 'bitti' ? k.r : d === 'hazir' ? HAZIR : SOLUK; for (const q of par) { q.l.material = this.malAl(ad, renk, q.kesik); q.l.renderOrder = y ? 9 : d === 'sirada' ? 5 : 7; } }
+    for (const { k, par } of this.cizgi || []) { const y = this.yanan === k.ders, d = this.durum(k), ad = y ? 'yanan' : d !== 'sirada' ? d : this.yanan ? 'sonuk' : 'sirada', renk = y ? YANAN : d === 'bitti' ? k.r : d === 'bekler' ? BEKLER : d === 'hazir' ? HAZIR : SOLUK; for (const q of par) { q.l.material = this.malAl(ad, renk, q.kesik); q.l.renderOrder = y ? 9 : d === 'sirada' ? 5 : 7; } }
     this.iste();
   }
   /** Listeden gelen vurgu (ders no) */

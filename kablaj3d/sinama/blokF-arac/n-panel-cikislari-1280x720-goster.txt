@@ -1,0 +1,6 @@
+ADAY 15147c6e 28.12 09:53 son adım 37
+bellek 4049 MB, başla
+panel-cikislari|0|37|420 gösterle iş 47 KALAN 0 durduğu yer 37/37 158 sn
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 37
+BİTTİ 28.12 09:55

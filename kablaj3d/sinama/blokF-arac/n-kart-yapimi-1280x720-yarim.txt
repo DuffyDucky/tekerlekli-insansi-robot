@@ -1,0 +1,12 @@
+ADAY 15147c6e 28.12 11:12 son adım 28
+bellek 4597 MB, başla
+kart-yapimi|0|28|420 1280x720 iş 43 KALAN 0 durduğu yer 28/28 237 sn
+  tasi     yarıda bırakılan 23, gösterle biten 23, baştan başlayan 0, yarıda kendisi biten 0
+  evir     yarıda bırakılan 1, gösterle biten 1, baştan başlayan 0, yarıda kendisi biten 0
+  kadran   yarıda bırakılan 3, gösterle biten 3, baştan başlayan 0, yarıda kendisi biten 0
+  tut      yarıda bırakılan 13, gösterle biten 13, baştan başlayan 0, yarıda kendisi biten 0
+  cek      yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  undefined yarıda bırakılan 0, gösterle biten 0, baştan başlayan 0, yarıda kendisi biten 1
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 28
+BİTTİ 28.12 11:16

@@ -1,0 +1,7 @@
+ADAY 15147c6e 28.12 07:56 son adım 45
+bellek 4820 MB, başla
+boyun-govde|0|45|420 yarım iş 2 KUSUR 0 durduğu yer 45/45 111 sn
+  2 × alet:anahtar · Somun anahtarı somunda bekliyor. Halkadan tut, ok yönünde çevirmeye devam et.
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 45
+BİTTİ 28.12 07:58

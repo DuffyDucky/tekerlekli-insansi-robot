@@ -1,0 +1,6 @@
+ADAY 15147c6e 28.12 09:41 son adım 26
+bellek 4181 MB, başla
+tezgah-ayari|0|26|420 gösterle iş 31 KALAN 0 durduğu yer 26/26 109 sn
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 26
+BİTTİ 28.12 09:43

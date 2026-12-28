@@ -12,7 +12,7 @@ export function dersSec(DERSLER) {
     for (const d of DERSLER) {
       const y = kalinan(d), li = el('li', '', undefined, ol); satir.set(d.no, li); el('b', 'no', y?.bitti ? '✓' : String(d.no), li); const o = el('div', 'orta', undefined, li); el('h2', '', d.ad, o); el('p', '', d.cumle, o);
       el('p', 'durum', y?.bitti ? `Bitti · ${d.ADIMLAR.length} adım` : y ? `Kaldığın yer: ${d.ASAMALAR[d.ADIMLAR[y.no].asama]} · ${y.no + 1}. adım, toplam ${d.ADIMLAR.length}` : `${d.ADIMLAR.length} adım`, o);
-      if (d.no > 1 && !kalinan(DERSLER[d.no - 2])?.bitti) el('p', 'once', d.onceSoz || `Önce ${d.no - 1}. ders: bu ders onun bıraktığı yerden başlar.`, o);
+      const o1 = DERSLER.find((x) => x.no === d.no - 1); if (d.no > 1 && !(o1 && kalinan(o1)?.bitti)) el('p', 'once', d.onceSoz || `Önce ${d.no - 1}. ders: bu ders onun bıraktığı yerden başlar.`, o);
       const g = el('div', 'dugmeler', undefined, li), ac = (giris) => { harita?.kapat(); ana.remove(); try { history.replaceState(null, '', '#' + d.kimlik); } catch { location.hash = d.kimlik; } son({ ders: d, giris }); }, dug = (yazi, sinif, f) => { const b = el('button', 'dug ' + sinif, undefined, g); b.type = 'button'; el('span', '', yazi, b); b.onclick = () => f(b); return b; };
       dug(y?.bitti ? 'Bitiş listesini aç' : y ? 'Kaldığın yerden' : 'Başla', y?.bitti ? '' : 'ana', () => ac('devam')); if (y) dug('Baştan başla', '', (b) => { if (b.dataset.emin) return ac('bastan'); b.dataset.emin = 1; b.firstChild.textContent = 'Emin misin? Kayıt silinir'; });
     }

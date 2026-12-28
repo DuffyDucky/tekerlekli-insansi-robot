@@ -1,0 +1,7 @@
+ADAY 15147c6e 28.12 10:20 son adım 26
+bellek 4011 MB, başla
+cevir-kart:0 8s, volt:0 11s, akim:0 16s, a-giris:0 18s, a-giris:1 21s, a-cikis:0 24s, a-cikis:1 28s, a-kademe:0 31s, a-ac:0 33s, a-ayar:0 40s, a-boya:0 44s, a-kapat:0 51s, a-etiket:0 54s, b-karar:0 58s, c-karar:0 63s, c5-ayar:0 70s, c5-kapat:0 76s, c-etiket:0 80s, pc-33:0 83s, pc-bagla:0 86s, pc-bagla:1 89s, pc-ac:0 92s, pc-kapat:0 95s, kucuk-kademe:0 98s, d-sol:0 101s, d-sol:1 105s, d-sag:0 107s, d-sag:1 110s, d-ters:0 115s, d-kutu:0 118s, bc:0 124s, 
+tezgah-ayari|0|26|420 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 31 {"evir":1,"ayarla":5,"kiskac":3,"olc":9,"cevir":2,"bas":5,"boya":2,"koy":4} şimdi no 26 null 0
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 26
+BİTTİ 28.12 10:22

@@ -1,0 +1,7 @@
+ADAY 15147c6e 28.12 10:31 son adım 28
+bellek 3935 MB, başla
+kadran-dcv9:0 2s, olc-sifir:0 5s, olc-sifir:1 9s, kadran-ohm9:0 13s, olc-bobin:0 16s, olc-bobin:1 20s, kadran-ses9:0 22s, olc-kontak:0 25s, olc-kontak:1 30s, kadran-diyot9:0 33s, olc-diyot9:0 36s, olc-diyot9:1 40s, diyot-yon:0 43s, g08-30:0 47s, g09-87:0 51s, g09-bara:0 54s, bant-87a:0 58s, g10-giris:0 62s, g11-bara:0 66s, ab-somun:0 71s, kadran-mantar:0 74s, olc-mantar:0 77s, olc-mantar:1 80s, olc-mantar:2 83s, a01-f5:0 87s, a02-86:0 90s, a03-k1:0 94s, a04-k2:0 98s, a05-k2:0 101s, a06-in1:0 105s, a06-gnd:0 109s, g07-aku:0 112s, olc-acil:0 116s, olc-acil:1 120s, olc-acil:2 122s, olc-acil:3 124s, olc-bara:0 127s, olc-bara:1 129s, olc-bara:2 134s, 
+role-acil-stop|0|28|420 1280x720 GERÇEK FAREYLE OLMAYAN 0 yapılan 39 {"cevir":5,"olc":15,"koy":2,"bagla":13,"sik":1,"bas":2,"don":1} şimdi no 28 null 0
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 28
+BİTTİ 28.12 10:33

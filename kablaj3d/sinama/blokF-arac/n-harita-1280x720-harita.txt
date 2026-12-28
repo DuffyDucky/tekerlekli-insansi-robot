@@ -1,0 +1,6 @@
+ADAY 15147c6e 28.12 09:19 son adım 1
+bellek 4129 MB, başla
+harita 1280x720: denetim 239, KALDI 0, durduğu adım no 1
+sayfa hatası (ders açık değil) konsol hatası 0 []
+KALDIĞI YER 1
+BİTTİ 28.12 09:20

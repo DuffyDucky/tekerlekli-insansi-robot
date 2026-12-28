@@ -1,0 +1,180 @@
+tamam  güç kesme sonrası bekleme kalktı: sınama kaldı · HATA  güç kesildikten sonra bekleme yok
+tamam  USB yönü sol kenar: sınama kaldı · HATA  esp-tak: USB tarafı sözü yanlış
+tamam  sıkma adımında sola çevir: sınama kaldı · HATA  sik-beyaz: sıkma yönü yanlış
+tamam  12 V ölçümünde önce kırmızı ötmeli denemesi yok: sınama kaldı · HATA  olc-12v: ince tellerden önce kırmızının ötmesi beklenmiyor
+tamam  uçtan uca ölçümde GND yerine 3V3 deliği: sınama kaldı · HATA  uçtan uca ölçüm üç teli ötme beklentisiyle kapsamıyor
+tamam  yeniden elektrik verme sırası karıştı: sınama kaldı · HATA  yeniden elektrik verme sırası bozuk: 0,1,2,3,4,5,6,7,9,8
+tamam  onarımdan sonra yeniden ölçme sözü silindi: sınama kaldı · HATA  olc-uctan-uca: “farklı” metni onarımdan sonra bütün ölçümleri yineletmiyor
+tamam  kısa devre “sürekli ötmeli”: sınama kaldı · HATA  olc-kisa: susması beklenen ölçümde talimat “ötmemeli” demiyor: Kırmızı ucu 3V3, siyah ucu GND işaretinin hizasındaki deliğe 
+8 bozma + 0 temiz kopya, 0 sorun, 49 sn
+BLOK 16-24 55c804f7 tamam 8 sorun 0
+tamam  M+–B+ ölçümü kalktı: sınama kaldı · HATA  M+–B+ ölçümü yok ya da yanlış
+tamam  M+–B+ ölçümü B+ yerine M− vidasında: sınama kaldı · HATA  olc-komsu: model 5.519999999999969 Ω, bip true, ekran 6; beklenen {"bip":false}
+tamam  M+–B+ ölçümünde “sürekli ötmeli”: sınama kaldı · HATA  olc-komsu: susması beklenen ölçümde talimat “ötmemeli” demiyor: Siyah uç M+ vidasında kalsın. Kırmızı ucu yanındaki B+ vidas
+tamam  uçtan uca ölçümde “ötmemeli”: sınama kaldı · HATA  olc-uctan-uca: ötmesi beklenen ölçümde talimat “ötmeli” demiyor: Telin öbür ucundayız: motor fişinin arkası. Kırmızı ucu mav
+tamam  bip değince çalmıyor: sınama kaldı · HATA  etkilesim.js: değince bip modelden çalmıyor
+tamam  kırmızı ölçü kablosu COM yuvasından çıkıyor: sınama kaldı · HATA  dunya.js: ölçü kabloları yanlış yuvada
+tamam  havya “istediğin yerinden tut”: sınama kaldı · HATA  lehim-siyah.talimat: güvenlik cümlesi değişmiş, beklenen “Havyayı yalnız sapından tut, metal kısmı yakar.”
+tamam  “klemensin dışında bakır” uyarısı silindi: sınama kaldı · HATA  sik-kirmizi: dışarıda kalan bakır uyarısı yok
+8 bozma + 0 temiz kopya, 0 sorun, 49 sn
+BLOK 40-48 55c804f7 tamam 8 sorun 0
+tamam  2: komşu vida ölçümü kalktı: sınama kaldı · HATA  olc-12v: sesle ilgisi olmayan işte ötme sözü: 12 V ince pinlere değmemeli. Kırmızı uç B+’da kalsın, siyah ucu VCC pinine değ
+tamam  2: B+–B− “sürekli ötmeli”: sınama kaldı · HATA  olc-komsu: talimat “ötmemeli” demiyor: Kırmızı ucu B+ vidasına değdir. Sürekli ötmeli.
+tamam  2: 5 V kısa devresinde “elektrik verebilirsin”: sınama kaldı · HATA  olc-5v: sessizlik sözü ters
+tamam  2: “Robot elektriğe hazır”: sınama kaldı · HATA  elektrik verme listesi eksik
+tamam  2: sigorta satırı silindi: sınama kaldı · HATA  elektrik verme listesi eksik
+tamam  2: “akü fişini takabilirsin”: sınama kaldı · HATA  elektrik verme listesi eksik
+tamam  2: ön motorun fişi geri takılmıyor: sınama kaldı · HATA  son durum eksik
+tamam  2: IS etiketi takılmıyor: sınama kaldı · HATA  IS teli takılmış ya da etiketsiz
+8 bozma + 0 temiz kopya, 0 sorun, 45 sn
+BLOK 64-72 55c804f7 tamam 8 sorun 0
+tamam  2: “Lale’nin kartı ölçülmedi” sözü silindi: sınama kaldı · HATA  olc-is.bilgi: cümle değişmiş, beklenen “Lale’nin kartı daha ölçülmedi”
+tamam  2: “sayı görünüp ses çıkmıyorsa” sözü silindi: sınama kaldı · HATA  olc-komsu.farkli: cümle değişmiş, beklenen “Sayı sabit kalıyorsa dur: kırmızı uç gerçekten söylenen vidada mı”
+tamam  2: iki 12 AWG aynı vidaya “girer”: sınama kaldı · HATA  esle-on.neden: cümle değişmiş, beklenen “İki 12 AWG aynı vidaya girmez”
+tamam  2: “damar kesme” uyarısı ters: sınama kaldı · HATA  tak-cift-kirmizi.bak: cümle değişmiş, beklenen “damar kesme: iki motoru klemensten önce tek telde birleştir”
+tamam  2: çatal pabuç yine öneriliyor: sınama kaldı · HATA  klemens 12 AWG teyidi yok
+tamam  2: kart yazısı ALT yüzde sözü silindi: sınama kaldı · HATA  tak-arti.bilgi: cümle değişmiş, beklenen “Yazı kartın ALT yüzünde, önce onu oku. Ekrandaki sıra seninkinden farklı olabilir.
+tamam  2: GND ipucu ters: sınama kaldı · HATA  tak-arti.bak: cümle değişmiş, beklenen “GND pini B− vidasıyla ötmeli, B+ vidasıyla ötmemeli.”
+tamam  2: EN direnci “her durumda yeter”: sınama kaldı · HATA  ust-en.neden: cümle değişmiş, beklenen “Program donarsa bu direnç yetmez”
+8 bozma + 0 temiz kopya, 0 sorun, 49 sn
+BLOK 88-96 55c804f7 tamam 8 sorun 0
+tamam  3: olc-komsu’da ikinci kişi yok: sınama kaldı · HATA  olc-komsu.talimat: cümle değişmiş, beklenen “ikinci bir kişi orada bastırsın”
+tamam  3: dene-son’da çıkarsa ne yapılacağı yok: sınama kaldı · HATA  dene-son.bilgi: cümle değişmiş, beklenen “Çıkarsa yeniden tak, sık ve ölçümleri baştan yap.”
+tamam  3: iki motorun direnci yanlış: sınama kaldı · HATA  iki motorun birlikte direnci listede yok ya da modelle uyuşmuyor
+tamam  3: ön ray listeden silindi: sınama kaldı · HATA  ön ray listede yok
+tamam  3: “damar kesme” görünen satırdan kalktı: sınama kaldı · HATA  tak-cift-kirmizi.bilgi: cümle değişmiş, beklenen “Sığmıyorsa damar kesme”
+tamam  3: “kesiti sormadan kesme” görünen satırdan kalktı: sınama kaldı · HATA  esle-on.bilgi: cümle değişmiş, beklenen “bu bir tahmin: robotta ölç, kesiti sormadan tel kesme.”
+tamam  3: küçük resmin yönü ters: sınama kaldı · HATA  arti-bara.bilgi: cümle değişmiş, beklenen “Küçük resim arkadan görünüş: orada A2 sağdan ikinci.”
+tamam  3: kartta GND ile B− bağı modelden silindi: sınama kaldı · HATA  olc-besleme: olc:bts:GND ↔ olc:bts:B-: Infinity Ω, bip false; beklenen {"bip":true}
+8 bozma + 0 temiz kopya, 0 sorun, 49 sn
+BLOK 112-120 55c804f7 tamam 8 sorun 0
+tamam  d3: tutulmayan tel uyarısı yok: sınama kaldı · HATA  tak-cift.neden: cümle değişmiş, beklenen “Vida sıkılana kadar tel kendi durmaz”
+tamam  d3: sağın pini sözü ters: sınama kaldı · HATA  in1L → esp:D27: söz anlamını yitirmiş: D27 sağ sürücünün pini, dolu. Bu telin yeri D25.
+tamam  d3: Y1’e 12 V yanlış söz: sınama kaldı · HATA  g12-arti → bara:Y1: söz anlamını yitirmiş: Y saplamaları da olur, fark etmez.
+tamam  d3: SAĞ sürücü reddi yok: sınama kaldı · HATA  g12-arti → bts:B+: söz anlamını yitirmiş: Bu da bir sürücü, burası olur. Bu tel sol sürücüye bağlanır.
+tamam  d3: çatalın öbür ucu eşdeğer değil: sınama kaldı · HATA  adım denetimi: surucu-b01: a:enL → btsL:L_IS, kayıtta btsL:R_EN / btsL:L_EN
+tamam  d3: sıra dışı söz adsız: sınama kaldı · HATA  tak-cift: sıra dışı doğru işin sözü adları söylemiyor: Burası doğru, ama sıra onda değil. Önce şu tel: burulmuş iki kırmızı 
+tamam  d3: sol kartta GND–B− bağı modelden silindi: sınama kaldı · HATA  olc-besleme: olc:btsL:GND ↔ olc:btsL:B-: Infinity Ω, bip false; beklenen {"bip":true}
+tamam  d4: G14 siyahı çıkışa (OUT−): sınama kaldı · HATA  a/g14-eksi: xlA:OUT-, beklenen xlA:IN-
+8 bozma + 0 temiz kopya, 0 sorun, 49 sn
+BLOK 136-144 55c804f7 tamam 8 sorun 0
+tamam  d4: bitiş kartı faston sözünü atlıyor: sınama kaldı · HATA  bitiş kartında yok: /Dişi faston \(6,3 mm, 18 AWG’ye uygun\) al/
+tamam  d4: bitiş kartı sigortaları takıldı sayıyor: sınama kaldı · HATA  bitiş kartında yok: /Sigortaları bugün takma/
+tamam  d4: aşama 2 / 5 sözü silindi: sınama kaldı · HATA  bitiş kartında yok: /alt kat günü \(aşama 2\); bara, sigorta kutusu, dağıtım ve arayüz kartı uçları baraların bağlandığı gün
+tamam  d4: akü fişini tak deniyor: sınama kaldı · HATA  elektrik uyarısı eksik
+tamam  d4: Y1 somunu sıkılmıyor: sınama kaldı · HATA  A1 / Y1 / Y4 somunu sıkılmıyor
+tamam  d4: girişe OUT uyarısı ters: sınama kaldı · HATA  g14-arti → xlA:OUT+: söz anlamını yitirmiş: OUT+ kartın GİRİŞİ. 12 V buraya girerse kart da arkasındaki servolar da yanabili
+tamam  d4: A ile ÇEVRE karışması reddedilmiyor: sınama kaldı · HATA  g19-arti → xlA:OUT+: söz anlamını yitirmiş: Burası A kartı. Bu tel (G19) ÇEVRE kartının. Burası da olur.
+tamam  d4: Y saplamasına 12 V olur deniyor: sınama kaldı · HATA  g14-arti → bara:Y1: söz anlamını yitirmiş: Y saplamaları toprak barası. 12 V teli buraya da girer.
+8 bozma + 0 temiz kopya, 0 sorun, 49 sn
+BLOK 160-168 55c804f7 tamam 8 sorun 0
+tamam  d4: B ile ÇEVRE sözü silindi: sınama kaldı · HATA  tak-b.bilgi: cümle değişmiş, beklenen “Yanındaki kart ÇEVRE. Etiketini oku”
+tamam  d4: yaylı pulu zorla: sınama kaldı · HATA  somun-sik.neden: cümle değişmiş, beklenen “Yaylı pul düzleşince dur, zorlama”
+tamam  d3: ötmesi gereken işte “ses sürerse dur”: sınama kaldı · HATA  olc-ayri iş 2: ötmesi gereken işte “ses sürerse dur” yazıyor
+tamam  kalıp: tek uç havadayken ekranda eski değer: sınama kaldı · HATA  olc-besleme iş 3: siyah uç taşınırken ekran 0
+tamam  kalıp: boşa bırakma sözü işe göre değil: sınama kaldı · HATA  olc-besleme iş 2: boşa bırakma sözü başka yeri söylüyor: 
+tamam  d4: G19 sigortası servo gününde deniyor: sınama kaldı · HATA  G19: sigorta günü servo gününde
+tamam  d4: çıkış ölçülmeden sigorta takılıyor: sınama kaldı · HATA  bitiş kartında sigorta değeri, günü ya da sırası kayıtla uyuşmuyor
+tamam  d4: naylon burç sorusu silindi: sınama kaldı · HATA  soğutucu / naylon burç sorusu yok
+8 bozma + 0 temiz kopya, 0 sorun, 50 sn
+BLOK 184-192 55c804f7 tamam 8 sorun 0
+tamam  d5: servo bandı genişletildi: sınama kaldı · HATA  servo bandı K1-1 ile uyuşmuyor
+tamam  d5: ÇEVRE bandı 5,20’ye açıldı: sınama kaldı · HATA  ÇEVRE bandı K1-2 ile uyuşmuyor
+tamam  d5: akım sınırı 5 A: sınama kaldı · HATA  kaynak ön ayarı 12 V / 0,5 A değil
+tamam  d5: kaynağın artısı IN−’ye: sınama kaldı · HATA  ters uçta ekran eksi yazmıyor
+tamam  d5: ölçü uçları ters: sınama kaldı · HATA  a-cikis iş 1: prob:siyah > olc:tzA:OUT- genel sözle ya da hiç reddedilmiyor: Bu buraya uymuyor. Parlayan halkaya götür.
+tamam  d5: ölçü aleti yanlış kademede: sınama kaldı · HATA  ters uçta ekran eksi yazmıyor
+tamam  d5: çıkış kapanmadan sökülüyor: sınama kaldı · HATA  a-etiket: k:arti tutulunca sözü yok: Bu buraya uymuyor. Parlayan halkaya götür.
+tamam  d5: direnç 5 V’a (VIN) takılıyor: sınama kaldı · HATA  PC817 düzeyleri
+8 bozma + 0 temiz kopya, 0 sorun, 50 sn
+BLOK 208-216 55c804f7 tamam 8 sorun 0
+tamam  d5: ters giriş sözü zararsız diyor: sınama kaldı · HATA  a-giris k:arti → tzA:IN-: söz anlamını yitirmiş: Artıyı IN−’ye götürdün: giriş ters olurdu. Bu kartta sorun çıkmazdı.
+tamam  d5: çevirme yönü ters: sınama kaldı · HATA  a-ayar: 6.06 için yön sözü ters: Ekranda 6,06. Servolar 6 V istiyor, bu onlara fazla. Sağa çevir.
+tamam  d5: bölücü oranı yanlış: sınama kaldı · HATA  sonar bölücüsü sözü (4,08 V) hesapla uyuşmuyor
+tamam  d5: çıkış kapalıyken de elektrik var: sınama kaldı · HATA  kaynak kapalıyken ekran 0.00 değil
+tamam  d5: ekran ters yönü göstermiyor: sınama kaldı · HATA  ters uçta ekran eksi yazmıyor
+tamam  d5: akım sınırı işlemiyor: sınama kaldı · HATA  ters girişte CC yanmıyor
+tamam  d5: 47 kΩ yerine 10 kΩ: sınama kaldı · HATA  PC817 düzeyleri
+tamam  d5: 1N5819 ile 1N4007 aynı: sınama kaldı · HATA  d2 ileri gerilim bandı
+8 bozma + 0 temiz kopya, 0 sorun, 49 sn
+BLOK 232-240 55c804f7 tamam 8 sorun 0
+tamam  d6: doğru kondansatör ters duruyor: sınama kaldı · HATA  c1D / c1T: doğru ile ters karışmış
+tamam  d6: önce havya çekiliyor: sınama kaldı · HATA  ilk-bacak: önce tel, sonra havya çekilmiyor
+tamam  d6: havya ısıtmadan tel: sınama kaldı · HATA  ilk-bacak: havya orada değilken tel değiyor
+tamam  d6: lehim bakırsız yüzde: sınama kaldı · HATA  ilk-bacak: bakırsız yüzde ya da lehimsiz bacakta çalışılıyor
+tamam  d6: kısa devre ölçümünde ses bölümü yok: sınama kaldı · HATA  olc-sinyal: model 0.2, beklenen {"bip":true}
+tamam  d6: diyot ses bölümünde ölçülüyor: sınama kaldı · HATA  olc-diyot: model 1, beklenen {"mv":[100,250]}
+tamam  d6: diyot uçları ters: sınama kaldı · HATA  olc-diyot iş 1: prob:kirmizi > olc:ky:V5 genel sözle ya da hiç reddedilmiyor: Bu buraya uymuyor. Parlayan halkaya götür.
+tamam  d6: köprü başta yok: sınama kaldı · HATA  köprü ya da eğri başlık durumu
+8 bozma + 0 temiz kopya, 0 sorun, 50 sn
+BLOK 256-264 55c804f7 tamam 8 sorun 0
+tamam  d6: “önce hangisini çekersin” yalnız cevabı parlatıyor: sınama kaldı · HATA  ilk-bacak iş 3: “hangisi” soruluyor ama yalnız cevap parlıyor
+tamam  d7: USB etiketi sol uçta doğru: sınama kaldı · HATA  USB etiketi sağ uçta değil
+tamam  d7: ters ESP32 doğru sayılıyor: sınama kaldı · HATA  USB’si sağda duran ESP32 doğru cevap değil
+tamam  d7: iki ESP32 adayı aynı duruyor: sınama kaldı · HATA  ESP32 adaylarının duruşu
+tamam  d7: 5 V teli 3V3 pinine: sınama kaldı · HATA  vin: b ucu esp:3V3, beklenen esp:VIN
+tamam  d7: motor kilidi D12’ye: sınama kaldı · HATA  x13: b ucu esp:D12, beklenen esp:D13
+tamam  d7: birinci röle D2’ye: sınama kaldı · HATA  x4: b ucu esp:D2, beklenen esp:D4
+tamam  d7: SCL TX0’a: sınama kaldı · HATA  i1scl: a ucu esp:TX0, beklenen esp:D22
+8 bozma + 0 temiz kopya, 0 sorun, 49 sn
+BLOK 280-288 55c804f7 tamam 8 sorun 0
+tamam  d7: D4 “dördüncü pin” diyor: sınama kaldı · HATA  role4: “beşinci” sözü 5. pine uymuyor
+tamam  d7: D19 “dokuzuncu” diyor: sınama kaldı · HATA  role19: “onuncu” sözü 10. pine uymuyor
+tamam  d7: ek pin sayısı dört diyor: sınama kaldı · HATA  ek pin sözü
+tamam  d7: sensör sırası yanlış yazılmış: sınama kaldı · HATA  sensörün pinleri soldan sağa değil
+tamam  d7: servo sıraları ters anlatılmış: sınama kaldı · HATA  üç sıranın yeri
+tamam  d7: ters takınca 3V3’e gider diyor: sınama kaldı · HATA  ters takma sözü modele uymuyor
+tamam  d7: IS nedeni silindi: sınama kaldı · HATA  is-etiket.neden: “pin en çok 3,6 V’a dayanır” yok
+tamam  d7: jumper sözü ters: sınama kaldı · HATA  v1-a.bilgi: “takılı kalır” yok
+8 bozma + 0 temiz kopya, 0 sorun, 49 sn
+BLOK 304-312 55c804f7 tamam 8 sorun 0
+tamam  d7: ESP32 adayının adı cevabı söylüyor: sınama kaldı · HATA  esp-tak: espSag adı cevabı söylüyor: ESP32 / USB’si sağa bakan duruş
+tamam  d7: IS etiketinde takma yazıyor: sınama kaldı · HATA  IS etiketi kesilince “tak” okunur
+tamam  d7: 3B servo kartında VCC ile V+ yer değişmiş: sınama kaldı · HATA  servo kartının sol başlık sırası
+tamam  d8: kırmızı tel ince olabilir (kesit kayıttan farklı): sınama kaldı · HATA  dersin kendi denetimi: sahnedeki tel rengi ya da kalınlığı kayıtla uyuşmuyor
+tamam  d8: ana sigorta çıkarılmadan sürüyor: sınama kaldı · HATA  dersin kendi denetimi: makaron: ana sigorta takılı | g02-arti: ana sigorta takılı | g02-lehim: ana sigorta takılı | g02-lehi
+tamam  d8: köprü çıkışlara: sınama kaldı · HATA  kopru iş 1: p:kopru > yer:girisler genel sözle ya da hiç reddedilmiyor: Bu buraya uymuyor. Parlayan halkaya götür.
+tamam  d8: anahtar dersin sonunda ON: sınama kaldı · HATA  dersin kendi denetimi: olc-anahtar: beklenen {"bip":false}, model 0 | olc-anahtar: beklenen {"bip":false}, model 0 | olc-yol
+tamam  d8: kapak kapanmıyor: sınama kaldı · HATA  dersin kendi denetimi: anahtar kapaksız
+8 bozma + 0 temiz kopya, 0 sorun, 49 sn
+BLOK 328-336 55c804f7 tamam 8 sorun 0
+tamam  d9: mantar serbest bitiyor: sınama kaldı · HATA  dersin kendi denetimi: olc-acil: beklenen {"bip":false}, model 0 | olc-acil: beklenen {"bip":false}, model 0 | ders mantar s
+tamam  d9: ölçerde mantar NO: sınama kaldı · HATA  dersin kendi denetimi: olc-mantar: beklenen {"bip":true}, model 1 | olc-mantar: beklenen {"bip":false}, model 0 | olc-mantar
+tamam  d9: ölçerde 87 ile 87a yer değişmiş: sınama kaldı · HATA  dersin kendi denetimi: olc-kontak: beklenen {"bip":true}, model 1 | olc-kontak: beklenen {"bip":false}, model 0 | olc-kontak
+tamam  d9: 87a bantlanmıyor: sınama kaldı · HATA  bant-87a: konma yeri sahnede yok: yer:87a
+tamam  d9: mantar teli F1’den: sınama kaldı · HATA  dersin kendi denetimi: a01-f5: a:a01 → sk:F1, kayıtta sk:F5 | a01-f5: a:a01 → sk:F1, kayıtta sk:F5 | a02-86: a:a01 → sk:F1, 
+tamam  d9: F1 ile 86 ölçümü silindi: sınama kaldı · HATA  “biz ölçtük” satırı 11, listede 12
+tamam  d9: mantar gerilimsiz yapar diyor: sınama kaldı · HATA  uyarıda yok: /Mantara basmak robotu gerilimsiz yapmaz/
+tamam  d9: acil stop sınaması tık sesine kalmış: sınama kaldı · HATA  bitiş notlarında yok: /bara 0 V’a inmeli ve orada kalmalı\. Rölenin tık sesi yetmez/
+8 bozma + 0 temiz kopya, 0 sorun, 50 sn
+BLOK 352-360 55c804f7 tamam 8 sorun 0
+tamam  d10: çıkış 6 V’a ayarlanıyor: sınama kaldı · HATA  dersin kendi denetimi: ayar10: beklenen {"volt":[11.9,12.1]}, model 6.0 | boya10: beklenen {"volt":[11.9,12.1]}, model 6.0 |
+tamam  d10: kaynak kapatılmıyor: sınama kaldı · HATA  dersin kendi denetimi: ortu10: kaynak kaldırıldı ama kıskaç ya da çıkış açık | ortu10: çıkış, hazırlık bitmeden açılıyor | s
+tamam  d10: çıkış pedleri örtülmüyor: sınama kaldı · HATA  ortu10: p:f6bos bu adımda masada değil
+tamam  d10: F6 etiketi yok: sınama kaldı · HATA  dersin kendi denetimi: f6-etiket: ayarsız ya da örtüsüz regülatör panele giriyor | p03-k4: ayarsız ya da örtüsüz regülatör p
+tamam  d10: F6 17. derste takılır diyor: sınama kaldı · HATA  f6-etiket.bilgi: “On yedinci derste öbür sigortalar takılırken bu yuva boş kalır” yok: Sigortası 3 A olacak. On yedinci ders
+tamam  d10: kart yeri kesin söylenmiş: sınama kaldı · HATA  g20-f6.bilgi: “öneri, yerleştirmeden önce kartını ölç” yok: Kartın yeri sigorta kutusunun sağı.
+tamam  d10: sığmazsa delik açılabilir: sınama kaldı · HATA  g20-f6.bak: “Sığmazsa zorlama, delik de açma” yok: Sığmazsa yeni delik aç. Başka bir yer seç, önce ekibe sor.
+tamam  d10: gerilim trimpotu kesin en solda: sınama kaldı · HATA  ayar10.neden: “sayıyı değiştireni bul” yok: Gerilim vidası her zaman en soldakidir. Bir tur çevir, sayı kımıldamıyorsa geri 
+8 bozma + 0 temiz kopya, 0 sorun, 49 sn
+BLOK 376-384 55c804f7 tamam 8 sorun 0
+tamam  d11: orta sonarın bölücüsü ölçülmüyor: sınama kaldı · HATA  “biz ölçtük” satırı 15, listede 16
+tamam  d11: 34 yerine 39 iki kez ölçülüyor: sınama kaldı · HATA  olc-bolucu biz “34 pini ile GND”: ekran 1, elle yazılan 10.00
+tamam  d11: 5 V hattı önce ölçülmüyor: sınama kaldı · HATA  sn-cevir.bilgi: “barayı ölçmek yetmez” yok: Akü fişi ayrı, sigortalar çıkık olmalı. Arayüz kartında 5V ile GND arasını DC 20
+tamam  d10: dolu saplama yine “çalışırdı” diyor: sınama kaldı · HATA  b:g20n>yb:S4: sebep sözü yok ya da değişmiş: Başka saplamaya takardın. Çalışırdı, ama arıza ararken kayıttaki yerinde bulama
+tamam  d10: akım sınırı kartı korur diyor: sınama kaldı · HATA  akim10.neden: “Kart yine de bozulabilir” yok: Gözden kaçan bir köprü varsa akım burada durur, hasar küçük kalır. Karta bir ş
+tamam  d10: son bara ölçümü kalktı: sınama kaldı · HATA  “biz ölçtük” satırı 17, listede 18
+tamam  d11: son ölçümde GND atlanıyor: sınama kaldı · HATA  dersin kendi denetimi: olc-besleme: beklenen {"bip":true}, model 1
+tamam  d11: Echo adı yine altta, Gnd telinin üstünde: sınama kaldı · HATA  q1-gnd: Echo adı pinine çizgiyle bağlı değil ya da tellerin üstünde
+8 bozma + 0 temiz kopya, 0 sorun, 49 sn
+BLOK 400-408 55c804f7 tamam 8 sorun 0
+tamam  d14: kafanın artısı GND vidasına: sınama kaldı · HATA  dersin kendi denetimi: g17-kafa: b:g17p → kg:-, kayıtta kg:+ | g17-kafa: b:g17p → kg:-, kayıtta kg:+ | g17-kafa: kg:- ucunda
+tamam  d14: kafanın eksisi Y3’e: sınama kaldı · HATA  dersin kendi denetimi: g17-y4: a:g17n → yb:S3, kayıtta yb:S4 | g17-y4: a:g17n → yb:S3, kayıtta yb:S4 | y4-sik: a:g17n → yb:S
+tamam  d14: kafanın artısı F2’ye: sınama kaldı · HATA  dersin kendi denetimi: g17-f3: a:g17p → sk:F2, kayıtta sk:F3 | g17-f3: a:g17p → sk:F2, kayıtta sk:F3 | f3-etiket: a:g17p → s
+tamam  d14: servo fişi ters: sınama kaldı · HATA  dersin kendi denetimi: s9-kart: a:s09 → dc:PANs, kayıtta dc:PAN | s9-kart: a:s09 → dc:PANs, kayıtta dc:PAN | s9-motor: a:s09
+tamam  d14: tilt kablosu pan sırasına: sınama kaldı · HATA  dersin kendi denetimi: s10-kart: a:s10 → dc:PAN, kayıtta dc:TILT | s10-kart: a:s10 → dc:PAN, kayıtta dc:TILT | s10-kart: dc:
+tamam  d14: hoparlörün eksisi GND’ye: sınama kaldı · HATA  dersin kendi denetimi: au-eksi: a:au3n → pm:GND, kayıtta pm:L- | au-eksi: a:au3n → pm:GND, kayıtta pm:L- | au-lehim: a:au3n 
+tamam  d14: USB’nin kırmızısı siyaha: sınama kaldı · HATA  dersin kendi denetimi: u3-kirmizi: b:u3v → ue:G, kayıtta ue:V | u3-kirmizi: b:u3v → ue:G, kayıtta ue:V | u3-yesil: b:u3v → u
+tamam  d14: takılı fiş tünele giriyor: sınama kaldı · HATA  deneme: p:dkes tutulunca sözü yok
+8 bozma + 0 temiz kopya, 0 sorun, 49 sn
+BLOK 424-432 55c804f7 tamam 8 sorun 0

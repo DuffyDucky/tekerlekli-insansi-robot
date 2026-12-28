@@ -36,12 +36,20 @@ SEMA_BOLUM = {}                                                   # kısmen tasa
 tas("G01", t(1, 0, 1)); tas("G02", t(1, 1, 8)); tas("G03", t(1, 8, 13)); tas("G04", t(1, 13, 15)); tas("G05", t(2, 0, 5))
 tas("G08", t(3, 0, 1)); tas("G09", t(3, 1, 4)); tas("G12", t(3, 6, 15)); tas("M01", t(3, 15, 18))
 tas("G13", t(4, 0, 10)); tas("M03", t(4, 10, 13)); tas("M04", t(4, 15, 20))
-tas("G14", t(5, 0, 9)); tas("SV1", t(5, 9, 12)); tas("G15", t(7, 0, 8)); tas("SV2", t(7, 8, 12)); tas("G17", t(8, 0, 14)); tas("G18", t(9, 0, 12))
+tas("G14", t(5, 0, 9)); tas("SV1", t(5, 9, 12)); tas("G15", t(7, 0, 8)); tas("SV2", t(7, 8, 12)); tas("G18", t(9, 0, 12))
 tas("A01", t(10, 0, 2)); tas("A02", t(10, 2, 4)); tas("A03", t(10, 4, 8)); tas("A06", t(10, 5, 8)); tas("Q03", t(11, 0, 6)); tas("X01", t(11, 6, 8)); tas("B01", t(12, 0, 2))
 for k in ("G07", "G16", "G19", "G22", "SV3", "M02", "B02", "N01", "N02", "Q01", "Q02"): tas(k, T[k])
 # ---- tasarlanmış: gövde ve kafa
 for k, ad in (("H02", "HDMI"), ("U03", "Hub uzatmasi"), ("U06", "ESP32 USB"), ("AU3", "Hoparlor"), ("G21", "12 V"), ("U05", "USB dokunmatik"), ("K05", "PAM 5 V")): tas(k, EK[ad])
 for k in ("K01", "K02", "K03", "C01"): tas(k, KF[k])
+# ---- boyun tüneli: HDMI, hub uzatması ve hoparlörün CAD'de ortak olan noktaları, yukarıdan aşağı (elle koordinat yok)
+TUNEL = [q for q in EK["HDMI"] if q in EK["Hub uzatmasi"] and q in EK["Hoparlor"]]
+MIL = next(i for i, q in enumerate(TUNEL) if q[0] == q[2] == 0); assert MIL and len(TUNEL) - MIL >= 10, "boyun tüneli kablo_yolu_ekran.py'de değişmiş"
+TABLA, on_y = EK["HDMI"][EK["HDMI"].index(TUNEL[0]) - 1], EK["HDMI"][EK["HDMI"].index(TUNEL[-1]) + 1:][:2]      # kafa tablasındaki geçiş; travers altından arka → ön
+assert on_y[0][1] == on_y[1][1] and on_y[0][2] < 0 < on_y[1][2], "travers altındaki geçiş değişmiş"
+# G17: taban ve direğin ön yüzü tasarlanmış; travers altından arkaya geçiş ile tabladan sonrası (giriş kartı modelde yok) şematik
+g17 = t(8, 0, 11) + [(TA[7][11][0], on_y[0][1], TA[7][11][2])]; n17 = len(g17)
+YOL["G17"] = ("kismen", g17 + [(g17[-1][0], on_y[0][1], on_y[0][2])] + TUNEL[::-1] + [TABLA, KF["K01"][0]]); SEMA_BOLUM["G17"] = [[n17 - 1, n17 + 1], [n17 + 1 + len(TUNEL), n17 + 2 + len(TUNEL)]]
 # ---- kısmen: omuza kadar tasarlandı, kol içi şematik (kol yolu parça çerçevesinde, ev pozuna çevrilmedi)
 for sag, n, ilk in ((1, 5, 1), (0, 7, 5)):
     y, s, i = ("sag", 1, 0) if sag else ("sol", -1, 0)
@@ -53,6 +61,9 @@ for sag, n, ilk in ((1, 5, 1), (0, 7, 5)):
 dagC = orta(r"^Dagitim karti C")
 for k, desen, dx in (("S09", r"^Pan servosu MG996R$", -6), ("S10", r"^Tilt servosu MG996R$", 6)):
     YOL[k] = ("kismen", [dagC, (60, 212, -60), (dx, 262, -26)] + [(dx + q[0], q[1], q[2]) for q in t(6, 0, 2)] + [orta(desen)]); SEMA_BOLUM[k] = [[0, 3], [5, 6]]
+# S10 direğin arkasından tünele girer, milin üst ağzından çatalın içindeki tilt servosuna çıkar (S09 tünele girmez: pan servosu yuvanın içinde)
+s10 = YOL["S10"][1]; YOL["S10"] = ("kismen", s10[:4] + TUNEL[MIL:][::-1] + s10[-1:]); SEMA_BOLUM["S10"] = [[0, 3], [3 + len(TUNEL) - MIL, 4 + len(TUNEL) - MIL]]
+for k in ("G17", "S10", "U03", "H02", "AU3"): assert [q for q in YOL[k][1] if q in TUNEL[MIL:]] in (TUNEL[MIL:], TUNEL[MIL:][::-1]), k + " boyun tünelinden geçmiyor"
 # ---- şematik: tasarlanmış yolu yok (ya da eski parçaya göre çizilmiş: H01, K04, U01, AU1, AU2)
 sig, role, onsarj, dugum = orta(r"^Sigorta kutusu", -0.6), orta(r"^Role 12 V"), orta(r"^On sarj karti"), orta(r"^Acil stop dugum karti")
 ara_k, esp, pca, bno = orta(r"^Arayuz karti", 0.6), orta(r"^ESP32 DevKit"), orta(r"^PCA9685"), orta(r"^BNO055")

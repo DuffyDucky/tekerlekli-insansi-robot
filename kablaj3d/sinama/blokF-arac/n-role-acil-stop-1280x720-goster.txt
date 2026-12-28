@@ -1,0 +1,6 @@
+ADAY 15147c6e 28.12 09:50 son adım 28
+bellek 3848 MB, başla
+role-acil-stop|0|28|420 gösterle iş 39 KALAN 0 durduğu yer 28/28 117 sn
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 28
+BİTTİ 28.12 09:53

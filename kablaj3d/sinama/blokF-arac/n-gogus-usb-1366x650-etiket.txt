@@ -1,0 +1,6 @@
+ADAY 15147c6e 28.12 08:55 son adım 48
+bellek 4443 MB, başla
+gogus-usb 1366x650: iş 63, bakılan kutup yazısı 18, tel 0, etiket 3, pin adı 100, KALDI 0, durduğu adım no 48
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 48
+BİTTİ 28.12 08:55

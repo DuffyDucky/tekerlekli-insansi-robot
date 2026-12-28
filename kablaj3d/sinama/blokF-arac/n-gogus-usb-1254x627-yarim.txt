@@ -1,0 +1,13 @@
+ADAY 15147c6e 28.12 08:19 son adım 48
+bellek 4764 MB, başla
+gogus-usb|0|48|420 1254x627 iş 61 KALAN 0 durduğu yer 48/48 295 sn
+  kadran   yarıda bırakılan 6, gösterle biten 6, baştan başlayan 0, yarıda kendisi biten 0
+  tasi     yarıda bırakılan 37, gösterle biten 37, baştan başlayan 0, yarıda kendisi biten 2
+  cek      yarıda bırakılan 3, gösterle biten 3, baştan başlayan 0, yarıda kendisi biten 0
+  cevir    yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  ayar     yarıda bırakılan 2, gösterle biten 2, baştan başlayan 0, yarıda kendisi biten 0
+  undefined yarıda bırakılan 0, gösterle biten 0, baştan başlayan 0, yarıda kendisi biten 3
+  tut      yarıda bırakılan 6, gösterle biten 6, baştan başlayan 0, yarıda kendisi biten 0
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 48
+BİTTİ 28.12 08:24

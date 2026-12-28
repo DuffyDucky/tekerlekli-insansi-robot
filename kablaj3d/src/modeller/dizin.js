@@ -21,3 +21,5 @@ for (const m of [tezgahKaynagi, kiskac, pc817, diyot, bc337, direncM, boyaM, par
 import { MODUL as gucParca } from './guc-parca.js'; Object.assign(MODELLER, gucParca);
 // blok D (panel çıkışları, sonarlar): referans/blokD-gercekler.md
 import { MODUL as blokDParca } from './blokD-parca.js'; Object.assign(MODELLER, blokDParca);
+// blok F (boyun ve gövde, göğüs ve USB): referans/blokF-gercekler.md
+import { MODUL as blokFParca } from './blokF-parca.js'; Object.assign(MODELLER, blokFParca);

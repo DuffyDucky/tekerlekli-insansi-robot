@@ -1,0 +1,6 @@
+ADAY 15147c6e 28.12 07:33 son adım 45
+bellek 4800 MB, başla
+boyun-govde|0|45|420 1280x720 KLAVYEYLE OLMAYAN 0 yapılan 59 {"cevir":6,"olc":17,"koy":8,"bagla":18,"isitbakir":3,"lehim":3,"don":2,"gevset":1,"sik":1} şimdi no 45 hata []
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 45
+BİTTİ 28.12 07:36

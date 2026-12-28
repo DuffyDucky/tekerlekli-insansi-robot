@@ -10,7 +10,9 @@ import { DERS as anaHat } from './ana-hat.js';
 import { DERS as roleAcil } from './role-acil-stop.js';
 import { DERS as panelCikis } from './panel-cikislari.js';
 import { DERS as sonarlar } from './sonarlar.js';
-export const DERSLER = [arkaSag, sagSurucu, solSurucu, donusturucu, tezgahAyari, kartYapimi, elektronikKati, anaHat, roleAcil, panelCikis, sonarlar];
+import { DERS as boyunGovde } from './boyun-govde.js';
+import { DERS as gogusUsb } from './gogus-usb.js';
+export const DERSLER = [arkaSag, sagSurucu, solSurucu, donusturucu, tezgahAyari, kartYapimi, elektronikKati, anaHat, roleAcil, panelCikis, sonarlar, boyunGovde, gogusUsb];
 /** Bütün rehber: 73 kablonun her biri tam bir derste (uret.mjs denetler). Kablosu olmayan ders haritada çizgi yakmaz. */
 export const PLAN = [
   ['Arka sağ motor', 'M04 N02'], ['Sağ motor sürücüsü', 'M03 G13 B02'], ['Sol motor sürücüsü', 'M01 M02 N01 G12 B01'], ['Dönüştürücüler', 'G14 G15 SV1 SV2 G18 G19'], ['Tezgâh ayarı', ''], ['Kart yapımı', ''],

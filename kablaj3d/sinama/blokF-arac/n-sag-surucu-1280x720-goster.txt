@@ -1,0 +1,6 @@
+ADAY 15147c6e 28.12 09:25 son adım 57
+bellek 4026 MB, başla
+sag-surucu|0|57|420 gösterle iş 108 KALAN 0 durduğu yer 57/57 352 sn
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 57
+BİTTİ 28.12 09:31

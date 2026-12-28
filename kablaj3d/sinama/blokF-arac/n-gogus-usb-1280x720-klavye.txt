@@ -1,0 +1,6 @@
+ADAY 15147c6e 28.12 07:42 son adım 48
+bellek 4802 MB, başla
+gogus-usb|0|48|420 1280x720 KLAVYEYLE OLMAYAN 0 yapılan 63 {"cevir":6,"olc":18,"cek":3,"gevset":1,"koy":9,"ayarla":2,"kiskac":2,"bas":3,"bagla":11,"sik":1,"isitbakir":3,"lehim":3,"kes":1} şimdi no 48 hata []
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 48
+BİTTİ 28.12 07:45

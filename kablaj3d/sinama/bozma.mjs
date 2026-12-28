@@ -429,13 +429,49 @@ let BOZ = [
   ['d11: son ölçümde GND atlanıyor', 'dersler/sonarlar.js', "s('ars:GS', 0, { ...git('oA'),", "s('ars:GS', 1, { ...git('oA'),"],
   ['d11: Echo adı yine altta, Gnd telinin üstünde', 'dersler/sonarlar.js', "'Echo', -17, -48, '', 1]", "'Echo', -11, 34, '']"],
   ['d11: Trig adı Vcc adına giriyor', 'dersler/sonarlar.js', "'Trig', 16, -48,", "'Trig', 30, -48,"],
+  // blok F: ders 14 ve 15
+  ['d15: çıkış, kıskaçlardan önce açılıyor', 'dersler/gogus-usb.js', "T.kiskac('eksi', 'ub:g20n', {", "T.kiskac('eksi', 'rg:OUT-', {"],
+  ['d15: yüklü ölçüm yüksüz yapılıyor', 'dersler/gogus-usb.js', "}, T.koy('r24', 'yer:yuk',", "}, T.koy('r24', 'yer:giris',"],
+  ['d15: G20 F6’dan çekilmiyor', 'dersler/gogus-usb.js', "sonuc: { 'a/g20p': null }", 'sonuc: {}'],
+  ['d15: kırmızı tel OUT− pedine', 'dersler/gogus-usb.js', "'a', 'g21p', 'rg:OUT+')", "'a', 'g21p', 'rg:OUT-')"],
+  ['d15: jakın kutbu ters', 'dersler/gogus-usb.js', "'b', 'g21p', 'jk:+')", "'b', 'g21p', 'jk:-')"],
+  ['d15: diyodun bandı hub yanında', 'dersler/gogus-usb.js', "T.koy('dy', 'yer:dy'", "T.koy('dyT', 'yer:dy'"],
+  ['d15: diyot modelde iki yöne de geçiyor', 'dersler/gogus-usb.js', "d.push(ar.diyotTers ?", "r.push(['kb:ku', 'kb:ke', 1]), d.push(ar.diyotTers ?"],
+  ['d15: siyah damar kesiliyor', 'dersler/gogus-usb.js', "hedef: 'bir:kb:kir', sonuc: { 'kes/kir': 1 }", "hedef: 'bir:kb:siy', sonuc: { 'kes/siy': 1 }"],
+  ['d15: F6’ya 5 A', 'dersler/gogus-usb.js', "T.koy('s3', 'yer:f6y'", "T.koy('s5', 'yer:f6y'"],
+  ['d15: F6 baştan dolu', 'dersler/gogus-usb.js', 'yuklu: 0 };', 'yuklu: 0, sig: { F6: 1 } };'],
+  ['d15: kaynak 15 V', 'dersler/gogus-usb-kural.js', 'kaynakV: 12.8', 'kaynakV: 15'],
+  ['d15: görüntü fişi mini ağza', 'dersler/gogus-usb.js', "'b', 'h02', 'ek:HDMI')", "'b', 'h02', 'ek:MINI')"],
+  ['d15: ESP32 port 1’e', 'dersler/gogus-usb.js', "'a', 'u06', 'hb:P2')", "'a', 'u06', 'hb:P3')"],
+  ['d15: 12 V jak hub uyarısı silindi', 'dersler/gogus-usb.js', 'Bu fiş oraya girerse 12 V, hub’ı', 'Bu fiş oraya girerse hub’ı'],
+  ['d15: kutup eksi çıkarsa dur sözü silindi', 'dersler/gogus-usb.js', 'Sende eksi çıktıysa bu adımı yapma, sor.', ''],
+  ['d14: kafanın artısı GND vidasına', 'dersler/boyun-govde.js', "'b', 'g17p', 'kg:+', {", "'b', 'g17p', 'kg:-', {"],
+  ['d14: kafanın eksisi Y3’e', 'dersler/boyun-govde.js', "'a', 'g17n', 'yb:S4')", "'a', 'g17n', 'yb:S3')"],
+  ['d14: kafanın artısı F2’ye', 'dersler/boyun-govde.js', "'a', 'g17p', 'sk:F3')", "'a', 'g17p', 'sk:F2')"],
+  ['d14: servo fişi ters', 'dersler/boyun-govde.js', "'a', 's09', 'dc:PAN')", "'a', 's09', 'dc:PANs')"],
+  ['d14: tilt kablosu pan sırasına', 'dersler/boyun-govde.js', "'a', 's10', 'dc:TILT')", "'a', 's10', 'dc:PAN')"],
+  ['d14: hoparlörün eksisi GND’ye', 'dersler/boyun-govde.js', "'a', 'au3n', 'pm:L-')", "'a', 'au3n', 'pm:GND')"],
+  ['d14: USB’nin kırmızısı siyaha', 'dersler/boyun-govde.js', "'b', 'u3v', 'ue:V')", "'b', 'u3v', 'ue:G')"],
+  ['d14: takılı fiş tünele giriyor', 'dersler/boyun-govde.js', "T.koy('dkes', 'yer:agiz'", "T.koy('dusb', 'yer:agiz'"],
+  ['d14: Y4 sıkılmıyor', 'dersler/boyun-govde.js', "}, sik('yb:S4')),", "}, sik('yb:S4', { sonuc: { 'som/yb:S4': 'el' } })),"],
+  ['d14: tabla ikinci kez çevrilmiyor', 'dersler/boyun-govde.js', 'sonuc: { tur: 2 }', 'sonuc: { tur: 1 }'],
+  ['d14: L− GND’dir diyor', 'dersler/boyun-govde.js', 'ama GND değildir. Bu kart', 'GND ile aynıdır. Bu kart'],
+  ['d14: H02 takılmış sayılıyor', 'dersler/boyun-govde.js', 'Bu kablo bağlanmış sayılmaz.', 'Bu kablo da bitti.'],
+  ['d14: ölçer tel uçlarını görmüyor', 'dersler/kaliplar/govde-olcer.js', "r.push([uc('a', t), uc('b', t), OHM.tel])", "r.push([uc('a', t), uc('a', t), OHM.tel])"],
+  // robot haritası (harita.mjs kalmalı)
+  ['harita: dersin verisinde bekleyen listesi yok', 'dersler/boyun-govde.js', ', bekleyen: v.d14.bekleyen', '', 'harita.mjs'],
+  ['harita: bekleyen kablo ders bitince “bitti” oluyor', 'harita-durum.js', "(k.bekler ? 'bekler' : 'bitti')", "'bitti'", 'harita.mjs'],
+  ['harita: bekleyen kablo yapılanlara sayılıyor', 'harita-durum.js', "${say('bitti')} /", "${say('bitti') + b} /", 'harita.mjs'],
+  ['harita: ders bitmeden “bekliyor” diyor', 'harita-durum.js', "(bitti.has(k.ders) ?", "(bitti.has(k.ders) || k.bekler ?", 'harita.mjs'],
+  ['harita: G17 pan servosunda bitiyor (eski yol)', 'harita-yollar.json', '[-24,1205.0,26],[-24,1205.0,-32.0],[0.0,1208.0,-36.0]', '[-24,1215.0,26],[-24,1290.0,30],[0,1325.0,20]', 'harita.mjs'],
+  ['harita: S10 tünelin yanından geçiyor', 'harita-yollar.json', '[6,1215.0,-26],[0.0,1208.0,-36.0]', '[6,1215.0,-26],[30.0,1208.0,-36.0]', 'harita.mjs'],
 ];
 // Her bozma ayrı süreçte; aynı anda en çok üç süreç (bilgisayar ağır yükte kapanabiliyor)
-async function dene([ad, f, a, b]) {
+async function dene([ad, f, a, b, sinama = 'mantik.mjs']) {      // beşinci alan: hangi sınama kalmalı
   const k = fs.mkdtempSync(path.join(os.tmpdir(), 'lale-bozma-')); try {
     kopya(SRC, k); fs.writeFileSync(path.join(k, 'package.json'), '{"type":"module"}');
     if (f) { const s = fs.readFileSync(path.join(k, f), 'utf8'), n = a instanceof RegExp ? (s.match(new RegExp(a.source, 'g')) || []).length : s.split(a).length - 1; if (n !== 1) return ['BOZMA UYGULANAMADI  ' + ad + ' (eşleşme ' + n + ')', true]; fs.writeFileSync(path.join(k, f), s.replace(a, () => b)); }
-    const r = await new Promise((son) => { const c = spawn(process.execPath, [path.join(SIN, 'mantik.mjs')], { env: { ...process.env, LALE_SRC: k }, stdio: ['ignore', 'pipe', 'pipe'] }); let o = '', h = ''; c.stdout.on('data', (x) => (o += x)); c.stderr.on('data', (x) => (h += x)); c.on('close', (kod) => son({ kod, o, h })); });
+    const r = await new Promise((son) => { const c = spawn(process.execPath, [path.join(SIN, sinama)], { env: { ...process.env, LALE_SRC: k }, stdio: ['ignore', 'pipe', 'pipe'] }); let o = '', h = ''; c.stdout.on('data', (x) => (o += x)); c.stderr.on('data', (x) => (h += x)); c.on('close', (kod) => son({ kod, o, h })); });
     const kaldi = r.kod !== 0, ilk = (r.o.match(/HATA  .*/) || [r.h.split('\n').find((x) => /Error/.test(x)) || ''])[0], cokme = kaldi && !/HATA  /.test(r.o);
     return [`${kaldi === !!f && !cokme ? 'tamam' : 'SORUN'}  ${ad}: ${kaldi ? (cokme ? 'sınama çöktü · ' : 'sınama kaldı · ') + ilk.slice(0, 130) : 'sınama geçti'}`, kaldi !== !!f || cokme];
   } finally { fs.rmSync(k, { recursive: true, force: true }); }

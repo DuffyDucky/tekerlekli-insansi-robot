@@ -1,0 +1,6 @@
+ADAY 15147c6e 28.12 08:36 son adım 45
+bellek 4131 MB, başla
+boyun-govde 1254x627: bakılan iş 59, KADRAJ 0, durduğu adım no 45
+sayfa hatası [] konsol hatası 0 []
+KALDIĞI YER 45
+BİTTİ 28.12 08:37
