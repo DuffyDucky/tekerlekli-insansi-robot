@@ -25,7 +25,7 @@ Kaynak sırası: `planlama/adim3/kablolar.json` (damar, kesit, yer) → `sinama/
 | G07 | anahtar ÇIKIŞ → 100 kΩ → arayüz kartı akü ölçümü | 22 AWG | mavi M10 pabuç (kırmızı M10 bulunamadı) / lehim |
 
 - Cinsler: akü ucu dişi, robot girişi erkek, panel dişi, şarj kablosu erkek.
-- G06’nın anahtar ucu **ilk şarja kadar bağlanmaz** (öneri § 3 “Takılı mı duracak”, kabul edildi): bantlanır, “İLK ŞARJ” etiketi alır, 7,5 A sigortası takılmaz.
+- G06’nın anahtar ucu **ilk şarja kadar bağlanmaz** (öneri § 3 “Takılı mı duracak”, kabul edildi): bantlanır, “İLK ŞARJ” etiketi alır, 7,5 A sigortası takılmaz. İlk şarjın yeri: ders 17’den sonra, montaj 11’de arka sol banttan önce (kullanıcı kararı, 28.12).
 - Sigorta kutusunda her yuvanın girişi ve çıkışı ayrı dil [T]. KT3 ölçülür: girişler ortak değilse 12 AWG kısa köprü, ortaksa köprü yok. G04 giriş yanına gelir; çıkış yanına gelirse F1 röle kolunu korumaz.
 - Anahtar yönsüzdür: GİRİŞ / ÇIKIŞ yazısını biz koyarız. Kayıtta G03 girişe, G04 ve G07 çıkışa.
 - Kutup sırası [K, yuzler]: takarken önce +, sonra −; sökerken önce −, sonra +.

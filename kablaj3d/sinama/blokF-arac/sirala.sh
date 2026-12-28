@@ -9,7 +9,7 @@
 #   gerileme  ders 1–11: goster, fare, yarim
 # Her koşu n-<ders>-<boy>-<betik>.txt bırakır. Kesilirse aynı komut kaldığı adımdan sürer; biten koşu yeniden yapılmaz. Aday değişirse (md5) baştan başlar.
 # Durdurmak: touch DUR (bu klasörde), parça bitince durur; sürdürmeden önce DUR silinir. Özet: bash ozet.sh
-# env: DERSLER (ders seç), BOYLAR, SN (parça süresi, sn), GUNLUK (günlük klasörü), KOS (kos.sh yerine)
+# env: DERSLER (ders seç; verilirse 14’ten önceki dersler de bütün aşamalarda koşar), BOYLAR, SN (parça süresi, sn), GUNLUK (günlük klasörü), KOS (kos.sh yerine)
 D="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; cd "$D/../.."; G=${GUNLUK:-$D}; KOS=${KOS:-$D/kos.sh}; SN=${SN:-240}; H=${HTML:-sinama/blokF-aday/index.html}; IMZA=$(md5sum < "$H" | cut -c1-8); E=sinama/blokA-arac/ekran
 trap 'rm -f "$G/.parca-$$"' EXIT; adimlar=$(node --input-type=module -e "const {DERSLER}=await import('./src/dersler/dizin.js');for(const d of DERSLER)console.log(d.kimlik+':'+d.no+':'+d.ADIMLAR.length)") || exit 1      # adım sayısı ders verisinden, elle yazılmaz
 yol(){ case $1 in fare) echo sinama/blokA-arac/f.cjs;; gor4) echo sinama/blokA-arac/gor4.cjs;; goster|klavye|yarim) echo sinama/blok6-arac/$1.cjs;; yarim-soz) echo sinama/blok8-arac/yarim-soz.cjs;; kare|harita|cerceve) echo sinama/blokF-arac/$1.cjs;; *) echo sinama/blokB-arac/$1.cjs;; esac; }
@@ -24,7 +24,7 @@ tur(){ # ders boy betik son
     [ "$y" -le "$n" ] && { echo "TAKILDI adım $n" >> "$O"; y=$((n+1)); }; n=$y; echo "KALDIĞI YER $n" >> "$O"; done
   echo "BİTTİ $(date '+%d.%m %H:%M')" >> "$O"; }
 her(){ # süzgeç ("yeni" ders 14 ve 15, "eski" ders 1–11) boylar betikler
-  for x in $adimlar; do IFS=: read -r d no b <<< "$x"; b=${b//[!0-9]/}; [ $1 = yeni ] && [ $no -lt 14 ] && continue; [ $1 = eski ] && [ $no -gt 11 ] && continue; [ -n "$DERSLER" ] && [[ " $DERSLER " != *" $d "* ]] && continue
+  for x in $adimlar; do IFS=: read -r d no b <<< "$x"; b=${b//[!0-9]/}; [ $1 = yeni ] && [ $no -lt 14 ] && [ -z "$DERSLER" ] && continue; [ $1 = eski ] && [ $no -gt 11 ] && continue; [ -n "$DERSLER" ] && [[ " $DERSLER " != *" $d "* ]] && continue
     for boy in $2; do for t in $3; do tur $d $boy $t $b $no; done; done; done; }
 kolaj(){ [ "$KOS" = "$D/kos.sh" ] && python -X utf8 "$D/kolaj.py" "$E" "$D/kolaj"; }
 B4=${BOYLAR:-1280x720 1254x627 1366x650 1870x861}; B1=1280x720; B2=${BOYLAR:-1280x720 1254x627}; B3=${BOYLAR:-1280x720 1254x627 1870x861}; [ $# = 0 ] && set -- kare etiket fare goster klavye yarim harita gerileme

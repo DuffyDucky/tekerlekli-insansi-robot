@@ -121,7 +121,7 @@ Kaynak: `rehber/veri/rehber-veri.json` (50 adım). Kalan işte yaklaşık 470 vi
 3. Montaj 6 + kablaj 10'un tezgâh kısmı → montaj 7 + kablaj 7 → kablaj 8, 9, 1–3'ün üst uçları, 10, 11
 4. Montaj 8, 9, 10 + kablaj 12, 13, 14 → **kablaj 17: ilk enerji, kabuk kapanmadan** (karar 25.12, Ahmet: "Geçici dışarıda": etek daha yok, acil stop ve ana anahtar ilk deneme için geçici olarak dışarıda bağlanır; montaj 11'de eteğe taşınır, taşıyınca ikisi yeniden sınanır)
    - **İlk şarj** (karar 28.12): kablaj 17'den sonra, montaj 11'in arka sol bandından önce. Sonra GİRİŞ saplamasına el girmiyor. Adımları kablaj 8'in bitiş kartında. Şarj girişinin (XT60) hangi bantta duracağı daha belli değil
-5. Montaj 11 (arka sol banda kadar) → **ilk şarj** → montaj 11'in arka solu → montaj 12, 13 + kablaj 15 → montaj 14–16 + kablaj 16 → kablaj 18 → kapaklar
+5. Kablaj 15'in birinci günü (kabloların alt uçları, etek takılmadan) → montaj 11 (arka sol banda kadar) → **ilk şarj** → montaj 11'in arka solu → montaj 12, 13 + kablaj 15'in ekran günü → montaj 14–16 + kablaj 16 → kablaj 15'in kapak günü → kablaj 18 → kapaklar
 
 **Yeni başlangıç sayfası:** `Robot/rehber3d/index.html`. Bu sırayı liste olarak gösterir, tıklayınca ilgili bölümü ya da dersi açar, bitenleri işaretler. İki simülasyonun motoru birleştirilmez: ikisi de onaylı, birleştirmek ikisini de bozabilir.
 
