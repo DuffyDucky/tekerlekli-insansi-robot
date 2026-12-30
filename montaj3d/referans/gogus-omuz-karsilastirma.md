@@ -44,4 +44,4 @@
 2. **Halkalara pay:** montaj 12'deki kararla birlikte verilmeli, 16 delik daha var.
 3. **Omuzun yüksekliği:** bölüm 14 mm diyor, rehber 16. Rehber düzeltilsin mi.
 4. **Ekranın ilk açılışı:** çerçeve kapanmadan önce kısa bir enerji adımı konsun mu.
-5. **Kablaj 15 bölünsün mü:** 12 V kablosunun ve ESP32'nin alt uçları etekten önce, ekran ucu bu bölümde bağlanıyor.
+5. **Kablaj 15 bölünsün mü: kapandı, ders üç güne bölündü.** Alt uçlar etekten önce, ekran ucu bu bölümde, hub kapak kapanmadan bağlanıyor.

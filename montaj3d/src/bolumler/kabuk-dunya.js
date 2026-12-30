@@ -1,6 +1,7 @@
 // Kabuk bandı kalıbı, üç boyutlu yanı: bandın modeli (CAD ağı + ısıl gömmeler), robottaki saydam yeri, numaralı delikler. Bant kaydı bölümün ölçü dosyasında (etek-olcu.js). Modelin orijini bandın CAD kutusunun ortası, eksenler CAD.
 import * as THREE from 'three';
 import { V, mal } from '../yardim.js';
+import { ALYAN } from '../duzeltme.js';
 import { cadParca } from '../modeller/cad-parca.js';
 import { gomme } from '../modeller/hazirlik-parca.js';
 import { durus, Q, PI } from './ortak-dunya.js';
@@ -73,13 +74,16 @@ export function alanaUzak(P, m) {
   const s = [...P].sort((a, b) => a.x - b.x || a.y - b.y), don = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x), yarim = (l) => { const h = []; for (const p of l) { while (h.length > 1 && don(h.at(-2), h.at(-1), p) <= 0) h.pop(); h.push(p); } return h.slice(0, -1); }, H = [...yarim(s), ...yarim(s.reverse())]; let en = 1e9, ic = true;
   H.forEach((a, i) => { const b = H[(i + 1) % H.length], x = b.x - a.x, y = b.y - a.y, t = Math.max(0, Math.min(1, ((m.x - a.x) * x + (m.y - a.y) * y) / (x * x + y * y || 1))); if (don(a, b, m) < 0) ic = false; en = Math.min(en, Math.hypot(a.x + x * t - m.x, a.y + y * t - m.y)); }); return ic ? 0 : en;
 }
+/** Alyanın uzun kolunun ucunun biraz ötesi, alyanın yerelinde (modeller/baglanti.js: uzun kol, kısa kolun boyu kadar yanda) */
+export const alyanUcu = (s) => V(ALYAN[s].kisa - s / 2, ALYAN[s].uzun + 4, 0);
 const R = 9.5, ARA = 2 * R + 1.5;
-/** Numaraları çizer: deliğin çevresinde ince halka (içindeki pirinç somun görünsün), yanında numara. Dış yüz bize bakıyorsa dolu, iç yüzden bakılıyorsa kesik. yalniz: yalnız bu numaralar, takili: vidası takılmış olanlar (halkasız, yeşil). İç yüzden bakılırken halka yok: kabartmanın biçimi örtülmesin */
-export function numaraCiz({ E, arayuz, dunya }, b, d, { guc = 1, yalniz, takili = [] } = {}) {
+/** Numaraları çizer: deliğin çevresinde ince halka (içindeki pirinç somun görünsün), yanında numara. Dış yüz bize bakıyorsa dolu, iç yüzden bakılıyorsa kesik. yalniz: yalnız bu numaralar, takili: vidası takılmış olanlar (halkasız, yeşil). kirp: üst çubuğun altında yarım kalan numara hiç çizilmez (takılı bant; işin kendi deliği hep çerçevede). İç yüzden bakılırken halka yok: kabartmanın biçimi örtülmesin */
+export function numaraCiz({ E, arayuz, dunya }, b, d, { guc = 1, yalniz, takili = [], kirp } = {}) {
   const c = arayuz.c, kam = dunya.sahne.kam.position, O = E(d.p), l = []; if (O.z >= 1) return l; for (const h of b.delik) {
     if (yalniz && !yalniz.includes(h.no)) continue; const { p, n } = delikYeri(b, h.no, d), q = E(p); if (q.z >= 1) continue; const sx = h.is === 'braket' ? 0 : Math.sign(q.x - O.x) || 1; l.push({ no: h.no, q, on: n.dot(kam.clone().sub(p)) > 0, sx, x: q.x + sx * (R + 15), y: q.y - (sx ? 0 : R + 16) });
   }
   /* aynı kenardaki numaralar küçük ekranda üst üste binmesin */ for (const s of [-1, 1]) { const k = l.filter((h) => h.sx === s).sort((a, e) => a.y - e.y); for (let t = 0; t < 3; t++) for (let i = 1; i < k.length; i++) { const e = (ARA - (k[i].y - k[i - 1].y)) / 2; if (e > 0) { k[i].y += e; k[i - 1].y -= e; } } }
+  if (kirp) for (const h of l.splice(0)) if (h.y - R > arayuz.ustAlt()) l.push(h);
   c.globalAlpha = guc; for (const { no, q, on, x, y } of l) {
     const v = takili.includes(no); if (!v && on) arayuz.cift((k) => k.arc(q.x, q.y, 7.5, 0, 7), 1.4, '#fff'); c.beginPath(); c.arc(x, y, R, 0, 7); c.fillStyle = v ? '#1f8a4c' : on ? '#fff' : 'rgba(255,255,255,.62)'; c.fill(); c.lineWidth = 2; c.strokeStyle = v ? '#0f5c30' : b.koyu[1]; if (!on) c.setLineDash([3, 2.5]); c.stroke(); c.setLineDash([]);
     c.fillStyle = v ? '#fff' : b.koyu[2]; c.font = '700 12px "Segoe UI",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(no), x, y + 0.5);

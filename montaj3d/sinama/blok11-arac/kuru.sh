@@ -1,0 +1,13 @@
+# bash kuru.sh: tarayıcı betiklerinin tarayıcısız yoklaması. Üç bölümün tuzak listesi ve denetim noktaları (kuru.mjs), sonra sıralayıcı sahte koşucuyla: kesilen koşu kaldığı işten sürüyor mu, takılan koşu YARIM kalıyor mu, aday değişince baştan mı
+. "$(dirname "${BASH_SOURCE[0]}")/ortak.sh"; k=0; export LALE_GECICI="$G/kuru"; rm -rf "$LALE_GECICI"; mkdir -p "$LALE_GECICI"
+for b in etek govde gogus; do kapi > /dev/null || exit 4; LALE_VERI="$G/veri-$b.json" node sinama/blok11-arac/kuru.mjs $b || k=1; done
+node sinama/blok11-arac/sozdizimi.mjs || k=1
+S="$LALE_GECICI/s"; mkdir -p "$S"; J="$S/sahte.mjs"; H="$S/aday.html"; echo a > "$H"; cat > "$J" <<'J'
+import fs from 'node:fs'; const [, , b, k] = process.argv, y = process.env.LALE_BLOK11_G + '/iz.txt', n = +process.env.BAS || 0; fs.appendFileSync(y, `${b} ${k} ${n}\n`); const kac = fs.readFileSync(y, 'utf8').split('\n').filter((x) => x.startsWith(`${b} ${k} `)).length;
+if (!k) console.log('eski kayıt: 9 geçti, 0 kaldı'); else if (k === 'acemi') console.log('ÇÖKTÜ deneme'); else if (k === 'klavye' && kac === 1) console.log('yarıda kesildi'); else if (n < 20 && k !== 'durum') console.log(`x\nDURAK ${n + 10} / 30`); else console.log(`${b} ${k}: 5 geçti, 0 kaldı · TAMAM`);
+J
+export LALE_BLOK11_G="$S" SAHTE="$J" HTML="$H" BOLUMLER="govde boyun" BOYLAR=1280x720; bash sinama/blok11-arac/sirala.sh uzun gerileme > "$S/1.txt" 2>&1
+bak() { if [ "$2" = "$3" ]; then echo "tamam  $1"; else k=1; echo "KALDI: $1: '$2', beklenen '$3'"; fi; }; iz() { grep "^$1 " "$S/iz.txt" | awk '{print $NF}' | tr '\n' ' '; }
+bak "kesilen tur kaldığı işten sürdü" "$(iz 'govde tur')" "0 10 20 "; bak "sonuçsuz kesilen koşu aynı yerden denendi" "$(iz 'govde klavye')" "0 0 10 20 "; bak "hep çöken koşu iki denemede bırakıldı" "$(iz 'govde acemi')" "0 0 "; bak "eski kayıt koştu" "$(grep -c '^BİTTİ' "$S/n-boyun-1280x720-kayit.txt")" 1; bak "YARIM yazıldı" "$(grep -c '^YARIM' "$S/n-govde-1280x720-acemi.txt")" 1; bak "özet yarımı saydı" "$(tail -1 "$S/1.txt" | grep -o 'sorunlu ya da eksik.*')" "sorunlu ya da eksik 1"
+a=$(wc -l < "$S/iz.txt"); bash sinama/blok11-arac/sirala.sh gerileme > /dev/null 2>&1; bak "biten koşu yinelenmedi" "$(wc -l < "$S/iz.txt")" "$a"; echo b > "$H"; bash sinama/blok11-arac/sirala.sh gerileme > /dev/null 2>&1; bak "aday değişince baştan" "$(iz 'boyun kisa')" "0 10 20 0 10 20 "; bak "günlük yeni adayın" "$(head -1 "$S/n-boyun-1280x720-kisa.txt" | awk '{print $2}')" "$(md5sum < "$H" | cut -c1-32)"
+touch "$S/DUR"; echo c > "$H"; bash sinama/blok11-arac/sirala.sh gerileme > "$S/2.txt" 2>&1; bak "DUR dosyası durdurdu" "$?" 8; env -u SAHTE bash sinama/blok11-arac/sirala.sh kare > /dev/null 2>&1; bak "işaretsiz Edge açılmaz" "$?" 7; exit $k

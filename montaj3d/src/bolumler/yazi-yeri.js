@@ -1,0 +1,17 @@
+// Sahnedeki yazıların son yeri: numaraya, halkaya, panele ya da başka yazıya binen yazı en yakın boş yere kayar. Binmeyen yazı oynamaz. Yalnız hesap, sayfaya dokunmaz (sinama/yazi-yeri.mjs).
+/** Yazının yarı eni ve yarı boyu (px), stil.css'teki yazı boylarına göre */
+export const yarim = (e) => { const n = e.yazi.length; return e.sinif === 'kucuk' ? [n * 2.95 + 9, 11] : e.sinif === 'yonet' ? [n * 5.6 + 2, 10] : [n * 4.1 + 11, 12]; };
+const UZAK = 126, ADAY = []; for (let x = -120; x <= 120; x += 8) for (let y = -124; y <= 124; y += 4) if ((x || y) && Math.hypot(x, y) <= UZAK) ADAY.push({ x, y, u: Math.hypot(x * 1.15, y) }); ADAY.sort((a, b) => a.u - b.u);
+/** arayuz.etiket yazıları yana açarken bu payı kullanır: burada boş bırakılırsa sonradan oynatmaz */
+const degen = (a, b) => Math.abs(a.y - b.y) < 24 && Math.abs(a.x - b.x) < (a.yazi.length + b.yazi.length) * 4.6 + 22;
+/** et: [{ yazi, x, y, sinif, sx, sy }], yerinde değişir (sx, sy: adını taşıdığı yer; orada halka varsa yazı hep ona en yakın kalır, kalamazsa yabanci olur). dolu: [[x, y, yarı en, yarı boy, hafif], …] (hafif: başka yer yoksa üstüne yazılabilir), panel: [{ left, top, right, bottom }], ekran: [en, boy, üst sınır]. Dönen: yeri bulunamayan yazılar; panelin altında kalacaklar listeden çıkar */
+export function yaziAyir(et, dolu, panel, [en, boy, ust]) {
+  const bos = (e, x, y, l, hepsi) => { const [w, h] = yarim(e); return x - w > 4 && x + w < en - 4 && y - h > ust + 4 && y + h < boy - 4 && dolu.every(([a, b, r, s, hafif]) => (hafif && !hepsi) || Math.abs(a - x) >= w + r || Math.abs(b - y) >= h + s) && panel.every((p) => x + w + 3 < p.left || x - w - 3 > p.right || y + h + 3 < p.top || y - h - 3 > p.bottom) && l.every((o) => !degen({ x, y, yazi: e.yazi }, o)); };
+  const HALKA = dolu.filter((d) => d[2] > 14 && !d[4]), kendi = (e, x, y) => { const s = e.sx === undefined ? null : HALKA.find((d) => Math.hypot(d[0] - e.sx, d[1] - e.sy) < 4); if (!s) return true; const [w, h] = yarim(e), uz = (d) => Math.hypot(Math.max(0, Math.abs(d[0] - x) - w), Math.max(0, Math.abs(d[1] - y) - h)), u = uz(s); return HALKA.every((d) => d === s || Math.hypot(d[0] - s[0], d[1] - s[1]) < 4 || uz(d) > u + 6); };
+  const ekranda = et.filter((e) => e.x > 0 && e.x < en && e.y > ust + 12 && e.y < boy), dursun = ekranda.filter((e) => bos(e, e.x, e.y, ekranda.filter((o) => o !== e), false) && kendi(e, e.x, e.y)), yok = [], sira = ekranda.filter((e) => !dursun.includes(e));
+  for (const e of sira) { const bul = (l, hepsi, ait) => ADAY.find((c) => bos(e, e.x + c.x, e.y + c.y, l, hepsi) && (!ait || kendi(e, e.x + c.x, e.y + c.y))), ara = (l, ait) => bul(l, true, ait) || bul(l, false, ait), yerinde = bos(e, e.x, e.y, dursun, false); let y = yerinde && kendi(e, e.x, e.y) ? { x: 0, y: 0 } : ara(dursun, true);
+    if (!y && e.sinif !== 'yonet') { /* yer yoksa ÖN / ARKA çekilir: onun yeri tam olmak zorunda değil */ const l = dursun.filter((o) => o.sinif !== 'yonet'); y = ara(l, true) || (yerinde ? { x: 0, y: 0 } : ara(dursun) || ara(l)); if (y) for (const o of dursun.filter((q) => q.sinif === 'yonet' && degen({ x: e.x + y.x, y: e.y + y.y, yazi: e.yazi }, q))) { dursun.splice(dursun.indexOf(o), 1); sira.push(o); } }
+    if (y) { e.x += y.x; e.y += y.y; } else { yok.push(e); const [w, h] = yarim(e); if (panel.some((p) => e.x + w > p.left && e.x - w < p.right && e.y + h > p.top && e.y - h < p.bottom)) { et.splice(et.indexOf(e), 1); continue; } } dursun.push(e); }
+  for (const e of ekranda) e.yabanci = !kendi(e, e.x, e.y);
+  return yok;
+}

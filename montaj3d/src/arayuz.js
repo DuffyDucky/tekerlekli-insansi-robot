@@ -55,6 +55,8 @@ export class Arayuz {
   get secimde() { return this.secimK.classList.contains('acik'); }
   /** Nokta bir panelin altında mı (pay: kenar boşluğu) */
   panelde(x, y, pay = 0) { this.dikler ||= [this.miniKap, this.koseKap, this.kart, this.kok.querySelector('.tuslar'), this.kok.querySelector('.ust')].filter((e) => e.offsetWidth).map((e) => e.getBoundingClientRect()); return this.dikler.some((r) => x > r.left - pay && x < r.right + pay && y > r.top - pay && y < r.bottom + pay); }
+  /** Panellerin ekrandaki yeri (yazı altlarına girmez). Kartın kendisi değil gövdesi: üstündeki bildirim yeri boş sayılır */
+  kutular() { return [this.miniKap, this.koseKap, this.kart.querySelector('.govde'), this.kok.querySelector('.tuslar'), this.kok.querySelector('.ust'), this.kok.querySelector('.yardim-kisa')].filter((e) => e?.offsetWidth).map((e) => e.getBoundingClientRect()); }
   mesaj(t, tur, sure = 5200) { clearTimeout(this.mz); this.mesajK.textContent = t; this.mesajK.className = 'mesaj acik ' + (tur || '') + (this.kacEk?.length && tur !== 'sayac' ? ' bekle' : ''); this.mYer = null; this.mT = performance.now(); clearTimeout(this.mbz); this.mbz = setTimeout(() => this.mesajK.classList.remove('bekle'), 800); if (sure) this.mz = setTimeout(() => this.mesajKapat(), sure); this.sonMesaj = { t, tur }; this.mA = null; this.mesajK.style.setProperty('--mx', '0px'); this.mesajK.style.setProperty('--my', '0px'); if (tur === 'ret') this.retT = performance.now(); }
   /** Süreli bekleme çubuğu (0..1) */
   /** Bildirim, tutulacak parçanın ya da gidecek yerin üstüne düşerse yana (olmazsa yukarı) kayar. nk: [[x, y, yarı genişlik, yarı yükseklik], …]. uzak: en çok ne kadar yukarı */

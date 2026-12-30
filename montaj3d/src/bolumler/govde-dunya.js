@@ -143,7 +143,7 @@ export class GovdeDunya extends OrtakDunya {
   kayKoy(l, k, gir) { super.kayKoy(l, k, gir); this.kayda = this.ay(l.id).k; }
   cekYol(is) { return { yon: V(is.id === 'son' ? -1 : 1, 0, 0), dayan: true }; }
   tutYerel(id) {
-    const { t, k } = this.ay(id); if (t === 'kb') return V(...bant(k).tut[this.S && this.x(k)?.yer ? 1 : 0]); if (t === 'hp') return HY.clone(); if (t === 'kl') return KY.clone(); return { hv: V(1, 0, 0), ka: V(0, 1, 0), tu: V(-10, 0, 0), tabla: V(0, -40, 0), robot: V(0, 300, 0), tepsi: V(0, -8, 160), br: this.cad(BRAKET.bb[3] - 16, BRAKET.bb[4], 0).sub(this.brD.p).applyQuaternion(this.brD.q.clone().invert()), vi: V(-2, 0, 0), kv: V(-1, 0, 0), alyan2: V(15, 34, 0), alyan25: V(17, 38, 0), alyan3: V(18, 44, 0) }[t]?.clone() || V(0, 0, 0);
+    const { t, k } = this.ay(id); if (t === 'kb') return V(...bant(k).tut[this.S && this.x(k)?.yer ? 1 : 0]); if (t === 'hp') return HY.clone(); if (t === 'kl') return KY.clone(); return { hv: V(1, 0, 0), ka: V(0, 1, 0), tu: V(-10, 0, 0), tabla: V(0, -40, 0), robot: V(0, 300, 0), tepsi: V(0, -8, 160), br: this.cad(BRAKET.bb[3] - 1.5, BRAKET.bb[4] - 4, 0).sub(this.brD.p).applyQuaternion(this.brD.q.clone().invert()), vi: V(-2, 0, 0), kv: V(-1, 0, 0), alyan2: V(15, 34, 0), alyan25: V(17, 38, 0), alyan3: V(18, 44, 0) }[t]?.clone() || V(0, 0, 0);
   }
   /** Yarısı itilmiş bant durduğu yerden sürülür */
   yerinde(o) { return !!o.yerinde; }
