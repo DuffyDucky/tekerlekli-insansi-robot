@@ -24,7 +24,7 @@ export const GS = { ...ortak(1, 'gs'), ad: 'Göğüs bandı sağ', eklenen: 'Gö
 export const GL = { ...ortak(-1, 'gl'), ad: 'Göğüs bandı sol', eklenen: 'Göğüs sol', es: 'gs', kat: 0, ...renk('yesil'), delik: [brk(-1), ...dikis('dudak', 2, Y1005, -1, 'ol', null), ...dikis('dudak', 5, XG, 0, 'gs', 5), ...dikis('gomme', 7, Y1198, -1, 'ml', 2)], ek: KAPAK([[-45, 1036, -85.82], [-69, 1090, -83.67], [-69, 1155, -81.09]]) };
 /** Omuz: braketi yok. ek: kablo kasetinin pirinç somunları, kolla birlikte dolar */
 export const MS = { ...ortak(1, 'ms'), ad: 'Omuz bandı sağ', eklenen: 'Omuz sağ', es: 'ml', kat: 1, ...renk('turkuaz'), aday: ['ml'], delik: [...dikis('dudak', 2, Y1198, 1, 'gs', 7), ...dikis('gomme', 5, XO, 0, 'ml', 5)], ek: KASET(1) };
-export const ML = { ...ortak(-1, 'ml'), ad: 'Omuz bandı sol', eklenen: 'Omuz sol', es: 'ms', kat: 1, ...renk('kiremit'), delik: [...dikis('dudak', 2, Y1198, -1, 'gl', 7), ...dikis('dudak', 5, XO, 0, 'ms', 5)], ek: KASET(-1) };
+export const ML = { ...ortak(-1, 'ml'), ad: 'Omuz bandı sol', eklenen: 'Omuz sol', es: 'ms', kat: 1, ...renk('kiremit'), delik: [...dikis('dudak', 2, Y1198, -1, 'gl', 7), ...dikis('dudak', 5, XO, 0, 'ms', 5)], ek: KASET(-1), sonTut: [-47, 51, 33] /* üst yüz, bandın kendi ekseninde; vida ile 6 numaradan uzak */ };
 /** Takma sırası (kayıttaki sıra) */
 export const BANTLAR = [GS, GL, MS, ML], HEPSI = BANTLAR.map((b) => b.k), bant = (k) => BANTLAR.find((b) => b.k === k), KATLAR = [[GS, GL], [MS, ML]];
 export const EKLI = { gs: 'göğüs sağın', gl: 'göğüs solun', ms: 'omuz sağın', ml: 'omuz solun', os: 'orta sağın', ol: 'orta solun' };
