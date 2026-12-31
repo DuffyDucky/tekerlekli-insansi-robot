@@ -145,7 +145,7 @@ export class OmuzEklemiDunya extends OrtakDunya {
   kabloda(t, s, S) {
     const x = yanS(s), b = (q) => bitti(S, q, s), as = V(0, -1, 0), y = (p, d = as, e = Z_) => durus(p, d, e); switch (t) {
       case 'ek': return y(this.nk(s, 'gb', KABLO.ek), V(0, 1, 0).applyQuaternion(this.gbR(s).q), V(0, 0, 1).applyQuaternion(this.gbR(s).q)); case 'u2': return y(this.cad(x * 156, 1172, 64)); case 'dm': return y(b('tup') ? this.cad(x * 152, 1158, -58) : this.cad(x * 156, 1186, 66)); case 'ul': { const m = this.lopNo(s, 0.45); return y(m, V(0, 0.2, 1)); }
-      case 'ik': return y(this.nk(s, 'gb', [176, 1226, -46])); case 'uc': return b('lop') ? y(this.nk(s, 'ca', KABLO.k).add(V(0, -58, -16))) : b('kab') ? y(this.nk(s, 'gb', [178, 1182, -52])) : b('tup') ? y(this.cad(x * 150, 1118, -62)) : y(this.cad(x * 156, 1160, 66));
+      case 'ik': return y(this.nk(s, 'gb', [176, 1226, -46])); case 'uc': return b('lop') ? y(this.nk(s, 'ca', KABLO.k).add(V(x * 12, -82, -16)) /* pencereden uzakta sarkar: tutunca kendi kendine girmesin */) : b('kab') ? y(this.nk(s, 'gb', [178, 1182, -52])) : b('tup') ? y(this.cad(x * 150, 1118, -62)) : y(this.cad(x * 156, 1160, 66));
     } return y(V(0, 0, 0));
   }
   /** U kurulmadan önceki serbest lop: kasetin deliğinden tambur bağına, önde sarkar */
