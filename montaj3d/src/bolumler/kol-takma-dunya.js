@@ -28,7 +28,7 @@ const KAPLAR = Object.keys(KAPAK), ISI = { us: 'ust', ar: 'ark', h1: 'h1', h2: '
 /** Kapak vidaları tabladaki görünme sırası: [ilk iş] */
 const VPENCERE = { us: 'hub', ar: 'hub', h1: 'av', h2: 'av' };
 /** Uzatma uçlarının çatal çerçevesindeki yeri, tüpün içinde beklerken (CAD) */
-const UCDA = { p: [185, 1169, -13], x: [0, -1, 0.12] };
+const UCDA = { p: [185, 1178, -13], x: [0, -1, 0.12] };
 const bitmis = (B) => ({ yon: 0, sag: B.UST.sag, sol: B.UST.sol, son: true });
 export const tezgah = (sahne) => { tepsi(sahne, TEPSI, null); const t = sahne.tepsiG, ah = mal('#d8b27a', { roughness: 0.75 }), b = new THREE.Group(), [z0, z1] = TEPSI.z; for (const a of t.children.slice(2)) a.visible = false; b.name = 'bacak'; b.position.y = -18; for (const x of [-1, 1]) for (const z of [z0 + 18, z1 - 18]) b.add(kutu(24, 1, 24, ah, x * (TEPSI.x - 24), -0.5, z)); t.add(b); };
 const sahte = (sahne) => ({ s: new THREE.Group(), katman: sahne.katman, tepsiG: {}, yanTakoz: {}, lata: {} });
