@@ -59,5 +59,13 @@ export const GOVDE = {
   kolRD: { ad: '625ZZ rulman (dis bilezik) (sag)', bb: [177, 1262, -33, 193, 1278, -28] },
   kolKG: { ad: 'S1 kaset govdesi sag', bb: [152, 1193.97, 7.68, 158.31, 1328.38, 77.2] },
   kolKK: { ad: 'S1 kaset kapagi sag', bb: [155, 1193.97, 7.68, 159.5, 1328.38, 77.2] },
+  onFK: { ad: 'On kol govdesi (sag)', bb: [163.6, 954.5, -20.75, 226.7, 1088, 12.75] },   // dirsek ve el (dirsek-el-veri.js): sol kol bunların x'te aynası, üretimde karşılaştırılır
+  onDC: { ad: 'Dirsek catali (sag)', bb: [154, 1051, -42.25, 227.9, 1125, 29.75] },
+  onFL: { ad: 'Bilek flansi (sag)', bb: [171, 940.2, -15.25, 199, 948.2, 12.75] },
+  onEL: { ad: 'El (sag)', bb: [162, 863.1, -26.25, 202, 947.7, 31.75] },
+  kapUS: { ad: 'Ust arka servis kapagi', bb: [-75, 1030, -87.56, 75, 1198, -72.48] },   // servis kapakları (kol-takma-veri.js): kutular ağdan, arka kapağın parts.json'daki kutusu yanlış
+  kapAR: { ad: 'Arka servis kapagi', bb: [-80, 815, -88, 80, 1005, -82.5] },
+  kapH1: { ad: 'Etek servis kapagi H1 (sigorta kutusu)', bb: [-56, 262, -234, 56, 265, -172] },
+  kapH2: { ad: 'Etek servis kapagi H2 (ana sigorta)', bb: [84, 262, -165, 140, 265, -95] },
 };
 export const orta = (k) => [0, 1, 2].map((i) => (GOVDE[k].bb[i] + GOVDE[k].bb[i + 3]) / 2), yari = (k) => [0, 1, 2].map((i) => (GOVDE[k].bb[i + 3] - GOVDE[k].bb[i]) / 2);

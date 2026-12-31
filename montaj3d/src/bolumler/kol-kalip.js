@@ -1,0 +1,22 @@
+// Kol bölümlerinin (15, 16) ortak mantığı: önce sağ kol, sonra hızlı sol kol; her dalın işleri sırayla. Durum { yon, sag, sol, son }: sayılar o dalda biten iş sayısı. 16. bölümde üçüncü dal var (kap: iki koldan sonra). 14. bölümde aynı kalıp kendi dosyasında yazılı.
+import { Makine } from '../makine.js';
+import { once, gerek } from './kaliplar.js';
+/** o: { SI, SINIR (sağ dalda aşamaların son işleri), KSINIR (kap dalında aynısı), YONLU, YON_SOZ, sagliSoz (S), solluSoz (S) } */
+export function kolMantik({ SI, SINIR, KSINIR = [], YONLU, YON_SOZ, sagliSoz, solluSoz }) {
+  const DAL = Object.keys(SI), UST = Object.fromEntries(DAL.map((d) => [d, SI[d].length])), dal = (id) => DAL.find((d) => SI[d].includes(id)) || 'sol', no = (id) => SI[dal(id)].indexOf(id) + 1, acik = (S) => DAL.find((d) => S[d] < UST[d]) || DAL.at(-1);
+  const oldu_ = (S, id) => S[dal(id)] >= no(id), ilk = () => ({ yon: YONLU[SI.sag[0]]?.[0] || 0, ...Object.fromEntries(DAL.map((d) => [d, 0])), son: false }), L = SINIR.map(no), SONAS = L.length, KL = KSINIR.map(no), kas = (n) => SONAS + 1 + Math.min(KL.length - 1, KL.findIndex((x) => n <= x));
+  const evre = (S) => { const i = L.findIndex((x) => S.sag < x); if (i >= 0) return i; if (!SI.kap || S.sol < UST.sol) return SONAS; return S.kap < UST.kap ? kas(S.kap + 1) : SONAS + KL.length; }, siradaki = (S) => { const d = acik(S); return SI[d][S[d]]; }, yonIsi = (S) => { const y = siradaki(S); return YONLU[y] ? y : null; };
+  const yonAc = (S) => { const y = yonIsi(S); S.yon = y ? YONLU[y][0] : 0; }, yonSoz = (id, yon) => (Array.isArray(YON_SOZ[id]) ? YON_SOZ[id][yon] : YON_SOZ[id]), yonlu = (id) => (S) => (yonIsi(S) === id && S.yon ? { tur: 'yon', soz: yonSoz(id, S.yon), coz: [] } : null);
+  const biten = (id, soz) => { const d = dal(id), n = no(id); return gerek((S) => S[d] >= n, soz, ...SI[d].slice(0, n)); }, sagli = gerek((S) => S.sag >= UST.sag, (S) => sagliSoz(SI.sag[S.sag]), ...SI.sag), sollu = SI.kap && gerek((S) => S.sol >= UST.sol, (S) => solluSoz(SI.sol[S.sol]), ...SI.sol);
+  /** İşin kendisi: aşaması, bitişi ve kapıları listeden çıkar. on: [önce bitmesi gereken iş, söz] çiftleri */
+  const is_ = (id, ...on) => { const d = dal(id), n = no(id); return { id, asama: d === 'kap' ? kas(n) : d === 'sol' ? SONAS : L.findIndex((x) => n <= x), bitti: (S) => S[d] >= n, yap: (S) => { S[d] = n; yonAc(S); }, engel: once(...(d === 'sag' ? [] : [sagli]), ...(d === 'kap' ? [sollu] : []), ...on.map(([a, s]) => biten(a, s)), ...(YONLU[id] ? [yonlu(id)] : [])) }; };
+  const el_ = (el) => ({ id, asama, nesne, hedef, tip, tur, sayac, bitti, yap, engel, ...m }) => ({ isler: [{ id, asama, nesne, hedef, el, tip, tur, sayac, bitti, yap, engel }], metin: { [id]: m } });
+  const kol_ = (S) => (S.sag < UST.sag ? 'sag' : 'sol'), yakin = (S, id, once_ = 0) => { const d = dal(id); if (d !== acik(S)) return false; const k = no(id) - 1 - S[d]; return k >= 0 && k <= once_; };
+  function gecerli(S) { const u = ilk(); if (!S || typeof S !== 'object' || Object.keys(u).some((k) => typeof S[k] !== typeof u[k])) return false; const tam = (x, m) => Number.isInteger(x) && x >= 0 && x <= m; if (Object.entries(UST).some(([k, m]) => !tam(S[k], m)) || !tam(S.yon, 3)) return false; const y = yonIsi(S); return !(DAL.some((d, i) => i && S[d] && S[DAL[i - 1]] < UST[DAL[i - 1]]) || (S.son && S[DAL.at(-1)] < UST[DAL.at(-1)]) || (y ? S.yon >= YONLU[y][1] : S.yon)); }
+  const montaj = (TANIM) => class Montaj extends Makine { constructor(V, S = TANIM.ilk()) { super(TANIM, V, S); yonAc(this.S); } cevir(yon) { const y = yonIsi(this.S), n = y ? YONLU[y][1] : 1; this.S.yon = (((this.S.yon + yon) % n) + n) % n; this.dinle?.(); return this.S.yon; } };
+  return { UST, no, oldu_, ilk, evre, siradaki, yonIsi, yonAc, yonSoz, biten, sagli, sollu, acik, is_, cevirme: el_('cevir'), surme: el_('kaydir'), basma: el_('tikla'), cekme: (o) => el_('cek')({ hedef: 'cek', ...o }), kol_, yakin, gecerli, montaj };
+}
+const ALY = ['alyan2', 'alyan25', 'alyan3', 'alyan4'], ALYNO = { alyan2: '2', alyan25: '2,5', alyan3: '3', alyan4: '4' };
+/** Yanlış alyanın sözü. ist: { hedef: [doğru alyan, vida] } */
+export function alyanSoz(a, c, IST) { const ist = IST[c], no_ = ALYNO[a]; if (!ist) return `${no_} mm alyanın burada işi yok.`; if (a === ist[0]) return `${no_} mm alyan bu vidalar için.`; return ALY.indexOf(a) < ALY.indexOf(ist[0]) ? `${no_} mm alyan ${ist[1]} yuvasında boşa döner ve köşelerini yuvarlar. ${ALYNO[ist[0]]} mm olanı al.` : `${no_} mm alyan ${ist[1]} yuvasına girmez. ${ALYNO[ist[0]]} mm olanı al.`; }
+export { ALY };
