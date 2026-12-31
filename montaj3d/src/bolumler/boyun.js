@@ -141,6 +141,6 @@ export const bitis = () => ({
   baslik: 'Boyun yerinde', giris: 'Boyun traversin ortasında. Kafayı döndürecek ve eğecek iki servo ortada, hornları takılı. Akü bağlı değil.', sira: ['İki rulman dış bilezikten basılı; mil servonun değil rulmanların üstünde', `Boyun traversin ortasında: iki yanda ${H.yanBos} mm`, 'Horn ve vidası, sonra mil, sonra çatal, en son eğme servosu', 'Milin penceresi arkada (flanşında ARKA yazısı), çatalın servo plakası sağda', 'İki hornun da delikleri çarpı gibi, dört çeyrek duruşun en düzgünü', 'Eğme hornunun vidası takılmadı: kafa inince takılacak'],
   uyari: 'En pahalı yanlış: sırayı bozmak. Horn vidasını unutursan eğme servosunu, çatalı ve mili geri sökersin.', yatis: 'Eğme hornu vidasız duruyor, çekersen çıkar. Hornları ve çatalı elle zorla çevirme: servoların dişlileri ince.', fark: 'Servoların kabloları boşta: onları kablo alıştırmasında bağlayacaksın.',
   olc: ['Servo test cihazı ve dört kalem pil yatağı alışveriş listesinde yok; bunlar gelmeden horn takma. Pilin şarjlı olsun.', PILSOZ, HALKASOZ, HORNSOZ, 'Alt rulman yuvasına sıkı giriyor mu? Elle giriyorsa yuvayı daha dar yeniden bas.', `Saplamalar ${SAPLAMA} mm’ye kesilecek: kesince uçlarını eğele, dördünü yan yana koyup boylarını karşılaştır.`, 'İki servonun gövdesini kumpasla ölç: MG996R’nin ölçüsü üreticiye göre biraz değişir.'],
-  sonra: 'Sırada kafa var: bu çatala yukarıdan inecek.',
+  sonra: 'Sırada kafa var, ama bu sayfada daha hazır değil. Onu beklemeden eteğe geçebilirsin.',
 });
 export { sayi, nesneOf, hesap as HESAP };

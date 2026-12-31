@@ -12,6 +12,7 @@ Koordinat (mm): X sağ-sol, Y yukarı, Z ileri (yüz +Z). **"Sağ" = robota önd
 2. **S2 horn vidası çataldan önce takılırsa çatal girmez [C].** Rehber G3 madde 1 vidayı çataldan önce sayıyor. Vidanın başı hornun yüzünden 3 mm çıkık, çatal ise horna yapışık yandan geliyor. Çatalın ön kolunda Ø9 delik var: vida **çataldan sonra** oradan takılır (yol düz ve serbest). Dirsekte aynı kusur K57 ile düzeltilmiş, omuzda kalmış.
 3. **S2 hornunun servo açısı hiçbir kayıtta tam değil.** Biri "servo 30°'deyken" diyor, kol pozunu yazmıyor; öteki "kol dişe dayalıyken (4,3°)" diyor, servo açısını yazmıyor. İkisi birlikte tutarlı: servo ortası = kol 64° açık, erişim −26…154° [H]. Ama servo test cihazının ortasında (1500 µs) kol aşağıdayken takan biri kolu en çok 94°'ye kaldırabilir (sınır 120°).
 4. **Alım listesinde olmayanlar:** servo test cihazı ve pili (montaj 8'den beri açık), 0,3 / 0,4 mm sentil. Mumlu ip Ø0,4 (A154) ile JR seti (A152) listede ama satıcısı yok.
+5. **Kayıttaki sırayla kaset takılamıyor [C].** Kaset gövdesinin arka plakasındaki kablo yarığı (ψ 211–217, r 48–56) **kapalı delik**; kabuktaki yarık ise Ø84'e açık. Uzatmanın bir ucu gövdedeki demette, öbür ucuna G2'de S2 eki yapılıyor; kaset G4'te geliyor. Ekten sonra kablo delikten geçirilemez. Rehberde sıra değişti: gövde üç uca **ekten önce** geçirilir ve asılı bekler. Kalıcı çözüm: deliği kenara açmak ya da fişli ek kullanmak. Kanıt: `sinama/blok12-arac/kol_yarik.py`.
 
 ## 2. Kaynaklar çelişince geçerli olan
 
@@ -45,7 +46,7 @@ Koordinat (mm): X sağ-sol, Y yukarı, Z ileri (yüz +Z). **"Sağ" = robota önd
 | 10 | Pul + M5×12 arkadan | alyan 4 | 6,0 | Rulman göbeğe sıkılır, çatal döner |
 | 11 | Üst kol tüpü → çatal, **penceresi arkada** | 2 × M3×8 (ön, arka), alyan 2,5 | 5,3 | – |
 | 12 | Kablolar: yarık → tambur bağı ψ 145 → lop 80 → K → tüp penceresi | 2 düğüm (cerrah + kare) | – | Kaset U'nun üstüne kapanır |
-| 13 | Kaset gövdesi, **önden**; U elle, 171,4 mm (−5…0); duvar bağı 2 ip, düğüm dışarıda | – | – | Yandan sürülmez |
+| 13 | Kaset gövdesi (S2 ekinden **önce** üç uca geçirildi, kusur 5), **önden**; U elle, 171,4 mm (−5…0); duvar bağı 2 ip, düğüm dışarıda | – | – | Yandan sürülmez |
 | 14 | Kaset kapağı, önden, 3,3 mm havada; sonra gövdeye it: 2 pim | – | – | – |
 | 15 | 2 × M3×8, kol S1 −45 / S2 90 | alyan 2,5 | 3,5 | § 2 |
 

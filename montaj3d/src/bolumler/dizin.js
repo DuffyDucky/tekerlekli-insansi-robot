@@ -12,5 +12,6 @@ import { BOYUN } from './boyun-bolum.js';
 import { ETEK } from './etek-bolum.js';
 import { GOVDE_BANTLARI } from './govde-bolum.js';
 import { GOGUS } from './gogus-bolum.js';
-export const BOLUMLER = [HAZIRLIK, ISKELET, ALT_PLAKA, ARKA_SAG, OBUR_UC, ALT_KAT, GUC_KATI, ELEKTRONIK_KATI, OMUZ, BOYUN, ETEK, GOVDE_BANTLARI, GOGUS];
-export const SIRADA = ['Omuz eklemi', 'Dirsek ve el', 'Kolu takma ve arka kapaklar', 'Kafa'];
+import { OMUZ_EKLEMI } from './omuz-eklemi-bolum.js';
+export const BOLUMLER = [HAZIRLIK, ISKELET, ALT_PLAKA, ARKA_SAG, OBUR_UC, ALT_KAT, GUC_KATI, ELEKTRONIK_KATI, OMUZ, BOYUN, ETEK, GOVDE_BANTLARI, GOGUS, OMUZ_EKLEMI];
+export const SIRADA = ['Dirsek ve el', 'Kolu takma ve arka kapaklar', 'Kafa'];

@@ -24,7 +24,7 @@ export const RUL625 = { ic: 5, dis: 16, t: 5, z: [-33, -28] };
 /** Servoların ortasında kol: S1 öne, S2 yana (derece). DIS: çatalın dayandığı açı, ALT ve UST: S2'nin çalışma sınırı */
 export const S1ORTA = 45, S2ORTA = 64, DIS = 4.3, ALT = 5, UST = 120, S1ARALIK = [-45, 135];
 /** Kolun duruşları [S1, S2] */
-export const DURUS = { orta: [S1ORTA, S2ORTA], asagi: [S1ORTA, ALT], yana: [0, 90], dinlen: [0, ALT] };
+export const DURUS = { orta: [S1ORTA, S2ORTA], asagi: [0, ALT], yana: [0, 90], dinlen: [0, ALT] };
 /** Kaset: kapağın havada geldiği x payı, önden gelme yolu, lop boyu (işaretten işarete) */
 export const HAVA = 3.3, LOP = 171.4, LOPK = 5, S2LOP = 80, IPUCU = 80;
 /** Kablo (rehber şemaları 37–43): yarık, bağ, göbeğin arkası, K noktası, tüpün penceresi. psi: arkadan aşağı ve öne artan açı (S1 ekseninde) */
@@ -41,7 +41,7 @@ export function lop(s1) {
 export const lopBoyu = (l) => l.slice(1).reduce((a, [p, r], i) => { const [q, m] = l[i]; return a + (r === m ? Math.abs(p - q) * der * r : Math.hypot(r * Math.cos(p * der) - m * Math.cos(q * der), r * Math.sin(p * der) - m * Math.sin(q * der))); }, 0);
 /** ψ, r → [y, z] (S1 ekseninden) */
 export const psiYer = (p, r) => [r * Math.cos(p * der), -r * Math.sin(p * der)];
-export const TEPSI = { x: 215, z: [0, 285] }, TEPSIYER = { x: 175, y: 985, z: -92 };
+export const TEPSI = { x: 215, z: [0, 240] }, TEPSIYER = { x: 175, y: 1105, z: -125 };
 /** Yanlış yerleştirmelerin ölçüleri (kol.md § 3, § 7; üretim CAD'den yeniden ölçer) */
 export const OLCUM = { gobekAlyan: 13, uzunGirer: 1.7, milKacik: 20, hvCikik: HVBAS };
-export const hesap = () => ({ ...OLCUM, s1: S1ORTA, s2: S2ORTA, yatay: 90 - S2ORTA, catalAlt: ALT, dis: DIS, lop: LOP, lopEn: +(LOP - LOPK).toFixed(1), hava: HAVA, s2lop: S2LOP, ipucu: IPUCU, uzunFark: 12 - 8, disAci: +(360 / 25).toFixed(1) });
+export const hesap = () => ({ ...OLCUM, s1: S1ORTA, s2: S2ORTA, yatay: 90 - S2ORTA, catalAlt: ALT, dis: DIS, lop: LOP, lopEn: +(LOP - LOPK).toFixed(1), hava: HAVA, s2lop: S2LOP, ipucu: IPUCU, uzunFark: 12 - 8, ipKes: 3, kanal: 4.8, disAci: +(360 / 25).toFixed(1) });
