@@ -6,11 +6,55 @@ const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), BO
 const [PI_, PN] = (process.env.PARCA || '0/1').split('/').map(Number);
 /** bölüm → [ad, dosya, aranan (tek yerde), yerine, 'dunya': dunya-bolum.mjs yakalar] */
 const B = {
+  // blok 12: dirsek ve el
+  'dirsek-el': [
+    ["somunsuz dirsek servosu", Y + 'dirsek-el.js', "...is_('ds:sag', ['som', 'Önce dört somunu ceplerine koy. Servo girince ceplere ulaşmak zorlaşır.'])", "...is_('ds:sag')"],
+    ["ortalamadan horn", Y + 'dirsek-el.js', "...is_('horn:sag', ['orta:sag', 'Servo ortada değil: horn rastgele açıda kalır. Önce servoyu ortala.'])", "...is_('horn:sag')"],
+    ["ortalanmadan bilek hornu", Y + 'dirsek-el.js', "...is_('bh:sag', ['borta', 'Bilek servosu ortada değil. Önce ortala.'])", "...is_('bh:sag')"],
+    ["horn vidası çataldan önce", Y + 'dirsek-el.js', "...is_('hv:sag', ['cat:sag', HV], ", "...is_('hv:sag', "],
+    ["vidasız flanşa el", Y + 'dirsek-el.js', "...is_('el:sag', ['fv', 'Önce flanşın vidalarını sık. El takılınca onlara ulaşamazsın.'])", "...is_('el:sag')"],
+    ["paysız delik", Y + 'dirsek-el.js', "...is_('del', ['lop:sag', 'Önce payı bırakıp oluğa tuttur. Şimdi geçirirsen pay kalmaz.'])", "...is_('del')"],
+    ["flanş vidadan önce el sırası", Y + 'dirsek-el.js', "'fl:sag', 'fv', 'el:sag', 'ev:sag']", "'fl:sag', 'el:sag', 'fv', 'ev:sag']"],
+    ["horn vidası çataldan önce sırada", Y + 'dirsek-el.js', "'cat:sag', 'cv:sag', 'hv:sag',", "'hv:sag', 'cat:sag', 'cv:sag',"],
+    ["çatal yönü üç", Y + 'dirsek-el.js', "'cat:sag': [1, 4]", "'cat:sag': [1, 3]"],
+    ["el doğru yönde başlıyor", Y + 'dirsek-el.js', "'el:sag': [1, 2]", "'el:sag': [0, 2]"],
+    ["sol el uyarısı düştü", Y + 'dirsek-el.js', "u: `Avuç yine gövdeye, pirinç somunlu iç duvarın yanına bakar. ${E3}`", "u: `${E3}`"],
+    ["pil ayırma düştü", Y + 'dirsek-el.js', "u: 'Önce cihazın pilini ayır. Hornu öbür elinle tut, mil dönmesin.'", "u: 'Hornu öbür elinle tut, mil dönmesin.'"],
+    ["anahtar girmez uyarısı düştü", Y + 'dirsek-el.js', "u: `Buraya 7 mm anahtar girmez. Somunla", "u: `Somunla"],
+    ["elle denenmedi düştü", Y + 'dirsek-el.js', "yolu çizimden hesaplandı, elle denenmedi.", "yolu hesaplandı."],
+    ["kısa vida çatala uyuyor", Y + 'dirsek-el.js', "case 'm38': return v(y('cv'), 'cv').concat(", "case 'm38': return [].concat("],
+    ["yanlış alyan kabul", Y + 'dirsek-el.js', "da: ['alyan3', 'M4'], ba", "da: ['alyan25', 'M4'], ba"],
+    ["lop 90", Y + 'dirsek-el-olcu.js', "LOP = 120", "LOP = 90"],
+    ["servo ortası 45", Y + 'dirsek-el-olcu.js', "ORTA = 52.5", "ORTA = 45"],
+    ["uzun vida 0,7 girer", Y + 'dirsek-el-olcu.js', "uzunGirer: 1.7", "uzunGirer: 0.7"],
+    ["dirsek somunu 2 mm kaçık", Y + 'dirsek-el-olcu.js', "somun: { x: 198.6 }", "somun: { x: 196.6 }"],
+    ["çatal vidası tek pul yeri", Y + 'dirsek-el-olcu.js', "p: [[228.9, O[1] + D, O[2] - D]", "p: [[228.4, O[1] + D, O[2] - D]"],
+    ["kablo tırnağı kaçık", Y + 'dirsek-el-olcu.js', "tirnak: [179.3, 1082, -17.8]", "tirnak: [179.3, 1086, -17.8]"],
+    ["kol sınırı: sol sağdan önce", Y + 'kol-kalip.js', "...(sol ? [sagli] : []), ", ""],
+    ["sol parça sağa takılıyor", Y + 'dirsek-el-dunya.js', "case 'dc': return v ? 'catt' : 'cat:' + s;", "case 'dc': return v ? 'catt' : 'cat:sag';", 'dunya'],
+    ["dirsek ucu masanın içinde", Y + 'dirsek-el-olcu.js', "KENAR = 326", "KENAR = 290", 'dunya'],
+    ["modül kalkmadan dönüyor", Y + 'dirsek-el-dunya.js', "KALK = 130", "KALK = 0", 'dunya'],
+    ["dirsek yarıya kadar dönüyor", Y + 'dirsek-el-dunya.js', "[0.7, ARALIK[1]]", "[0.7, 80]", 'dunya'],
+    ["çatal geriye bükük duruyor", Y + 'dirsek-el-dunya.js', "dcD(s, a = this.po[s].a) { return { p: V(0, 0, 0), q: don(X_, a * der) }; }", "dcD(s, a = this.po[s].a) { return { p: V(0, 0, 0), q: don(X_, 20 + a * der) }; }", 'dunya'],
+    ["bilek servosu ters", Y + 'dirsek-el-dunya.js', "q: eksenler([0, 0, 0], [0, 0, x], [0, -1, 0], [x, 0, 0]).q }", "q: eksenler([0, 0, 0], [0, 0, -x], [0, -1, 0], [-x, 0, 0]).q }", 'dunya'],
+    ["dirsek servosu ters", Y + 'dirsek-el-dunya.js', "d.q.premultiply(don(X_, PI)); d.p.y = 2 * (1056.85 - O[1]); } return d; }", "} d.q.premultiply(don(X_, PI)); return d; }", 'dunya'],
+    ["bilek somunu kulağın öbür yanında", Y + 'dirsek-el-dunya.js', "OBEK.bv.somun.y, p[2]]), Y_, X_)", "OBEK.bv.somun.y, p[2]]), Y_.clone().negate(), X_)", 'dunya'],
+    ["rulman yanağın dışında", Y + 'dirsek-el-dunya.js', "case 'ru': return dc({ p: V(x * (RUL[0] - O[0]), 0, 0)", "case 'ru': return dc({ p: V(x * (RUL[0] - 5 - O[0]), 0, 0)", 'dunya'],
+    ["sol el sağ çerçevede", 'src/modeller/on-kol-parca.js', "el = () => parca('onEL', RENK.el)", "el = () => parca('onFL', RENK.el)", 'dunya'],
+    ["dirsek somunları aynasız", 'src/modeller/on-kol-parca.js', "n.position.set(x * (OBEK.dv.somun.x - O[0])", "n.position.set((OBEK.dv.somun.x - O[0])", 'dunya'],
+    ["kablo masanın altından", Y + 'dirsek-el-dunya.js', "V(-x * (KENAR - 40 - i * 40), 2.2, -84)", "V(-x * (KENAR - 40 - i * 40), -12, -84)", 'dunya'],
+    ["tepside vidalar üst üste", Y + 'dirsek-el-dunya.js', "i * 12, b, YER[o][1]", "i * 3, b, YER[o][1]", 'dunya'],
+    ["fiş kablodan kopuk", Y + 'dirsek-el-dunya.js', "case 'u0': return bitti(S, 'ds', s);", "case 'u0': return false;", 'dunya'],
+    ["sol modül sağın üstünde", Y + 'dirsek-el-dunya.js', "eksenler([-x * KENAR, YUK + k, 0]", "eksenler([-KENAR, YUK + k, 0]", 'dunya'],
+  ],
   // blok 12: omuz eklemi
   'omuz-eklemi': [
     ["ipsiz tambur", Y + 'omuz-eklemi.js', "...is_('tam:sag', ['ip', 'İpler takılmadı. Tambur göbeğe oturunca ip yolları kapanır: önce ipleri geçir.']", "...is_('tam:sag'"],
     ["vidasız tamburla göbek", Y + 'omuz-eklemi.js', "...is_('gob:sag', ['td', 'Önce tamburu bağla. Göbek omza vidalanınca bu yüze ulaşamazsın.']", "...is_('gob:sag'"],
-    ["gevşek göbekle kaset", Y + 'omuz-eklemi.js', "...is_('kas:sag', ['gsik', 'Önce göbeği sık. Kablolar göbeğin çevresinden geçecek.']", "...is_('kas:sag'"],
+    ["işaretsiz kaset", Y + 'omuz-eklemi.js', "...is_('kas:sag', ['isr', 'Önce kabloları işaretle. Kaset geçince ölçmek zorlaşır.']", "...is_('kas:sag'"],
+    ["yukarı sınırı 90", Y + 'omuz-eklemi-olcu.js', "UST = 120", "UST = 90"],
+    ["ters kutup uyarısı düştü", Y + 'omuz-eklemi.js', "; ters kutup servoyu yakar.", "."],
+    ["VERI işaret yeri 150", Y + 'omuz-eklemi-olcu.js', "dirsek: 200", "dirsek: 150"],
     ["kasetten önce ek", Y + 'omuz-eklemi.js', "...is_('ek', ['kas:sag', 'Önce kasetin gövdesini uçlardan geçir. Ek yapılınca delikten geçmez.']", "...is_('ek'"],
     ["eksiz servo", Y + 'omuz-eklemi.js', "...is_('s2:sag', ['ek', 'Önce kablonun ekini bitir. Servo oturunca ek yerine ulaşamazsın.']", "...is_('s2:sag'"],
     ["rulman servodan önce", Y + 'omuz-eklemi.js', "...is_('rul', ['m4sik', 'Önce servoyu göbeğe sık.']", "...is_('rul'"],
@@ -34,8 +78,8 @@ const B = {
     ["alyan yönü ters", Y + 'omuz-eklemi.js', "const kucuk = ALY.indexOf(a) < ALY", "const kucuk = ALY.indexOf(a) > ALY"],
     ["sağ bitmeden sol", Y + 'omuz-eklemi.js', "gerek((S) => S.sag >= UST.sag, (S)", "gerek(() => true, (S)"],
     ["akü uyarısı düştü", Y + 'omuz-eklemi.js', "robotun aküsü bağlı değil", "robot hazır"],
-    ["pil ayrılmıyor", Y + 'omuz-eklemi.js', "Cihazın pilini ayır, sonra kolu", "Kolu"],
-    ["zorlama uyarısı düştü", Y + 'omuz-eklemi.js', "Takılırsa zorlama: dişlileri ince.", "Biraz bastır."],
+    ["pil ayrılmıyor", Y + 'omuz-eklemi.js', "Açı tutunca cihazın pilini ayır, sonra sık.", "Açı tutunca sık."],
+    ["zorlama uyarısı düştü", Y + 'omuz-eklemi.js', "bu normal; takılırsa zorlama.", "bu normal."],
     ["geri sayan kayıt", Y + 'omuz-eklemi.js', "x >= 0 && x <= m", "x <= m"],
     ["bozuk kayıt: sağsız sol", Y + 'omuz-eklemi.js', "(S.sol && S.sag < UST.sag) || ", ""],
     ["rehber farkı söylenmiyor", Y + 'omuz-eklemi.js', "burada sıra değişti.", "sıra aynı."],
@@ -778,7 +822,7 @@ const B = {
 const kopya = (a, b) => { fs.mkdirSync(b, { recursive: true }); for (const e of fs.readdirSync(a, { withFileTypes: true })) e.isDirectory() ? kopya(path.join(a, e.name), path.join(b, e.name)) : fs.copyFileSync(path.join(a, e.name), path.join(b, e.name)); };
 const oku = (n) => fs.readFileSync(n, 'utf8').replace(/\r\n/g, '\n'), kur = () => { fs.rmSync(GEC, { recursive: true, force: true }); fs.mkdirSync(GEC, { recursive: true }); kopya(path.join(KOK, 'src'), path.join(GEC, 'src')); fs.copyFileSync(path.join(KOK, 'uret.mjs'), path.join(GEC, 'uret.mjs')); fs.writeFileSync(path.join(GEC, 'package.json'), '{"type":"module"}'); };
 /** Yalnız kural, dünya ya da sayfa bozulduysa CAD ölçümü yeniden koşmaz: ölçüm bu dosyaları okumaz */
-const HIZLI = /(govde|gogus|omuz-eklemi)(-dunya|-bolum)?\.js$|(hoparlor|gogus)-parca\.js$/, OLCULU = ['govde', 'gogus', 'omuz-eklemi'], OLCULEN = GEC + '-veri.json';
+const HIZLI = /(govde|gogus|omuz-eklemi|dirsek-el|kol-kalip)(-dunya|-bolum)?\.js$|(hoparlor|gogus|on-kol)-parca\.js$/, OLCULU = ['govde', 'gogus', 'omuz-eklemi', 'dirsek-el'], OLCULEN = GEC + '-veri.json';
 const kos = (b, d, f = '') => { const r = spawnSync(process.execPath, [path.join(KOK, d ? `sinama/dunya-${OLCULU.includes(b) ? b : 'bolum'}.mjs` : `sinama/mantik-${b}.mjs`)], { env: { ...process.env, LALE_KAYNAK: GEC, LALE_ROBOT: path.dirname(KOK), LALE_SINIR: process.env.LALE_SINIR || '400', ...(OLCULU.includes(b) && HIZLI.test(f) ? { LALE_VERI: OLCULEN } : {}) }, encoding: 'utf8', timeout: 180000 }), c = (r.stdout || '') + (r.stderr || ''); return { kod: r.status, ilk: (/KALDI: .*|\w*Error: .*|\w*Uyusmazlik: .*|Uyusmazlik(?!\().*/.exec(c) || [c.trim().split('\n').pop()])[0] }; };
 let kacan = 0, say = 0; const t0 = Date.now(); for (const [b, l] of Object.entries(B)) { if (BOL && b !== BOL) continue; kur(); fs.rmSync(OLCULEN, { force: true }); for (const w of OLCULU.includes(b) ? ['', 'dunya'] : ['']) { const t = kos(b, w, b + '.js'); if (t.kod !== 0) { console.log(`${b}: bozulmamış kopya geçmiyor: ${t.ilk}`); process.exit(2); } } console.log(b + ': bozulmamış kopya geçti');
   for (const [sira, [ad, dosya, a, y, d]] of l.entries()) { if (sira % PN !== PI_ || (process.argv[3] && !process.argv[3].split('|').some((x) => ad.includes(x)))) continue; say++; kur(); const f = path.join(GEC, dosya), s = oku(f), n = s.split(a).length - 1; if (n !== 1) { kacan++; console.log(`HEDEF ${n} YERDE  ${ad}`); continue; } fs.writeFileSync(f, s.replace(a, () => y)); const r = kos(b, d, f); if (r.kod === 0) { kacan++; console.log('KAÇTI     ' + ad); } else console.log(`yakalandı  ${ad}  ←  ${r.ilk.slice(0, 110)}`); } }

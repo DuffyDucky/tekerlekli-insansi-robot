@@ -22,9 +22,13 @@ export function rulman() { const g = G(); cadKoy(g, 'kolRD', celik(), O.ru); cad
 export const TELR = 1.1;
 const yol = (n, r, m) => ag(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n, false, 'centripetal'), 26, r, 8), m);
 const psi = (p, r, x) => { const [y, z] = psiYer(p, r); return V(x - O.gb[0], y, z); };
+/** Tepside yatan iki ip */
+const yatikIp = (m, L = 1) => { const y = G(); [0, 1].forEach((i) => y.add(yol([-60, -30, 0, 30, 60].map((x, j) => V(x * L, 0.6, (i - 0.5) * 16 + (j % 2 ? 4 : -4))), 0.6, m))); return y; };
+/** Beyaz işaret bandı rulosu: tabanı y = 0 */
+export const bant = () => { const g = G(); g.add(torna([[5.5, 0], [11, 0], [11, 9], [5.5, 9], [5.5, 0]], beyaz(), 'y', 36), torna([[5, 0.4], [5.7, 0.4], [5.7, 8.6], [5, 8.6], [5, 0.4]], mal('#b58a57', { roughness: 0.8 }), 'y', 36)); return g; };
 /** Tamburun iki mumlu ipi, göbek çerçevesinde. hal: 0 tepside, 1 uçları serbest, 2 düğümlü; sik(k): 1 → 2 arası */
 export function ipler() {
-  const g = G(), m = ipM(), yat = G(), ser = G(), dug = G(); [0, 1].forEach((i) => yat.add(yol([-60, -30, 0, 30, 60].map((x, j) => V(x, 0.6, (i - 0.5) * 16 + (j % 2 ? 4 : -4))), 0.6, m)));
+  const g = G(), m = ipM(), yat = yatikIp(m), ser = G(), dug = G();
   for (const p of KABLO.bagT) {
     for (const s of [-1, 1]) { const x = KABLO.x + s * 4.4, a = psi(p, 38, x), b = psi(p, 45, x + s * 0.4), c = b.clone().add(V(s * 5 - 3, -9, -9 - (p - 148) * 0.8)), d = c.clone().add(V(s * 4 - 5, -26, -4)); ser.add(yol([a, b, c, d], 0.55, m)); } ser.add(yol([psi(p, 38, KABLO.x - 4.4), psi(p, 38.2, KABLO.x), psi(p, 38, KABLO.x + 4.4)], 0.5, m));
     const h = [[38, -2.8], [41, -3], [43.6, -2.4], [43.9, 0], [43.6, 2.4], [41, 3], [38, 2.8]].map(([r, x]) => psi(p, r, KABLO.x + x)); dug.add(yol(h, 0.6, m)); const k = ag(new THREE.SphereGeometry(1.25, 14, 10), m); k.position.copy(psi(p, 44.6, KABLO.x)); dug.add(k); for (const s of [-1, 1]) dug.add(yol([psi(p, 44.6, KABLO.x), psi(p + s, 46, KABLO.x + s), psi(p + s * 2, 47.4, KABLO.x + s * 1.6)], 0.5, m));
@@ -33,9 +37,9 @@ export function ipler() {
 }
 /** Duvar bağının iki ipi, kaset çerçevesinde (O.kg). hal: 1 uçları serbest, 2 düğümlü */
 export function duvarIpi() {
-  const g = G(), m = ipM(), ser = G(), dug = G(), q = (p, r, x) => { const [y, z] = psiYer(p, r); return V(x - O.kg[0], EKSEN + y - O.kg[1], z - O.kg[2]); };
+  const g = G(), m = ipM(), ser = G(), dug = G(), yat = yatikIp(m), q = (p, r, x) => { const [y, z] = psiYer(p, r); return V(x - O.kg[0], EKSEN + y - O.kg[1], z - O.kg[2]); };
   for (const p of KABLO.bagD) { ser.add(yol([q(p, 70, 157.4), q(p, 74, 157.8), q(p, 78.4, 158.4), q(p, 88, 161), q(p + (p > 228 ? 4 : -4), 106, 160)], 0.55, m), yol([q(p, 70, 153.6), q(p, 76, 153.2), q(p, 79, 153.6), q(p, 90, 156), q(p + (p > 228 ? 6 : -6), 104, 154.5)], 0.55, m)); dug.add(yol([[77.6, 153.2], [74, 153], [70.6, 153.2], [70.4, 155.9], [70.6, 158], [74, 158.2], [77.6, 157.8]].map(([r, x]) => q(p, r, x)), 0.6, m)); const k = ag(new THREE.SphereGeometry(1.25, 14, 10), m); k.position.copy(q(p, 78.6, 155.6)); dug.add(k); for (const s of [-1, 1]) dug.add(yol([q(p, 78.6, 155.6), q(p + s * 0.8, 80, 156.4), q(p + s * 1.8, 81.2, 157)], 0.5, m)); }
-  g.add(ser, dug); const hal = (h) => { ser.visible = h === 1; dug.visible = h === 2; }; hal(1); return { grup: g, oynar: { hal } };
+  g.add(ser, dug, yat); const hal = (h) => { yat.visible = h === 0; ser.visible = h === 1; dug.visible = h === 2; }; hal(1); return { grup: g, oynar: { hal } };
 }
 /** Lehimli ekin makaronu: boyu 25, eksen X */
 export const makaron = () => { const g = G(); g.add(torna([[0, -12.5], [1.5, -12.5], [2.2, -9], [2.25, 0], [2.2, 9], [1.5, 12.5], [0, 12.5]], mal('#1d2024', { roughness: 0.5 }), 'x', 24)); return g; };
