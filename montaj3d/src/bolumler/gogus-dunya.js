@@ -154,12 +154,12 @@ export class GogusDunya extends OrtakDunya {
   kayKoy(l, k, gir) { super.kayKoy(l, k, gir); this.kayda = this.ay(l.id).k || null; }
   cekYol(is) { return { yon: is.id === 'son' ? Y_.clone() : V(1, 0, 0), dayan: true }; }
   tutYerel(id) {
-    const { t, k } = this.ay(id); if (t === 'kb') return V(...bant(k).tut[this.S && this.x(k)?.yer ? 1 : 0]); return { ta: V(38, 34, 14), ek: V(118, 66, -4), fi: V(-9, 0, 0), cr: V((k === 's' ? 1 : -1) * 60, 0, 2), uc: V(-6, 0, 0), tabla: V(0, -40, 0), robot: V(0, 300, 0), tepsi: V(0, -8, 160), br: this.cad(BRAKET.bb[3] - 1.5, BRAKET.bb[4] - 4, 0).sub(this.brD.p).applyQuaternion(this.brD.q.clone().invert()), vi: V(-2, 0, 0), kv: V(-1, 0, 0), cv: V(-1, 0, 0), tv: V(2, 0, 0), ev: V(1, 0, 0), alyan2: V(15, 34, 0), alyan3: V(18, 44, 0), alyan5: V(24, 56, 0) }[t]?.clone() || V(0, 0, 0);
+    const { t, k } = this.ay(id); if (t === 'kb') return V(...bant(k).tut[this.S && this.x(k)?.yer ? 1 : 0]); return { ta: V(38, 34, 14), ek: V(118, 66, -4), fi: V(-9, 0, 0), cr: V((k === 's' ? 1 : -1) * 60, 0, 2), uc: V(-6, 0, 0), tabla: V(0, -40, 0), robot: V(0, 300, 0), tepsi: V(0, -8, 160), br: this.cad(BRAKET.bb[3] - 1.5, BRAKET.bb[4] - 14, 0).sub(this.brD.p).applyQuaternion(this.brD.q.clone().invert()), vi: V(-2, 0, 0), kv: V(-1, 0, 0), cv: V(-1, 0, 0), tv: V(2, 0, 0), ev: V(1, 0, 0), alyan2: V(15, 34, 0), alyan3: V(18, 44, 0), alyan5: V(24, 56, 0) }[t]?.clone() || V(0, 0, 0);
   }
   /** Yarısı gelmiş bant ve cebin önündeki ekran durduğu yerden sürülür */
   yerinde(o) { return !!o.yerinde; }
   /** Çalışılan yer değişince tepsi ve tabla orada hazır durur: robotun üstünden uçarak gitmez */
-  kur(S, hemen = false) { const y = this.yeri(S), d = this.denkB, gec = hemen || (!!this.sonYer && this.sonYer !== y); this.sonYer = y; this.kayda = null; if (gec || !d || !yerinde_(d, S.b[d.k]) || vidaAl(d, S.b[d.k], basvuruNo(d)) > 0) this.denk = 0; super.kur(S, gec); }
+  kur(S, hemen = false) { const y = this.yeri(S), d = this.denkB, gec = hemen || (!!this.sonYer && this.sonYer !== y); this.sonYer = y; this.kayda = null; if (gec && !hemen) this.askida = null; /* tepsi yer değiştirdi: eldeki alyan arkada asılı kalmasın, tepsiye dönsün */ if (gec || !d || !yerinde_(d, S.b[d.k]) || vidaAl(d, S.b[d.k], basvuruNo(d)) > 0) this.denk = 0; super.kur(S, gec); }
   otur(is) { if (is.id.startsWith('it:')) { const b = bant(is.id.split(':')[1]); if ((is.parca || 0) === b.yolu.length - 1) { this.denk = 2.6; this.denkB = b; } } }
   sonra(S) {
     for (const b of BANTLAR) { const q = this.b[b.k], x = this.x(b.k, S); bantRenk(this.n['kb_' + b.k].g, b, !x.yer && !(x.sec && gelen(S) === b)); q.saydam.visible = yonIsi(S) === 'it:' + b.k; }

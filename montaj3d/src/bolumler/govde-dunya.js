@@ -99,7 +99,7 @@ export class GovdeDunya extends OrtakDunya {
     const { t, k, no } = this.ay(id), b = /^(kb|vi|kv)$/.test(t) && bant(k), x = b && this.x(k, S), T = this.tepsiYeri(S), tepside = (y, z = X_) => durus(V(YER[t][0], y, YER[t][1]).add(T), z, Z_); switch (t) {
       case 'robot': return this.F; case 'br': return { p: this.brD.p.clone(), q: this.brD.q.clone() }; case 'tepsi': return { p: T, q: I_() }; case 'tabla': return { p: this.tablaYeri(simdiki(S)), q: I_() };
       case 'kb': return yerinde_(b, x) ? bantYeri(b, this.F) : x.yer ? this.yolda(b, b.yolu[x.yer - 1][1], x.yer - 1) : !x.sec || !S.b[simdiki(S).k].sec ? this.adayda(k, S) : this.masada(durusu(S, k), b);
-      case 'ka': return S.kar ? this.kartonYeri(+k) : { p: V(YER.ka[0], 0.1 + (+k) * (KARTON.h + 0.1), YER.ka[1]).add(T), q: I_() }; case 'hp': case 'kl': return this.yatik(t, T); case 'tu': return this.telYer(+k, S);
+      case 'ka': return S.kar ? this.kartonYeri(+k) : { p: V(YER.ka[0], 0.1 + (1 - k) * (KARTON.h + 0.1), YER.ka[1]).add(T), q: I_() }; case 'hp': case 'kl': return this.yatik(t, T); case 'tu': return this.telYer(+k, S);
       case 'vi': return durus(V(YER.vi[0], vidaOlc(b.vida).basR + 0.1, YER.vi[1]).add(T), V(0.5, 0, -0.86).normalize(), Y_); case 'hv': return durus(V(YER.hv[0] + (+k - 1) * 14, M3S.basR + 0.1, YER.hv[1]).add(T), V(0, 0, -1), Y_);
       case 'kv': { const l = dudakNo(b), i = l.indexOf(no); return durus(V(YER.kv[0] + i * 9.5, vidaOlc(b.kisa).basR + 0.1, YER.kv[1]).add(T), V(0, 0, -1), Y_); } case 'alyan2': case 'alyan25': case 'alyan3': return tepside({ alyan2: 1.6, alyan25: 1.9, alyan3: 2.2 }[t]);
     } return { p: V(0, 0, 0), q: I_() };
@@ -131,11 +131,11 @@ export class GovdeDunya extends OrtakDunya {
   // ------------------------------------------------------------ yaklaşma, hedef
   yaklas(n, h, uzak = 0) {
     const [t, k] = h.split(':'); if (n.startsWith('alyan')) { const c = this.uc(h); return c && this.alyanDurus(n, c.bas, c.d, 60, { uzun: c.uzun, yuva: c.yuva, kalk: uzak, u: c.u, v: c.v }); }
-    if (t === 'yol') { const b = bant(k); return { p: this.yolda(b, b.yolu[0][0] + uzak, 0).p, q: this.F.q.clone().multiply(bantDurus(b, durusu(this.S, k))) }; } if (t === 'otur') return this.yolda(bant(k), 0); if (h === 'ka') { const y = this.kartonYeri(); y.p.y += uzak; return y; } if (h === 'hi' || h === 'kl') return this.bantta(uzak); if (h === 'hd') return this.bantta(-70 - uzak); if (t === 'lu') return this.telYer(+n.split(':')[1], this.S, uzak + 0.01, +k);
+    if (t === 'yol') { const b = bant(k); return { p: this.yolda(b, b.yolu[0][0] + uzak, 0).p, q: this.F.q.clone().multiply(bantDurus(b, durusu(this.S, k))) }; } if (t === 'otur') return this.yolda(bant(k), 0); if (h === 'ka') { const y = this.kartonYeri(); y.p.y += uzak; return y; } if (h === 'hi' || h === 'kl') return this.bantta(uzak); if (h === 'hd') return this.bantta(-90 - uzak); if (t === 'lu') return this.telYer(+n.split(':')[1], this.S, uzak + 0.01, +k);
     if (this.vidaYuz(h)) return this.vidaDurus(h, (h === 'ps' ? AS.vida.boy : n === 'm320' ? HOP.boy : n === AS.kisa.nesne ? AS.kisa.boy : H.vidaAcik) + uzak); return null;
   }
   hedefNokta(h, n) {
-    if (n?.startsWith('alyan')) { const c = this.uc(h); if (c) return c.bas.clone(); } if (h === 'cek' || h === 'sec') return this.tut(n); if (h === 'ka') return this.kartonYeri().p; const m = this.cer('kb_os'), yer = (p) => p.applyQuaternion(m.q).add(m.p); if (h === 'hi' || h === 'hd') return yer(HY.clone().addScaledVector(HD, h === 'hi' ? 20 : -48)); if (h === 'kl') return yer(KY.clone().addScaledVector(HD, 6));
+    if (n?.startsWith('alyan')) { const c = this.uc(h); if (c) return c.bas.clone(); } if (h === 'cek' || h === 'sec') return this.tut(n); if (h === 'ka') return this.kartonYeri().p; const m = this.cer('kb_os'), yer = (p) => p.applyQuaternion(m.q).add(m.p); if (h === 'hi' || h === 'hd') return yer(HY.clone().addScaledVector(HD, h === 'hi' ? 20 : -90)); if (h === 'kl') return yer(KY.clone().addScaledVector(HD, 6));
     const [t, k, y] = h.split(':'); if (t === 'lu') return this.ucYeri(+k).p; if (t === 'yol') return this.cad(...bant(k).yan[y]); if (t === 'otur') { const b = bant(k), d = this.yolda(b, 0); return V(...b.tut[1]).applyQuaternion(d.q).add(d.p); } const f = this.vidaYuz(h); return f ? f.p.clone().addScaledVector(f.d, 1) : V(0, 0, 0);
   }
   kayYol(is, h) { const b = bant(h.split(':')[1]), i = is.parca || 0, [bas, son] = b.yolu[i]; return { a: this.yolda(b, bas, i), b: this.yolda(b, son, i), yon: V(...parcaYon(b, i)).applyQuaternion(this.F.q).negate(), boy: bas - son }; }
@@ -143,12 +143,12 @@ export class GovdeDunya extends OrtakDunya {
   kayKoy(l, k, gir) { super.kayKoy(l, k, gir); this.kayda = this.ay(l.id).k; }
   cekYol(is) { return { yon: V(is.id === 'son' ? -1 : 1, 0, 0), dayan: true }; }
   tutYerel(id) {
-    const { t, k } = this.ay(id); if (t === 'kb') return V(...bant(k).tut[this.S && this.x(k)?.yer ? 1 : 0]); if (t === 'hp') return HY.clone(); if (t === 'kl') return KY.clone(); return { hv: V(1, 0, 0), ka: V(0, 1, 0), tu: V(-10, 0, 0), tabla: V(0, -40, 0), robot: V(0, 300, 0), tepsi: V(0, -8, 160), br: this.cad(BRAKET.bb[3] - 1.5, BRAKET.bb[4] - 4, 0).sub(this.brD.p).applyQuaternion(this.brD.q.clone().invert()), vi: V(-2, 0, 0), kv: V(-1, 0, 0), alyan2: V(15, 34, 0), alyan25: V(17, 38, 0), alyan3: V(18, 44, 0) }[t]?.clone() || V(0, 0, 0);
+    const { t, k } = this.ay(id); if (t === 'kb') return V(...bant(k).tut[this.S && this.x(k)?.yer ? 1 : 0]); if (t === 'hp') return HY.clone(); if (t === 'kl') return KY.clone(); return { hv: V(1, 0, 0), ka: V(0, 1, 0), tu: V(-10, 0, 0), tabla: V(0, -40, 0), robot: V(0, 300, 0), tepsi: V(0, -8, 160), br: this.cad(BRAKET.bb[3] - 1.5, BRAKET.bb[4] - 14, 0).sub(this.brD.p).applyQuaternion(this.brD.q.clone().invert()), vi: V(-2, 0, 0), kv: V(-1, 0, 0), alyan2: V(15, 34, 0), alyan25: V(17, 38, 0), alyan3: V(18, 44, 0) }[t]?.clone() || V(0, 0, 0);
   }
   /** Yarısı itilmiş bant durduğu yerden sürülür */
   yerinde(o) { return !!o.yerinde; }
   /** Sıra öbür banda geçince tepsi ve tabla robotun o yanında hazır durur: üstünden uçarak gitmez */
-  kur(S, hemen = false) { const s = simdiki(S), d = this.denkB, gec = hemen || (!!this.sonB && this.sonB !== s.k); this.sonB = s.k; this.kayda = null; if (gec || !d || !yerinde_(d, S.b[d.k]) || (basvuruNo(d) !== null && vidaAl(d, S.b[d.k], basvuruNo(d)) > 0)) this.denk = 0; super.kur(S, gec); }
+  kur(S, hemen = false) { const s = simdiki(S), d = this.denkB, gec = hemen || (!!this.sonB && this.sonB !== s.k); this.sonB = s.k; this.kayda = null; if (gec && !hemen) this.askida = null; /* tepsi öbür yana geçti: eldeki alyan arkada asılı kalmasın, tepsiye dönsün */ if (gec || !d || !yerinde_(d, S.b[d.k]) || (basvuruNo(d) !== null && vidaAl(d, S.b[d.k], basvuruNo(d)) > 0)) this.denk = 0; super.kur(S, gec); }
   otur(is) { if (is.id.startsWith('it:')) { const b = bant(is.id.split(':')[1]); if ((is.parca || 0) === b.yolu.length - 1) { this.denk = 2.6; this.denkB = b; } } }
   sonra(S) {
     const s = simdiki(S); for (const b of BANTLAR) { const q = this.b[b.k], x = this.x(b.k, S); bantRenk(this.n['kb_' + b.k].g, b, !x.yer && !(x.sec && gelen(S) === b)); q.saydam.visible = yonIsi(S) === 'it:' + b.k; }

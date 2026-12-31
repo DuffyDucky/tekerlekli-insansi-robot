@@ -83,6 +83,7 @@ export function numaraCiz({ E, arayuz, dunya }, b, d, { guc = 1, yalniz, takili 
     if (yalniz && !yalniz.includes(h.no)) continue; const { p, n } = delikYeri(b, h.no, d), q = E(p); if (q.z >= 1) continue; const sx = h.is === 'braket' ? 0 : Math.sign(q.x - O.x) || 1; l.push({ no: h.no, q, on: n.dot(kam.clone().sub(p)) > 0, sx, x: q.x + sx * (R + 15), y: q.y - (sx ? 0 : R + 16) });
   }
   /* aynı kenardaki numaralar küçük ekranda üst üste binmesin */ for (const s of [-1, 1]) { const k = l.filter((h) => h.sx === s).sort((a, e) => a.y - e.y); for (let t = 0; t < 3; t++) for (let i = 1; i < k.length; i++) { const e = (ARA - (k[i].y - k[i - 1].y)) / 2; if (e > 0) { k[i].y += e; k[i - 1].y -= e; } } }
+  /* karşı kenardakiler ve ortadaki 1 de değmesin */ for (let t = 0; t < 4; t++) l.forEach((a, i) => l.slice(i + 1).forEach((e) => { const x = e.x - a.x, y = e.y - a.y, u = Math.hypot(x, y) || 1, g = (ARA - 0.5 - u) / 2; if (g > 0) { a.x -= x / u * g; a.y -= y / u * g; e.x += x / u * g; e.y += y / u * g; } }));
   if (kirp) for (const h of l.splice(0)) if (h.y - R > arayuz.ustAlt()) l.push(h);
   c.globalAlpha = guc; for (const { no, q, on, x, y } of l) {
     const v = takili.includes(no); if (!v && on) arayuz.cift((k) => k.arc(q.x, q.y, 7.5, 0, 7), 1.4, '#fff'); c.beginPath(); c.arc(x, y, R, 0, 7); c.fillStyle = v ? '#1f8a4c' : on ? '#fff' : 'rgba(255,255,255,.62)'; c.fill(); c.lineWidth = 2; c.strokeStyle = v ? '#0f5c30' : b.koyu[1]; if (!on) c.setLineDash([3, 2.5]); c.stroke(); c.setLineDash([]);

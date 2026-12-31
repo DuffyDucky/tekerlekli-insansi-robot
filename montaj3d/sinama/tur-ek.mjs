@@ -19,11 +19,11 @@ export function kadraj(r, W, H, orta) {
   for (const [k, x, y] of r.num) { if (x < 9 || y < 9 || x > W - 9 || y > H - 9) o.push(`NUMARA ${k} kenarda ${x},${y}`); for (const [m, p] of Object.entries(r.P)) if (ic([x, y], p, 6)) o.push(`NUMARA ${k} ${m} üstünde ${x},${y}`); }
   return o;
 }
-/** Her iş ayrı: kadraj ölçülür; kareli kipte işin başı (a) ve hareketin ortası (b) çekilir. Kusur sayılır, koşu durmaz */
+/** Her iş ayrı (ISLER=ad,ad: yalnız onlar; DOK=<ifade>: her işte sayfadaki değerini de yazar): kadraj ölçülür; kareli kipte işin başı (a) ve hareketin ortası (b) çekilir. Kusur sayılır, koşu durmaz */
 export async function cerceve(X, kareli) {
   const { ev, git_, bek, foto, fare, B, W, H, BAS, sureBitti, durak, den } = X, ids = await ev('__sinama.isler'), top = []; await ev(OLC); let i = BAS;
   const yaz = (id, l, ek) => { for (const x of l) { top.push(x); console.log(`KADRAJ ${id}${ek}: ${x}`); } };
-  for (; i < ids.length; i++) { if (i > BAS && sureBitti()) return durak(i, ids.length); const id = ids[i], ad = `kare-${B}-${W}-${String(i).padStart(2, '0')}-${id.replace(/:/g, '_')}`; await git_(id); await bek(900);
+  for (; i < ids.length; i++) { if (i > BAS && sureBitti()) return durak(i, ids.length); const id = ids[i]; if (process.env.ISLER && !process.env.ISLER.split(',').includes(id)) continue; const ad = `kare-${B}-${W}-${String(i).padStart(2, '0')}-${id.replace(/:/g, '_')}`; await git_(id); await bek(900); if (process.env.DOK) console.log('DOK', id, JSON.stringify(await ev(process.env.DOK)));
     yaz(id, kadraj(await ev('CER()'), W, H), ''); if (!kareli) continue; await foto(ad + '-a'); if (await ev(`!!__sinama.P.esit?.(__sinama.montaj.oneri().is)`)) continue;
     await X.cevirDugme(); let p = { x: W / 2, y: H / 2 }, y = null; const oku = async (dt) => (y = await ev(`(()=>{const q=__sinama.etk.yol({x:${p.x},y:${p.y}},${dt}),l=__sinama.etk.el;return{x:q.x,y:q.y,f:l?.faz,k:l?.k||0,n:__sinama.montaj.gecmis.length}})()`)); await oku(0.016); p = y; const n0 = y.n; await fare('mouseMoved', p.x, p.y, 0); await fare('mousePressed', p.x, p.y, 1); let oldu = false;
     for (const son = Date.now() + 12000; Date.now() < son;) { await oku(0.02); if (y.n > n0) break; if (y.f && y.f !== 'tasi' && y.k > 0.4) { oldu = true; break; } p = y; await fare('mouseMoved', p.x, p.y, 1); await bek(8); }
