@@ -14,5 +14,6 @@ import { GOVDE_BANTLARI } from './govde-bolum.js';
 import { GOGUS } from './gogus-bolum.js';
 import { OMUZ_EKLEMI } from './omuz-eklemi-bolum.js';
 import { DIRSEK_EL } from './dirsek-el-bolum.js';
-export const BOLUMLER = [HAZIRLIK, ISKELET, ALT_PLAKA, ARKA_SAG, OBUR_UC, ALT_KAT, GUC_KATI, ELEKTRONIK_KATI, OMUZ, BOYUN, ETEK, GOVDE_BANTLARI, GOGUS, OMUZ_EKLEMI, DIRSEK_EL];
-export const SIRADA = ['Kolu takma ve arka kapaklar', 'Kafa'];
+import { KOL_TAKMA } from './kol-takma-bolum.js';
+export const BOLUMLER = [HAZIRLIK, ISKELET, ALT_PLAKA, ARKA_SAG, OBUR_UC, ALT_KAT, GUC_KATI, ELEKTRONIK_KATI, OMUZ, BOYUN, ETEK, GOVDE_BANTLARI, GOGUS, OMUZ_EKLEMI, DIRSEK_EL, KOL_TAKMA];
+export const SIRADA = ['Kafa'];

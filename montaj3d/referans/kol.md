@@ -13,6 +13,7 @@ Koordinat (mm): X sağ-sol, Y yukarı, Z ileri (yüz +Z). **"Sağ" = robota önd
 3. **S2 hornunun servo açısı hiçbir kayıtta tam değil.** Biri "servo 30°'deyken" diyor, kol pozunu yazmıyor; öteki "kol dişe dayalıyken (4,3°)" diyor, servo açısını yazmıyor. İkisi birlikte tutarlı: servo ortası = kol 64° açık, erişim −26…154° [H]. Ama servo test cihazının ortasında (1500 µs) kol aşağıdayken takan biri kolu en çok 94°'ye kaldırabilir (sınır 120°).
 4. **Alım listesinde olmayanlar:** servo test cihazı ve pili (montaj 8'den beri açık), 0,3 / 0,4 mm sentil. Mumlu ip Ø0,4 (A154) ile JR seti (A152) listede ama satıcısı yok.
 5. **Kayıttaki sırayla kaset takılamıyor [C].** Kaset gövdesinin arka plakasındaki kablo yarığı (ψ 211–217, r 48–56) **kapalı delik**; kabuktaki yarık ise Ø84'e açık. Uzatmanın bir ucu gövdedeki demette, öbür ucuna G2'de S2 eki yapılıyor; kaset G4'te geliyor. Ekten sonra kablo delikten geçirilemez. Rehberde sıra değişti: gövde üç uca **ekten önce** geçirilir ve asılı bekler. Kalıcı çözüm: deliği kenara açmak ya da fişli ek kullanmak. Kanıt: `sinama/blok12-arac/kol_yarik.py`.
+6. **Uzatmanın ucu ek için yetişmiyor [H].** Kayıttaki uzatma boyu (dirsek ve bilek 1856 mm) kablonun son yerine göre hesaplı, montaj payı yok. Bilek servosunun kablosu tüpün girişine yalnız ≈ 0,5 mm artanla ulaşıyor; yani modül tüpün altında dururken ek yeri de modülle birlikte aşağıdadır. Elin girmesi için modül 75 mm aşağıda duruyor (seçim): uzatma ucu ≈ 75 mm kısa kalır. Omuzdaki bağ açılsa bile kol aşağıdayken 80 mm'lik paydan en çok ≈ 50 mm gelir. Rehberde çözüm [Ö]: montaj 14'te dirsek ve bilek uzatmasının ucunda **80 mm ek payı** (ilk işaret 200 → 280, 235 → 315 mm); ek yapılınca fazlası tüpün içinde katlanır, omuz bağı yerinde kaldığı için paya karışmaz. Denenmedi. İki uzatma kayıttaki boydan 80 mm uzun kesilmeli (kol başına 2, toplam 4 kablo).
 
 ## 2. Kaynaklar çelişince geçerli olan
 
@@ -137,3 +138,27 @@ Kablaj 16 dersi henüz yok. Bölüm ek yapmaz: "burada dur" der, yapılacak eki 
 ## 8. Bakılmadı
 
 Somun ve rulmanların gerçek ölçüsü, baskı payı, kablo sertliği, elle sıkma hissi. K noktası tabanının (28 × 28) çatala ve erkek JR'nin (10,3 × 4) tüp penceresine sığması kayıtta da açık.
+
+## 9. Denetimlerden ve bölümler yazılırken çıkanlar [C]
+
+| Bulgu | Ölçü | Nerede işe yaradı |
+|---|---|---|
+| Tambur vidaları (3 × M3×8) | Dişi göbekte: ısıyla gömülen pirinç somunlar | 14 |
+| S2 ortadayken kolun görünüşü | Göbek 45° öne dönük olduğundan kol yataydan yalnız 18° aşağıda görünür; açı göbeğin yan yüzünden ölçülür | 14 |
+| Kablonun ilk işareti (kol ucundan) | Dirsek 200 + 80, bilek 235 + 80, yana 45 mm (rehber şemaları 32–41, 5 mm'ye yuvarlı; 80 mm ek payı, § 1 madde 6) | 14 |
+| Kolun açık yüzü ve yarık | Tüpün penceresi, bileziğin yarığı ve ön kolun açık yüzü aynı yanda: arkada | 16'nın yön kuralı |
+| Dirsek servosunun alt iki cıvatası | Kısa uca 13,9 mm yer var, 18 gerek: yalnız alyanın uzun ucu girer | 15 |
+| Bilezik vidası | Baş dışta: içten alyan sığmaz. Somun 173,5–177,5, pul 177,5–178, yarık 183–187, kulak 178–192 | 16 |
+| Tüp ve halka oluk | Tüpün altı y 1100, oluğun dibi 1099, bileziğin üstü 1125: 25 mm girer. Pencere y 1181–1205 | 16 |
+| Arka servis kapağının kutusu | parts.json x −137…137 yazar, **yanlış**; ağdan ±80, y 815–1005, z −88…−82,5 | 16 (veri dosyası ağdan ölçer) |
+| Kapak vidaları | 22 × M3×6; 2 mm alyan 22 yerin hepsinde her yönden girer | 16 |
+| Kapak sırası | Kayıt arka kapağı önce sayar; bölüm hub'lı üst kapağı önce kapatır: üç kabloyla asılı beklemesin | 16 (bitiş kartında söylenir) |
+
+### 15 ve 16'nın bağımsız denetiminden çıkanlar
+
+- **Takılı ama sıkılmamış bilezik modülü taşımaz [C].** Vidalar tüpten geçmiyor: tüpün dış yarıçapı 28, vidanın eksene en yakın yeri 33,25 mm; tırnak ya da kilit yok. Bilezik sıkılana kadar biri ≈ 370 g'lık modülü alttan tutar, kol yana açılırken de. Bölüm bunu dört işte söylüyor.
+- Bilek hornu artıdan çarpıya üç dişte döner (3 × 14,4 = 43,2°), bir dişte değil.
+- Çatalın pulsuz M3×12'si servoya dayanmaz, hornun arkasından ≈ 0,7 mm çıkar; 1,7 mm girme yalnız flanşta geçerli.
+- Arka kapak baş aşağıyken hiçbir delik denk gelmez (≈ 30 mm kaçık).
+- 16'daki deneme kablaj 18 "Devreye alma"dır; "ilk enerji" kablaj 17'dir ve kabuk kapanmadan önce yapılmıştır. Kablaj 16, 17 ve 18 daha hazır değil.
+- Hub'ın girişlerinin yeri ve hangi ucun aşağı baktığı kayıtta yok: bölüm yön söylemiyor, yalnız girişlerin önü boş kalsın diyor.

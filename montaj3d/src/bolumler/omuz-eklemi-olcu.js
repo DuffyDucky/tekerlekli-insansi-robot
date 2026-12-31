@@ -27,8 +27,8 @@ export const S1ORTA = 45, S2ORTA = 64, DIS = 4.3, ALT = 5, UST = 120, S1ARALIK =
 export const DURUS = { orta: [S1ORTA, S2ORTA], asagi: [0, ALT], yukari: [0, UST], yana: [0, 90], dinlen: [0, ALT] };
 /** Kaset: kapağın havada geldiği x payı, önden gelme yolu, lop boyu (işaretten işarete) */
 export const HAVA = 3.3, LOP = 171.4, LOPK = 5, S2LOP = 80, IPUCU = 80;
-/** İlk işaretin kablonun kol ucundan uzaklığı: tüpteki ek yeri → pencere → bağ → pay → tambur bağı (rehber şemaları 32–41'in boyları, 5 mm'ye yuvarlı; üretim karşılaştırır) */
-export const ISARET1 = { dirsek: 200, bilek: 235, yana: 45 };
+/** İlk işaretin kablonun kol ucundan uzaklığı: tüpteki ek yeri → pencere → bağ → pay → tambur bağı (rehber şemaları 32–41'in boyları, 5 mm'ye yuvarlı; üretim karşılaştırır). EKPAY: montaj 16'da modül tüpün 75 mm altındayken ekin yapılabilmesi için dirsek ve bilekte bırakılan pay, sonra tüpün içinde katlanır [öneri, denenmedi; referans/kol.md § 1] */
+export const EKPAY = 80, ISARET1 = { dirsek: 200 + EKPAY, bilek: 235 + EKPAY, yana: 45 };
 /** Kablo (rehber şemaları 37–43): yarık, bağ, göbeğin arkası, K noktası, tüpün penceresi. psi: arkadan aşağı ve öne artan açı (S1 ekseninde) */
 export const KABLO = { yarik: [152, 1226.9, 29.1], x: 155.9, tambur: 145, duvar: 228, ric: 41.1, rdis: 73.1, g2: [165.5, 1255, -32.6], k: [193, 1244, -38.6], pencere: [185, 1193, -31], icer: [185, 1165, -1.2], ek: [174, 1281, -31.4], gecis: [[163.5, 1248.9, -31.9], [160.1, 1243.8, -30], [157, 1239.3, -26.9]], s2: [[191.4, 1249, -38.6], [184.7, 1253, -38.6], [174.1, 1253.1, -38.6], [163.5, 1251.9, -38.6], [155.7, 1253.4, -38.6], [150.4, 1259.2, -38.6], [152.7, 1266.3, -38.6], [160.3, 1266.6, -38.4], [164.9, 1260.3, -34.3]], cikis: [[155.9, 1209.8, 40.6]], bagD: [226.5, 230], bagT: [148, 156] };
 /** U'nun kendi biçimi: iç koşudan ayrıldığı yere göre [ψ artışı, r]. Elastika, rehber şeması 42; sonu dış duvara değer */
@@ -46,4 +46,4 @@ export const psiYer = (p, r) => [r * Math.cos(p * der), -r * Math.sin(p * der)];
 export const TEPSI = { x: 215, z: [0, 240] }, TEPSIYER = { x: 175, y: 1105, z: -125 };
 /** Yanlış yerleştirmelerin ölçüleri (kol.md § 3, § 7; üretim CAD'den yeniden ölçer) */
 export const OLCUM = { gobekAlyan: 13, uzunGirer: 1.7, milKacik: 20, hvCikik: HVBAS };
-export const hesap = () => ({ ...OLCUM, s1: S1ORTA, s2: S2ORTA, ufuk: Math.round(Math.asin(Math.cos(S2ORTA * der) * Math.cos(S1ORTA * der)) / der), ust: UST, ustYatay: UST - 90, is1: ISARET1, catalAlt: ALT, dis: DIS, lop: LOP, lopEn: +(LOP - LOPK).toFixed(1), hava: HAVA, s2lop: S2LOP, ipucu: IPUCU, uzunFark: 12 - 8, ipKes: 3, kanal: 4.8, disAci: +(360 / 25).toFixed(1) });
+export const hesap = () => ({ ...OLCUM, s1: S1ORTA, s2: S2ORTA, ufuk: Math.round(Math.asin(Math.cos(S2ORTA * der) * Math.cos(S1ORTA * der)) / der), ust: UST, ustYatay: UST - 90, is1: ISARET1, ekPay: EKPAY, catalAlt: ALT, dis: DIS, lop: LOP, lopEn: +(LOP - LOPK).toFixed(1), hava: HAVA, s2lop: S2LOP, ipucu: IPUCU, uzunFark: 12 - 8, ipKes: 3, kanal: 4.8, disAci: +(360 / 25).toFixed(1) });

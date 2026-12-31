@@ -7,7 +7,7 @@ const halka = (r1, r0, h, m) => { const s = new THREE.Shape().absarc(0, 0, r1, 0
 /** userData.somun: { 1, 2 } saplamaların somunu, tel bağlı değilken gizlenir */
 export function anahtar({ plaka, govde, sap, kol, oy, kat }) {
   const g = new THREE.Group(), y0 = -plaka, y1 = y0 - govde.h, k = mal('#c4242b', { roughness: 0.4 }); g.add(silindir(govde.r, govde.r, govde.h - 8, siyah(), 0, (y0 + y1) / 2, 0, 'y', 56), silindir(govde.r - 2, govde.r - 2, govde.h, koyu(), 0, (y0 + y1) / 2, 0, 'y', 56));
-  g.add(silindir(kol.r, kol.r, plaka + 6, koyu(), 0, 3 - plaka / 2, 0, 'y', 40), torna([[0, 5], [kol.r, 5], [kol.r, 9], [kol.r - 1, 10.5], [0, 10.5]], k, 'y', 40), kutu(9, kol.h - 9, kol.r * 2 - 1.5, k, 0, 9 + (kol.h - 9) / 2, 0, 3), kutu(1.8, 0.3, 9, mal('#fbfbf7'), 0, kol.h + 0.1, 6));
+  const kl = g.userData.kol = new THREE.Group(); /* dönen kol: 16. bölüm çevirir */ g.add(silindir(kol.r, kol.r, plaka + 6, koyu(), 0, 3 - plaka / 2, 0, 'y', 40), kl); kl.add(torna([[0, 5], [kol.r, 5], [kol.r, 9], [kol.r - 1, 10.5], [0, 10.5]], k, 'y', 40), kutu(9, kol.h - 9, kol.r * 2 - 1.5, k, 0, 9 + (kol.h - 9) / 2, 0, 3), kutu(1.8, 0.3, 9, mal('#fbfbf7'), 0, kol.h + 0.1, 6));
   g.userData.somun = {}; for (const [no, s] of [[1, -1], [2, 1]]) { const x = -s * sap.x, z = s * sap.z; g.add(silindir(sap.r, sap.r, sap.h, pirinc(), x, y1 - sap.h / 2, z, 'y', 28)); for (let y = y1 - 3; y > y1 - sap.h + 1; y -= 2) g.add(silindir(sap.r + 0.15, sap.r + 0.15, 0.7, celik(), x, y, z, 'y', 28)); const n = silindir(8.6, 8.6, 6, celik(), x, -oy - (no === 2 ? kat : 0) - 4.2, z, 'y', 6); g.userData.somun[no] = n; g.add(n); }
   return g;
 }

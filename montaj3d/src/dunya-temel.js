@@ -16,7 +16,7 @@ export class DunyaTemel {
     // tuzak: kırmızı hayalet alet
     this.hayalet = new THREE.Group(); sahne.s.add(this.hayalet); this.hayalet.visible = false; this.kirmizi = new THREE.MeshStandardMaterial({ color: '#ff3b2f', emissive: '#c01808', emissiveIntensity: 0.6, transparent: true, opacity: 0.55, depthWrite: false });
   }
-  ekle(id, g, o = {}) { this.sahne.s.add(g); return (this.n[id] = { id, g, p: V(0, 0, 0), q: Q(), h: null, tw: null, ...o }); }
+  ekle(id, g, o = {}) { g.name ||= id; this.sahne.s.add(g); return (this.n[id] = { id, g, p: V(0, 0, 0), q: Q(), h: null, tw: null, ...o }); }
   alyanOlcu(id) { return ALYAN[{ alyan3: 3, alyan25: 2.5, alyan2: 2, alyan4: 4, alyan5: 5 }[id]]; }
   get oynuyor() { return Object.values(this.n).some((o) => o.tw); }
   /** Alyan: uç yuvada, kol açısı ψ (derece, dikler() tabanında). bas: başın üstü, d: dışa */

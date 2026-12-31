@@ -6,7 +6,7 @@
 # Günlük: $G/n-<bölüm>-<boy>-<kip>.txt; ilk satırı adayın md5'i. Kesilirse aynı komut kaldığı işten sürer, biten koşu yinelenmez; aday değişirse o koşu baştan başlar. Durdurmak: $G/DUR dosyası (parça bitince durur, sürdürmeden önce sil).
 # env: BOLUMLER, BOYLAR (süz), SN (bir parçanın süresi, sn), KAPI (hata ayıklama kapısı), HTML (başka aday), KURU=1 (koşmaz, yapılacakları yazar), SAHTE=<js> (Edge açmadan sıralamayı sınamak için)
 . "$(dirname "${BASH_SOURCE[0]}")/ortak.sh"; D=sinama/blok12-arac; export LALE_GECICI="$G/tur" KAPI=${KAPI:-9333} SN=${SN:-240}; mkdir -p "$LALE_GECICI"; [ -f "$LALE_HTML" ] || { echo "aday yok: $LALE_HTML"; exit 9; }
-IZ=$(md5sum < "$LALE_HTML" | cut -c1-32); B3="1280x720 1254x627 1870x861"; YENI="omuz-eklemi dirsek-el"; UC="omuz-eklemi dirsek-el"; ESKI="hazirlik iskelet alt-plaka arka-sag obur-uc alt-kat guc-kati elektronik-kati omuz boyun etek govde gogus"
+IZ=$(md5sum < "$LALE_HTML" | cut -c1-32); B3="1280x720 1254x627 1870x861"; YENI="omuz-eklemi dirsek-el kol-takma"; UC="omuz-eklemi dirsek-el kol-takma"; ESKI="hazirlik iskelet alt-plaka arka-sag obur-uc alt-kat guc-kati elektronik-kati omuz boyun etek govde gogus"
 liste() { case $1 in # her satır: bölüm boy kip
   kare) for b in $YENI; do for y in 1280x720 1254x627; do echo $b $y kare; done; done;;
   kadraj) for b in $YENI; do echo $b 1870x861 cerceve; done;;

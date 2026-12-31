@@ -6,6 +6,40 @@ const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), BO
 const [PI_, PN] = (process.env.PARCA || '0/1').split('/').map(Number);
 /** bölüm → [ad, dosya, aranan (tek yerde), yerine, 'dunya': dunya-bolum.mjs yakalar] */
 const B = {
+  // blok 12: kolu takma ve kapaklar
+  'kol-takma': [
+    ["eksiz modül yukarı", Y + 'kol-takma.js', "...is_('sok:sag', ['ek:sag', 'Önce iki eki bitir. Modül yukarı çıkınca eklere ulaşamazsın.'])", "...is_('sok:sag')"],
+    ["tüpsüz bilezik vidası", Y + 'kol-takma.js', "...is_('bc:sag', ['sok:sag', 'Bilezik daha tüpü sarmıyor. Önce modülü yukarı sür.'])", "...is_('bc:sag')"],
+    ["kol açılmadan sıkma", Y + 'kol-takma.js', "...is_('bsik', ['yan', 'Önce kolu yana aç. Somunların önünde kabuk var, lokma girmiyor.'])", "...is_('bsik')"],
+    ["denemeden önce kapak sırası", Y + 'kol-takma.js', "'hub', 'hk', 'dur', 'ust', 'uv',", "'hub', 'hk', 'ust', 'dur', 'uv',"],
+    ["sigorta kapağı sırttan önce", Y + 'kol-takma.js', "...is_('h1', DEN, ['asik', 'Önce sırttaki iki kapağı bitir.'])", "...is_('h1', DEN)"],
+    ["deneme kapısı üst kapakta düştü", Y + 'kol-takma.js', "...is_('ust', DEN, ['hub',", "...is_('ust', ['hub',"],
+    ["modül doğru yönde başlıyor", Y + 'kol-takma.js', "'mod:sag': [2, 4]", "'mod:sag': [0, 4]"],
+    ["arka kapak yön sormuyor", Y + 'kol-takma.js', ", ark: [1, 2] }", " }"],
+    ["yön yanıtı talimatta", Y + 'kol-takma.js', "t: 'Sol kol: SOL yazan modülü öbür tüpün altına koy. Yarığın yanını yine sen bul.'", "t: 'Sol kol: SOL yazan modülü öbür tüpün altına koy, yarığı arkada.'"],
+    ["mantar başında kişi düştü", Y + 'kol-takma.js', "Denemede bir kişi hep mantarda durur, kolların", "Denemede kolların"],
+    ["akü ayırma düştü", Y + 'kol-takma.js', " Bitince aküyü kendi fişinden ayır.", ""],
+    ["solda kulak uyarısı düştü", Y + 'kol-takma.js', "sen sıkarsın, kulaklar değmeden durursun;", "sen sıkarsın;"],
+    ["ters kutup uyarısı düştü", Y + 'kol-takma.js', ": damarları eşle, ters kutup servoyu yakar.", "."],
+    ["gevşek bilezikte modülü tutan yok", Y + 'kol-takma.js', " Modülü tutan elini çekme: bilezik sıkılana kadar tüpten kayar.", ""],
+    ["ek yaparken akü uyarısı düştü", Y + 'kol-takma.js', "Akü fişi ayrı olsun. Dirsek fişle", "Dirsek fişle"],
+    ["düşen vida uyarısı düştü", Y + 'kol-takma.js', "Eteğin içine vida düşerse önce onu bul. ", ""],
+    ["yanlış alyan bilezikte", Y + 'kol-takma.js', "bs: ['alyan25', 'M3']", "bs: ['alyan3', 'M3']"],
+    ["sol modül sağ tüpe götürülemiyor", Y + 'kol-takma.js', "case 'mod': return v(yakin(S, `mod:${k}`), 'al');", "case 'mod': return v(b === k && yakin(S, `mod:${k}`), 'al');"],
+    ["denemeden kapak gösterilmiyor", Y + 'kol-takma.js', "const on = z('ust', 3) ||", "const on = z('ust') ||"],
+    ["yarık 3 mm", Y + 'kol-takma-olcu.js', "YARIK = [183, 187]", "YARIK = [183, 186]"],
+    ["tüpün altı kaçık", Y + 'kol-takma-olcu.js', "TUP = { alt: 1100", "TUP = { alt: 1098"],
+    ["bilezik vidası yeri", Y + 'kol-takma-olcu.js', "p: [[192.5, 1119.05,", "p: [[192.5, 1117.05,"],
+    ["arka kapak vidası yeri", Y + 'kol-takma-olcu.js', "[-74, 885.98,", "[-74, 888.98,"],
+    ["hub yeri", Y + 'kol-takma-olcu.js', "bb: [35, 1085, -78.48,", "bb: [38, 1085, -78.48,"],
+    ["sol modül sağa", Y + 'kol-takma-dunya.js', "case 'md': return !v ? 'mod:' + s", "case 'md': return !v ? 'mod:sag'", 'dunya'],
+    ["modül takozda değil, tablada", Y + 'kol-takma-olcu.js', "ASKI = 75", "ASKI = 175", 'dunya'],
+    ["tepside ters kapak yerine de ters", Y + 'kol-takma-dunya.js', "q: don(d, yon * PI) }; }", "q: don(d, PI + yon * PI) }; }", 'dunya'],
+    ["sol bilezik vidası içeriden", Y + 'kol-takma-dunya.js', "bvD(s, i, ac = 0) { const x = yanS(s),", "bvD(s, i, ac = 0) { const x = 1,", 'dunya'],
+    ["kol açılmıyor", Y + 'kol-takma-dunya.js', "this.po.sag = ACIK.dinlen + (ACIK.yana - ACIK.dinlen) * yu;", "this.po.sag = ACIK.dinlen + 20 * yu;", 'dunya'],
+    ["ekler modülden kopuk", Y + 'kol-takma-dunya.js', "[185, EKY + 0.2, ON[2]]", "[185, EKY + 30, ON[2]]", 'dunya'],
+    ["dört kapak vidası tablanın içinde", Y + 'kol-takma-dunya.js', "M3B.basR + 0.1, b), Z_, Y_)", "M3B.basR - 4, b), Z_, Y_)", 'dunya'],
+  ],
   // blok 12: dirsek ve el
   'dirsek-el': [
     ["somunsuz dirsek servosu", Y + 'dirsek-el.js', "...is_('ds:sag', ['som', 'Önce dört somunu ceplerine koy. Servo girince ceplere ulaşmak zorlaşır.'])", "...is_('ds:sag')"],
@@ -20,7 +54,7 @@ const B = {
     ["el doğru yönde başlıyor", Y + 'dirsek-el.js', "'el:sag': [1, 2]", "'el:sag': [0, 2]"],
     ["sol el uyarısı düştü", Y + 'dirsek-el.js', "u: `Avuç yine gövdeye, pirinç somunlu iç duvarın yanına bakar. ${E3}`", "u: `${E3}`"],
     ["pil ayırma düştü", Y + 'dirsek-el.js', "u: 'Önce cihazın pilini ayır. Hornu öbür elinle tut, mil dönmesin.'", "u: 'Hornu öbür elinle tut, mil dönmesin.'"],
-    ["anahtar girmez uyarısı düştü", Y + 'dirsek-el.js', "u: `Buraya 7 mm anahtar girmez. Somunla", "u: `Somunla"],
+    ["anahtar girmez uyarısı düştü", Y + 'dirsek-el.js', " Buraya 7 mm anahtar girmez: somunla", " Somunla"],
     ["elle denenmedi düştü", Y + 'dirsek-el.js', "yolu çizimden hesaplandı, elle denenmedi.", "yolu hesaplandı."],
     ["kısa vida çatala uyuyor", Y + 'dirsek-el.js', "case 'm38': return v(y('cv'), 'cv').concat(", "case 'm38': return [].concat("],
     ["yanlış alyan kabul", Y + 'dirsek-el.js', "da: ['alyan3', 'M4'], ba", "da: ['alyan25', 'M4'], ba"],
@@ -822,7 +856,7 @@ const B = {
 const kopya = (a, b) => { fs.mkdirSync(b, { recursive: true }); for (const e of fs.readdirSync(a, { withFileTypes: true })) e.isDirectory() ? kopya(path.join(a, e.name), path.join(b, e.name)) : fs.copyFileSync(path.join(a, e.name), path.join(b, e.name)); };
 const oku = (n) => fs.readFileSync(n, 'utf8').replace(/\r\n/g, '\n'), kur = () => { fs.rmSync(GEC, { recursive: true, force: true }); fs.mkdirSync(GEC, { recursive: true }); kopya(path.join(KOK, 'src'), path.join(GEC, 'src')); fs.copyFileSync(path.join(KOK, 'uret.mjs'), path.join(GEC, 'uret.mjs')); fs.writeFileSync(path.join(GEC, 'package.json'), '{"type":"module"}'); };
 /** Yalnız kural, dünya ya da sayfa bozulduysa CAD ölçümü yeniden koşmaz: ölçüm bu dosyaları okumaz */
-const HIZLI = /(govde|gogus|omuz-eklemi|dirsek-el|kol-kalip)(-dunya|-bolum)?\.js$|(hoparlor|gogus|on-kol)-parca\.js$/, OLCULU = ['govde', 'gogus', 'omuz-eklemi', 'dirsek-el'], OLCULEN = GEC + '-veri.json';
+const HIZLI = /(govde|gogus|omuz-eklemi|dirsek-el|kol-takma|kol-kalip)(-dunya|-bolum)?\.js$|(hoparlor|gogus|on-kol|kapak)-parca\.js$/, OLCULU = ['govde', 'gogus', 'omuz-eklemi', 'dirsek-el', 'kol-takma'], OLCULEN = GEC + '-veri.json';
 const kos = (b, d, f = '') => { const r = spawnSync(process.execPath, [path.join(KOK, d ? `sinama/dunya-${OLCULU.includes(b) ? b : 'bolum'}.mjs` : `sinama/mantik-${b}.mjs`)], { env: { ...process.env, LALE_KAYNAK: GEC, LALE_ROBOT: path.dirname(KOK), LALE_SINIR: process.env.LALE_SINIR || '400', ...(OLCULU.includes(b) && HIZLI.test(f) ? { LALE_VERI: OLCULEN } : {}) }, encoding: 'utf8', timeout: 180000 }), c = (r.stdout || '') + (r.stderr || ''); return { kod: r.status, ilk: (/KALDI: .*|\w*Error: .*|\w*Uyusmazlik: .*|Uyusmazlik(?!\().*/.exec(c) || [c.trim().split('\n').pop()])[0] }; };
 let kacan = 0, say = 0; const t0 = Date.now(); for (const [b, l] of Object.entries(B)) { if (BOL && b !== BOL) continue; kur(); fs.rmSync(OLCULEN, { force: true }); for (const w of OLCULU.includes(b) ? ['', 'dunya'] : ['']) { const t = kos(b, w, b + '.js'); if (t.kod !== 0) { console.log(`${b}: bozulmamış kopya geçmiyor: ${t.ilk}`); process.exit(2); } } console.log(b + ': bozulmamış kopya geçti');
   for (const [sira, [ad, dosya, a, y, d]] of l.entries()) { if (sira % PN !== PI_ || (process.argv[3] && !process.argv[3].split('|').some((x) => ad.includes(x)))) continue; say++; kur(); const f = path.join(GEC, dosya), s = oku(f), n = s.split(a).length - 1; if (n !== 1) { kacan++; console.log(`HEDEF ${n} YERDE  ${ad}`); continue; } fs.writeFileSync(f, s.replace(a, () => y)); const r = kos(b, d, f); if (r.kod === 0) { kacan++; console.log('KAÇTI     ' + ad); } else console.log(`yakalandı  ${ad}  ←  ${r.ilk.slice(0, 110)}`); } }
