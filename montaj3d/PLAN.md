@@ -138,7 +138,7 @@ Her blok sonunda deneyebileceğin bir şey çıkar. Montaj ve kablaj sırayla gi
 | 6 | Kablaj C: ders 8, 9 (en tehlikeli bölüm: akü ve ana hat) |
 | 7 | Montaj 8, 9 |
 | 8 | Kablaj D: ders 10, 11 |
-| 9 | Montaj 11: tek bantla kabuk denemesi → onayın → 12, 13 |
+| 9 ✅ | Montaj 11, 12, 13 (etek, gövde, göğüs ve omuz): **canlıda** (31.12, proje sorumlusu daha denemedi). Yedek: `yedek-blok11-oncesi`. 14–16 ile düzeltilecek iki görüntü kusuru `gunluk.md`'de |
 | 10 | Montaj 14, 15, 16 |
 | 11 | Kablaj F: ders 14, 15 |
 | 12 | Montaj 10 (kafa) |
