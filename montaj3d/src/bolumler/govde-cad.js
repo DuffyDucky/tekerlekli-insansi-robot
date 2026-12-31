@@ -51,5 +51,13 @@ export const GOVDE = {
   gogusMS: { ad: 'Omuz bandi sag', bb: [-12, 1198, -80.87, 152, 1300, 75.33] },
   gogusML: { ad: 'Omuz bandi sol', bb: [-152, 1198, -80.87, 0, 1300, 75.33] },
   thorn: { ad: 'Tilt horn 25T aluminyum disk', bb: [26.9, 1466.38, 12.5, 30.2, 1491.38, 37.5] },
+  kolGB: { ad: 'Omuz gobegi (sag)', bb: [150, 1236, -28, 199, 1313, 23] },   // omuz eklemi (omuz-eklemi-veri.js): sol kol bunların x'te aynası, üretimde karşılaştırılır
+  kolTD: { ad: 'S1 kablo tamburu (sag)', bb: [152.5, 1226.3, -26.9, 163, 1313.7, 43.7] },
+  kolCA: { ad: 'Kol catali (sag)', bb: [157, 1210, -33, 213, 1286, 30.5] },
+  kolTU: { ad: 'Ust kol tupu (sag)', bb: [157, 1100, -29.25, 213, 1230, 26.75] },
+  kolRI: { ad: '625ZZ rulman (ic bilezik) (sag)', bb: [180.9, 1265.9, -33, 189.1, 1274.1, -28] },
+  kolRD: { ad: '625ZZ rulman (dis bilezik) (sag)', bb: [177, 1262, -33, 193, 1278, -28] },
+  kolKG: { ad: 'S1 kaset govdesi sag', bb: [152, 1193.97, 7.68, 158.31, 1328.38, 77.2] },
+  kolKK: { ad: 'S1 kaset kapagi sag', bb: [155, 1193.97, 7.68, 159.5, 1328.38, 77.2] },
 };
 export const orta = (k) => [0, 1, 2].map((i) => (GOVDE[k].bb[i] + GOVDE[k].bb[i + 3]) / 2), yari = (k) => [0, 1, 2].map((i) => (GOVDE[k].bb[i + 3] - GOVDE[k].bb[i]) / 2);
