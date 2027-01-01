@@ -10,7 +10,7 @@ DEG = {
         ("{ k: 17, n: 'Acil stop ve ana anahtarı geçici olarak dışarıda bağla. İkisi de bağlı değilse enerji verme.' }", "{ k: 17, n: 'Acil stop ve ana anahtar geçici olarak dışarıda, ikisi de bağlı olsun. Tezgâh kaynağı ve elektrik bilen biri gerekir.' }"),
     ],
     "sinama.mjs": [
-        ("'montaj 14: eski sürümlü kayıt'); }", "'montaj 14: eski sürümlü kayıt'); } { const o = (mod) => durum('kablaj', 17, () => JSON.stringify({ surum: 1, id: null, no: 33, biten: [], secim: { guv: { mod } } })); den(o('robot') === 'bitti' && o('alistirma') === 'yarim', 'ders 17: yalnız alıştırması biten, bitti görünüyor'); }"),
+        ("'montaj 14: eski sürümlü kayıt'); }", "'montaj 14: eski sürümlü kayıt'); } { const o = (mod) => durum('kablaj', 17, () => JSON.stringify({ surum: 1, id: null, no: 34, biten: [], secim: { guv: { mod } } })); den(o('robot') === 'bitti' && o('alistirma') === 'yarim', 'ders 17: yalnız alıştırması biten, bitti görünüyor'); }"),
     ],
 }
 for ad, l in DEG.items():

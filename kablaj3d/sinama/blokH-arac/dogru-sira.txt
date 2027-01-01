@@ -1,0 +1,361 @@
+# Ders 17 "İlk enerji": doğru adım sırası. Üretildi, elle düzenlenmez (dogru-sira.mjs).
+# no adım (iş)   tür nesne>hedef: sırayla yapılacak el hareketi   OKU satır = yazılacak örnek cevap [kabul edilen]
+# Örnek cevaplar hesap modelinden gelir, robotta ölçülmedi.
+
+0 hazir (iş 1, Hazırlık)
+  OKU takoz = Yaptım, baktım   Robot takozda, tekerlekler havada.
+  OKU kapali = Yaptım, baktım   Mantar basılı, ana anahtar OFF. İkisi yan yana, elinin altında.
+  OKU kisi = Yaptım, baktım   Yanında ikinci bir kişi var. Gözlük gözünde, CO₂ ya da kuru toz söndürücü yakında.
+  OKU yuzuk = Yaptım, baktım   Saatini, yüzüğünü, bilekliğini çıkardın. İkinci kişi de çıkardı.
+  OKU sigc = Yaptım, baktım   Bütün sigortaları çıkar, masaya diz. Akü odada değil, şarj kablosu takılı değil.
+  OKU fis = 14 fiş [14 fiş]   Dört motor fişini ve kartlardaki on servo fişini çıkar, etiketle. Masada kaç fiş var?
+  OKU som = Yaptım, baktım   İki baranın bütün somunlarını yeniden sık. Her teli tek tek çekip dene.
+  OKU yon = Sağda   ESP32’nin USB ağzı, robota önden bakınca hangi yanda?
+
+1 uc-g18 (iş 2, Açık uçlar)
+  bagla a:g18p>sk:F4   ÇEVRE kartının kırmızı teli boşta. Dişi ucunu F4’ün çıkış diline tak.
+
+2 uc-g19 (iş 2, Açık uçlar)
+  bagla b:g19m>ak:5V   G19’un kırmızı ucunu arayüz kartının 5 V vidasına tak.
+  bagla b:g19n>ak:5G   Siyah ucunu yanındaki GND vidasına tak.
+
+3 uc-sv1 (iş 2, Açık uçlar)
+  bagla b:sv1p>kA:V+   A hattının kırmızı ucunu A dağıtım kartının V+ vidasına tak.
+  bagla b:sv1n>kA:GND   Siyah ucunu GND vidasına tak.
+
+4 uc-sv2 (iş 2, Açık uçlar)
+  bagla b:sv2p>kB:V+   B hattının kırmızı ucunu B dağıtım kartının V+ vidasına tak.
+  bagla b:sv2n>kB:GND   Siyah ucunu GND vidasına tak.
+
+5 uc-olc (iş 2, Açık uçlar)
+  OKU alet = Yaptım, baktım   Ölçü aletinin kırmızı ucu V soketinde, kademe ses. İki ucu birbirine değdirince ötüyor.
+  OKU g18a = Ötüyor   F4 çıkışı ile ÇEVRE kartının giriş artısı
+  OKU g18b = Susuyor   F4 çıkışı ile Y3
+  OKU g19a = Ötüyor   Arayüzün 5 V vidası ile G19 yuvasının arayüz yanı
+  OKU g19b = Ötüyor   Arayüzün GND vidası ile ÇEVRE kartının çıkış eksisi
+  OKU g19c = Susuyor   Arayüzün 5 V vidası ile GND vidası
+  OKU svAa = Ötüyor   A dönüştürücüsünün çıkış artısı ile A kartının V+ vidası
+  OKU svAc = Ötüyor   A dönüştürücüsünün çıkış eksisi ile A kartının GND vidası
+  OKU svAb = Susuyor   A kartının V+ vidası ile GND vidası. Başta kısa bir bip olabilir
+  OKU svBa = Ötüyor   B dönüştürücüsünün çıkış artısı ile B kartının V+ vidası
+  OKU svBc = Ötüyor   B dönüştürücüsünün çıkış eksisi ile B kartının GND vidası
+  OKU svBb = Susuyor   B kartının V+ vidası ile GND vidası. Başta kısa bir bip olabilir
+  OKU kond = İkisinde de GND’de   İkinci kişi baksın: A ve B kartında büyük kondansatörün çizgili yanı nerede?
+
+6 sase (iş 3, Şase)
+  OKU vida = Ötüyor   Önce iki çıplak şase vidasını birbirine ölç. Ses kademesi
+  OKU xn = Yalnız solda 1   Robot fişinin eksi pimi ile şase, 2000k kademesi
+  OKU xp = Yalnız solda 1   Robot fişinin artı pimi ile şase
+  OKU an = Yalnız solda 1   Ana sigorta yuvasının anahtar yanı ile şase
+  OKU f1 = Yalnız solda 1   F1 çıkışı ile şase
+  OKU f3 = Yalnız solda 1   F3 çıkışı ile şase
+  OKU f4 = Yalnız solda 1   F4 çıkışı ile şase
+  OKU f5 = Yalnız solda 1   F5 çıkışı ile şase
+  OKU f6 = Yalnız solda 1   F6 çıkışı ile şase
+  OKU a3 = Yalnız solda 1   A3 saplaması ile şase
+  OKU cv = Yalnız solda 1   ÇEVRE kartının 5 V çıkışı ile şase
+  OKU kA = Yalnız solda 1   A kartının V+ vidası ile şase
+  OKU kB = Yalnız solda 1   B kartının V+ vidası ile şase
+  OKU kC = Yalnız solda 1   C kartının V+ vidası ile şase
+
+7 ana-sig (iş 4, Elektriksiz ölçüm)
+  koy p:s30>yv:ana   Yalnız ana sigortayı tak: 30 A. Kutudaki altı yuva boş kalacak.
+  OKU sayi = 30 A [30 A]   Taktığın sigortanın üstündeki sayı kaç?
+  OKU eksi = Ötüyor   Robot fişinin eksi pimi ile Y3
+  OKU off = Susuyor   Anahtar OFF. Robot fişinin artısı ile F1 giriş dili
+  don kol>acik   Ana anahtarı ON yap.
+  OKU on = Ötüyor   Anahtar ON. Robot fişinin artısı ile F1 giriş dili
+  OKU g30 = Susuyor   F1 giriş dili ile rölenin 30 ucu
+  OKU ggir = Susuyor   F1 giriş dili ile ön şarj kartının giriş vidası
+  OKU gkn = Susuyor   F1 giriş dili ile kafa klemensinin +12 V vidası
+  OKU gcv = Susuyor   F1 giriş dili ile ÇEVRE kartının giriş artısı
+  OKU gmn = Susuyor   F1 giriş dili ile mantarın 1 vidası
+  OKU ggr = Susuyor   F1 giriş dili ile göğüs regülatörünün IN+ ucu
+  OKU bol = 100 kΩ [95 ile 105 kΩ arası]   Anahtarın çıkışı ile arayüz kartının akü ölçümü ucu. 200k kademesi
+  OKU bol2 = 18 kΩ [14 ile 19 kΩ arası]   Arayüz kartının akü ölçümü ucu ile Y3. Kademe aynı
+  don kol>kapali   Ana anahtarı OFF yap.
+
+8 role-yol (iş 4, Elektriksiz ölçüm)
+  OKU bara = Susuyor   F1 çıkışı ile A3
+  OKU direnc = 5,9 Ω [5 ile 7 Ω arası]   Ön şarj kartında taş direncin K2’ye bağlı ucu ile A3. 200 Ω kademesi
+  OKU k1 = Ötüyor   Rölenin 85 ucu ile arayüzün K1− vidası
+  OKU k2 = Ötüyor   Ön şarj bobininin eksisi ile arayüzün K2− vidası
+  OKU cek = Yaptım, baktım   K1’i soketinden çek. Diyodu ölçeceğiz.
+  OKU d1 = 584 [400 ile 800 arası]   Kırmızı 85’te, siyah 86’da. Diyot kademesi
+  OKU d2 = Yalnız solda 1   Uçları değiştir: kırmızı 86’da, siyah 85’te
+  OKU geri = Yaptım, baktım   K1’i soketine geri tak, sonuna kadar bastır.
+  OKU dk2 = Bobin +   Ön şarj kartındaki diyoda bak. Çizgisi hangi bobin vidasının yanında?
+  OKU bLp = Ötüyor   Sol sürücünün B+ vidası ile A3
+  OKU bLn = Ötüyor   Sol sürücünün B− vidası ile Y3
+  OKU bSp = Ötüyor   Sağ sürücünün B+ vidası ile A3
+  OKU bSn = Ötüyor   Sağ sürücünün B− vidası ile Y3
+
+9 sig-f4f5 (iş 4, Elektriksiz ölçüm)
+  koy p:s5>yv:F4   F4’ün sigortasını bul, yuvasına tak.
+  koy p:s2>yv:F5   Şimdi F5’in sigortası.
+  OKU f4 = 5 A [5 A]   Taktığın sigortanın üstündeki sayı kaç?
+  OKU f5 = 2 A [2 A]   Taktığın sigortanın üstündeki sayı kaç?
+
+10 kisa (iş 4, Elektriksiz ölçüm)
+  don mantar>serbest   Mantarı ok yönünde çevir, bıraksın.
+  don kol>acik   Ana anahtarı ON yap.
+  OKU xr = Susuyor   Robot fişinin artısı ile Y3
+  OKU a3 = Susuyor   A3 ile Y3
+  OKU v5 = Susuyor   Arayüzün 5 V vidası ile Y3
+  OKU f1 = Susuyor   F1 çıkışı ile Y3
+  OKU f4 = Susuyor   F4 çıkışı ile Y3
+  OKU f5 = Susuyor   F5 çıkışı ile Y3
+  OKU hA = Susuyor   A hattı yuvasının kart yanı ile Y3
+  OKU hB = Susuyor   B hattı yuvasının kart yanı ile Y3
+  OKU hC = Susuyor   C hattı yuvasının kart yanı ile Y3
+  don kol>kapali   Ana anahtarı OFF yap.
+  bas mantar>basili   Mantara bas.
+  OKU bosalt = Yaptım, baktım   1 kΩ direnci A3 ile Y3 arasına 10 saniye tut, sonra çek.
+  OKU a3v = 0 V [en çok 0,1 V]   A3 ile Y3. Ses kademesinden DC 20’ye geçtin mi? Kaç volt?
+
+11 kaynak-v (iş 5, Kaynakla ilk elektrik)
+  bas dugme:cikis>acik   Kaynağı robota bağlamadan ayarla: 13,0 V ve 1 A. Sonra çıkışını aç.
+  OKU soket = Yaptım, baktım   Ölçü aletinin kırmızı ucu V soketinde, kademe DC 20.
+  OKU v = 13 V [12,9 ile 13,1 V arası]   Kaynak fişinin artı yuvası ile eksi yuvası. Kaç volt?
+  OKU a = 1 A [0,9 ile 1,05 A arası]   Kaynakta ayarlı akım sınırı kaç amper?
+  bas dugme:cikis>kapali   Çıkışı kapat.
+
+12 kaynak-tak (iş 5, Kaynakla ilk elektrik)
+  OKU sart = Yaptım, baktım   Kaynağın çıkışı kapalı, anahtar OFF, mantar basılı, USB çıkık.
+  OKU siyah = Yaptım, baktım   Siyah ucu şimdi, elektrik yokken Y3’e kıskaçla taktın. Soru başka yer isterse plastiğinden, tek elinle taşıyacaksın.
+  OKU kirmizi = Yaptım, baktım   Kırmızı ucu tek elinle değdireceksin. Aynı anda iki metale, siyah uca ve mantarın vidalarına değmeyecek.
+  OKU el = Yaptım, baktım   İkinci kişinin eli ana anahtarda. Sen “kapat” deyince OFF yapacak.
+  koy p:kf>ag:xr   Kaynağın sarı fişini robot fişine tak.
+
+13 ilk-on (iş 5, Kaynakla ilk elektrik)
+  bas dugme:cikis>acik   Kaynağın çıkışını aç.
+  don kol>acik   Ana anahtarı ON yap.
+  OKU i = 0,01 A [en çok 0,3 A]   Hemen kaynağa bak. Akım kaç amper?
+  OKU cev = 5 V [4,9 ile 5,1 V arası]   ÇEVRE kartının çıkışı ile Y3
+  OKU sas = 0 V [en çok 0,1 V]   Şase vidası ile Y3
+  OKU a3 = 0 V [en çok 0,1 V]   A3 ile Y3
+  OKU kd = 0 V [en çok 0,1 V]   Kafa klemensinin +12 V vidası ile Y3
+  OKU gr = 0 V [en çok 0,1 V]   Göğüs regülatörünün IN+ ucu ile Y3
+  OKU b86 = 0 V [en çok 0,1 V]   Rölenin 86 ucu ile Y3, mantar basılı
+  OKU bk2 = 0 V [en çok 0,1 V]   Ön şarj bobininin artısı ile Y3, mantar basılı
+  OKU bin1 = 0 V [en çok 0,1 V]   PC817’nin IN1 ağzı ile Y3, mantar basılı
+
+14 mantar-5 (iş 5, Kaynakla ilk elektrik)
+  don mantar>serbest   Mantarı ok yönünde çevir, bıraksın.
+  OKU s86 = 12,99 V [12,5 ile 13,2 V arası]   Rölenin 86 ucu ile Y3, mantar serbest
+  OKU sk2 = 12,99 V [12,5 ile 13,2 V arası]   Ön şarj bobininin artısı ile Y3, mantar serbest
+  OKU sin1 = 12,99 V [12,5 ile 13,2 V arası]   PC817’nin IN1 ağzı ile Y3, mantar serbest
+  OKU a3s = 0 V [en çok 0,1 V]   A3 ile Y3. Hâlâ sıfır olmalı
+  OKU sas = 0 V [en çok 0,1 V]   Şase vidası ile Y3. Gövde hâlâ ölü mü?
+  OKU i2 = 0,01 A [en çok 0,3 A]   Kaynağın ekranında akım kaç amper?
+  bas mantar>basili   Mantara bas.
+  bas dugme:cikis>kapali   Kaynağın çıkışını kapat.
+  don kol>kapali   Ana anahtarı OFF yap.
+  OKU usbc = Yaptım, baktım   USB hâlâ takılı değil, değil mi?
+  OKU a3son = 0 V [en çok 2 V]   A3 ile Y3 arasını ölç. Kaç volt?
+
+15 sig-g19 (iş 6, ESP32’nin 5 V’u)
+  koy p:m19>yv:G19   ESP32’nin 5 V hattını aç: küçük 2 A sigortayı G19 yuvasına tak.
+  OKU g19 = 2 A [2 A]   Taktığın sigortanın üstündeki sayı kaç?
+  bas dugme:cikis>acik   Kaynağın çıkışını aç.
+  don kol>acik   Ana anahtarı ON yap.
+  OKU i = 0,05 A [en çok 0,3 A]   Kaynağın ekranında akım kaç amper?
+  OKU vin = 4,65 V [4,4 ile 4,9 V arası]   ESP32’nin VIN pini ile Y3
+  OKU v33 = 3,31 V [3,2 ile 3,4 V arası]   ESP32’nin 3V3 pini ile Y3
+  OKU bol = 1,95 V [1,93 ile 2,03 V arası]   Arayüz kartının akü ölçümü ucu ile Y3
+  OKU sas = 0 V [en çok 0,1 V]   Şase vidası ile Y3. Gövde hâlâ ölü mü?
+  bas dugme:cikis>kapali   Kaynağın çıkışını kapat.
+  don kol>kapali   Ana anahtarı OFF yap.
+  OKU usbc = Yaptım, baktım   USB hâlâ takılı değil, değil mi?
+  OKU a3son = 0 V [en çok 2 V]   A3 ile Y3 arasını ölç. Kaç volt?
+
+16 kapi-yazilim (iş 7, Programla konuş)
+  OKU yaz = İkisi de hazır   ESP32’de 0.5.0 yüklü ve masada denendi mi? ping, arm ve birak gönderen program hazır mı?
+  OKU usbd = Karttaki diyodu ölçtüm, sağlam   USB’den gelen 5 V’un robota geri akmadığını biliyor musun?
+  OKU fis = Yaptım, baktım   Kaynağın fişi robotta. Çıkışı kapalı, anahtar OFF, mantar basılı, USB çıkık.
+
+17 usb (iş 7, Programla konuş)
+  koy p:us>ag:esp   Dizüstü pilde, şarj aleti çıkık. USB fişini ESP32’ye tak.
+  bas dugme:cikis>acik   Kaynağın çıkışını aç.
+  don kol>acik   Ana anahtarı ON yap.
+  OKU ac1 = true   Mantar basılı. ping’e cevapta acil ne yazıyor?
+  OKU ba1 = false   Aynı cevapta bara ne yazıyor?
+  don mantar>serbest   Mantarı ok yönünde çevir, bıraksın.
+  OKU ac2 = false   Mantar serbest. acil ne yazıyor?
+  OKU ba2 = false   bara ne yazıyor? Değişmemeli
+  OKU b1 = 0 V [en çok 0,12 V]   Ana rölenin bobini: 86 ile 85 arası
+  OKU b2 = 0 V [en çok 0,12 V]   Ön şarj bobini: + ile − arası
+
+18 arm-8 (iş 8, Ön şarj rölesi)
+  OKU bos = Yaptım, baktım   F1 yuvası boş. Gözünle bak.
+  OKU parmak = Yaptım, baktım   İkinci kişinin parmağı ana rölenin plastik gövdesinde, eli anahtarda.
+  OKU tik = Yalnız ön şarj rölesi   arm gönder. Hangi röle tık etti?
+  OKU olay = bara_yok   Program yaklaşık yarım saniye sonra ne yazdı?
+  OKU k2b = 0 V [en çok 0,12 V]   Ön şarj bobini: + ile − arası. Röle bıraktı mı?
+  bas dugme:cikis>kapali   Kaynağın çıkışını kapat.
+  don kol>kapali   Ana anahtarı OFF yap.
+  bas mantar>basili   Mantara bas. Bara hattı o basılıyken hazırlanacak.
+  OKU usbc = Yaptım, baktım   USB’yi çektin mi?
+  OKU a3son = 0 V [en çok 2 V]   A3 ile Y3 arasını ölç. Kaç volt?
+
+19 kapi-9 (iş 9, Baraya ilk gerilim)
+  OKU kisi = Evet, burada   Yanında elektrik bilen biri var mı?
+  OKU eller = Yaptım, baktım   Onun bir eli mantarda, öbürü ana anahtarda. DUR kartını birlikte okudunuz.
+  OKU fis = Yaptım, baktım   Kaynağın fişi robotta. Çıkışı kapalı, anahtar OFF, mantar basılı, USB çıkık.
+
+20 sig-9 (iş 9, Baraya ilk gerilim)
+  koy p:s20>yv:F1   F1’in 20 A sigortasını tak.
+  koy p:m22>yv:G22   Küçük 2 A sigortayı G22 yuvasına tak: baranın haber teli.
+  OKU f1 = 20 A [20 A]   Taktığın sigortanın üstündeki sayı kaç?
+  OKU g22 = 2 A [2 A]   Taktığın sigortanın üstündeki sayı kaç?
+  OKU a = 3 A [2,8 ile 3,1 A arası]   Kaynağın akım sınırını 3 A yap. Şimdi kaç amper?
+
+21 arm-9 (iş 9, Baraya ilk gerilim)
+  don mantar>serbest   Mantarı ok yönünde çevir, bıraksın.
+  koy p:us>ag:esp   Dizüstünün şarj aleti çıkık mı, bak. Sonra USB fişini tak.
+  bas dugme:cikis>acik   Kaynağın çıkışını aç.
+  don kol>acik   Ana anahtarı ON yap.
+  OKU i0 = 0,05 A [en çok 0,3 A]   arm’dan önce akım kaç amper?
+  OKU a30 = 0 V [en çok 2 V]   arm’dan önce A3 ile Y3
+  OKU ba0 = false   arm’dan önce ping: bara ne yazıyor?
+  OKU arm = Yaptım, baktım   arm gönder. Gözün akımda olsun.
+  OKU i1 = 0,21 A [en çok 1 A]   İki saniye sonra akım kaç amper?
+  OKU olay = devrede   Program ne yazdı?
+  OKU a31 = 12,91 V [12,4 ile 13,2 V arası]   A3 ile Y3
+  OKU a32 = 12,91 V [12,4 ile 13,2 V arası]   20 saniye bekle, A3’ü yeniden oku
+  OKU ba1 = true   ping: bara ne yazıyor?
+  OKU k1s = 0,24 V [en çok 0,3 V]   Arayüzün K1− vidası ile Y3
+  OKU sas = 0 V [en çok 0,1 V]   Şase vidası ile Y3. Gövde hâlâ ölü mü?
+  OKU bosA = 0 V [en çok 0,1 V]   A kartının V+ vidası ile GND vidası. Sigortası yok, sıfır olmalı
+
+22 mantar-10 (iş 10, Acil stop)
+  bas mantar>basili   Bara canlıyken mantara bas.
+  OKU ac = true   acil ne yazıyor?
+  OKU a3 = 1,34 V [en çok 2 V]   A3 ile Y3’ü izle. 2 V’un altına inince o sayıyı yaz. 10 saniye sonra hâlâ 13 V dolayındaysa onu yaz
+  don mantar>serbest   Mantarı ok yönünde çevir, bıraksın.
+  OKU a3b = 0,63 V [en çok 2 V]   Mantar serbest. A3 ile Y3: geri gelmemeli
+  OKU acb = false   acil ne yazıyor?
+  OKU bab = false   bara ne yazıyor?
+  bas dugme:cikis>kapali   Kaynağın çıkışını kapat.
+  don kol>kapali   Ana anahtarı OFF yap.
+  OKU usbc = Yaptım, baktım   USB’yi çektin mi?
+  OKU a3son = 0 V [en çok 2 V]   A3 ile Y3 arasını ölç. Kaç volt?
+
+23 hat-A (iş 11, Servo hatları)
+  koy p:mA>yv:A   Sağ kol hattını aç: küçük 7,5 A sigortayı A yuvasına tak.
+  OKU sayi = 7,5 A [7,5 A]   Taktığın sigortanın üstündeki sayı kaç?
+  koy p:us>ag:esp   Dizüstünün şarj aleti çıkık mı, bak. Sonra USB fişini tak.
+  bas dugme:cikis>acik   Kaynağın çıkışını aç.
+  don kol>acik   Ana anahtarı ON yap.
+  OKU arm = Yaptım, baktım   arm gönder, gözün akımda olsun.
+  OKU i = 0,22 A [en çok 1 A]   İki saniye sonra akım kaç amper?
+  OKU olay = devrede   Program ne yazdı?
+  OKU v6 = 6 V [5,95 ile 6,05 V arası]   A kartının V+ vidası ile GND vidası
+  OKU bos = 0 V [en çok 0,1 V]   B kartının V+ vidası ile GND vidası. Sigortası yok, sıfır olmalı
+  OKU sas = 0 V [en çok 0,1 V]   Şase vidası ile Y3. Gövde hâlâ ölü mü?
+  OKU dk = Aynı kaldı   Bir dakika bekle. Akım artıyor mu?
+  bas dugme:cikis>kapali   Kaynağın çıkışını kapat.
+  don kol>kapali   Ana anahtarı OFF yap.
+  OKU usbc = Yaptım, baktım   USB’yi çektin mi?
+  OKU a3son = 0 V [en çok 2 V]   A3 ile Y3 arasını ölç. Kaç volt?
+
+24 hat-B (iş 11, Servo hatları)
+  koy p:mB>yv:B   Sol kol hattını aç: küçük 7,5 A sigortayı B yuvasına tak.
+  OKU sayi = 7,5 A [7,5 A]   Taktığın sigortanın üstündeki sayı kaç?
+  koy p:us>ag:esp   Dizüstünün şarj aleti çıkık mı, bak. Sonra USB fişini tak.
+  bas dugme:cikis>acik   Kaynağın çıkışını aç.
+  don kol>acik   Ana anahtarı ON yap.
+  OKU arm = Yaptım, baktım   arm gönder, gözün akımda olsun.
+  OKU i = 0,23 A [en çok 1 A]   İki saniye sonra akım kaç amper?
+  OKU olay = devrede   Program ne yazdı?
+  OKU v6 = 6 V [5,95 ile 6,05 V arası]   B kartının V+ vidası ile GND vidası
+  OKU bos = 0 V [en çok 0,1 V]   C kartının V+ vidası ile GND vidası. Sigortası yok, sıfır olmalı
+  OKU sas = 0 V [en çok 0,1 V]   Şase vidası ile Y3. Gövde hâlâ ölü mü?
+  OKU dk = Aynı kaldı   Bir dakika bekle. Akım artıyor mu?
+  bas dugme:cikis>kapali   Kaynağın çıkışını kapat.
+  don kol>kapali   Ana anahtarı OFF yap.
+  OKU usbc = Yaptım, baktım   USB’yi çektin mi?
+  OKU a3son = 0 V [en çok 2 V]   A3 ile Y3 arasını ölç. Kaç volt?
+
+25 hat-C (iş 11, Servo hatları)
+  koy p:mC>yv:C   Kafa hattını aç: küçük 5 A sigortayı C yuvasına tak.
+  OKU sayi = 5 A [5 A]   Taktığın sigortanın üstündeki sayı kaç?
+  koy p:us>ag:esp   Dizüstünün şarj aleti çıkık mı, bak. Sonra USB fişini tak.
+  bas dugme:cikis>acik   Kaynağın çıkışını aç.
+  don kol>acik   Ana anahtarı ON yap.
+  OKU arm = Yaptım, baktım   arm gönder, gözün akımda olsun.
+  OKU i = 0,24 A [en çok 1 A]   İki saniye sonra akım kaç amper?
+  OKU olay = devrede   Program ne yazdı?
+  OKU v6 = 6 V [5,95 ile 6,05 V arası]   C kartının V+ vidası ile GND vidası
+  OKU sas = 0 V [en çok 0,1 V]   Şase vidası ile Y3. Gövde hâlâ ölü mü?
+  OKU dk = Aynı kaldı   Bir dakika bekle. Akım artıyor mu?
+  bas dugme:cikis>kapali   Kaynağın çıkışını kapat.
+  don kol>kapali   Ana anahtarı OFF yap.
+  OKU usbc = Yaptım, baktım   USB’yi çektin mi?
+  OKU a3son = 0 V [en çok 2 V]   A3 ile Y3 arasını ölç. Kaç volt?
+
+26 hat-cikar (iş 12, Aküyü ölç)
+  OKU abc = Yaptım, baktım   A, B ve C sigortaları çıktı, masada.
+  koy p:kf>bos:kf   Kaynağın fişini robottan çek, masaya bırak.
+  bas dugme:cikis>acik   Kaynağın çıkışını aç: önce ölçü aletini deneyeceğiz.
+  OKU alet = 13 V [12,9 ile 13,1 V arası]   Kaynak fişinin artısı ile eksisi. Uçları böyle tutmayı ezberle
+  bas dugme:cikis>kapali   Çıkışı kapat.
+  bas mantar>basili   Mantara bas. Akü, mantar basılıyken takılacak.
+
+27 aku-olc (iş 12, Aküyü ölç)
+  OKU alet = Yaptım, baktım   Ölçü aletini az önce kaynakta denedin, 13 V gösterdi.
+  OKU aku = 13,2 V [12,8 ile 14,4 V arası]   Önce siyah uç eksi yuvaya, sonra kırmızı uç artı yuvaya. Kaç volt?
+
+28 kapi-13 (iş 13, İlk akü)
+  OKU kisi = Evet, burada   Yanında elektrik bilen biri var mı?
+  OKU eller = Yaptım, baktım   Onun bir eli mantarda, öbürü ana anahtarda. Aküyle kapatma sırasını DUR kartından birlikte okudunuz.
+  OKU sig = Yaptım, baktım   Takılı sigortalar yalnız: ana 30, F1 20, F4 5, F5 2, G19 2, G22 2.
+
+29 aku-tak (iş 13, İlk akü)
+  koy p:ad>ag:xr   Anahtar OFF, mantar basılı, USB çıkık. Akünün fişini robota tak.
+  don kol>acik   Ana anahtarı ON yap.
+  OKU cev = 5 V [4,9 ile 5,1 V arası]   ÇEVRE kartının çıkışı ile Y3
+  OKU a3 = 0 V [en çok 2 V]   A3 ile Y3
+  OKU b86 = 0 V [en çok 0,1 V]   Rölenin 86 ucu ile Y3, mantar basılı
+  OKU bk2 = 0 V [en çok 0,1 V]   Ön şarj bobininin artısı ile Y3, mantar basılı
+  OKU vin = 4,65 V [4,4 ile 4,9 V arası]   ESP32’nin VIN pini ile Y3
+  OKU v33 = 3,31 V [3,2 ile 3,4 V arası]   ESP32’nin 3V3 pini ile Y3
+  OKU bol = 1,99 V [1,96 ile 2,06 V arası]   Arayüz kartının akü ölçümü ucu ile Y3
+
+30 aku-arm (iş 13, İlk akü)
+  koy p:us>ag:esp   Dizüstünün şarj aleti çıkık mı, bak. Sonra USB fişini tak.
+  OKU ac1 = true   Mantar basılı. acil ne yazıyor?
+  OKU ba1 = false   bara ne yazıyor?
+  don mantar>serbest   Mantarı ok yönünde çevir, bıraksın.
+  OKU ac2 = false   Mantar serbest. acil ne yazıyor?
+  OKU a30 = 0 V [en çok 2 V]   arm’dan önce A3 ile Y3
+  OKU arm = Yaptım, baktım   arm gönder.
+  OKU a31 = 13,14 V [12,7 ile 13,4 V arası]   İki saniye sonra A3 ile Y3
+  OKU olay = devrede   Program ne yazdı?
+  OKU a32 = 13,14 V [12,7 ile 13,4 V arası]   20 saniye bekle, A3’ü yeniden oku
+  OKU ba2 = true   bara ne yazıyor?
+
+31 aku-stop (iş 13, İlk akü)
+  bas mantar>basili   Son sınav: bara aküyle canlıyken mantara bas.
+  OKU a3 = 1,34 V [en çok 2 V]   A3 ile Y3’ü izle. 2 V’un altına inince o sayıyı yaz. 10 saniye sonra hâlâ 13 V dolayındaysa onu yaz
+  OKU ac = true   acil ne yazıyor?
+  don mantar>serbest   Mantarı ok yönünde çevir, bıraksın.
+  OKU a3b = 0,63 V [en çok 2 V]   Mantar serbest. A3 ile Y3: geri gelmemeli
+  bas mantar>basili   Mantara bas.
+
+32 kapat-son (iş 14, Kapat)
+  OKU birak = Yaptım, baktım   birak gönderdin.
+  don kol>kapali   Ana anahtarı OFF yap.
+  koy p:ad>bos:ad   Akü fişini gövdesinden çek, masaya bırak.
+  OKU usb = Yaptım, baktım   USB’yi çek. Akü fişinin kapağını tak.
+
+33 olu (iş 14, Kapat)
+  OKU a3 = 0 V [en çok 2 V]   A3 ile Y3
+  OKU kA = 0 V [en çok 2 V]   A kartının V+ vidası ile GND vidası
+  OKU kB = 0 V [en çok 2 V]   B kartının V+ vidası ile GND vidası
+  OKU kC = 0 V [en çok 2 V]   C kartının V+ vidası ile GND vidası
+  OKU sig = Yaptım, baktım   Bütün sigortalar çıktı, masada.
+  OKU servo = Yaptım, baktım   On servo fişini geri tak. Koyu tel GND’de.
+  OKU motor = Yaptım, baktım   Dört motor fişi çıkık ve etiketli kaldı.
+
+# 34 adım, 134 iş, 210 okuma satırı; ders sonuna ulaşıldı.
