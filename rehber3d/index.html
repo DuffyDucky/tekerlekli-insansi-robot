@@ -57,7 +57,7 @@ li>a:focus-visible{outline-offset:-4px;border-radius:12px}
 // Bir bölüm ya da ders CANLI sayfaya (montaj3d/index.html, kablaj3d/index.html) konunca kimliğini buraya ekle. Başka hiçbir yer değişmez.
 //   Bekleyen montaj: yok     Bekleyen kablaj: yok
 const CANLIDA = {
-  montaj: ['hazirlik', 'iskelet', 'alt-plaka', 'arka-sag', 'obur-uc', 'alt-kat', 'guc-kati', 'elektronik-kati', 'omuz', 'boyun', 'etek', 'govde', 'gogus'],
+  montaj: ['hazirlik', 'iskelet', 'alt-plaka', 'arka-sag', 'obur-uc', 'alt-kat', 'guc-kati', 'elektronik-kati', 'omuz', 'boyun', 'etek', 'govde', 'gogus', 'omuz-eklemi', 'dirsek-el', 'kol-takma'],
   kablaj: ['arka-sag', 'sag-surucu', 'sol-surucu', 'donusturucu', 'tezgah-ayari', 'kart-yapimi', 'elektronik-kati', 'ana-hat', 'role-acil-stop', 'panel-cikislari', 'sonarlar', 'boyun-govde', 'gogus-usb'],
 };
 // ------------------------------------------------------------------ SAYFALAR
@@ -66,7 +66,7 @@ const hepsi = (o) => Object.values(o).every(Boolean);
 const SAYFA = {
   montaj: { yol: '../montaj3d/index.html', ad: 'Montaj', on: 'lale-montaj3d-', no: {
     0: ['Hazırlık', 'hazirlik', 1, (S) => S.gon && hepsi(S.ay)], 1: ['İskelet', 'iskelet', 2, (S) => S.tsik && hepsi(S.son)], 2: ['Alt plaka', 'alt-plaka', 2, (S) => S.salla && hepsi(S.kenar)], 3: ['Arka sağ tahrik', 'arka-sag', 3, (S) => S.tc === 'siki' && hepsi(S.kontrol)], 4: ['Öbür üç tekerlek', 'obur-uc', 1, (S) => S.yana], 5: ['Alt kat', 'alt-kat', 1, (S) => S.son],
-    6: ['Güç katı', 'guc-kati', 1, (S) => S.son], 7: ['Elektronik katı ve sonarlar', 'elektronik-kati', 1, (S) => S.son], 8: ['Gövde braketleri ve omuzlar', 'omuz', 1, (S) => S.son], 9: ['Boyun', 'boyun', 1, (S) => S.son], 10: ['Kafa'], 11: ['Etek', 'etek', 2, (S) => S.b.al?.tc], 12: ['Gövde', 'govde', 1, (S) => S.son], 13: ['Göğüs ve omuz', 'gogus', 1, (S) => S.son], 14: ['Omuz eklemi'], 15: ['Dirsek ve el'], 16: ['Kolu takma ve kapaklar'] } },
+    6: ['Güç katı', 'guc-kati', 1, (S) => S.son], 7: ['Elektronik katı ve sonarlar', 'elektronik-kati', 1, (S) => S.son], 8: ['Gövde braketleri ve omuzlar', 'omuz', 1, (S) => S.son], 9: ['Boyun', 'boyun', 1, (S) => S.son], 10: ['Kafa'], 11: ['Etek', 'etek', 2, (S) => S.b.al?.tc], 12: ['Gövde', 'govde', 1, (S) => S.son], 13: ['Göğüs ve omuz', 'gogus', 1, (S) => S.son], 14: ['Omuz eklemi', 'omuz-eklemi', 1, (S) => S.son], 15: ['Dirsek ve el', 'dirsek-el', 1, (S) => S.son], 16: ['Kolu takma ve kapaklar', 'kol-takma', 1, (S) => S.son] } },
   kablaj: { yol: '../kablaj3d/index.html', ad: 'Kablaj', on: 'lale-kablaj3d-', no: {
     1: ['Arka sağ motor', 'arka-sag', 4], 2: ['Sağ motor sürücüsü', 'sag-surucu', 3], 3: ['Sol motor sürücüsü', 'sol-surucu', 2], 4: ['Dönüştürücüler', 'donusturucu', 2], 5: ['Tezgâh ayarı', 'tezgah-ayari', 1], 6: ['Kart yapımı', 'kart-yapimi', 1], 7: ['Elektronik katı', 'elektronik-kati', 1],
     8: ['Ana hat ve şarj', 'ana-hat', 1], 9: ['Röle, ön şarj, acil stop', 'role-acil-stop', 1], 10: ['Panel çıkışları', 'panel-cikislari', 1], 11: ['Sonarlar', 'sonarlar', 1], 12: ['Kafa gücü'], 13: ['Kafa veri ve ses'], 14: ['Boyun ve gövde', 'boyun-govde', 1], 15: ['Göğüs ve USB', 'gogus-usb', 1], 16: ['Kollar'], 17: ['İlk enerji'], 18: ['Devreye alma'] } },

@@ -141,7 +141,7 @@ Her blok sonunda deneyebileceğin bir şey çıkar. Montaj ve kablaj sırayla gi
 | 7 | Montaj 8, 9 |
 | 8 | Kablaj D: ders 10, 11 |
 | 9 ✅ | Montaj 11, 12, 13 (etek, gövde, göğüs ve omuz): **canlıda** (31.12, proje sorumlusu daha denemedi). Yedek: `yedek-blok11-oncesi`. 14–16 ile düzeltilecek iki görüntü kusuru `gunluk.md`'de |
-| 10 | Montaj 14, 15, 16 |
+| 10 ✅ | Montaj 14, 15, 16 (omuz eklemi, dirsek ve el, kolu takma ve kapaklar): **canlıda** (01.01, proje sorumlusu daha denemedi). Yedek: `yedek-blok12-oncesi`. Bilinen kusurlar `gunluk.md`'de |
 | 11 | Kablaj F: ders 14, 15 |
 | 12 | Montaj 10 (kafa) |
 | 13 | Kablaj E ve G: ders 12, 13, 16, 17, 18 |
