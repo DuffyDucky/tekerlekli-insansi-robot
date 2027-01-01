@@ -69,7 +69,7 @@ const NEDEN = {
     "G15+ A3 te": "zararsız: saplamalar köprülü, aynı bakır; “bak” satırı yazıyı okutuyor",
     "G18− Y1 de": "zararsız: saplamalar köprülü, aynı bakır; “bak” satırı yazıyı okutuyor ve 5. pabucu yasaklıyor",
     "A OUT+↔B OUT+": "ölçülmüyor: ikisi de 6 V; “bak” satırı bunu söylüyor ve gözle baktırıyor",
-    "A1↔ÇEVRE OUT+": "ölçülmüyor: arada ortak klemens yok; çıkış yine ilk elektrik gününde ölçülmeden sigorta takılmıyor",
+    "A1↔ÇEVRE OUT+": "ölçülmüyor: arada ortak klemens yok; çıkış yine 17. derste ölçülmeden sigorta takılmıyor",
   },
 };
 function hazir({ ADIMLAR, DERS }) {

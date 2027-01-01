@@ -25,3 +25,5 @@ import { MODUL as blokDParca } from './blokD-parca.js'; Object.assign(MODELLER, 
 import { MODUL as blokFParca } from './blokF-parca.js'; Object.assign(MODELLER, blokFParca);
 // blok G (kollar): referans/blokG-gercekler.md
 import { MODUL as blokGParca } from './blokG-parca.js'; Object.assign(MODELLER, blokGParca);
+// blok H (ilk enerji): referans/blokH-taslak.md
+import { MODUL as blokHParca } from './blokH-parca.js'; Object.assign(MODELLER, blokHParca);

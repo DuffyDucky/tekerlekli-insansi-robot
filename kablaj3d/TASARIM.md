@@ -428,3 +428,19 @@ Dayanak: Yönetim'in 01.01.2027 kararı (kablolar kablaj 14 gününde ve montaj 
 
 ### 17.2 Dosyalar
 `src/dersler/kollar.js`, `kollar-kural.js`, `kaliplar/dunya-kol.js` (kesilen uzatma), `src/modeller/blokG-parca.js`, `uret-blokg.mjs`, `sinama/mantik-ders16.mjs`, `sinama/blokG-arac/` (`sirala.sh`: blok F turlarını bu adayla koşar; `rehber.py`: rehber3d değişikliği, canlıya alma kararıyla işlenir).
+
+## 18. Blok H: "İlk enerji" (ders 17) (01.01.2027)
+
+Dayanak: Yönetim'in 01.01.2027 kararı (teknik karar, proje sorumlusunun onayı değil). Gerekçe `referans/blokH-taslak.md`, sınırlar `referans/blokH-gercekler.md`. Kayıt değişmedi, robotta hiçbir adım denenmedi.
+
+### 18.1 Kararlar
+1. **İlk elektrik akım sınırlı tezgâh kaynağından** (1 A, baradan sonra 3 A). Akü fişi en son. Aküde yalnız F1, F4, F5, G19 ve G22 takılıdır.
+2. **Ölçüm okuma satırıdır, el hareketi değil.** Kullanıcı kendi okuduğunu yazar ya da seçer. Sınır dışında ders durur, "tutmazsa" sözü açılır, o işin başından yeniden başlanır.
+3. **İki mod.** Robotun başındayken ekranda hiçbir ölçü yoktur. Alıştırmada modelden gelen sayı "ÖRNEK" damgasıyla durur ve sonuç listesine girmez.
+4. **Üç kapı:** yazılım hazır mı (7. iş), baraya ilk gerilim (9), ilk akü (13). Son ikisi yanında elektrik bilen biri olmadan açılmaz (öneri).
+5. **DUR kartı** her anda tek dokunuşla açılır: kaynakla ve aküyle kapatma sırası ayrı.
+6. Kısa devre denemesi ve ilk şarj bu derste yok. Akü düşükse robottan ayrı şarjın adımları 12. işin "tutmazsa" dalında.
+7. Ders 4, 8 ve 9'un "önce akü fişi" ve "sigortalar takılıyken şase ölç" diyen cümleleri bu sıraya çevrildi.
+
+### 18.2 Dosyalar
+`src/dersler/ilk-enerji.js`, `ilk-enerji-kural.js`, `src/guvenlik.js` (modlar, okuma satırları, DUR kartı), `kaliplar/dunya-enerji.js`, `kaliplar/sistem-olcer.js` (bütün güç yolunun örnek değerleri), `src/modeller/blokH-parca.js`, `uret-blokh.mjs`, `sinama/mantik-ders17.mjs`, `sinama/ariza17.mjs` (165 tek arıza), `sinama/uc-kapsam.mjs`, `sinama/blokH-arac/`.

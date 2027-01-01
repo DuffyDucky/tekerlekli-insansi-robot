@@ -6,7 +6,7 @@ export const bilgi = {
   kaynaklar: ['https://www.motorobit.com/75a-mikro-oto-sigorta-bicak-sigorta', 'https://www.motorobit.com/2a-mikro-oto-sigorta-bicak-sigorta', 'https://www.farnell.com/datasheets/2288831.pdf'],
   notlar: ['Alçak profil mini, 10,9 x 8,73 mm (satıcı). 7,5 A kahverengi, 2 A gri (satıcı fotoğrafı).', 'Bıçak eni ve aralığı fotoğraftan oranla. Üstteki sayının biçimi temsili.', 'Bu boyun alınan yuvada sıkı tutup tutmadığı bilinmiyor: sigorta gelince dene.'],
 };
-export const DEGER = { '7,5': { renk: '#6e4310', ad: '7,5 A', yazi: '7.5' }, '2': { renk: '#6f7276', ad: '2 A', yazi: '2' } };
+export const DEGER = { '7,5': { renk: '#6e4310', ad: '7,5 A', yazi: '7.5' }, '5': { renk: '#b98a5a', ad: '5 A', yazi: '5' }, '2': { renk: '#6f7276', ad: '2 A', yazi: '2' } };
 export const MS = { boy: 8.73, en: 10.9, kalin: 3.81, bicak: 3.4 };
 /** Sigortayı grup'a kurar: bıçak uçları y = 0, bıçaklar Z boyunca yan yana, üstü y = 8,73 */
 export function sigortaKur(grup, deger = '7,5') {
