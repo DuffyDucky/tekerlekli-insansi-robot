@@ -29,7 +29,7 @@ export class DunyaEnerji extends DunyaPanel {
   // ------------------------------------------------------------------------------------------------ okuma satırı
   /** İki uca bakan kamera: panel solda durduğu için uçlar sağa kayık, ölçü aleti sağ kenarda */
   okuKamera(r) {
-    if (r.kam) return r.kam; if (!r.p) return this.motor.gorunum.kamera; const a = this.olcYer(r.p).konum, b = this.olcYer(r.q).konum, L = a.distanceTo(b), h = a.clone().lerp(b, 0.5), yak = this.D.yak; return yak(h.toArray(), this.D.okuYon || [0, 0.95, 0.62], Math.max(250, Math.min(1400, 190 + L * 2.45)), { px: 14, py: 6 });
+    if (r.kam) return r.kam; if (!r.p) return this.motor.gorunum.kamera; const a = this.olcYer(r.p).konum, b = this.olcYer(r.q).konum, L = a.distanceTo(b), h = a.clone().lerp(b, 0.5), yak = this.D.yak; return yak(h.toArray(), this.D.okuYon || [0, 0.95, 0.62], Math.max(250, Math.min(1500, 190 + L * 2.7)), { px: 14, py: 6 });
   }
   okuYaz(r) { const once = this.okuR; this.okuR = r; if (!r) { if (once) this.okuK = null; return; } this.S ||= this.motor.durum(); this.okuK = null; const k = this.okuKamera(r); this.okuK = k; this.kur(this.motor.durum()); this.kamera.git(k); }
   kur(S, hemen = false) {

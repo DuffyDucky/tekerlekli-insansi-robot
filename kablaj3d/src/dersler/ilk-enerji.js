@@ -78,7 +78,7 @@ export const ILK = { ...ILK8, ders: 'ilk-enerji', duzen: 'enerji', mantar: 1, ko
 
 const MASA = -103, Z = { px: -10, py: 48 }, m = (x, y, z) => [x, MASA + y, z], YON = [0, 0.95, 0.62];
 export const K = {
-  genel: yak(m(40, 10, 640), YON, 1120, { px: 0, py: 70 }), son: yak(m(40, 10, 640), YON, 1120, { px: -150, py: 20 }), f4: yak(m(-150, 14, 490), YON, 330, Z), g19: yak(m(172, 14, 480), YON, 270, Z), svA: yak(m(490, 14, 498), YON, 360, Z), svB: yak(m(490, 14, 506), YON, 360, Z),
+  genel: yak(m(40, 10, 640), YON, 1120, { px: 0, py: 70 }), son: yak(m(40, 10, 640), YON, 1120, { px: -150, py: 20 }), f4: yak(m(-150, 14, 490), YON, 330, Z), g19: yak(m(172, 14, 480), YON, 270, Z), svA: yak(m(490, 14, 498), YON, 360, Z), svB: yak(m(490, 14, 536), YON, 400, Z),
   ana: yak(m(-160, 18, 716), YON, 290, Z), kutu: yak(m(-208, 20, 462), YON, 300, Z), y19: yak(m(108, 14, 656), YON, 250, Z), y22: yak(m(8, 14, 656), YON, 250, Z), hat: { A: yak(m(SX.h + 10, 14, SATIR.A + 58), YON, 400, Z), B: yak(m(SX.h + 10, 14, SATIR.B + 58), YON, 400, Z), C: yak(m(SX.h + 10, 14, SATIR.C + 14), YON, 300, Z) },
   kol: yak(m(-40, 50, 780), [0, 0.7, 1], 400, Z), mantar: yak(m(210, 50, 600), [0, 0.8, 1], 330, Z), kaynak: yak(m(-420, 70, 690), [0, 0.35, 1], 560, Z), fis: yak(m(-300, 14, 765), YON, 330, Z), aku: yak(m(-300, 14, 825), YON, 600, Z), ps: yak(m(-420, 70, 690), [0, 0.35, 1], 620, { px: 70, py: 20 }), pc: yak(m(715, 60, 700), YON, 800, { px: 30, py: 40 }), usb: yak(m(270, 14, 765), YON, 330, Z),
   kisAna: yak(m(-190, 14, 700), YON, 620, { px: 40, py: 20 }),
