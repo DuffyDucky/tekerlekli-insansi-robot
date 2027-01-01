@@ -123,7 +123,7 @@ Kaynak: `rehber/veri/rehber-veri.json` (50 adım). Kalan işte yaklaşık 470 vi
    - **İlk şarj** (karar 28.12): kablaj 17'den sonra, montaj 11'in arka sol bandından önce. Sonra GİRİŞ saplamasına el girmiyor. Adımları kablaj 8'in bitiş kartında. Şarj girişinin (XT60) hangi bantta duracağı daha belli değil
 5. Kablaj 15'in birinci günü (kabloların alt uçları, etek takılmadan) → montaj 11 (arka sol banda kadar) → **ilk şarj** → montaj 11'in arka solu → montaj 12, 13 + kablaj 15'in ekran günü → montaj 14–16 + kablaj 16 → kablaj 15'in kapak günü → kablaj 18 → kapaklar
    - **Kol uzatmalarının kesim boyu** (31.12, montaj 16 denetiminden; `referans/kol.md` § 1 madde 6): dirsek ve bilek uzatması (S03, S04, S07, S08; kol başına 2, toplam 4) kayıttaki **1856 mm + 80 mm ek payı = 1936 mm** kesilir. Bu dört kabloyu kesen ya da ekleyen kablaj dersi bu boyu versin. 80 mm öneri, elle denenmedi; CAD ve kablo kaydı değişmedi. Hazır kablo 100 cm: iki parça eklenince 2000 mm, ek yerine ≈ 60 mm kalır
-   - **Sıra boşluğu, ders 16 yazılırken çözülecek:** S01–S08'in tek dersi kablaj 16 ("Kollar") ve montaj 14–16 ile birlikte sayılıyor. Oysa kayıtta (adım K2) sekiz uzatma kabuk kapanmadan döşenir ve montaj 13 uçlarını omuz yarığından çıkarır. Yani kesme ve döşeme montaj 13'ten önceye, kablaj 14 gününe düşmeli; ders 16'ya yalnız kol ekleri kalır. Hiçbir yayında ders bugün bu kesimi anlatmıyor
+   - **Sıra boşluğu çözüldü** (01.01): kablaj 16 üç güne bölündü. Birinci gün kablaj 14 ile aynı gün, montaj 13’ten önce: sekiz uzatma kesilir, eklenir, döşenir. Kol ekleri montaj 14 ve 16’nın içinde yapılır. Canlıda
 
 **Yeni başlangıç sayfası:** `Robot/rehber3d/index.html`. Bu sırayı liste olarak gösterir, tıklayınca ilgili bölümü ya da dersi açar, bitenleri işaretler. İki simülasyonun motoru birleştirilmez: ikisi de onaylı, birleştirmek ikisini de bozabilir.
 
@@ -133,18 +133,18 @@ Her blok sonunda deneyebileceğin bir şey çıkar. Montaj ve kablaj sırayla gi
 | Blok | İçerik |
 |---|---|
 | 1 ✅ | Montaj 1, 2: **senin denemeni bekliyor** |
-| 2 | Kablaj A: kalıplar, robot haritası, ders 3 ve 4 |
+| 2 ✅ | Kablaj A: kalıplar, robot haritası, ders 3 ve 4: **canlıda** (24.12) |
 | 3 ✅ | Montaj 4, 5 + başlangıç sayfası: **canlıda** (25.12, Ahmet denemedi) |
 | 4 ✅ | Kablaj B: ders 5, 6, 7: **canlıda** (25.12, Ahmet denedi) |
 | 5 ✅ | Montaj 0, 6, 7: **canlıda** (25.12, Ahmet denemedi) |
-| 6 | Kablaj C: ders 8, 9 (en tehlikeli bölüm: akü ve ana hat) |
-| 7 | Montaj 8, 9 |
-| 8 | Kablaj D: ders 10, 11 |
+| 6 ✅ | Kablaj C: ders 8, 9 (akü ve ana hat): **canlıda** (26.12) |
+| 7 ✅ | Montaj 8, 9: **canlıda** (26.12) |
+| 8 ✅ | Kablaj D: ders 10, 11: **canlıda** (26.12) |
 | 9 ✅ | Montaj 11, 12, 13 (etek, gövde, göğüs ve omuz): **canlıda** (31.12, proje sorumlusu daha denemedi). Yedek: `yedek-blok11-oncesi`. 14–16 ile düzeltilecek iki görüntü kusuru `gunluk.md`'de |
 | 10 ✅ | Montaj 14, 15, 16 (omuz eklemi, dirsek ve el, kolu takma ve kapaklar): **canlıda** (01.01, proje sorumlusu daha denemedi). Yedek: `yedek-blok12-oncesi`. Bilinen kusurlar `gunluk.md`'de |
-| 11 | Kablaj F: ders 14, 15 |
+| 11 ✅ | Kablaj F: ders 14, 15: **canlıda** (28.12). Yedek: `kablaj3d/yedek-blokF-oncesi` |
 | 12 | Montaj 10 (kafa) |
-| 13 | Kablaj E ve G: ders 12, 13, 16, 17, 18 |
+| 13 | Kablaj E, G ve H. Ders 16: **canlıda** (01.01, montaj 14’ün yeni sırasıyla birlikte; yedekler `kablaj3d/yedek-blokG-oncesi`, `yedek-blok14-oncesi`). Ders 17 (ilk enerji): yalnız taslak, `kablaj3d/referans/blokH-taslak.md`. Kalan: 12, 13 (kafa), 18 |
 | 14 | Kapanış: baştan sona geçiş, yazdırılabilir liste, gerçek bir acemiyle deneme |
 
 Kafa bilerek sona kaldı: ekran ve mikrofon değişti ama CAD'e girmedi. 12. bloktan önce kafa CAD'i güncellenmeli. O ayrı bir iş, başlamadan sana sorarım.
