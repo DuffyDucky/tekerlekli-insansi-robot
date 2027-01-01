@@ -123,6 +123,7 @@ const B = {
     ["kesik fişli servo yeniden ortalanıyor", Y + 'omuz-eklemi.js', "çatalı ve hornu çıkar, mili çevirmeden hornu kolun kalktığı yöne üç diş kaydır, yeniden dene.", "çatalı çıkar, servoyu yeniden ortala."],
     ["çizgiye bakmadan horn", Y + 'omuz-eklemi.js', "Önce çizgiye bak: mildeki yarısı gövdedekinin karşısında mı?", "Hornu düz tut."],
     ["kart ucu sökülüyor", Y + 'omuz-eklemi.js', "u: 'Takılırsa zorlama: önce kasete, sonra çatalın arkasındaki bağa bak.'", "u: 'Takılırsa zorlama. Ucu geri tak.'"],
+    ["solda fiş kasetten önce kesik", Y + 'omuz-eklemi-dunya.js', "w('orta:sol', 'kas:sol')", "w('orta:sol', 'orta:sol')", 'dunya'],
     ["çizgi sahnede yok", Y + 'omuz-eklemi-dunya.js', "this.iz[s].visible = bitti(S, 'iz', s);", "", 'dunya'],
     ["çizgi mille dönmüyor ya da kaçık", Y + 'omuz-eklemi-dunya.js', "const h = bitti(S, 'orta', s) ? 0 : 35 * der", "const h = bitti(S, 'orta', s) ? 9 * der : 35 * der", 'dunya'],
     ["ek ortalamadan önce görünüyor", Y + 'omuz-eklemi-dunya.js', "switch (t) { case 'uc': return true; case 'u2': return !this.gorunur('ek_' + s, S); case 'ek': return s === 'sag' ? S.sag >= no('iz')", "switch (t) { case 'uc': return true; case 'u2': return !this.gorunur('ek_' + s, S); case 'ek': return s === 'sag' ? S.sag >= no('kas:sag')", 'dunya'],
