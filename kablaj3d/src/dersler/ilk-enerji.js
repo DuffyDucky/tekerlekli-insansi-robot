@@ -207,6 +207,8 @@ export const GUVENLIK = {
   isAd: { 1: 'Hazırlık', 2: 'Açık uçlar', 3: 'Şase', 4: 'Elektriksiz ölçüm', 5: 'Kaynakla ilk elektrik', 6: 'ESP32’nin 5 V’u', 7: 'Programla konuş', 8: 'Ön şarj rölesi', 9: 'Baraya ilk gerilim', 10: 'Acil stop', 11: 'Servo hatları', 12: 'Aküyü ölç', 13: 'İlk akü', 14: 'Kapat' },
   /* “İşi baştan yap” nereye döner (önce adım, sonra iş). Dönülen adım hep ölü robotla başlar: 8 ve 10 canlı başladığı için bir öncekine, 14'te DUR sırası zaten kapatmıştır */
   basla: { 8: 'usb', 10: 'kapi-9', 'kapat-son': 'olu', ...Object.fromEntries(['uc-olc', 'role-yol', 'sig-f4f5', 'kisa', 'hat-B', 'hat-C', 'aku-olc', 'olu'].map((k) => [k, k])) },
+  /* Sayfa kapanıp açılınca: 13. işte dünkü akü ölçümü geçmez, 12. işin akü ölçümüne dönülür. yaninda: bara canlıyken yapılan, kapısı başka işte duran işler */
+  devam: { 13: 'aku-olc' }, yaninda: [11],
   /** O adımın başında robotun hâli: kullanıcı işe dönerken okur */
   hazir: (S) => { const t = Object.entries(S.sig).filter(([, A]) => A).map(([k, A]) => `${k === 'ana' ? 'ana sigorta' : k} ${String(A).replace('.', ',')} A`); return [S.kf === 'xr' ? 'Kaynağın fişi robotta, çıkışı kapalı. Çektiysen takmadan önce gerilimini ve akım sınırını yeniden ölç.' : 'Kaynak da akü de robottan ayrı.', `Ana anahtar ${S.kol ? 'ON' : 'OFF'}, mantar ${S.mantar ? 'basılı' : 'serbest'}, USB ${S.usb ? 'takılı' : 'çıkık'}.`, t.length ? `Takılı sigortalar yalnız: ${t.join(', ')}. Gerisi masada.` : 'Bütün sigortalar masada.']; },
   kademeAdi: { DCV20: 'DC 20', ses: 'ses kademesi', ohm200: 'Ω 200', ohm2000: 'diyot kademesi', ohm200k: 'Ω 200k', ohm2000k: 'Ω 2000k' }, yerAdi: yerDe, ornek,

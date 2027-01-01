@@ -442,6 +442,8 @@ Dayanak: Yönetim'in 01.01.2027 kararı (teknik karar, proje sorumlusunun onayı
 6. Kısa devre denemesi ve ilk şarj bu derste yok. Akü düşükse robottan ayrı şarjın adımları 12. işin "tutmazsa" dalında.
 7. Ders 4, 8 ve 9'un "önce akü fişi" ve "sigortalar takılıyken şase ölç" diyen cümleleri bu sıraya çevrildi.
 8. **İşe dönüş ölü robotla başlar.** Robot modunda “işi baştan yap”, “N. işe dön” ve DUR, önce o işin başında robotun nasıl durması gerektiğini okutur (`GUVENLIK.hazir`, `GUVENLIK.basla`). Canlı başlayan iş (8, 10) bir öncekine döner.
+9. **Yarıda kapanıp açılan ders** önce robotun kapalı olduğunu sorar, işi baştan yaptırır, o işten sonraki bütün cevapları siler. 11. işte yanındaki kişi yeniden sorulur; 13. iş yarıda kaldıysa akü yeniden ölçülür (12. iş) (`devamNo`, `unut`; sınama `blokH-arac/devam.cjs`).
+10. **Öbür dersler etkilenmez:** `guvenlik` alanı olmayan derste katman kurulmaz. `canliya-alma.mjs` on dört dersin öğelerini, dinleyicilerini, tuşlarını ve kaydını eski sayfayla karşılaştırır.
 
 ### 18.2 Dosyalar
 `src/dersler/ilk-enerji.js`, `ilk-enerji-kural.js`, `src/guvenlik.js` (modlar, okuma satırları, DUR kartı), `kaliplar/dunya-enerji.js`, `kaliplar/sistem-olcer.js` (bütün güç yolunun örnek değerleri), `src/modeller/blokH-parca.js`, `uret-blokh.mjs`, `sinama/mantik-ders17.mjs`, `sinama/ariza17.mjs` (165 tek arıza), `sinama/uc-kapsam.mjs`, `sinama/blokH-arac/`.

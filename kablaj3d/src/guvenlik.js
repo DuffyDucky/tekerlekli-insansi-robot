@@ -20,7 +20,7 @@ export class Guvenlik {
     Object.assign(this, { ders, motor, dunya, kamera, arayuz, etk, acEkran: ac, G: ders.guvenlik }); const g = (this.kayit = motor.secim.guv ||= { mod: null, okunan: {}, sapma: [] });
     const k = (this.kok = el('div', 'guv', undefined, arayuz.kok)); this.panel = el('section', 'oku', undefined, k); this.orta = el('section', 'orta-k', undefined, k); this.orta.setAttribute('role', 'dialog'); this.durK = el('section', 'dur-k', undefined, k); this.durK.setAttribute('role', 'dialog');
     const a = el('div', 'alt', undefined, k); this.bDur = dug('DUR', 'dur', () => this.dur(), a); this.bDur.title = 'Kapatma sırası (D)'; this.serit = el('button', 'serit', '', a); this.serit.type = 'button'; this.serit.onclick = () => this.modSor(); this.seritYaz();
-    dunya.guv = this; this.acik = null; this.devamEdiyor = g.mod === 'robot' && motor.no > 0 && !motor.bitti; if (this.devamEdiyor) { const i = this.basNo(motor.no); motor.git(i); }
+    dunya.guv = this; this.acik = null; this.devamEdiyor = g.mod === 'robot' && motor.no > 0 && !motor.bitti; if (this.devamEdiyor) { const i = this.devamNo(motor.no); this.unut(i); motor.git(i); }
     addEventListener('keydown', (e) => this.tus(e), true); addEventListener('pointerdown', (e) => { if (e.button === 0 && e.target === dunya.sahne.tuval && this.kapali) { e.stopPropagation(); this.vurgula(); } }, true);
   }
   get mod() { return this.kayit.mod; }
@@ -31,6 +31,10 @@ export class Guvenlik {
   seritYaz() { const m = this.mod; this.serit.className = 'serit ' + (m || ''); this.serit.textContent = m === 'robot' ? 'Robotun başındasın' : m ? 'ALIŞTIRMA · sayılar örnek, robotta ölçülmedi' : 'Mod seçilmedi'; this.serit.title = 'Modu değiştir'; }
   /** Bu adımın ait olduğu işin başladığı adım */
   basNo(no) { const A = this.motor.adimlar, a = A[Math.min(no, A.length - 1)], b = this.G.basla?.[a.id] ?? this.G.basla?.[a.is]; return b ? A.findIndex((x) => x.id === b) : A.findIndex((x) => x.is === a.is); }
+  /** Sayfa kapanıp açıldıysa dönülen adım: işin başı; G.devam o iş için daha eski bir adım isteyebilir (ölçümü bayatlayan iş) */
+  devamNo(no) { const A = this.motor.adimlar, b = this.G.devam?.[A[Math.min(no, A.length - 1)].is]; return b ? A.findIndex((x) => x.id === b) : this.basNo(no); }
+  /** i. adımdan başlayarak girilmiş bütün cevaplar silinir: baştan yapılan işte hiçbir değer hazır gelmez */
+  unut(i) { for (const k of Object.keys(this.kayit.okunan)) if (this.motor.adimlar.findIndex((x) => x.id === k) >= i) delete this.kayit.okunan[k]; }
   // ------------------------------------------------------------------------------------------------ akış: ana.js adım ya da iş değişince çağırır
   ac() {
     const m = this.motor, a = m.adim, b = m.acik[0]; this.kapat(); const no = m.no; for (const k of Object.keys(this.kayit.okunan)) { const i = m.adimlar.findIndex((x) => x.id === k); if (i > no || (i === no && (!b || b.tur !== 'oku') && !m.biten.length)) delete this.kayit.okunan[k]; }
@@ -44,7 +48,9 @@ export class Guvenlik {
     sec('robot', 'Robotun başındayım', this.motor.no && g.mod !== 'robot' ? 'Baştan başlar. Her ölçümde kendi aletinde okuduğunu yazarsın, sınır dışındaysa ders ilerlemez.' : 'Her ölçümde kendi aletinde okuduğunu yazarsın. Değer sınır dışındaysa ders ilerlemez.', 'ana'); sec('alistirma', 'Yalnız alıştırma', 'Robota dokunmazsın. Değerler örnektir, üstünde hep ÖRNEK yazar.', '');
     K.querySelector('button').focus({ preventScroll: true });
   }
-  devamSoyle() { const a = this.motor.adim, K = this.ortaKur(`${a.is}. işin başına döndün`, 'uyar'); el('p', '', 'Sayfa kapanıp açıldı. Robotun şu an ne durumda olduğunu sayfa bilemez, o yüzden iş baştan yapılır. Devam etmeden önce robotu kapat:', K); const iki = el('div', 'iki', undefined, K); this.sira(iki, 'aku'); this.sira(iki, 'kaynak'); el('h3', '', 'Sonra robot böyle olmalı', K); this.hazirYaz(K, this.motor.no); const d = el('div', 'dugmeler', undefined, K); dug('Kapattım, işe baştan başla', 'ana', () => this.ac(), d); }
+  devamSoyle() { const a = this.motor.adim, K = this.ortaKur(`${a.is}. işin başına döndün`, 'uyar'); el('p', '', 'Sayfa kapanıp açıldı. Robotun şu an ne durumda olduğunu sayfa bilemez: iş baştan yapılır, ölçümler yeniden sorulur. Önce robotu kapat:', K); const iki = el('div', 'iki', undefined, K); this.sira(iki, 'aku'); this.sira(iki, 'kaynak'); el('h3', '', 'Sonra robot böyle olmalı', K); this.hazirYaz(K, this.motor.no); const d = el('div', 'dugmeler', undefined, K); el('p', 'sor', 'Kaynağın çıkışı kapalı ya da akü fişi ayrı, ana anahtar OFF. Öyle mi?', K); K.append(d); dug('Evet, baktım: işe baştan başla', 'ana', () => (this.G.yaninda?.includes(a.is) && !a.bekle[0].kapi ? this.kisiSor() : this.ac()), d); }
+  /** Baradaki gerilimle çalışan iş yarıda kaldıysa kapı sorusu yeniden sorulur: dünkü “burada” cevabı bugün geçmez */
+  kisiSor() { const K = this.ortaKur('Yanında elektrik bilen biri var mı?', 'uyar'), d = el('div', 'dugmeler'); el('p', '', 'Bu iş bara canlıyken yapılır, yalnız yapılmaz. Bir eli mantarda, öbürü ana anahtarda dursun.', K); const h = el('p', 'hata', '', K); K.append(d); dug('Evet, burada', 'ana', () => this.ac(), d); dug('Hayır', '', () => { h.textContent = 'Onsuz başlama. Kaynağın fişini çek, gününü ona göre ayarla.'; }, d); }
   ortaKur(baslik, sinif) { const K = this.orta; K.innerHTML = ''; K.className = `orta-k acik ${sinif}`; el('h2', '', baslik, K); return K; }
   // ------------------------------------------------------------------------------------------------ okuma paneli
   okuAc(a, b) {
@@ -78,7 +84,7 @@ export class Guvenlik {
   }
   /** İşin başına dön. Robotta önce robotun o anda nasıl durması gerektiği okunur: sayfa geri döner ama robot kendiliğinden dönmez */
   don(i) {
-    const git = () => { this.etk.iptal(); this.motor.git(i); this.acEkran(); }; if (!this.robot) return git(); const a = this.motor.adimlar[i], K = this.ortaKur(`${a.is}. işin başı`, 'hazirlik'); el('p', '', 'Başlamadan önce robot böyle olmalı. Değilse önce böyle yap:', K); this.hazirYaz(K, i); dug('Robot böyle, başla', 'ana', git, el('div', 'dugmeler', undefined, K));
+    const git = () => { this.etk.iptal(); this.unut(i); this.motor.git(i); this.acEkran(); }; if (!this.robot) return git(); const a = this.motor.adimlar[i], K = this.ortaKur(`${a.is}. işin başı`, 'hazirlik'); el('p', '', 'Başlamadan önce robot böyle olmalı. Değilse önce böyle yap:', K); this.hazirYaz(K, i); dug('Robot böyle, başla', 'ana', git, el('div', 'dugmeler', undefined, K));
   }
   hazirYaz(K, i) { const o = el('ul', 'hazir', undefined, K); for (const x of this.G.hazir(this.motor.durum(i, []))) el('li', '', x, o); }
   // ------------------------------------------------------------------------------------------------ DUR kartı
