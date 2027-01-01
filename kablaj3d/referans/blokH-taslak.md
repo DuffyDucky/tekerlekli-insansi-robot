@@ -1,6 +1,7 @@
 # Blok H taslağı: ders 17 “İlk enerji” (01.01.2027)
 
 **Taslak: ders yazılmadı, hiçbir adım robotta denenmedi.** [K] kayıtta · [H] kayıttan hesap · [Ö] öneri, denenmedi.
+**§ 4’teki yedi öneriyi Yönetim 01.01.2027’de kabul etti: teknik karardır, proje sorumlusunun onayı değildir.** Yönetim’in ek şartları § 6’da.
 Ana fikir: robot **akım sınırlı tezgâh kaynağıyla** sınanır, akü en son takılır. Derste hiçbir şey dönmez.
 
 ## 1. İşlerin sırası
@@ -21,7 +22,7 @@ Ana fikir: robot **akım sınırlı tezgâh kaynağıyla** sınanır, akü en so
 | 9 | **F1 20 A, G22’nin 2 A’i** takılır; kaynak **3 A**. `arm` | ≈ 0,6 s’de `devrede`; A3 ≈ 13 V; `bara` true; K1− ↔ Y3 en çok 0,3 V [K]; akım ≈ 0,4 A [H] | **2 s sonra akım 1 A üstündeyse [Ö] hemen OFF.** A3 var, `bara` false: G22. En çok 2 deneme, arada 1 dk [Ö] |
 | 10 | `devrede` iken mantara bas, 15 s bekle, bırak | `acil` true; A3 düşer (≈ 15 s’de 2 V altı, ≈ 1 V kalabilir [K]); bırakınca **geri gelmez** | 10 s sonra hâlâ ≈ 13 V: kontak yapışık; OFF, ders biter |
 | 11 | Hat sigortaları **tek tek**, her birinde `arm`, ölç, kapat: A 7,5 A, B 7,5 A, C 5 A | Kartta 5,95–6,05 V [K]; sigortası daha takılmamış kart 0 V | Sigorta çıkar, fiş takılmaz, kart tezgâha |
-| 12 | Kaynak ayrılır. Akünün kendi fişi ölçülür | +12,8–14,4 V [K] | Eksi: G01 ters. Aralık dışı: karar 7 |
+| 12 | Kaynak ayrılır. Akünün kendi fişi ölçülür | +12,8–14,4 V [K] | Eksi: G01 ters. 14,4 V üstü: takma, sor. 12,8 V altı: akü robottan ayrıyken şarj (§ 6) |
 | 13 | **Akü:** anahtar OFF, mantar basılı; fiş, sonra ON. 5, 6, 7, 9, 10’un ölçümleri yinelenir | BMS kesmez; bölücü = akü × 0,1525 (±%2,5) [K]; bara düşer ve geri gelmez | **BMS kestiyse gerilim ≈ 10 s sonra kendiliğinden döner:** OFF, fişi çek, sor |
 | 14 | `birak`, OFF, akü fişi ayrılır, USB çıkar. Kartlar ölçülür. On servo fişi geri takılır (koyu tel GND’de); motor fişleri çıkık, etiketli kalır | 2 V altı, direnç çekilince yükselmez [Ö] | Yeniden boşaltılır |
 
@@ -57,9 +58,9 @@ Ana fikir: robot **akım sınırlı tezgâh kaynağıyla** sınanır, akü en so
 | 4 | **G18’in F4 ucunu, G19, SV1 ve SV2’nin kart uçlarını hiçbir ders bağlamıyor** (kayıt: aşama 5). ESP32 ve iki kol kartı elektriksiz kalır | Ders 17’nin 2. işi olsun |
 | 5 | “Sekiz kol fişi” deniyor; kafa kartındaki pan ve tilt (S09, S10) de aynı 6 V’u alır | On fiş çıkar |
 | 6 | Kısa devre denemesi (K13-11, K13-12) fişler çıkıkken yapılır; etek kapanınca kartlara el girmez | Aynı gün, elektrik bilen biriyle, ders dışında. Ekran yalnız “dur” der |
-| 7 | Akü 12,8 V altında gelirse: ilk şarj bu dersten sonra, çıkmaz | Akü robottan ayrıyken, 7,5 A sigortalı kabloyla şarj; adımları ayrıca yazılır |
+| 7 | Akü 12,8 V altında gelirse: ilk şarj bu dersten sonra, çıkmaz | Akü robottan ayrıyken, 7,5 A sigortalı kabloyla şarj; adımları 12. işin “tutmazsa” dalında |
 
-**Motor hattı:** motorlar sipariş edilmedi (`planlama/proje-plani.md`, 08.11; gelişine dair kayıt yok). Ders 2 ve 3’ün sonunda dört motor fişi **takılı**. Bu derste çıkık durur: sürücülerin kendi hat sigortası yok, akım telleri (IS) boşta.
+**Motor hattı:** siparişler 14.12’de verildi, 26.12’de motorlar daha gelmemişti (Yönetim’in bilgisi, 01.01; `planlama/proje-plani.md`’deki “sipariş verilmedi” eski). Ders 2 ve 3’ün sonunda dört motor fişi **takılı**. Bu derste çıkık durur: sürücülerin kendi hat sigortası yok, akım telleri (IS) boşta.
 
 **Kararsız çözülenler**
 - Kol hattı sigortası: ders 4’ün kartı ve kayıt “servo günü”, `TASARIM.md` § 13.4 “ders 17”. Ders 17 geçerli; ders 4’ün cümlesi düzeltme listesine.
@@ -74,3 +75,11 @@ Ana fikir: robot **akım sınırlı tezgâh kaynağıyla** sınanır, akü en so
 |---|---|
 | Ana hat, F1, F4, F5, üç kol hattı, iki haber, acil stop; yük yok | F3 ve kafa, F6 ve ekran, Pi ile `arm`; ilk servo, motor ve enkoder yönü, sonar, yükte gerilim ve ısı |
 | Biter: akü ayrı, servo fişleri takılı, **bir daha `arm` yok** | Başlar: ilk şarj, ders 15 ve montaj 11’den sonra; taşınan mantar ile anahtar yeniden sınanmış olur (5, 7, 10) |
+
+## 6. Yönetim’in ek şartları (01.01.2027, teknik karar)
+
+1. **9. ve 13. iş** (baraya ilk gerilim, ilk akü) yanında elektrik bilen biri olmadan yapılmaz; ders işin başında “dur” ekranıyla sorar [Ö, kayıtta yok].
+2. Her ölçümde kullanıcı **kendi okuduğu değeri** söyler ya da seçer. Sınır dışındaysa ders ilerlemez, “tutmazsa” dalına gider. Sayfadaki örnek sayı “ölçüldü” gibi durmaz.
+3. **Dur kartı** (kaynakla ve aküyle kapatma sırası) dersin her anında tek dokunuşla açılır.
+4. Kısa devre denemesi ders dışında; yapılışı anlatılmaz.
+5. Yazılım sorumlusuna verilecek sayfa: `blokH-yazilim-ihtiyaci.md`. Ders 4 ve 9’un cümleleri bu blokla birlikte düzelir.
