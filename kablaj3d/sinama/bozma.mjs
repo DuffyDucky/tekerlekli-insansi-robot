@@ -508,6 +508,7 @@ let BOZ = [
   ['d17: sınır dışı cevap kabul', 'guvenlik.js', 'v >= b[0] - 1e-9 && v <= b[1] + 1e-9', 'v >= b[0] - 1e-9'],
   ['d17: yanlış seçenek kabul', 'guvenlik.js', "if (r.sec) return [].concat(r.iyi).includes(v);", 'if (r.sec) return v != null;'],
   ['d17: “Yapamadım” geçiyor', 'guvenlik.js', "if (r.t === 'tik') return v === 'evet';", "if (r.t === 'tik') return !!v;"],
+  ['d17: alıştırması biten ders “bitti” görünüyor', 'kalinan.js', " && k.secim?.guv?.mod !== 'alistirma'", ''],
   ['d17: eksi işareti okunmuyor', 'guvenlik.js', "+m[1].replace('−', '-').replace(',', '.')", "+m[1].replace(/[−-]/, '').replace(',', '.')"],
   ['d17: birden çok virgül sayı sayılıyor', 'guvenlik.js', '(?:[.,]\\d+)?', '(?:[.,]\\d+)*'],
   ['d17: ölçer ön şarj direncini görmüyor', 'dersler/kaliplar/sistem-olcer.js', 'ar.direncYok ? 0.05 : SIS.rOn', '0.05'],
