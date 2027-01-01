@@ -43,12 +43,13 @@ Kayıttaki 73 kablonun 350 ucu `sinama/uc-kapsam.mjs` ile sayılır: ders 17'den
 | arm'dan 2 s sonra akım | en çok 1 A | [Ö] |
 | ÇEVRE çıkışı | 4,90–5,10 V | [K: sira 1576] |
 | ESP32 VIN, 3V3 | 4,4–4,9 V; 3,2–3,4 V | [H]; [Ö] |
-| Akü bölücüsü, 13,0 V'ta | 1,93–2,03 V | [K: sira 1596] |
+| Akü bölücüsü, 13,0 V'ta | 13 × 18 / (R + 18) ± 0,05 V; R = 100 kΩ'da 1,93–2,03 V | [K: sira 1596], R 4. işte okunur [H] |
 | Bırakılmış bobin | en çok 0,12 V | [K: sira 1614] |
 | Çekili sürücü, K1− ile Y3 | en çok 0,3 V | [K: sira 1614] |
-| Bara, mantardan 15 s sonra | 2 V altı; ≈ 1 V kalabilir | [K: sira 2099] |
+| Bara, mantardan sonra | 2 V altına inene kadar beklenir; ≈ 15 s, LED yüzünden uzayabilir [H]. 10 V üstünde kalırsa röle yapışık [Ö] | [K: sira 2099] |
 | Servo kartları | 5,95–6,05 V | [K] |
 | Akü | 12,8–14,4 V | [K: sira 1632] |
+| Bara, ses kademesinden sonra boşaltılınca | en çok 0,1 V; 1 kΩ, 10 s | [Ö] |
 | Aküyle arm'dan sonra A3 | akünün en çok 0,5 V altı | [Ö] |
 
 ## 4. Akü 12,8 V altındaysa (12. işin “tutmazsa” dalı)

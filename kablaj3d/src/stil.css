@@ -245,6 +245,8 @@ canvas{display:block}
 .guv .orta-k h2,.guv .dur-k h2{margin:0 0 9px;font-size:25px;line-height:1.2;text-wrap:balance}
 .guv .orta-k p+p,.guv .dur-k p{margin-top:7px}
 .guv .orta-k h3{margin-top:13px}
+.guv .hazir{margin:9px 0 0;padding-left:20px}.guv .hazir li+li{margin-top:5px}
+.guv .orta-k.hazirlik{border-top:10px solid var(--vurgu)}
 .guv .orta-k.tutmaz{border-top:10px solid var(--vurgu)}
 .guv .orta-k.kapi .satirlar{margin-bottom:4px}
 .guv .mod-s{display:grid;grid-template-columns:210px 1fr;gap:16px;align-items:center;margin-top:13px;font-size:15px}

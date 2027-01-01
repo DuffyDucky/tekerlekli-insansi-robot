@@ -96,3 +96,17 @@ Soru: hangi tek hata hiçbir ölçümde görünmeden aküye kadar gelir? Önceki
 ## 8. Tek arıza sınaması (01.01.2027)
 
 `sinama/ariza17.mjs` bitmiş robota tek tek 165 arıza koyar ve dersi baştan sona yürür. İlk koşuda bu sıranın da kaçırdıkları çıktı: kutunun giriş diline takılmış sigortasız tel, sigortasız beslenen A kartı, canlandıktan sonra şaseye değen hat, kopuk 18 kΩ (13 V ESP32’ye gider). Dördü için § 1’e ölçüm eklendi. Şimdi 156’sı aküden önce yakalanıyor, dokuzu gerekçeli (`blokH-gercekler.md` § 6).
+
+## 9. Bitmiş metnin bağımsız denetimi (01.01.2027)
+
+Dersin bütün sözleri, yazan oturumdan ayrı bir alt ajana okutuldu: 15 bulgu, hepsi işlendi. Hiçbiri robotta denenmedi; kayıtta olmayanlar öneridir.
+
+| Bulgu | Derste ne değişti |
+|---|---|
+| İşi baştan yapınca robotun hangi hâlde olması gerektiği söylenmiyordu; 8. iş elektriksiz, 14. iş aküyü yeniden bağlatarak başlıyordu | Her geri dönüşte **hazırlık ekranı**: kaynak, anahtar, mantar, USB ve takılı sigortalar. Dönülen adım hep ölü robotla başlar. 14. iş ikiye ayrıldı: kapat, sonra ölç |
+| “4. işe dön” diyordu, oraya götürmüyordu | Söz varsa düğmesi de var |
+| Ses kademesi baraya birkaç volt bırakır; ilk elektrikte “bara canlı” sanılırdı | 4. işin sonunda 1 kΩ ile 10 saniye boşaltma ve ölçüm. 5. işte 5 V üstü canlı, altı aletten kalan yük sayılır; ikisi de geçirmez |
+| 15 saniyede 2 V’un biraz üstünde kalan sağlam bara “röle yapışık” deyip günü bitiriyordu | 2 V’un altına inene kadar beklenir. Yalnız 10 V üstünde kalırsa yapışık denir |
+| Akü ölçümünün sınırı 100 kΩ’a sabitti | 4. işte okunan dirençten hesaplanır: 13 × 18 / (R + 18) ± 0,05 V |
+| Canlı ölçümde uç kayması, takı, ölçü alan parmak, USB’de şarj aleti, ters aküde pabuç sırası | Ölçümün hemen önünde birer satır |
+| A3 düşünce hep röle suçlanıyordu | Önce programın son yazdığına bakılır |
