@@ -15,6 +15,7 @@ import { DunyaKat } from './dersler/kaliplar/dunya-kat.js';
 import { DunyaGuc } from './dersler/kaliplar/dunya-guc.js';
 import { DunyaPanel } from './dersler/kaliplar/dunya-panel.js';
 import { DunyaGovde } from './dersler/kaliplar/dunya-govde.js';
+import { DunyaKol } from './dersler/kaliplar/dunya-kol.js';
 import { Etkilesim } from './etkilesim.js';
 import { Arayuz } from './arayuz.js';
 import { V } from './yardim.js';
@@ -23,7 +24,7 @@ import { olc, omSoz, birimli } from './devre.js';
 import { nesneAdi, buyukHarf } from './adlar.js';
 
 /** Dersin sahnesi (varsayılan: Dunya) */
-const DUNYALAR = { 'sag-surucu': DunyaSurucu, 'sol-surucu': DunyaKalip, donusturucu: DunyaKalip, 'tezgah-ayari': DunyaTezgah, 'kart-yapimi': DunyaKart, 'elektronik-kati': DunyaKat, 'ana-hat': DunyaGuc, 'role-acil-stop': DunyaGuc, 'panel-cikislari': DunyaPanel, sonarlar: DunyaPanel, 'boyun-govde': DunyaGovde, 'gogus-usb': DunyaGovde };
+const DUNYALAR = { 'sag-surucu': DunyaSurucu, 'sol-surucu': DunyaKalip, donusturucu: DunyaKalip, 'tezgah-ayari': DunyaTezgah, 'kart-yapimi': DunyaKart, 'elektronik-kati': DunyaKat, 'ana-hat': DunyaGuc, 'role-acil-stop': DunyaGuc, 'panel-cikislari': DunyaPanel, sonarlar: DunyaPanel, 'boyun-govde': DunyaGovde, 'gogus-usb': DunyaGovde, kollar: DunyaKol };
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms)), TURUNCU = '#ff6a2b', MAVI = '#4db4ff', BEYAZ = '#ffffff', YESIL = '#3ddc84';
 const GENEL = { konum: [430, 430, 640], bak: [-30, 60, -10] };
 

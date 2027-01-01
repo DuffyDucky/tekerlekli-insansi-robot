@@ -409,3 +409,22 @@ Dayanak: Yönetim'in 27.12.2026 kararı. Gerçekler: `referans/blokF-gercekler.m
 
 ### 16.2 Dosyalar
 `harita-durum.js` (haritadaki kablonun durumu, sözü ve sayacı), `sinama/blokF-arac/` (tarayıcı turları: `sirala.sh`, tek Edge kapısı `kos.sh`, `ozet.sh`; kadraj denetimi `cerceve.cjs`: her işte tutma yeri, hedef ve yazılar panellerin ya da ölçü aletinin altında mı; bölünebilir tam bozma: `bozma.sh`), `govde-olcer.js` (iki dersin ölçü ağı), `dunya-govde.js` (fişler, elle çevrilen boyun, çekilen tel uçları), `govde-denetle.js` (dersin kendi üretim denetimi: sökülen tel ve takılan sigorta burada serbest), `kafa-yer.js`, `blokF-parca.js`, `uret-blokf.mjs`.
+
+## 17. Blok G: "Kollar" (ders 16) (01.01.2027)
+
+Dayanak: Yönetim'in 01.01.2027 kararı (kablolar kablaj 14 gününde ve montaj 13'ten önce döşenir, ekler montaj 14–16'da yapılır). Gerçekler: `referans/blokG-gercekler.md`. Kararlar teknik ve geçicidir; kayıtta olmayan söz ekranda "öneri", "hesap" ya da "tahmin" yazar. Kayıt (`kablolar.json`, `sira.json`, CAD) değişmedi.
+
+### 17.1 Kararlar
+1. **Tek ders, üç gün.** A: ders 14'le aynı gün (kes, ekle, karta tak, döşe, öne-arka servosunu bağla, ölç). B: montaj 14'ün içinde, yana açma servosu takılmadan. C: montaj 16'nın içinde, ön kol tüpün altında dururken. A ve B "dur" ekranıyla biter.
+2. **Baştan sona enerjisiz.** Her gün, el sürülecek uçta 0 V ölçümüyle açılır. Kolun elektrikle denemesi ders 18.
+3. **Boy 1936 mm** (S03, S04, S07, S08): kayıttaki 1856 mm ile 80 mm ek payı (`montaj3d/PLAN.md` 125). Hazır uzatma 100 cm olduğundan iki parça eklenir, ek yerine ≈60 mm kalır. S02 ve S06 1700 mm (kayıt). S01 ve S05 kayıtta yok: "iple ölç", 1700 mm tahmin.
+4. **Lehimli ek, yana açma ve bilekte öneridir.** Kayıtta aynı uç için hem fiş hem lehim yazıyor. Bitiş kartı bunu söyler.
+5. **Servonun fişi kesilmeden önce servo kendi fişiyle denenir ve ortalanır** (öneri): fiş gidince test cihazına takılmaz.
+6. **Kimlik, yalnız sarı telden ölçülür.** Kartta artılar ve eksiler ortak bara; kırmızı ve siyah hangi uca değse öter.
+7. **Ekler komşu kablodan ölçülür.** Omuz ve kol gününde kartlara el girmez. Dirsek fişinin artısı ve eksisi kart barasından öbür kabloya döner. Dirsek fişi bu yüzden en son takılır.
+8. **Ders 17 için not:** kol kartlarına ilk 6 V gelmeden sekiz kol fişi çıkarılır, 6,00 V ölçülür, sonra takılır (öneri). Bitiş kartında yazar; ders 17 yazılınca oraya taşınır.
+9. Kablo boyları sahnede kısaltılmıştır, ekran bunu söyler. Sol kol sözle geçer: "biz yaptık, robotta sen yapacaksın".
+10. **Rehberde iki satır:** birinci gün kablaj 14'ün hemen ardında, ekler montaj 14'ün hemen ardında.
+
+### 17.2 Dosyalar
+`src/dersler/kollar.js`, `kollar-kural.js`, `kaliplar/dunya-kol.js` (kesilen uzatma), `src/modeller/blokG-parca.js`, `uret-blokg.mjs`, `sinama/mantik-ders16.mjs`, `sinama/blokG-arac/` (`sirala.sh`: blok F turlarını bu adayla koşar; `rehber.py`: rehber3d değişikliği, canlıya alma kararıyla işlenir).

@@ -6,7 +6,7 @@ import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { ders3Kur, ders4Kur } from './uret-bloka.mjs';
-import { ders7Kur } from './uret-blokb.mjs'; import { ders8Kur, ders9Kur } from './uret-blokc.mjs'; import { ders10Kur, ders11Kur } from './uret-blokd.mjs'; import { ders14Kur, ders15Kur } from './uret-blokf.mjs';
+import { ders7Kur } from './uret-blokb.mjs'; import { ders8Kur, ders9Kur } from './uret-blokc.mjs'; import { ders10Kur, ders11Kur } from './uret-blokd.mjs'; import { ders14Kur, ders15Kur } from './uret-blokf.mjs'; import { ders16Kur } from './uret-blokg.mjs';
 import { kartDenetle } from './uret-kart.mjs';
 
 const KOK = path.dirname(fileURLToPath(import.meta.url));
@@ -72,9 +72,9 @@ export function veriKur({ kayit, yuz, yolMetni }) {
   const yolN02 = [[85, 112, 40], [85, 155, 40], [25, 155, zk], [25, 184, zk], [38, 184, 110], [38, 184, 90]];
   const dl = /motor_kablo_delik=\(\(\d+\.\d, \d+\.\d\), \((\d+\.\d), (\d+\.\d)\)\)/.exec(yolMetni.arayuz); sart(dl && +dl[1] === 80 && +dl[2] === 36, 'motor kablo deliği yeri değişmiş');
 
-  const d2 = ders2Kur({ kablo, parca, uclar, sart, kayit }), d3 = ders3Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar }), d4 = ders4Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar }), d7 = ders7Kur({ kablo, parca, sart, espUclar: uclar.filter((u) => u.parca === 'esp') }), d8 = ders8Kur({ kablo, sart }), d9 = ders9Kur({ kablo, sart }), d10 = ders10Kur({ kablo, sart, kayit }), d11 = ders11Kur({ kablo, sart }), d14 = ders14Kur({ kablo, sart, kayit }), d15 = ders15Kur({ kablo, sart, kayit });
+  const d2 = ders2Kur({ kablo, parca, uclar, sart, kayit }), d3 = ders3Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar }), d4 = ders4Kur({ kablo, parca, sart, kayit, uclar2: d2.uclar }), d7 = ders7Kur({ kablo, parca, sart, espUclar: uclar.filter((u) => u.parca === 'esp') }), d8 = ders8Kur({ kablo, sart }), d9 = ders9Kur({ kablo, sart }), d10 = ders10Kur({ kablo, sart, kayit }), d11 = ders11Kur({ kablo, sart }), d14 = ders14Kur({ kablo, sart, kayit }), d15 = ders15Kur({ kablo, sart, kayit }), d16 = ders16Kur({ kablo, sart, kayit });
 
-  return { kayit: { surum: kayit.surum, tarih: kayit.tarih }, teller, uclar, d2, d3, d4, d7, d8, d9, d10, d11, d14, d15, yolM04, yolN02, delik: [80, 93, 36], kesik: kk.slice(1).map(Number),
+  return { kayit: { surum: kayit.surum, tarih: kayit.tarih }, teller, uclar, d2, d3, d4, d7, d8, d9, d10, d11, d14, d15, d16, yolM04, yolN02, delik: [80, 93, 36], kesik: kk.slice(1).map(Number),
     makaron: { M04: M04.renk.makaron, N02: N02.renk.makaron, M04c: M04.renk.cizim, N02c: N02.renk.cizim },
     teyit: [...new Set([...M04.teyit, ...N02.teyit])] };
 }

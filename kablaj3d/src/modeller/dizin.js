@@ -23,3 +23,5 @@ import { MODUL as gucParca } from './guc-parca.js'; Object.assign(MODELLER, gucP
 import { MODUL as blokDParca } from './blokD-parca.js'; Object.assign(MODELLER, blokDParca);
 // blok F (boyun ve gövde, göğüs ve USB): referans/blokF-gercekler.md
 import { MODUL as blokFParca } from './blokF-parca.js'; Object.assign(MODELLER, blokFParca);
+// blok G (kollar): referans/blokG-gercekler.md
+import { MODUL as blokGParca } from './blokG-parca.js'; Object.assign(MODELLER, blokGParca);
