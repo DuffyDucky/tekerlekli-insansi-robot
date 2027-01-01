@@ -477,6 +477,8 @@ let BOZ = [
   ['d16: öne-arka boyu kayıttanmış gibi', 'dersler/kollar.js', '1700 mm orada yalnız tahmin.', '1700 mm.'],
   ['d16: bant sebebi silindi', 'dersler/kollar.js', 'Bantsız iki çıplak uç değerse 6 V kısa devre olur.', ''],
   ['d16: ters fiş “yanar” diyor', 'dersler/kollar-kural.js', 'Koyu tel sinyal pinine gelirdi. Artı ortada kaldığı için servo büyük olasılıkla yanmaz, ama motor çalışmazdı.', 'Koyu tel sinyal pinine gelirdi. Servo yanardı.'],
+  ['d16: çıkış numarasının eki yanlış (ret)', 'dersler/kollar-kural.js', "[, 'e', 'ye', 'e', 'e'][c]", "'e'"],
+  ['d16: çıkış numarasının eki yanlış (ölçüm)', 'dersler/kollar.js', "2: 'nin', 3: 'ün'", "2: 'in', 3: 'ün'"],
   ['d16: mantara basınca kol düşer sözü silindi', 'dersler/kollar.js', 'kollar boşta kalıp aşağı düşer', 'kollar durur'],
   // robot haritası (harita.mjs kalmalı)
   ['harita: dersin verisinde bekleyen listesi yok', 'dersler/boyun-govde.js', ', bekleyen: v.d14.bekleyen', '', 'harita.mjs'],
