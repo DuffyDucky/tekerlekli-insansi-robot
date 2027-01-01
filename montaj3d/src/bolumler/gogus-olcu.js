@@ -41,6 +41,8 @@ export const FIS = { h: { kod: 'H02', ad: 'HDMI', boy: 950, yol: 757, renk: '#2f
 /** Çerçeve: iki yarı, sekiz M3×6 bandın dışından flanşın pirinç somununa. yuz: bandın dış yüzü */
 export const CERCEVE = { s: { kod: 'gogusCS', ad: 'sağ' }, l: { kod: 'gogusCL', ad: 'sol' }, vida: Object.fromEntries([[-120, 0], [-50, 0], [50, 0], [120, 0], [120, 1], [50, 1], [-50, 1], [-120, 1]].map(([x, a], i) => [i + 1, a ? [x, 1022.71, 128.19] : [x, 1216.14, 76.37]])), n: EGIK, boy: 6, duvar: 2.9, nesne: 'm36', alyan: 'alyan2', yol: 110 };
 /** Omuz bandının yanındaki kablo yarığı (kayıtta 12 × 6 mm) ve çıkacak üç uç; bas, dinlen: arka açıklıkta beklediği yer (temsilî) */
+/** Dirsek ve bilek uzatmasının kesim boyu, mm: kayıttaki boy + montaj 16'daki ek payı (PLAN.md, kol uzatmalarının kesim boyu) [hesap, denenmedi]; sınama ikisini kaynağıyla karşılaştırır */
+export const UZATMA = { kayit: 1856, pay: 80, boy: 1936 };
 export const YARIK = { s: [152, 1227, 29], l: [-152, 1227, 29], en: 6, boy: 12, dinlen: [62, 1118, -135], bas: [20, 1190, -40], cik: 26, renk: ['#d98a1f', '#2e8b57', '#7a5bb0'] };
 /** CAD ağından ölçülenler (sinama/blok11-arac/ek-olc.mjs); üretim yeniden ölçer. duz: dikiş hizasında yandan gelirken takıldığı mm, on: önden, ic, ters: içi dışa ve baş aşağı. dil: inişte dilin yolda olduğu son mm, esne: önde gereken açılma (inişe dikişe 10 mm kala). kapak: omuzda yan duvarın rulman kapağını aşmak için açılması gereken, kapakBos: kapağın yoldan çıktığı yükseklik */
 export const OLCUM = { gs: { duz: 161, on: 107, ic: 170, ters: 12 }, gl: { duz: 137, on: 107, ic: 158, ters: 12 }, ms: { duz: 161, on: 158, ic: 171, ters: 163 }, ml: { duz: 137, on: 158, ic: 159, ters: 151 }, dil: 13, esne: 7, kapak: 5, kapakBos: 6, sap: 150, sapUzun: 170 };
