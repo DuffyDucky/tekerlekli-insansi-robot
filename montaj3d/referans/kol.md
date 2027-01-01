@@ -38,10 +38,11 @@ Koordinat (mm): X sağ-sol, Y yukarı, Z ileri (yüz +Z). **"Sağ" = robota önd
 | 1 | Masada: tamburun bağ yoluna 2 mumlu ip | uç 80 mm | – | Tambur göbeğe oturunca yol kapanır [K] |
 | 2 | Masada: tambur → göbek, −x yüzünden | 3 × M3×8, alyan 2,5 | 5,5 | – |
 | 3 | Göbek → S1 hornu, 6808 iç bileziğinin içinden | 4 × M3×12, alyan 2,5; öndeki ikisi Ø6 kanaldan | 3,0 | S2 takılınca vidanın önünde 12,9 mm kalır |
-| 4 | **Dur: S2 kablosunun eki** (kablaj 16) | – | – | Servo oturunca ek yeri göbeğin arkasında kalır |
+| 4a | Masada: S2'yi **kendi fişiyle** ortala, milden gövdeye ince çizgi çek, cihazın pilini ayır | test cihazı, kalem | – | Ekten önce: ek için fiş kesilir, sonra ortalanamaz. Solda kasetten önce |
+| 4b | **Dur: S2 kablosunun eki** (kablaj 16); fiş şimdi kesilir | – | – | Servo oturunca ek yeri göbeğin arkasında kalır |
 | 5 | S2 servosu → göbek, **önden** (+z), mili **altta** | 4 × M4×16 + 4 kontra; alyan 3 + 7 mm | 5,0, 3,5 taşar | – |
 | 6 | Masada: 625ZZ → çatalın arka kolu | elle / mengene | – | Sonra bastırılamaz |
-| 7 | S2 hornu (vidasız), servo ortada, kol ≈ 64° açık gelecek dişte | – | – | § 4 |
+| 7 | S2 hornu (vidasız), çizgi yerinde, kol ≈ 64° açık gelecek dişte | – | – | § 4 |
 | 8 | Çatal, **dışarıdan ya da alttan** kayar; 4 × M3×8 | alyan 2,5 | 3,0 | Önden giremez: iki kolu göbeği kıstırır |
 | 9 | S2 horn merkez vidası, Ø9 delikten | PH1 | mil içinde | Kusur 2 |
 | 10 | Pul + M5×12 arkadan | alyan 4 | 6,0 | Rulman göbeğe sıkılır, çatal döner |
@@ -94,9 +95,11 @@ Dayanak: kaset sırası `S1-kaset.md` K5; tambur ve göbek ölçümü bu dosya.
 
 S2'de çatalı 4 cıvatayla sıkmadan açıya bak; olmadıysa çatalı çek, hornu bir diş çevir. Sonra kolu elle yavaşça indir: diş 4,3°'de durdurmalı, servo önce bitmemeli.
 
+**Fiş kesildikten sonra S2 yeniden ortalanamaz.** Kalan iz milden gövdeye çekilen çizgidir; horna kadar mil dönmez. Horn yanlış dişe geldiyse (kol 120°'ye kalkmadan ya da 4,3°'deki dişe inmeden servo biterse) tek yol hornu diş kaydırmaktır [H, servo ±90° varsayımıyla, denenmedi]: 1–2 diş kaçıklık kolu durdurmaz, 3 ve üstü durdurur; horn kolun gidemediği yöne üç diş kaydırılır. **Çatal sökülmeden olmaz:** horn milden çıkmak için 3,3 mm öne gelmeli (z 22,2 → 25,5), çatalın arka yanağı ise z −28,0'da göbeğe dayalı, boşluk 0.
+
 ## 5. Kablaj 16 ile sınır
 
-Kablaj 16 dersi henüz yok. Bölüm ek yapmaz: "burada dur" der, yapılacak eki söyler, derse bağlamaz. Üç durak: S2 eki (14, servo takılmadan), dirsek + bilek ekleri (16, modül tüpün altındayken), hub kabloları (kablaj 15 kapak günü). Kablonun **yolu, bağı ve lopu** montajın işidir: kaset ve tüp onların üstüne kapanır.
+Bölüm ek yapmaz: "burada dur" der, yapılacak eki söyler, derse bağlamaz. Üç durak: S2 eki (14, servo takılmadan), dirsek + bilek ekleri (16, modül tüpün altındayken), hub kabloları (kablaj 15 kapak günü). Kablonun **yolu, bağı ve lopu** montajın işidir: kaset ve tüp onların üstüne kapanır.
 
 ## 6. Bırakınca durur mu, el ve alet sığar mı?
 
