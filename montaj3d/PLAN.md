@@ -144,7 +144,7 @@ Her blok sonunda deneyebileceğin bir şey çıkar. Montaj ve kablaj sırayla gi
 | 10 ✅ | Montaj 14, 15, 16 (omuz eklemi, dirsek ve el, kolu takma ve kapaklar): **canlıda** (01.01, proje sorumlusu daha denemedi). Yedek: `yedek-blok12-oncesi`. Bilinen kusurlar `gunluk.md`'de |
 | 11 ✅ | Kablaj F: ders 14, 15: **canlıda** (28.12). Yedek: `kablaj3d/yedek-blokF-oncesi` |
 | 12 | Montaj 10 (kafa) |
-| 13 | Kablaj E, G ve H. Ders 16: **canlıda** (01.01, montaj 14’ün yeni sırasıyla birlikte; yedekler `kablaj3d/yedek-blokG-oncesi`, `yedek-blok14-oncesi`). Ders 17 (ilk enerji): **aday hazırlandı**, canlıda değil (`kablaj3d/referans/blokH-gercekler.md`, `blokH-taslak.md`); canlıya alma Yönetim denetiminden sonra. Robotta hiçbir adımı denenmedi. Kalan: 12, 13 (kafa), 18 |
+| 13 | Kablaj E, G ve H. Ders 16: **canlıda** (01.01, montaj 14’ün yeni sırasıyla birlikte; yedekler `kablaj3d/yedek-blokG-oncesi`, `yedek-blok14-oncesi`). Ders 17 (ilk enerji): **canlıda** (02.01; `kablaj3d/referans/blokH-gercekler.md`, `blokH-taslak.md`; yedekler `kablaj3d/yedek-blokH-oncesi`, `rehber3d/yedek-blokH-oncesi`). Robotta hiçbir adımı denenmedi; 7. işten sonrası `blokH-yazilim-ihtiyaci.md` bitmeden yapılamaz. Kalan: 12, 13 (kafa), 18 |
 | 14 | Kapanış: baştan sona geçiş, yazdırılabilir liste, gerçek bir acemiyle deneme |
 
 Kafa bilerek sona kaldı: ekran ve mikrofon değişti ama CAD'e girmedi. 12. bloktan önce kafa CAD'i güncellenmeli. O ayrı bir iş, başlamadan sana sorarım.
