@@ -542,6 +542,17 @@ let BOZ = [
   ['harita: ders bitmeden “bekliyor” diyor', 'harita-durum.js', "(bitti.has(k.ders) ?", "(bitti.has(k.ders) || k.bekler ?", 'harita.mjs'],
   ['harita: G17 pan servosunda bitiyor (eski yol)', 'harita-yollar.json', '[-24,1205.0,26],[-24,1205.0,-32.0],[0.0,1208.0,-36.0]', '[-24,1215.0,26],[-24,1290.0,30],[0,1325.0,20]', 'harita.mjs'],
   ['harita: S10 tünelin yanından geçiyor', 'harita-yollar.json', '[6,1215.0,-26],[0.0,1208.0,-36.0]', '[6,1215.0,-26],[30.0,1208.0,-36.0]', 'harita.mjs'],
+  ['d17: üst okumada alt taraftaki söz', 'dersler/ilk-enerji.js', '[1] ? cok : x < -0.5', '[1] ? az : x < -0.5'],
+  ['d17: 17 V okununca 86 için kopuk tel aranıyor', 'dersler/ilk-enerji.js', 'Bu hatta gerilimi yükselten bir parça yok.', 'Mantar serbestken de gelmiyor.'],
+  ['d17: yüksek okumada kaynağın ayarı sorulmuyor', 'dersler/ilk-enerji.js', 'Önce kaynağın ayarına bak: 13,0 V olmalı. Sonra aletine bak', 'Aletine bak'],
+  ['d17: aküyle yüksek okumada aletin pili sorulmuyor', 'dersler/ilk-enerji.js', 'Önce aletine bak: DC 20 kademesinde mi, pili dolu mu? Zayıf pil yüksek okutur.\', YUK_K', 'Kapat.\', YUK_K'],
+  ['d17: eksi okununca uçlar sorulmuyor', 'dersler/ilk-enerji.js', 'x < -0.5 ? EKSI : az', 'az'],
+  ['d17: büyük dirençte 100 kΩ atlanmış deniyor', 'dersler/ilk-enerji.js', 'x > 105 ?', 'x > 1e6 ?'],
+  ['d17: cevap cümlesi satır adına yapışıyor', 'guvenlik.js', '/[.?!]$/.test(s) ? s : s + \'.\'', 's'],
+  ['d17: yapılmayan işin sözü yarım', 'guvenlik.js', '\'Bu yapılmadı.\'', '\'yapılmadı.\''],
+  ['d17: alıştırma kartı robot elektriğini aldı diyor', 'guvenlik.js', 'sonBaslik: this.G.alistirmaBaslik, ', ''],
+  ['d17: alıştırma kartında robotun işi var', 'guvenlik.js', 'return { ...e, sonBaslik', 'return { ...e, sira: [this.G.robotIs, ...e.sira], sonBaslik'],
+  ['d17: robot kartında ekibe ver işi yok', 'guvenlik.js', 'sira: [this.G.robotIs, ...e.sira], once', 'once'],
 ];
 // Her bozma ayrı süreçte; aynı anda en çok üç süreç (bilgisayar ağır yükte kapanabiliyor)
 async function dene([ad, f, a, b, sinama = 'mantik.mjs']) {      // beşinci alan: hangi sınama kalmalı

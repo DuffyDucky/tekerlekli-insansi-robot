@@ -203,6 +203,8 @@ canvas{display:block}
 .sekil figcaption{font-size:12px;line-height:1.25;color:var(--soluk)}
 .soruyor .sekil,.bekler .sekil{display:none}
 .arayuz:has(.guv) .yardim-kisa,.kart.okunuyor{display:none}
+/* Bitiş kartı DUR düğmesinin ve mod şeridinin üstünde kalan alana ortalanır */
+.arayuz:has(.guv) .son{top:calc(50vh - 42px);max-height:calc(100vh - 104px)}
 .guv{position:absolute;inset:0}
 .guv p{margin:0}
 .guv .alt{position:absolute;left:18px;bottom:20px;display:flex;align-items:center;gap:10px;z-index:8}

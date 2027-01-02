@@ -13,6 +13,10 @@ export const bandi = (r, okunan) => (typeof r.band === 'function' ? r.band(okuna
 /** Saf karar: satırın cevabı kabul mü */
 export const uygun = (r, v, okunan = {}) => { if (r.t === 'tik') return v === 'evet'; if (r.sec) return [].concat(r.iyi).includes(v); const b = bandi(r, okunan); return typeof v === 'number' && Number.isFinite(v) && v >= b[0] - 1e-9 && v <= b[1] + 1e-9; };
 export const beklenenYazi = (r, okunan = {}) => { if (r.t === 'tik') return 'yapılmış olmalı'; if (r.sec) return [].concat(r.iyi).map((x) => r.sec.find((y) => y[0] === x)[1]).join(' ya da '); const b = bandi(r, okunan), f = (x) => tr(+x.toFixed(2)), u = r.birim ? ' ' + r.birim : ''; return b[0] === b[1] ? f(b[0]) + u : b[0] <= 0 ? `en çok ${f(b[1])}${u}` : `${f(b[0])} ile ${f(b[1])}${u} arası`; };
+/** Satırın adı cümle olarak: soruysa soru işaretiyle, değilse noktayla biter */
+export const satirAdi = (r) => { const s = r.kisa || r.s; return /[.?!]$/.test(s) ? s : s + '.'; };
+/** “Tutmazsa” ekranının ilk satırı: [satırın adı, kalın söz]. yazi: kullanıcının cevabı, okunur biçimde */
+export const farkYazi = (r, yazi) => [satirAdi(r), r.t === 'tik' ? 'Bu yapılmadı.' : `Senin cevabın: ${yazi}.`];
 const TIK = [['evet', 'Yaptım, baktım'], ['hayir', 'Yapamadım']];
 
 export class Guvenlik {
@@ -77,8 +81,8 @@ export class Guvenlik {
   }
   /** Sınır dışı: ileri yol yok. Önce kapat, sonra nedeni ara, sonra işi baştan yap (ya da yalnız yazım hatasını düzelt) */
   tutmaz(r, v) {
-    const { a, S } = this.acik, ok = this.okunan, neden = typeof r.degil === 'function' ? r.degil(v, ok) : r.degil, biter = typeof r.biter === 'function' ? r.biter(v, ok) : r.biter; if (this.robot) { this.kayit.sapma.push({ is: a.is, s: r.kisa || r.s, v: Number.isFinite(v) || typeof v === 'string' ? v : '1' }); this.kaydet(); }
-    this.panel.classList.remove('acik'); const K = this.ortaKur(biter ? 'Dur. Bugün burada biter.' : 'Dur. Bu işten ileri gidilmez.', 'tutmaz'), y = r.t === 'tik' ? 'yapılmadı' : v === Infinity ? 'ekranda yalnız 1' : this.yaz(r, v); const p = el('p', 'fark', undefined, K); p.append(r.kisa || r.s, ' '); el('b', '', (r.t === 'tik' ? '' : 'Senin cevabın: ') + y + '. ', p); if (r.t !== 'tik') p.append(`Olması gereken: ${beklenenYazi(r, ok)}.`);
+    const { a, S } = this.acik, ok = this.okunan, neden = typeof r.degil === 'function' ? r.degil(v, ok) : r.degil, biter = typeof r.biter === 'function' ? r.biter(v, ok) : r.biter, y = v === Infinity ? 'ekranda yalnız 1' : this.yaz(r, v); if (this.robot) { this.kayit.sapma.push({ is: a.is, y: farkYazi(r, y).join(' ') }); this.kaydet(); }
+    this.panel.classList.remove('acik'); const K = this.ortaKur(biter ? 'Dur. Bugün burada biter.' : 'Dur. Bu işten ileri gidilmez.', 'tutmaz'); const p = el('p', 'fark', undefined, K), f = farkYazi(r, y); p.append(f[0], ' '); el('b', '', f[1] + ' ', p); if (r.t !== 'tik') p.append(`Olması gereken: ${beklenenYazi(r, ok)}.`);
     const bekler = r.bekle && !biter, g = bekler ? null : this.guc(S), donus = [].concat(neden).map((x) => /(\d+)\. işe dön/.exec(x)?.[1]), nere = +donus.find(Boolean); if (g) { el('h3', '', 'Önce kapat', K); this.sira(K, g); } el('h3', '', bekler ? 'Şimdi ne yapmalı?' : g ? 'Sonra nedenini ara' : 'Nedenini ara', K); for (const s of [].concat(neden)) el('p', '', s, K); const d = el('div', 'dugmeler', undefined, K);
     const bu = [biter ? 'Nedeni bulundu, işi baştan yap' : 'Düzelttim, işi baştan yap', () => this.don(this.basNo(this.motor.no))], o = [`${nere}. işe dön`, () => this.don(this.basNo(this.motor.adimlar.findIndex((x) => x.is === nere)))]; (!nere || nere === a.is ? [bu] : donus[0] ? [o, bu] : [bu, o]).forEach(([y, f], i) => dug(y, i || bekler ? '' : 'ana', f, d)); if (r.t !== 'tik') dug(bekler ? 'Yeniden ölçüp yazacağım' : 'Yanlış yazdım, yeniden ölçüp yazacağım', bekler ? 'ana' : '', () => { this.orta.classList.remove('acik'); this.ciz(); }, d); else dug('Geri dön', '', () => { this.orta.classList.remove('acik'); this.ciz(); }, d); if (!this.robot) el('p', 'not', 'Alıştırmadasın: robotta bu ekran ancak neden bulununca geçilir.', K);
   }
@@ -101,7 +105,7 @@ export class Guvenlik {
   }
   // ------------------------------------------------------------------------------------------------ bitiş ve sınama
   /** Bitiş kartı iki modda aynı şeyi söylemez: alıştırma bitince robotta hiçbir şey denenmemiştir */
-  son(e) { const A = this.motor.adimlar, l = [], g = this.kayit; for (const a of A) for (const [j, b] of a.bekle.entries()) for (const r of b.satir || []) { const v = g.okunan[a.id]?.[`${j}:${r.k}`]; if (v !== undefined && r.t !== 'tik' && !b.kapi) l.push(`İş ${a.is} · ${r.kisa || r.s} ${this.yaz(r, v)}`); } if (!this.robot) return { ...e, uyari: 'Bu bir alıştırmaydı. Robotta hiçbir şey ölçülmedi, robot hâlâ denenmedi.', giris: 'Sayılar modelden geldi. Gerçek gün “Robotun başındayım” diye baştan başlarsın.' }; return { ...e, once: ['Okuduğun değerler', [...l, ...g.sapma.map((x) => `İş ${x.is} · ${x.s} sınır dışı okundu: ${tr(x.v)}`)]] }; }
+  son(e) { const A = this.motor.adimlar, l = [], g = this.kayit; for (const a of A) for (const [j, b] of a.bekle.entries()) for (const r of b.satir || []) { const v = g.okunan[a.id]?.[`${j}:${r.k}`]; if (v !== undefined && r.t !== 'tik' && !b.kapi) l.push(`İş ${a.is} · ${satirAdi(r)} ${this.yaz(r, v)}`); } if (!this.robot) return { ...e, sonBaslik: this.G.alistirmaBaslik, uyari: 'Bu bir alıştırmaydı. Robotta hiçbir şey ölçülmedi, robot hâlâ denenmedi.', giris: 'Sayılar modelden geldi. Gerçek gün “Robotun başındayım” diye baştan başlarsın.' }; return { ...e, sira: [this.G.robotIs, ...e.sira], once: ['Okuduğun değerler', [...l, ...g.sapma.map((x) => `Sınır dışı, iş ${x.is} · ${x.y}`)]] }; }
   /** Sınama ve “Bana göster”: açık panelde doğru cevabı verir */
   async sina() { if (!this.mod) { this.kayit.mod = 'alistirma'; this.seritYaz(); this.orta.classList.remove('acik'); this.ac(); } this.durKapat(); for (let i = 0; i < 60 && this.acik; i++) this.cevap(this.ornek(this.acik.b.satir[this.acik.i])); }
 }

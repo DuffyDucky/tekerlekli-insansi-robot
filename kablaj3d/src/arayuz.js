@@ -116,7 +116,7 @@ export class Arayuz {
   }
   /** Ders 3'ten sonraki bitiş kartı: tek kırmızı satır, en çok altı iş, açık sorular; gerisi açılır bölümlerde. e.olcumler: ölçülecekler listesi */
   sonYeni(e, bak, cevap, is) {
-    const k = this.sonK; k.innerHTML = ''; k.classList.add('yeni'); el('h2', '', this.ders.sonBaslik, k); el('p', 'uyari', undefined, k).textContent = e.uyari; const ic = el('div', 'ic', undefined, k), acik = cevap.filter((x) => x.t === 'sonra' || x.t === 'farkli'), biten = cevap.filter((x) => !acik.includes(x));
+    const k = this.sonK; k.innerHTML = ''; k.classList.add('yeni'); el('h2', '', e.sonBaslik || this.ders.sonBaslik, k); el('p', 'uyari', undefined, k).textContent = e.uyari; const ic = el('div', 'ic', undefined, k), acik = cevap.filter((x) => x.t === 'sonra' || x.t === 'farkli'), biten = cevap.filter((x) => !acik.includes(x));
     el('p', 'giris', undefined, ic).textContent = e.giris; el('h3', '', 'Yapılacaklar', ic); const o = el('ol', '', undefined, ic); for (const x of e.sira) el('li', '', undefined, o).textContent = x;
     const bolum = (ad, l, yaz, ac) => { if (!l.length) return; const d = el('details', '', undefined, ic); d.open = !!ac; el('summary', '', undefined, d).textContent = `${ad} (${l.length})`; const u = el('ul', '', undefined, d); for (const x of l) yaz(x, el('li', '', undefined, u)); };
     bolum('Cevabını bekleyen sorular', acik, (x, i) => { i.className = x.t; i.textContent = x.s; if (x.t === 'farkli') el('em', '', undefined, i).textContent = 'Seninki farklı. ' + x.f; }, true);
