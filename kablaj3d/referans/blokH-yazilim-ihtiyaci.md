@@ -1,5 +1,7 @@
 # Ders 17 “İlk enerji” için yazılımdan gerekenler (01.01.2027)
 
+> **Yenisi şurada: [`yazilim-ihtiyaci.md`](yazilim-ihtiyaci.md)** (02.01.2027). Buradaki bütün şartlar orada da var, motor ve servo için yenileri eklendi. Bu sayfa, ders 17’nin ekranı adını söylediği için duruyor.
+
 **Kime:** yazılım sorumlusuna. Bu sayfa tek başına okunabilir.
 **Neden:** Ders 17’de robotun güç hattına ilk kez elektrik verilecek. Güç rölelerini (K1, K2) yalnız ESP32’nin yazılımı çektirebiliyor. Aşağıdaki iki iş bitmeden ders 6. işte durur; röle elle kapatılmaz.
 **Durum:** ESP32 yazılımı 0.5.0 `main` dalında, `kod/esp32` klasöründe. Derlendi, **kartta hiç denenmedi**. Bilgisayardan çalışan küçük program **yok**.
